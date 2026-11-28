@@ -1,0 +1,23 @@
+{
+  "id": "research-index-surface-gap-20261128",
+  "title": "A root README entry does not guarantee living-library discoverability",
+  "mechanisms": [
+    "multi-index-consistency",
+    "research-navigation",
+    "semantic-retrieval",
+    "readback-verification"
+  ],
+  "problem": "A research lane had been transferred and was linked from the repository README, but users seeking research by question still needed a route in the living-library table.",
+  "failure": "At task entry, the Qur'an-first tadabbur lane and its own README were present in ARGO-Research, while living-library/README.md had no table row for it. One catalog surface therefore exposed the lane and another did not.",
+  "correction": "Add a dedicated row to the question-based living-library table pointing to the lane README, then read back the merged table and target. Keep the lane's evidence class and transfer provenance unchanged.",
+  "transfer": "When a repository has more than one navigation surface, verify each surface independently. A correct root listing does not establish discoverability from a question-based index; confirm each expected route resolves to the actual lane record.",
+  "limits": "One observed catalog gap and its correction. It does not establish that other lanes were missing or prove a general improvement in retrieval. It extends the bounded route-check lesson in research-route-checkpoint-precision-20261127-r04 from one index row to consistency across separate navigation surfaces.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/79",
+    "visibility": "public",
+    "revision": "0860d6402f74d6d694cb37d54af2928f7d1880c5"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Owner-directed THOTH task; assistant observed the index gap; session identity UNKNOWN/UNREGISTERED",
+  "extractor": "THOTH role invoked; session identity UNKNOWN/UNREGISTERED"
+}
