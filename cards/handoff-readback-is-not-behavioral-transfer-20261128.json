@@ -1,0 +1,23 @@
+{
+  "id": "handoff-readback-is-not-behavioral-transfer-20261128",
+  "title": "A handoff readback is not proof of behavioral transfer",
+  "mechanisms": [
+    "handoff-verification",
+    "experience-capture",
+    "behavioral-transfer",
+    "evidence-status"
+  ],
+  "problem": "A sender may infer successful knowledge transfer from a citation, receipt or acknowledgment even when the receiver has not independently checked the source or changed a relevant decision.",
+  "failure": "The source is a proposed pilot protocol, not a report of a measured runtime incident. It identifies the risk that an acknowledgment alone could be mistaken for transfer.",
+  "correction": "Treat receipt as a handoff event only. At the next relevant task, ask the receiver to identify the source, summarize the applicable learning, state limits or counterevidence, and report whether it changed a decision. Record unavailable evidence as unknown and preserve failed transfer attempts.",
+  "transfer": "When evaluating an experience handoff, separate delivery, source inspection, accurate readback, decision reuse and changed behavior. Count repeated retellings of the same source once; measure transfer across distinct tasks or sessions against a stated baseline when feasible.",
+  "limits": "SOURCE_ONLY: derived from a proposed capture protocol. No pilot, behavioral-transfer measurement, baseline comparison, independent review or model-weight learning was verified. The card records a safeguard proposal, not demonstrated effectiveness.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/afa1cc43d5521c45ac648de252beb2013f522874/in-work-experience-evidence-capture/2026-11-28/IN_WORK_EXPERIENCE_EVIDENCE_CAPTURE_R01_REDACTED.md",
+    "visibility": "public",
+    "revision": "afa1cc43d5521c45ac648de252beb2013f522874"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "Owner-originated protocol correction; generalized by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}
