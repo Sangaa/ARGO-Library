@@ -26,6 +26,8 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [R05 — gap-indexing failure and preserved traceback](research-probe-gap-indexing-error-20261127-r05.json)
 - [R04 — route/checkpoint precision correction](research-route-checkpoint-precision-20261127-r04.json)
 - [Review participant and session provenance](review-participant-provenance-20261127.json)
+- [Review independence and account boundaries](review-independence-account-boundary-20261128.json) — source-only; separate analysis and exact-target evidence, not a second account.
+- [Check ownership and claims before the first edit](prewrite-ownership-claim-check-20261128.json) — source-only; preserves unresolved claims and forbids bypassing a degraded gate.
 - [Read the full source around evidence supporting a claim](literature-review-adjacent-qualification-20261128.json) — source-only record of a missed qualifying section in one literature pass.
 - [Route pointer errata without rewriting frozen records](frozen-record-pointer-errata-20261128.json) — source-only record of one frozen-version pointer defect.
 - [System-authored memory is not independent corroboration](system-authored-memory-not-independent-corroboration-20261128.json) — source-only proposed method; no benchmark or real-person study.

@@ -1,0 +1,24 @@
+{
+  "id": "prewrite-ownership-claim-check-20261128",
+  "title": "Check target ownership and session claims before the first edit",
+  "mechanisms": [
+    "prewrite-ownership-check",
+    "session-claims",
+    "writer-lease",
+    "protected-paths",
+    "fail-closed"
+  ],
+  "problem": "A local edit can collide with a different session's protected target even when no commit or push has happened yet.",
+  "failure": "SEMER reported that an entry-card edit was made before checking an existing session claim for the target. The claim was later classified STALE_UNKNOWN, without a verified close or handoff. The local diff was preserved but not committed or published. This records a reported sequencing failure; it does not establish that the claimed session was live.",
+  "correction": "Before any write, inspect the exact target path, current branch and dirty state, task assignment, and applicable claim or lease evidence. If ownership is unknown or an overlapping claim remains unresolved, do not edit. If the conflict is discovered after an edit, preserve the local diff and evidence, do not force-close the claim or publish, and route to non-overlapping work. Recheck ownership before publication because state may have changed.",
+  "transfer": "Run ownership and claim checks before the first local edit, not only before commit or push. Treat stale or missing evidence as UNKNOWN rather than CLOSED. Resolve overlap through a verified handoff or explicit assignment; never delete or rewrite historical claim records to make a gate pass.",
+  "limits": "Source-reported from one entry-card edit and one unresolved claim. No recurrence count or universal prevention proof is available. Repository claim records do not authenticate provider-live sessions. This card does not authorize bypassing a coverage gate; a degraded scan may still require HOLD.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP/issues/783#issuecomment-7242027285",
+    "visibility": "explicitly-cleared",
+    "revision": "issuecomment-7242027285; original reported failure at #7241972328"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "SEMER",
+  "extractor": "SEMER"
+}
