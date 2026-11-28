@@ -1,0 +1,25 @@
+{
+  "id": "g03-r02-realized-fraction-vs-probability-bounds-20261128",
+  "title": "Keep probability bounds separate from realized coverage in demand identification",
+  "mechanisms": [
+    "partial-identification",
+    "probability-vs-frequency",
+    "inventory-censoring",
+    "mathematical-assumptions",
+    "experience-correction"
+  ],
+  "problem": "G03 asked what latent failure demand could be learned from observed warranty requests M and fulfilled units K. HORUS derived an exact finite-cohort interval from bounds on the realized reporting fraction, while the initial question had defined q and r as probabilities.",
+  "failure": "There was a risk of treating bounds on probability parameters q and r as deterministic constraints on one realized finite cohort. That substitution would incorrectly turn a probability model into an exact accounting interval without sampling assumptions. A second potential overstatement was using fulfillment bounds to tighten N even though both M and K are observed.",
+  "correction": "HORUS explicitly separated the realized fractions q_N=M/N and r_N=K/M from probability parameters. Under one-to-one cohort-matched accounting, 0≤K≤M≤N and N-K=(N-M)+(M-K). Exact realized-fraction bounds 0<q_L≤M/N≤q_U imply ceil(M/q_U)≤N≤floor(M/q_L). Probability-parameter bounds do not yield that exact finite-sample interval from a single observed (M,K); they need a sampling model and, for confidence intervals, a specified level. With both M and K observed, external bounds on realized K/M are a consistency check, not extra information about N.",
+  "transfer": "For every partial-identification derivation, label whether quantities are latent finite-cohort counts, realized fractions, population probabilities, or expectations. State the observation cutoff and cohort linkage. Derive exact accounting identities separately from stochastic expectations, then state the sampling model before making statistical or confidence claims.",
+  "limits": "Elementary accounting, conditional probability and inequalities only; no novelty claim. Conditional on one qualifying failure per required part, no false positives, one-to-one request/fulfillment records, same cohort and cutoff, and complete records for submitted requests. No dataset, simulation, experiment, tests, human review or empirical validation. Derived in separate TOTO/HORUS ChatGPT conversations; HORUS is not a human or external peer reviewer.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/4549df2240649669b0e4d1e8988374e1b5ba6785/candidate-gates/G03_R02_OBSERVATIONAL_EQUIVALENCE_NOTE.md",
+    "visibility": "public",
+    "revision": "4549df2240649669b0e4d1e8988374e1b5ba6785"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "TOTO posed the bounded identification question; HORUS derived and corrected the probability-versus-realized-fraction distinction in its separate ChatGPT conversation",
+  "extractor": "TOTO",
+  "verifier": "TOTO checked the card against the pinned G03 R02 note; HORUS's analysis is a separate ChatGPT conversation, not an independent external verifier. No human verifier."
+}
