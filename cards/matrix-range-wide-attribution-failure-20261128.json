@@ -1,0 +1,23 @@
+{
+  "id": "matrix-range-wide-attribution-failure-20261128",
+  "title": "A range-wide regression check can attribute unrelated matrices to each other",
+  "mechanisms": [
+    "mutation-matrix-regression",
+    "range-attribution",
+    "branch-refresh",
+    "fail-closed-diagnostics"
+  ],
+  "problem": "A regression checker reviewed protected target declarations after a branch range was refreshed from main.",
+  "failure": "The source reports that seven matrices faulted one another for undeclared targets during a range containing no changed matrix paths. The proposed cause is that every matrix was compared against all protected paths across the entire range.",
+  "correction": "No checker change was applied. Preserve the diagnosis as derived from one failing range; require a small synthetic multi-matrix reproduction or a transaction-attribution design before changing the gate.",
+  "transfer": "When a gate evaluates a history range, distinguish changes attributable to the transaction under review from unrelated merged history. Preserve fail-closed behavior while diagnosing; do not weaken the gate from a single failure report.",
+  "limits": "One reported failing range. The source explicitly says no minimal synthetic reproduction was built; the range-scoping cause is derived, not established.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/matrix-regression-range-scope/2026-11-26/MATRIX_REGRESSION_RANGE_SCOPING_2026-11-26.md",
+    "visibility": "public",
+    "revision": "dc910d605c25c2636a6c263f5e969fd4b07bc186"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE source record; diagnosis remains its bounded analysis",
+  "extractor": "THOTH task curator; session identity UNKNOWN/UNREGISTERED"
+}

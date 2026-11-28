@@ -1,0 +1,22 @@
+{
+  "id": "regression-test-red-before-green-20261128",
+  "title": "Show a regression test fail on the unfixed artifact",
+  "mechanisms": [
+    "regression-testing",
+    "baseline-control",
+    "artifact-pinning"
+  ],
+  "problem": "A test that passes after a change may not detect the original defect and may accidentally validate the wrong baseline.",
+  "failure": "A private source ledger reports a counter-practice in which new tests were first run against a pinned pre-patch artifact and failed, then passed after the repair; this transfer did not repeat that experiment.",
+  "correction": "Pin the pre-patch source by immutable revision or blob, demonstrate the new regression case fails there, then apply the proposed correction and show it passes.",
+  "transfer": "Record both pre-change and post-change outcomes, command, artifact identity and output. If the unfixed baseline is unavailable, state that the regression sensitivity is unverified.",
+  "limits": "SOURCE_ONLY: source reports a bounded historical example; this card does not claim independent replication or that red-green demonstration alone proves complete correctness.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE experience ledger blob SHA-1 2f1903416849533e92867e0650daa9d4c1603f43"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE experience ledger; generalized by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}

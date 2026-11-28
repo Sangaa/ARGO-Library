@@ -1,0 +1,22 @@
+{
+  "id": "enumerate-predicate-branches-before-fixing-20261128",
+  "title": "Enumerate every predicate branch when repairing a condition",
+  "mechanisms": [
+    "branch-coverage",
+    "regression-review",
+    "test-oracle"
+  ],
+  "problem": "A repair can change only the reported branch while leaving a neighboring absent, invalid or never-created state with the same defect.",
+  "failure": "A private source ledger reports a shipped repair that fixed one state while a twin branch remained wrong; an existing test also asserted the faulty behavior.",
+  "correction": "List every state represented by the predicate, inspect all exits and neighboring cases, and review existing assertions for accidental dependence on the defect. Add cases for the full contract before accepting the repair.",
+  "transfer": "Use whenever conditions, enums, routing decisions or API result states are changed. A passing suite can preserve a bug if its oracle encodes the old behavior.",
+  "limits": "SOURCE_ONLY: one reported software incident and review; not independently reproduced in this transfer. Apply to multi-branch predicates, not as a claim that every fix needs exhaustive state-space proof.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE error ledger blob SHA-1 bcb1f22f5b20189c03e2e0553e8e7b6dbb0e54f5"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE error ledger; generalized by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}

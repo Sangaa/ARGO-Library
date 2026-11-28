@@ -1,0 +1,23 @@
+{
+  "id": "git-origin-local-path-vs-remote-20261128",
+  "title": "A local Git origin is not evidence of remote visibility",
+  "mechanisms": [
+    "git-remote-provenance",
+    "source-verification",
+    "false-positive-readback",
+    "repository-freshness"
+  ],
+  "problem": "A probe needed to determine whether another branch had reached GitHub.",
+  "failure": "The recorded `git ls-remote --heads origin` command ran in a clone whose `origin` was a local worktree directory. Its output was initially read as GitHub branch state, so the branch was incorrectly described as remotely published.",
+  "correction": "Inspect the exact origin URL and verify the claimed branch against the actual remote host. The source record corrected the claim, checked GitHub directly, and preserved that the work was local before publication.",
+  "transfer": "Before treating remote-listing output as external publication evidence, inspect the configured endpoint. A local filesystem path is a valid Git remote but answers a different question from GitHub visibility.",
+  "limits": "Source-reported correction in one probe clone. It does not imply `git ls-remote` is unreliable when the endpoint is actually the intended remote, and this task did not independently reproduce the original clone configuration.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/phone-maintenance-trash-restore/2026-11-26/R06_TRASH_DEVICE_PROBE_FINDINGS_2026-11-26.md",
+    "visibility": "public",
+    "revision": "dc910d605c25c2636a6c263f5e969fd4b07bc186"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE source record; correction attributed to its author",
+  "extractor": "THOTH task curator; session identity UNKNOWN/UNREGISTERED"
+}

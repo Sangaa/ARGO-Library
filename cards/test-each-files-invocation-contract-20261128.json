@@ -1,0 +1,22 @@
+{
+  "id": "test-each-files-invocation-contract-20261128",
+  "title": "Bind each test result to that file's invocation contract",
+  "mechanisms": [
+    "test-discovery",
+    "command-line-interface",
+    "evidence-scoping"
+  ],
+  "problem": "A test command that works for one file may pass arguments differently to a neighboring file, causing zero tests to run while a report says the suite passed.",
+  "failure": "A private cross-seat source report described a test invocation where a runner flag was interpreted as a repository path and no tests were collected. The source distinguished the report's claim from independent attribution of the defect.",
+  "correction": "Inspect the test file's entry point and argument handling, use its documented invocation, and record the collected-test count. Do not generalize a pass from one file or command to a larger suite without evidence.",
+  "transfer": "For every reported test result, retain command, exact test artifact, environment and collection count; if collection was zero, classify the run as no test rather than pass.",
+  "limits": "SOURCE_ONLY: abstracted from a private source report; the test was not rerun here and its self-claimed session attribution is not verified.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE error ledger blob SHA-1 bcb1f22f5b20189c03e2e0553e8e7b6dbb0e54f5"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE error ledger; generalized by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}

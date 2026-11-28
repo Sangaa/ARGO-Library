@@ -1,0 +1,25 @@
+{
+  "id": "concurrent-disclosure-causal-identification-20261128-r51",
+  "title": "Separate truthful content from exogenous disclosure and peer spillover",
+  "mechanisms": [
+    "causal-identification",
+    "observational-equivalence",
+    "group-treatment",
+    "interference-boundary",
+    "truth-vs-availability"
+  ],
+  "problem": "An accurate message may be disclosed at the same time that several actors change behavior. The observed sequence alone may not show whether disclosure caused the change.",
+  "failure": "In a bounded binary construction, a randomized disclosure that causes both actors to act and an endogenous disclosure selected by a hidden common cause produce exactly the same observations, while their group-level intervention effects differ. Treating truthfulness or synchronized movement as causal evidence confuses content validity with exogenous assignment.",
+  "correction": "Separate the underlying truth T, message availability D, individual actions, group outcome, and the intervention that changes D while holding other causes fixed. Compare causal models against the observed joint distribution. If one actor's treatment or action may affect another's outcome, define interference/exposure and choose direct, spillover, or total estimands explicitly; do not claim peer interference from shared treatment alone.",
+  "transfer": "For research, engineering, review, and coordination decisions, time-index the signal and state; identify assignment and common causes; define the outcome and causal estimand before interpreting a change. Use a concrete observational-equivalence pair as a non-identification warning, then choose a randomized or otherwise defensible design. Keep causal effect, predictive association, and truthful reporting as separate claims.",
+  "limits": "Two binary actors, one group-level disclosure, fixed truthful baseline, and a constructed latent common cause. The example does not model peer-to-peer interference or a real feedback loop and is elementary prior-art reasoning. No empirical data or human validation. HORUS was an internal analytical-agent reviewer, not external peer review.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/30bbc4f421649c49b434b736d180fa3057abe3a3/information-need-price-feedback/R51/TOTO_R51_CONCURRENT_DECISIONS_CAUSAL_IDENTIFICATION.md",
+    "visibility": "public",
+    "revision": "30bbc4f421649c49b434b736d180fa3057abe3a3"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "TOTO",
+  "extractor": "TOTO",
+  "verifier": "HORUS (internal analytical-agent review; bounded)"
+}
