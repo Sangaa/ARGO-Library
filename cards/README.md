@@ -25,6 +25,8 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [R05 — gap-indexing failure and preserved traceback](research-probe-gap-indexing-error-20261127-r05.json)
 - [R04 — route/checkpoint precision correction](research-route-checkpoint-precision-20261127-r04.json)
 - [Review participant and session provenance](review-participant-provenance-20261127.json)
+- [Review independence and account boundaries](review-independence-account-boundary-20261128.json) — process and exact-target evidence, not a second account; source-only.
+- [Check ownership and claims before the first edit](prewrite-ownership-claim-check-20261128.json) — preserves the unresolved gate and historical records; source-only.
 - [Relocation link and round-label checks](research-relocation-reference-checks-20261127.json)
 
 ## Gold Lab and review provenance
