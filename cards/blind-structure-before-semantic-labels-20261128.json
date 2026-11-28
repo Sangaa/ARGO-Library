@@ -1,0 +1,23 @@
+{
+  "id": "blind-structure-before-semantic-labels-20261128",
+  "title": "Extract structure before assigning semantic labels",
+  "mechanisms": [
+    "hypothesis-contamination",
+    "blind-analysis",
+    "feature-extraction",
+    "research-design"
+  ],
+  "problem": "An interpretation proposed before feature extraction can influence which shapes, groupings or relations an analyst notices.",
+  "failure": "The source session identifies semantic labeling before neutral geometric description as a confound. This is a design risk reported in a session record, not a measured blind-test result.",
+  "correction": "Define geometric and topological descriptors without semantic labels, then sample and score with blinded controls before testing interpretations.",
+  "transfer": "When testing whether recurring structure exists, separate data extraction from interpretation and preregister what counts as a match. Include negative controls and held-out cases.",
+  "limits": "SOURCE_ONLY: one proposed geometry exploration. No complete image analysis or blinded comparison was performed, and this card does not validate any interpretation of the manuscript.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/846e49ac707e3b94d11fef44a3107aebe3605580/voynich-geometric-patterns/README.md",
+    "visibility": "public",
+    "revision": "846e49ac707e3b94d11fef44a3107aebe3605580"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "User-proposed blind-geometry method; documented by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}
