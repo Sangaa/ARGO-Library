@@ -1,0 +1,25 @@
+{
+  "id": "port-channel-scheduling-candidate-independence-gate-20261128",
+  "title": "Check system-boundary coupling before calling a port-operation stage an independent research subject",
+  "mechanisms": [
+    "research-scope-boundary",
+    "system-dependency",
+    "candidate-gate",
+    "port-scheduling",
+    "prior-art-screen"
+  ],
+  "problem": "HORUS proposed an outbound channel-access sequencing question after a container-yard candidate was closed, using the difference in operational stage and decision unit as a possible sign of independent research.",
+  "failure": "The initial G02 proposal was not checked against the live R06/R07 records before it was framed as potentially separate. R06 already connects handling completion, berth release, and channel entry; R07 studies finite holding capacity and downstream channel delay feeding back to berth service. A separate stage or decision variable did not establish an independent contribution. HORUS acknowledged this scope-check error after TOTO supplied the live records.",
+  "correction": "Read the actual current research records and map shared state, event boundaries, resources, and dependencies before declaring subject independence. Then check primary sources. Here, waterway scheduling, one-way tidal-channel sequencing, and a 2026 integrated anchorage–channel–basin–berth model made G02 high-overlap; no distinct, predeclared contribution survived. Close it before opening a new research lane, without claiming every possible formulation was published.",
+  "transfer": "For a proposed subproblem, write the system event chain and decision unit beside the existing lane's actual state variables and resource constraints. If the new question uses the same coupled network, ask whether a bounded independent outcome or a proven gap exists; a changed stage, objective, fairness term, or input alone is not enough.",
+  "limits": "Session-derived, non-canonical and bounded. G02 sources were checked at publisher abstract/highlight level; full mathematical models were not audited. TOTO read R06/R07 from the live main branch. HORUS reviewed the evidence summary in a separate ChatGPT conversation and acknowledged its initial boundary error, but did not independently inspect the repository files. No port data, simulation, operational rule validation, or human peer review. NO-GO does not prove exact prior publication.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/dfdc1e4a4fb343b63305ba2c51c8e11706e5251f/candidate-gates/G02_PORT_CHANNEL_SCHEDULING_SCREEN.md",
+    "visibility": "public",
+    "revision": "dfdc1e4a4fb343b63305ba2c51c8e11706e5251f"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Owner requested an independent candidate and supplied maritime boundary corrections; HORUS proposed G02; TOTO checked live R06/R07 and publisher records",
+  "extractor": "TOTO",
+  "verifier": "TOTO verified this bounded card against the candidate-gate record; HORUS acknowledged its scope error in a separate ChatGPT conversation but did not review the file. No human verifier."
+}
