@@ -1,0 +1,23 @@
+{
+  "id": "apply-symmetric-evidence-standard-to-corrections-20261128",
+  "title": "Apply the same evidence standard to a correction that favors your own claim",
+  "mechanisms": [
+    "correction-review",
+    "symmetric-evidence",
+    "confirmation-bias",
+    "claim-revision"
+  ],
+  "problem": "A correction to an earlier claim may be accepted with weaker evidence when it is favorable to the author or preserves an earlier position.",
+  "failure": "A source-only error ledger records a first correction draft that applied a weaker evidentiary standard to the author's own correction than to the original claim.",
+  "correction": "Reassess the corrected statement using the same source and evidence requirements used for the original claim; identify what is directly observed, reported, inferred, or unresolved, and preserve any remaining uncertainty.",
+  "transfer": "When correcting your own or a teammate's claim, test the proposed correction against the same evidentiary bar as the claim it replaces. Do not let a favorable direction substitute for evidence.",
+  "limits": "SOURCE_ONLY abstraction from one private error-ledger entry; no independent replay or measured effect is available. It does not imply that all corrections are biased or that evidence must be identical when the claim types differ.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE_ERROR_LEDGER.md blob bcb1f22f5b20189c03e2e0553e8e7b6dbb0e54f5"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE error ledger; source identity is self-claimed and not provider-authenticated",
+  "extractor": "ARGO curator; original draft details omitted"
+}

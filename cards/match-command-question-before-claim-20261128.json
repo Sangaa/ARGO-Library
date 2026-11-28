@@ -1,0 +1,23 @@
+{
+  "id": "match-command-question-before-claim-20261128",
+  "title": "Use each command only for the question it actually answers",
+  "mechanisms": [
+    "measurement-semantics",
+    "source-verification",
+    "false-zero",
+    "evidence-claims"
+  ],
+  "problem": "A repository or runtime claim is inferred from a command whose output answers a different question.",
+  "failure": "A source-only experience ledger records several cases where command output was treated as proof of tree presence, full ancestry, or a measured zero even though the command or instrument did not establish that predicate.",
+  "correction": "Name the exact predicate first, choose a command that measures it, preserve its exit status without a lossy pipeline, and check instrument limitations such as shallow history. If an output is empty or incidental, verify whether that means zero, failure, or simply an unobserved value.",
+  "transfer": "Before using a command result to support a claim, state the question the command answers and confirm that it matches the claim. Keep command failure, missing data, measured zero, and a negative result distinct.",
+  "limits": "SOURCE_ONLY abstraction from a private experience ledger; component incidents are not independently replayed here. This card does not prescribe particular commands for every repository or runtime.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE_EXPERIENCE_LEDGER.md blob 2f1903416849533e92867e0650daa9d4c1603f43"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE experience ledger; source identity is self-claimed and not provider-authenticated",
+  "extractor": "ARGO curator; incident identifiers and private paths omitted"
+}

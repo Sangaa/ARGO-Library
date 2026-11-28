@@ -1,0 +1,23 @@
+{
+  "id": "isolate-one-variable-and-assert-before-run-20261128",
+  "title": "Isolate one variable and assert the setup before testing its effect",
+  "mechanisms": [
+    "controlled-comparison",
+    "causal-identification",
+    "experiment-setup",
+    "range-scope"
+  ],
+  "problem": "A necessity or causal claim is tested across repository ranges or system states that may differ in more than the intended intervention.",
+  "failure": "A source-only experience record describes a matrix-necessity comparison where an expected range shape was checked before interpretation, one path was removed, and the tree diff established the intervention. The recorded effect was limited to that branch and range.",
+  "correction": "State expected preconditions first, change one variable, compare the two inputs to verify isolation, and then run the same instrument on both arms.",
+  "transfer": "For experiments and debugging claims, declare the intended input shape before observing the verdict, vary one factor at a time where feasible, verify the difference directly, and limit conclusions to the tested range and instrument.",
+  "limits": "SOURCE_ONLY synthesis of a bounded branch/range report; the broad method is a candidate, not a universal guarantee. A single isolated comparison does not establish necessity outside its tested scope.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE_EXPERIENCE_LEDGER.md blob 2f1903416849533e92867e0650daa9d4c1603f43"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE experience ledger; source identity is self-claimed and not provider-authenticated",
+  "extractor": "ARGO curator; exact private transaction identifiers omitted"
+}

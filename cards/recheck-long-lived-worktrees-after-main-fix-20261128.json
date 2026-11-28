@@ -1,0 +1,23 @@
+{
+  "id": "recheck-long-lived-worktrees-after-main-fix-20261128",
+  "title": "A fix merged to main may still be absent from long-lived worktrees",
+  "mechanisms": [
+    "branch-freshness",
+    "worktree-drift",
+    "configuration-fix",
+    "verification"
+  ],
+  "problem": "A repository-wide configuration fix has landed on main, but ongoing branches or worktrees may predate it.",
+  "failure": "A source-only experience record reports that an ignore-rule fix was present on main but absent from a long-lived working branch, leaving the same artifact risk active there.",
+  "correction": "Check the exact configuration file on each branch and worktree used for later work after the fix lands; do not infer propagation from main's state.",
+  "transfer": "After merging a repository-wide hygiene or configuration change, verify it in the branches and worktrees that will actually run or publish work. Record which consumers were checked and which remain unknown.",
+  "limits": "SOURCE_ONLY abstraction from one reported branch event; no cross-repository recurrence rate or independent replay is established. A main-branch fix need not be copied to unrelated branches unless their work depends on it.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE_EXPERIENCE_LEDGER.md blob 2f1903416849533e92867e0650daa9d4c1603f43"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE experience ledger; source identity is self-claimed and not provider-authenticated",
+  "extractor": "ARGO curator; private branch and path details omitted"
+}
