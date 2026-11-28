@@ -1,0 +1,25 @@
+{
+  "id": "pr-main-diff-reconciliation-20261128",
+  "title": "Reconcile the exact current base before merging a concurrent pull request",
+  "mechanisms": [
+    "pr-base-reconciliation",
+    "diff-review",
+    "concurrent-updates",
+    "readback",
+    "history-preservation"
+  ],
+  "problem": "A public repository's main branch advances while a prepared pull request still reports an older base and a dirty/unknown merge state.",
+  "failure": "R02 Library card work also contained a duplicated descriptor in its index. Merging from a stale comparison or trusting the stale PR mergeability label alone could obscure whether the exact current-main change set is clean.",
+  "correction": "Read back the target file and correct the duplicate before merge. Fetch the exact current main and head commits, compare current-main...head, inspect the complete file list and diff, preserve both histories, then confirm mergeability against the expected head before merging. Do not force-push or treat a stale mergeability display as proof of a conflict or of cleanliness.",
+  "transfer": "For any contributor preparing a repository merge, distinguish the PR's cached/base snapshot from the live branch tip. Reconcile the branch to the exact current base, inspect the intended diff and all changed paths, and verify the merged commit and target files afterward.",
+  "limits": "Source-only lesson from one API-backed PR where a copied index descriptor was caught before merge and main advanced concurrently. It does not estimate recurrence or prove a general GitHub connector defect. The exact incident and correction are preserved in ARGO-Research R03 experience reuse.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/01a6c28fb568f9a7dabb1987c6f89c40e76f73cf/failure-request-observation/EXPERIENCE_REUSE.md",
+    "visibility": "public",
+    "revision": "01a6c28fb568f9a7dabb1987c6f89c40e76f73cf"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "TOTO session-derived process correction",
+  "extractor": "TOTO",
+  "verifier": "TOTO readback; no independent reviewer"
+}

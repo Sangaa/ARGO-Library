@@ -12,12 +12,10 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 ## Transferable experiences and errors
 
 - [Research subject versus storage path](research-lane-subject-vs-path-20261127.json)
-- [G03 — warranty spare-parts reporting and identification hold](warranty-spare-parts-reporting-identification-g03-20261128.json) — bounded candidate screen; no novelty or causal claim.
-- [G03 R02 — realized coverage versus probability bounds](g03-r02-realized-fraction-vs-probability-bounds-20261128.json) — follow-up to the R01 denominator card; clarifies exact realized bounds versus probability-parameter inference.
-- [G02 — port channel candidate and system-boundary independence gate](port-channel-scheduling-candidate-independence-gate-20261128.json) — non-canonical; bounded scope/prior-art screen.
-- [Container retrieval order — prior-art gate and preserved NO-GO](container-retrieval-order-prior-art-gate-20261128.json) — non-canonical; bounded prior-art screen.
 - [R01 — latent failures versus observed requests and fulfillment](failure-capture-vs-fulfillment-20261128-r01.json) — bounded denominator/partial-identification lesson; no field validation or novelty claim.
 - [R02 — bounded capture and finite-sample confidence set](bounded-capture-confidence-set-20261128-r02.json) — conservative binomial-tail inversion; non-canonical, no field data or novelty claim.
+- [R03 — heterogeneous capture needs per-unit probability bounds](heterogeneous-capture-unit-boundary-20261128-r03.json) — elementary Poisson-binomial coupling; average-only bounds insufficient; non-canonical, no field data or novelty claim.
+- [Reconcile the live base before a concurrent PR merge](pr-main-diff-reconciliation-20261128.json) — one source-only incident: index duplication caught, stale-base comparison reconciled, history preserved.
 - [Audit frame must include unregistered events](audit-frame-must-include-unregistered-events-20261128.json) — source-only validation design; no audit or field data.
 - [Follow predecessor lineage before a novelty claim](research-prior-art-lineage-novelty-gate-20261128.json) — source-checked, bounded, non-canonical; 2019 full text unavailable.
 - [Fair baseline: representation versus prediction](fair-baseline-representation-vs-prediction-20261128.json) — bounded theoretical review; no fair distinct prediction derived; non-canonical.
