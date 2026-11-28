@@ -13,7 +13,7 @@
   "transfer": "When testing whether recurring structure exists, separate data extraction from interpretation and preregister what counts as a match. Include negative controls and held-out cases.",
   "limits": "SOURCE_ONLY: one proposed geometry exploration. No complete image analysis or blinded comparison was performed, and this card does not validate any interpretation of the manuscript.",
   "source": {
-    "url": "https://github.com/Sangaa/ARGO-Research/blob/846e49ac707e3b94d11fef44a3107aebe3605580/voynich-geometric-patterns/README.md",
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/846e49ac707e3b94d11fef44a3107aebe3605580/voynich-geometric-patterns/2026-10-24/VOYNICH_GEOMETRY_SESSION_REDACTED_DERIVATIVE.md",
     "visibility": "public",
     "revision": "846e49ac707e3b94d11fef44a3107aebe3605580"
   },

@@ -13,7 +13,7 @@
   "transfer": "Distinguish computation correctness from input correctness. A script that reproduces a number proves only the calculation on its inputs.",
   "limits": "SOURCE_ONLY: one secondary-source transcription conflict in a session record. The folio count remains unverified; no primary image was processed.",
   "source": {
-    "url": "https://github.com/Sangaa/ARGO-Research/blob/846e49ac707e3b94d11fef44a3107aebe3605580/voynich-geometric-patterns/README.md",
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/846e49ac707e3b94d11fef44a3107aebe3605580/voynich-geometric-patterns/2026-10-24/VOYNICH_GEOMETRY_SESSION_REDACTED_DERIVATIVE.md",
     "visibility": "public",
     "revision": "846e49ac707e3b94d11fef44a3107aebe3605580"
   },

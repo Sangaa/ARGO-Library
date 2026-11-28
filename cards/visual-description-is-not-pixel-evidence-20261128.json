@@ -13,7 +13,7 @@
   "transfer": "For visual claims, record the actual asset, resolution, crop, measurement method and output. Do not claim visual verification when the evidence was a description.",
   "limits": "SOURCE_ONLY: one session correction. This card does not prescribe image-analysis thresholds or claim that direct access alone validates interpretation.",
   "source": {
-    "url": "https://github.com/Sangaa/ARGO-Research/blob/846e49ac707e3b94d11fef44a3107aebe3605580/voynich-geometric-patterns/README.md",
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/846e49ac707e3b94d11fef44a3107aebe3605580/voynich-geometric-patterns/2026-10-24/VOYNICH_GEOMETRY_SESSION_REDACTED_DERIVATIVE.md",
     "visibility": "public",
     "revision": "846e49ac707e3b94d11fef44a3107aebe3605580"
   },
