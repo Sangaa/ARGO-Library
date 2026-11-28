@@ -13,6 +13,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 
 - [Research subject versus storage path](research-lane-subject-vs-path-20261127.json)
 - [Follow predecessor lineage before a novelty claim](research-prior-art-lineage-novelty-gate-20261128.json) — source-checked, bounded, non-canonical; 2019 full text unavailable.
+- [Fair baseline: representation versus prediction](fair-baseline-representation-vs-prediction-20261128.json) — bounded theoretical review; no fair distinct prediction derived; non-canonical.
 - [R01 — berth-buffer placement](robust-berth-buffer-placement-20261127-r01.json)
 - [R02 — vessel-specific delay caps](robust-berth-vessel-specific-caps-20261127-r02.json)
 - [R03 — nonuniform gap costs and primal-dual checks](robust-berth-weighted-gap-costs-20261127-r03.json)
@@ -23,17 +24,12 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [Review participant and session provenance](review-participant-provenance-20261127.json)
 - [Relocation link and round-label checks](research-relocation-reference-checks-20261127.json)
 
-
 ## Gold Lab and review provenance
 
 - [R01 P001 — preserve the miss and baseline, with attribution limits](gold-lab-p001-baseline-miss-and-attribution-boundary-20261127.json)
 - [Verifier — mutation coverage and the untested target key](gold-lab-verifier-mutation-coverage-20261127.json)
 - [HORUS — internal analytic-agent provenance for berth R05](horus-internal-analytical-review-channel-robust-berth-r05-20261127.json)
-
 - [R06 — berth release versus channel queue coupling](berth-release-event-boundary-channel-coupling-20261127-r06.json) — owner-reported scope correction; non-canonical.
-
 - [R07 — finite holding capacity and upstream back-pressure](finite-holding-capacity-backpressure-20261127-r07.json) — owner-reported analogy; bounded deterministic example; non-canonical.
-
 - [Temporary augmentation — exact return condition](exact-return-temporary-augmentation-20261127.json) — owner-reported puzzle, exact arithmetic; non-canonical.
-
 - [R02 — exact seven-camel puzzle is known prior art](temporary-augmentation-known-puzzle-literature-boundary-20261127-r02.json) — source-only literature correction; non-canonical.
