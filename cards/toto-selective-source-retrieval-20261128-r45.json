@@ -1,0 +1,24 @@
+{
+  "id": "toto-selective-source-retrieval-20261128-r45",
+  "title": "The best standalone summary need not be the best retrieval guide",
+  "mechanisms": [
+    "selective-retrieval",
+    "decision-relative-loss",
+    "summary-compression",
+    "recoverability",
+    "source-access"
+  ],
+  "problem": "R44 asks whether summary value changes when intact source evidence remains accessible at a cost.",
+  "failure": "Ranking summaries solely by standalone accuracy ignores the ability to answer some queries exactly and retrieve evidence for the rest. In a uniform three-bit parity model the accuracy-optimal one-bit summary loses to a coordinate summary when exact retrieval is cheap.",
+  "correction": "With local error probability e, one retrieval attempt costing c and independent exact success probability r, choose retrieval when c<r*e under unit error loss. Exhaustive two-cell partition analysis for perfect retrieval finds coordinate, majority and nonlinear optima across cost intervals [0,1/3], [1/3,11/24], [11/24,infinity). Preserve ties and model limits.",
+  "transfer": "Evaluate summary and source-access policy together. Distinguish source pointers from verified availability, correctness and timely recovery. Include error costs and calibrate uncertainty before deciding whether to retrieve.",
+  "limits": "Uniform three-bit states, uniform nonzero parity queries, deterministic one-bit summary, one retrieval attempt, no evidence on failure and success independent of hidden state conditional on summary/query. 127 bipartitions, 1143 exact envelope comparisons, 42672 local action comparisons; actual local exit 0. No real archive benchmark, novelty, production change or independent validation claim.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/797d731ffe6cbcd2cd8300860a0c09219220dfd9/polygon-lattice-walks/R45/TOTO_RESEARCH_SPARKS_R45.md",
+    "visibility": "public",
+    "revision": "797d731ffe6cbcd2cd8300860a0c09219220dfd9"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "TOTO",
+  "extractor": "TOTO"
+}
