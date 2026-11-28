@@ -12,6 +12,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 ## Transferable experiences and errors
 
 - [Research subject versus storage path](research-lane-subject-vs-path-20261127.json)
+- [R01 — latent failures versus observed requests and fulfillment](failure-capture-vs-fulfillment-20261128-r01.json) — bounded denominator/partial-identification lesson; no field validation or novelty claim.
 - [Follow predecessor lineage before a novelty claim](research-prior-art-lineage-novelty-gate-20261128.json) — source-checked, bounded, non-canonical; 2019 full text unavailable.
 - [Fair baseline: representation versus prediction](fair-baseline-representation-vs-prediction-20261128.json) — bounded theoretical review; no fair distinct prediction derived; non-canonical.
 - [R49/R50 — recurrence boundaries and delay prior art](feedback-delay-recurrence-prior-art-20261128.json) — bounded re-derivation; known Levin–May criterion; non-canonical.
