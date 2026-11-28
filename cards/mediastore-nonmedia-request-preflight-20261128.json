@@ -1,0 +1,23 @@
+{
+  "id": "mediastore-nonmedia-request-preflight-20261128",
+  "title": "Reject unsupported MediaStore items before building a consent request",
+  "mechanisms": [
+    "android-mediastore",
+    "input-type-validation",
+    "preflight-guard",
+    "failure-boundary"
+  ],
+  "problem": "A trash/restore flow exposed listed items that might not be eligible for MediaStore consent requests.",
+  "failure": "The source reports that a non-media row was refused by `createTrashRequest` before any consent dialog, individually and in mixed selections; an all-unsupported selection could throw. A `restorable=false` item still exposed a URI that another unguarded caller could pass.",
+  "correction": "Keep unsupported rows visible if needed, but preflight `restorable` before request construction and reject an empty supported set. Keep the URI/type boundary explicit so future callers cannot rely on a dialog to catch the error.",
+  "transfer": "For APIs that validate item type while constructing a request, test invalid items at the builder boundary. A UI-dialog test cannot cover an exception that occurs before the dialog exists.",
+  "limits": "Reported measurements from one RMX3771 / Android 15 device and a dedicated probe install. Not generalized across Android versions or devices. The source withdraws its latency figure; this card makes no timing claim.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/phone-maintenance-trash-restore/2026-11-26/R06_TRASH_DEVICE_PROBE_FINDINGS_2026-11-26.md",
+    "visibility": "public",
+    "revision": "dc910d605c25c2636a6c263f5e969fd4b07bc186"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE source record; measured result as reported",
+  "extractor": "THOTH task curator; session identity UNKNOWN/UNREGISTERED"
+}
