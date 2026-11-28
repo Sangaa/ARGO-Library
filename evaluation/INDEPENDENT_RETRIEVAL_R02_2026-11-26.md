@@ -37,3 +37,19 @@ I replayed the pinned engine blob `303df7c0c29ef9a604a1148f6903fbdf22ab16ab` wit
 The older card `cards/stopword-scoring-20261126.json` at blob `115abeadf1877fa6dc038eca661c191fd45bd7c3` records, respectively, 13/11/9, 17/13/10 and 14/11/11. That card does not pin the engine or card-text revisions used for those figures. The available evidence therefore verifies the report's scores for its pinned three-card fixture, but does not show whether the older figures were errors or measurements of different card text. Their originating fixture/command remains UNKNOWN. Preserve those values as historical and unverified; do not silently replace them or attribute them to the pinned fixture.
 
 The later five-card CLI rerun in issue #1 is a separate corpus/query evaluation and does not reconcile the older three-card figures. This replay is only a score reproduction; it establishes no semantic relevance, ranking quality beyond these queries, production behavior, or causal improvement.
+
+
+## Addendum — current-main R02 and 102-card selectivity rerun (2026-11-28)
+
+Pinned source: `Sangaa/ARGO-Library@4f21b664a341b71402b9f3adf00e668b5a2b2ccd`. The unchanged test harness `tests/retrieval_bilingual_R02.py` (blob `a10db4df9c94e59e62186165e4fe55f30eaaa953`) invoked the actual CLI `tools/search.py` (blob `df2eaeefc65cd3a13e7c3ad5b62840f763bab7b5`) with `python -I`. It passed (exit 0, 7.90 s) on the five frozen fixture cards: recall@1 9/13→13/13, meaningless-query hits 5/7→0/7, unrelated-query hits 1/4→0/4, near-neighbour conflations 0/6→0/6. The live-corpus alias guard read 102 cards and found no alias term in at least 50% of mechanisms+title fields.
+
+A separate bounded selectivity calculation reused the test PR #24's method on those same 102 main-pinned cards. For each card, the query was its own joined `mechanisms`; the same queries were scored with layers off and with `DEFAULT_LAYERS`, limit 1000:
+
+| Configuration | Mean returned set | Maximum | Median top1–top2 score margin |
+|---|---:|---:|---:|
+| Layers off | 49.08/102 | 102 | 24 |
+| Layers on | 47.18/102 | 93 | 25 |
+
+This is a within-corpus comparison on self-derived queries. It records a smaller returned set and one-point larger median margin in this snapshot; it is not held-out recall, precision, human relevance, or evidence that ranking is good. The existing alias-only hits also remain visible: المصادقة 3 hits (1 alias-only), استرجاع 13 (11 alias-only), قدرة 6 (5 alias-only), تخويل 3 (3 alias-only). No semantic relevance labels were collected.
+
+No tracked source/test file, search-engine code, card, or historical result changed during measurement; no Actions or paid runs. The temporary local corpus was assembled from the pinned public-main blobs. This establishes only the bounded fixture assertions and this 102-card selectivity snapshot. It does not establish live-corpus recall, scale performance, production behavior, or causal learning/improvement.
