@@ -21,6 +21,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [R04 — route/checkpoint precision correction](research-route-checkpoint-precision-20261127-r04.json)
 - [Review participant and session provenance](review-participant-provenance-20261127.json)
 - [Relocation link and round-label checks](research-relocation-reference-checks-20261127.json)
+- [Root and living-library routes are separate surfaces](research-index-surface-gap-20261128.json) — bounded record of a transferred lane present in the repository README but missing from the question-based index.
 
 
 ## Gold Lab and review provenance
