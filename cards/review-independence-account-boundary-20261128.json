@@ -1,0 +1,24 @@
+{
+  "id": "review-independence-account-boundary-20261128",
+  "title": "Review independence is evidenced by the review process, not by a second GitHub account",
+  "mechanisms": [
+    "review-provenance",
+    "independent-analysis",
+    "account-boundary",
+    "exact-target-evidence",
+    "session-identity"
+  ],
+  "problem": "A coordinator may assume that an independent review requires a second GitHub account, or may treat a chair label or a different account as sufficient proof of independence.",
+  "failure": "The owner corrected the assumption that an independent reviewer must use another GitHub account. The reported MAAT review of PHONE_MAINTENANCE PR #32 returned REVISE / INTEGRATION_HOLD from a separate cloud session. That report supports the correction in this bounded case; the account relationship alone neither proves nor disproves independent analysis.",
+  "correction": "Record the actual reviewer context and session provenance, the exact target and head revision, the evidence inspected, and the independently performed analysis. A separate GitHub account is not inherently required. A shared account does not itself establish independence, and a role label alone is not evidence that the review occurred.",
+  "transfer": "When assigning an independent review, verify the reviewer actually performed a separate analysis against the exact target revision and left a traceable verdict. Keep account identity, platform session identity, role label, review method, and review result as separate facts; never invent a second account or a provider session ID.",
+  "limits": "Owner-corrected, source-reported lesson tied to one reported PR #32 review. The underlying review was not independently rerun for this card. It does not imply that every same-account review is independent or that every different-account review is independent. Complements cards/review-participant-provenance-20261127.json; it does not supersede that card's requirement to name the actual review channel.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP/issues/783#issuecomment-7242027285",
+    "visibility": "explicitly-cleared",
+    "revision": "issuecomment-7242027285; owner correction and source pointers include #7241972328"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "SEMER",
+  "extractor": "SEMER"
+}

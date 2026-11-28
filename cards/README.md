@@ -12,8 +12,18 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 ## Transferable experiences and errors
 
 - [Research subject versus storage path](research-lane-subject-vs-path-20261127.json)
-- [G03 — warranty spare-parts reporting and identification hold](warranty-spare-parts-reporting-identification-g03-20261128.json)
-- [G03 R02 — realized coverage versus probability bounds](g03-r02-realized-fraction-vs-probability-bounds-20261128.json)
+- [G03 — warranty spare-parts reporting and identification hold](warranty-spare-parts-reporting-identification-g03-20261128.json) — bounded candidate screen; no novelty or causal claim.
+- [G03 R02 — realized coverage versus probability bounds](g03-r02-realized-fraction-vs-probability-bounds-20261128.json) — follow-up to the R01 denominator card; clarifies exact realized bounds versus probability-parameter inference.
+- [G02 — port channel candidate and system-boundary independence gate](port-channel-scheduling-candidate-independence-gate-20261128.json) — non-canonical; bounded scope/prior-art screen.
+- [Container retrieval order — prior-art gate and preserved NO-GO](container-retrieval-order-prior-art-gate-20261128.json) — non-canonical; bounded prior-art screen.
+- [R01 — latent failures versus observed requests and fulfillment](failure-capture-vs-fulfillment-20261128-r01.json) — bounded denominator/partial-identification lesson; no field validation or novelty claim.
+- [R02 — bounded capture and finite-sample confidence set](bounded-capture-confidence-set-20261128-r02.json) — conservative binomial-tail inversion; non-canonical, no field data or novelty claim.
+- [Audit frame must include unregistered events](audit-frame-must-include-unregistered-events-20261128.json) — source-only validation design; no audit or field data.
+- [Follow predecessor lineage before a novelty claim](research-prior-art-lineage-novelty-gate-20261128.json) — source-checked, bounded, non-canonical; 2019 full text unavailable.
+- [Fair baseline: representation versus prediction](fair-baseline-representation-vs-prediction-20261128.json) — bounded theoretical review; no fair distinct prediction derived; non-canonical.
+- [R49/R50 — recurrence boundaries and delay prior art](feedback-delay-recurrence-prior-art-20261128.json) — bounded re-derivation; known Levin–May criterion; non-canonical.
+- [R49 — probe horizon off-by-one](probe-horizon-off-by-one-20261128-r49.json) — initial harness failure preserved with corrected finite rerun; non-canonical.
+- [R51 — causal attribution under truthful disclosure](concurrent-disclosure-causal-identification-20261128-r51.json) — exact observational-equivalence example; causal/interference boundaries recorded; non-canonical.
 - [R01 — berth-buffer placement](robust-berth-buffer-placement-20261127-r01.json)
 - [R02 — vessel-specific delay caps](robust-berth-vessel-specific-caps-20261127-r02.json)
 - [R03 — nonuniform gap costs and primal-dual checks](robust-berth-weighted-gap-costs-20261127-r03.json)
@@ -22,7 +32,27 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [R05 — gap-indexing failure and preserved traceback](research-probe-gap-indexing-error-20261127-r05.json)
 - [R04 — route/checkpoint precision correction](research-route-checkpoint-precision-20261127-r04.json)
 - [Review participant and session provenance](review-participant-provenance-20261127.json)
+- [Review independence and account boundaries](review-independence-account-boundary-20261128.json) — source-only; separate analysis and exact-target evidence, not a second account.
+- [Check ownership and claims before the first edit](prewrite-ownership-claim-check-20261128.json) — source-only; preserves unresolved claims and forbids bypassing a degraded gate.
+- [Read the full source around evidence supporting a claim](literature-review-adjacent-qualification-20261128.json) — source-only record of a missed qualifying section in one literature pass.
+- [Route pointer errata without rewriting frozen records](frozen-record-pointer-errata-20261128.json) — source-only record of one frozen-version pointer defect.
+- [System-authored memory is not independent corroboration](system-authored-memory-not-independent-corroboration-20261128.json) — source-only proposed method; no benchmark or real-person study.
+- [A handoff readback is not proof of behavioral transfer](handoff-readback-is-not-behavioral-transfer-20261128.json) — source-only safeguard proposal; no pilot or transfer result.
+- [An unactivated learning program has no measured outcome yet](unactivated-learning-program-is-not-outcome-evidence-20261128.json) — source-only owner correction; no independent outcome measurement.
 - [Relocation link and round-label checks](research-relocation-reference-checks-20261127.json)
+- [Root and living-library routes are separate surfaces](research-index-surface-gap-20261128.json) — bounded record of a transferred lane present in the repository README but missing from the question-based index.
+- [A local Git origin is not evidence of remote visibility](git-origin-local-path-vs-remote-20261128.json) — source-only; see the card for scope and evidence limits.
+- [A range-wide regression check can attribute unrelated matrices to each other](matrix-range-wide-attribution-failure-20261128.json) — source-only; see the card for scope and evidence limits.
+- [Extract structure before assigning semantic labels](blind-structure-before-semantic-labels-20261128.json) — source-only method candidate; no blind test was run.
+- [Arithmetic rechecks do not validate the source transcription](source-transcription-vs-arithmetic-20261128.json) — source-only; the visual source remains unverified.
+- [Descriptions are not image inspection](visual-description-is-not-pixel-evidence-20261128.json) — source-only evidence-boundary lesson.
+- [Read prior records before re-deriving](read-prior-record-before-rederiving-20261128.json) — source-only; private source ledger, no independent replay.
+- [Enumerate predicate branches before a fix](enumerate-predicate-branches-before-fixing-20261128.json) — source-only; one reported software incident.
+- [Show a regression test fail before the fix](regression-test-red-before-green-20261128.json) — source-only; historical source report, not independently reproduced here.
+- [Verify transferred artifact identity before execution](verify-artifact-identity-before-execution-20261128.json) — source-only; hash agreement does not prove correctness.
+- [Corroborate empty runtime signals](corroborate-empty-runtime-signals-20261128.json) — source-only; one endpoint-specific report.
+- [Preview and classify the delete set](preview-delete-set-before-removal-20261128.json) — source-only; no current cleanup operation performed.
+- [Bind each test to its invocation contract](test-each-files-invocation-contract-20261128.json) — source-only; not rerun in this transfer.
 
 
 ## Gold Lab and review provenance

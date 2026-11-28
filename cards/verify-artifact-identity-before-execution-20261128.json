@@ -1,0 +1,22 @@
+{
+  "id": "verify-artifact-identity-before-execution-20261128",
+  "title": "Verify the transferred artifact before interpreting its behavior",
+  "mechanisms": [
+    "artifact-provenance",
+    "cross-platform-transfer",
+    "hash-verification"
+  ],
+  "problem": "A file can change during copying, shell redirection or encoding conversion, so an execution failure may be wrongly attributed to the source artifact.",
+  "failure": "A private source ledger reports a cross-environment copy whose size and hash differed from the source blob; the resulting error was initially at risk of being misreported as a source defect.",
+  "correction": "Compare the materialized artifact with its pinned source identity before execution. If the bytes differ, repair the transfer first and rerun against the verified artifact.",
+  "transfer": "Use a cryptographic hash or immutable blob identifier across machine, shell, encoding and packaging boundaries; report the exact artifact tested.",
+  "limits": "SOURCE_ONLY: one reported transfer incident; no independent replay in this card. Hash agreement establishes byte identity, not correctness of the artifact.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE error ledger blob SHA-1 bcb1f22f5b20189c03e2e0553e8e7b6dbb0e54f5"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE error ledger; generalized by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}
