@@ -1,0 +1,22 @@
+{
+  "id": "corroborate-empty-runtime-signals-20261128",
+  "title": "Do not read an empty runtime field as proof that nothing ran",
+  "mechanisms": [
+    "runtime-observability",
+    "measurement-validity",
+    "independent-signal"
+  ],
+  "problem": "A monitoring endpoint may omit or underpopulate execution details, making a missing count look like zero work.",
+  "failure": "A private source ledger reports a check-run field showing zero steps for jobs that had executed; relying on that field alone would have misclassified the runs.",
+  "correction": "Check the endpoint's measurement contract and corroborate execution with a second independent signal suited to the question, such as job-level step records or elapsed time. Preserve contradictions between sources until resolved.",
+  "transfer": "For absence and zero claims, distinguish 'not returned', 'not observed' and 'measured zero'. Verify on the exact target and record the signal used.",
+  "limits": "SOURCE_ONLY: one reported endpoint-specific case. Endpoint behavior may change; recheck current documentation and target output before operational use.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE error ledger blob SHA-1 bcb1f22f5b20189c03e2e0553e8e7b6dbb0e54f5"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE error ledger; generalized by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}

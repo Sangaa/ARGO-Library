@@ -1,0 +1,23 @@
+{
+  "id": "visual-description-is-not-pixel-evidence-20261128",
+  "title": "Descriptions are not image inspection",
+  "mechanisms": [
+    "visual-evidence",
+    "source-access",
+    "claim-scope",
+    "epistemic-status"
+  ],
+  "problem": "A report based on secondary descriptions can be mistaken for direct review of the primary images.",
+  "failure": "The source session acknowledges that earlier language implied comprehensive visual review even though only descriptions and examples were available and no pixels were processed.",
+  "correction": "State whether primary images were actually accessed and measured. Label secondary descriptions as such; mark unavailable crops or fingerprints unresolved.",
+  "transfer": "For visual claims, record the actual asset, resolution, crop, measurement method and output. Do not claim visual verification when the evidence was a description.",
+  "limits": "SOURCE_ONLY: one session correction. This card does not prescribe image-analysis thresholds or claim that direct access alone validates interpretation.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/846e49ac707e3b94d11fef44a3107aebe3605580/voynich-geometric-patterns/2026-10-24/VOYNICH_GEOMETRY_SESSION_REDACTED_DERIVATIVE.md",
+    "visibility": "public",
+    "revision": "846e49ac707e3b94d11fef44a3107aebe3605580"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "THOTH session record; failure abstracted by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}

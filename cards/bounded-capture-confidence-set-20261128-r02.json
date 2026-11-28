@@ -1,0 +1,25 @@
+{
+  "id": "bounded-capture-confidence-set-20261128-r02",
+  "title": "Keep moment sensitivity ranges separate from finite-sample confidence sets",
+  "mechanisms": [
+    "binomial-detectability",
+    "finite-sample-inference",
+    "nuisance-parameter",
+    "external-validation",
+    "moment-vs-confidence"
+  ],
+  "problem": "A single registered-request count X arises from a latent failure total N and an imperfect capture probability q; downstream fulfillment is conditional on requests already observed.",
+  "failure": "Treating X/q bounds as a guaranteed finite-sample range, treating a random validation interval for q as fixed truth, or using a downstream fulfillment probability r to narrow N overstates what the observation design supplies.",
+  "correction": "If q lies in a valid fixed interval [qL,qU], invert the two binomial tails at qU and qL to form a conservative equal-tailed confidence set for fixed N, with alpha/2 allocated to each tail. Its coverage is uniform over q in the interval under the binomial assumptions. When the q interval is estimated independently at confidence 1-beta, combine uncertainty explicitly; the simple union-bound guarantee is at least 1-alpha-beta. If qL=0, the upper endpoint remains unbounded. Keep r inference separate because it acts only after request capture.",
+  "transfer": "For research, engineering, operations, review and governance, label the target of every interval: deterministic bound, population-moment sensitivity range, or repeated-sampling confidence set. Specify the sampling frame, denominator, dependence assumptions and confidence level. Validate latent-event capture from a frame that can include events absent from ordinary records, and account for validation uncertainty instead of silently treating an estimated interval as exact.",
+  "limits": "Fixed N; one observed count X~Binomial(N,q); homogeneous independent capture; q interval valid and transportable to the target cohort. The tail inversion is conservative and bounded to this model. It is an elementary application of binomial-test inversion, adjacent to established exact-binomial and abundance-inference methods. No audit, field data, q/r values, empirical performance, novel method, or independent human review.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/1411efe9f2f896e7b9c7fb9014e66009f9164054/failure-request-observation/R02_VALIDATION_AND_FINITE_SAMPLE_BOUNDS.md",
+    "visibility": "public",
+    "revision": "1411efe9f2f896e7b9c7fb9014e66009f9164054"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Owner-supplied follow-up question; TOTO derived the bounded confidence-set result",
+  "extractor": "TOTO",
+  "verifier": "TOTO (coverage derivation and readback; no independent reviewer)"
+}

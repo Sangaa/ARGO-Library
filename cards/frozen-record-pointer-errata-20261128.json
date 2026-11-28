@@ -1,0 +1,23 @@
+{
+  "id": "frozen-record-pointer-errata-20261128",
+  "title": "Route pointer errata without rewriting frozen records",
+  "mechanisms": [
+    "immutable-records",
+    "errata-management",
+    "route-index",
+    "provenance"
+  ],
+  "problem": "A frozen research version contained a stale pointer to an older version, while its mutable route README also contained an outdated instruction.",
+  "failure": "Treating a pointer-only defect as a reason to silently rewrite the frozen record would undermine the freeze guarantee; leaving the mutable route stale would also misdirect readers.",
+  "correction": "Record the defect in an errata log and correct the mutable route/index directly. Create a new frozen version only when the substantive research content changes.",
+  "transfer": "Classify a defect by scope before editing. Preserve immutable artifacts and make navigation fixes in their mutable route surfaces, with provenance and the original error retained.",
+  "limits": "SOURCE_ONLY: one reported frozen-file pointer defect and a matching route README correction in the Singmaster lane. This is a bounded method example, not a complete version-control policy.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/3eaf98691b41af0b5f8c2960c33540ec3d632da8/pascal-singmaster/referee/FREEZE_LOG.md",
+    "visibility": "public",
+    "revision": "3eaf98691b41af0b5f8c2960c33540ec3d632da8"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE research record; method abstracted by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}

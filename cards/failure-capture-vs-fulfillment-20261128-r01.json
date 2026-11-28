@@ -1,0 +1,25 @@
+{
+  "id": "failure-capture-vs-fulfillment-20261128-r01",
+  "title": "Do not infer unobserved failures from downstream fulfillment counts",
+  "mechanisms": [
+    "latent-ascertainment",
+    "binomial-thinning",
+    "denominator-integrity",
+    "partial-identification",
+    "finite-sample-limits"
+  ],
+  "problem": "A record contains registered requests and fulfilled units by a cutoff, while qualifying failures that generated no observed request remain invisible.",
+  "failure": "Dividing one realized request count by an assumed capture probability as if exact, or treating fulfilled/registered as the true fulfillment probability, confuses stochastic counts with population means. It can also make a downstream conditional rate appear to recover failures hidden upstream.",
+  "correction": "Define the cohort, stages, counts and cutoffs first. Under one request per failure, no false positives, and homogeneous independent capture/fulfillment, let X be registered requests and Y be fulfilled units: E[X]=Nq and E[Y]=Nqr. Only with population means does the ratio E[Y]/E[X] identify r; N and q remain confounded. Bounds on q give a moment-based sensitivity interval for N, while r bounds test fulfillment consistency and do not narrow N. For one finite realization, label plug-in intervals as sensitivity summaries; they are not hard bounds or confidence intervals.",
+  "transfer": "For research, engineering, operations, review and governance, separate observed events from latent events and model-derived quantities. Write each observation stage and its denominator, preserve cohort and cutoff definitions, and distinguish exact record counts, expected-count relations, confidence intervals and hard bounds. A downstream success rate cannot identify upstream events absent from its denominator unless an explicit validated link connects them. Record contradictory edge cases and what extra validation would be needed.",
+  "limits": "One bounded binomial-thinning model with a single aggregate cohort, one request per failure and one fulfillment cutoff. The two-scenario example matches the exact observed counts and expected counts but not the full sampling distributions. No field data, operational validation, new theorem, estimator, or novelty claim. Non-canonical.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/63bf2b4fe5df72ecdabf8d002fb94a35ed93804b/failure-request-observation/R01_LATENT_FAILURE_REQUEST_FULFILLMENT.md",
+    "visibility": "public",
+    "revision": "63bf2b4fe5df72ecdabf8d002fb94a35ed93804b"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Owner-supplied bounded question; TOTO derived the record",
+  "extractor": "TOTO",
+  "verifier": "TOTO (bounded algebraic derivation and readback; no independent reviewer)"
+}

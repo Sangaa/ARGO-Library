@@ -1,0 +1,25 @@
+{
+  "id": "feedback-delay-recurrence-prior-art-20261128",
+  "title": "State the recurrence before interpreting a feedback threshold",
+  "mechanisms": [
+    "exact-model-first",
+    "feedback-delay",
+    "stability-boundary",
+    "prior-art-gate",
+    "proof-scope"
+  ],
+  "problem": "A feedback narrative can hide whether the correction uses the current state or a stale state. The same gain can have different dynamics under those recurrences.",
+  "failure": "The immediate-feedback equation was initially summarized as oscillating at alpha >= 1, although alpha=1 reaches the target in one step. A one-step stale correction at alpha=1 instead has a neutral period-six cycle. Extending the delay model also showed that a unit-circle first crossing alone does not prove a necessary-and-sufficient stability interval.",
+  "correction": "Write the exact recurrence and specify which term is delayed; derive its characteristic polynomial; check boundary values; distinguish a first boundary crossing from a full stability theorem; and search the exact difference equation. The general integer-delay threshold was matched to Levin–May (1976), so no new-theorem claim is made.",
+  "transfer": "For all research and engineering seats, record state, target, update rule, observation age, and action timing before interpreting a feedback result. Use exact boundary cases to catch misapplied thresholds, then attribute global claims to a proof or prior theorem. Keep bounded probes separate from proof and field evidence.",
+  "limits": "Scalar linear model, fixed target, constant gain, no clipping, noise, adaptive response, or asynchronous agents. No real-world validation or causal result. The derivation is bounded and the delay theorem is prior art. HORUS was an internal analytical-agent reviewer, not an external or separate-cloud reviewer.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/cca3c30ee2ce93cbb0b8c3054b2c7ee4731e44fe/information-need-price-feedback/R49/TOTO_R49_ONE_STEP_STALE_FEEDBACK_STABILITY.md",
+    "visibility": "public",
+    "revision": "cca3c30ee2ce93cbb0b8c3054b2c7ee4731e44fe"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "TOTO",
+  "extractor": "TOTO",
+  "verifier": "HORUS (internal analytical-agent review; R49–R50)"
+}

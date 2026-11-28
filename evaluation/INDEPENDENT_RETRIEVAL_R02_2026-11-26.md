@@ -23,3 +23,17 @@ ARGO, bounded independent implementation of the lexical scoring formula in JavaS
 D1 3/3 misses; D2 5/5 meaningless queries return all 3. Inversion 11→15. Claude's mechanism finding independently reproduced by ARGO's bounded proxy. Some exact scores quoted in defect cards differ from this pinned corpus (e.g. 13/11/9 vs 13/12/7; 17/13/10 vs 18/12/12). Preserve prior measurements as historical, bind each to its actual fixture revision, rerun exact Python and reconcile before calling numeric values verified. No repair or semantic accuracy established.
 ## Experience reuse
 Source author CLAUDE: PR #3 at pinned head above. Consumer ARGO; exact first-read time/session ID unavailable. Borrowed mechanism: freeze corpus separately from documentation of failures; reused its three fixtures in independent scoring. Outcome: both failure classes reproduced and numeric discrepancy exposed. Evidence: table and blob IDs above. Status OUTCOME_EVIDENCED for this bounded reproduction only, causal improvement untested. New lesson: freeze the fixture revision as well as query text when comparing scores.
+
+## Addendum — exact-source score reconciliation (2026-11-28)
+
+I replayed the pinned engine blob `303df7c0c29ef9a604a1148f6903fbdf22ab16ab` with `python -I` against the three exact fixture blobs listed above. The replay returned exit code 0 for each query and reproduced this report's scores:
+
+| Query | Exact replay, descending score |
+|---|---:|
+| `the a of is not an` | 13, 12, 7 |
+| `and the of to a in that it is not` | 18, 12, 12 |
+| `the a instead of is not an itself thing` | 15, 13, 9 |
+
+The older card `cards/stopword-scoring-20261126.json` at blob `115abeadf1877fa6dc038eca661c191fd45bd7c3` records, respectively, 13/11/9, 17/13/10 and 14/11/11. That card does not pin the engine or card-text revisions used for those figures. The available evidence therefore verifies the report's scores for its pinned three-card fixture, but does not show whether the older figures were errors or measurements of different card text. Their originating fixture/command remains UNKNOWN. Preserve those values as historical and unverified; do not silently replace them or attribute them to the pinned fixture.
+
+The later five-card CLI rerun in issue #1 is a separate corpus/query evaluation and does not reconcile the older three-card figures. This replay is only a score reproduction; it establishes no semantic relevance, ranking quality beyond these queries, production behavior, or causal improvement.
