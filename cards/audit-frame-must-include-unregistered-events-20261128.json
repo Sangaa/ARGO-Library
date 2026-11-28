@@ -1,0 +1,23 @@
+{
+  "id": "audit-frame-must-include-unregistered-events-20261128",
+  "title": "Estimate capture only from a frame that can include unregistered events",
+  "mechanisms": [
+    "sampling-frame",
+    "missing-event-detection",
+    "capture-probability",
+    "transportability"
+  ],
+  "problem": "An audit drawn only from an operational register cannot estimate how often qualifying events were missing from that same register.",
+  "failure": "R02 in the public failure/request research lane identifies that sampling only registered requests cannot estimate the request-capture probability q, because events with no request have zero chance of entering that frame.",
+  "correction": "Select and independently confirm qualifying events from a reference frame that can include registered and unregistered events, then link each sampled event to the operational register. Check audit sensitivity and state why the measured capture rate transports to the target cohort.",
+  "transfer": "For missing-event or underreporting studies, choose the validation frame independently of the detection channel being evaluated. Keep event definition, cohort, window, capture process and transportability assumptions explicit.",
+  "limits": "SOURCE_ONLY: a proposed validation design under one homogeneous binomial-capture model. No audit, field data, capture-rate estimate or independent review was performed. Heterogeneous capture and imperfect reference frames need additional modeling.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/1411efe9f2f896e7b9c7fb9014e66009f9164054/failure-request-observation/R02_VALIDATION_AND_FINITE_SAMPLE_BOUNDS.md",
+    "visibility": "public",
+    "revision": "1411efe9f2f896e7b9c7fb9014e66009f9164054"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "TOTO research derivation; generalized by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}
