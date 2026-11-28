@@ -1,0 +1,22 @@
+{
+  "id": "read-prior-record-before-rederiving-20261128",
+  "title": "Read the prior source record before re-deriving a result",
+  "mechanisms": [
+    "continuity-retrieval",
+    "source-verification",
+    "repeated-work"
+  ],
+  "problem": "A fresh session may redo a question already answered in a trusted record, and can contradict that answer if it works from an incomplete or misleading instrument.",
+  "failure": "A private source ledger reports a case where prior evidence existed but was not retrieved before re-derivation. This card abstracts the retrieval error; the original incident was not independently replayed here.",
+  "correction": "Before re-deriving, search the designated record and inspect its provenance, revision and relevant history. Reproduce from a pinned source only when needed, and preserve any disagreement as a new evidence event.",
+  "transfer": "Apply to research, reviews, repository maintenance and other repeated work. Record whether retrieval changed the next action; a successful read alone does not prove transfer.",
+  "limits": "SOURCE_ONLY: abstracted from one private source ledger. No broad recurrence rate or general performance effect is established. Detailed incident identifiers and paths are omitted.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE ledger blob SHA-1 2f1903416849533e92867e0650daa9d4c1603f43"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE experience ledger; generalized by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}
