@@ -12,6 +12,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 ## Transferable experiences and errors
 
 - [Research subject versus storage path](research-lane-subject-vs-path-20261127.json)
+- [Container retrieval order — prior-art gate and preserved NO-GO](container-retrieval-order-prior-art-gate-20261128.json) — non-canonical; bounded prior-art screen.
 - [R01 — latent failures versus observed requests and fulfillment](failure-capture-vs-fulfillment-20261128-r01.json) — bounded denominator/partial-identification lesson; no field validation or novelty claim.
 - [R02 — bounded capture and finite-sample confidence set](bounded-capture-confidence-set-20261128-r02.json) — conservative binomial-tail inversion; non-canonical, no field data or novelty claim.
 - [Audit frame must include unregistered events](audit-frame-must-include-unregistered-events-20261128.json) — source-only validation design; no audit or field data.
