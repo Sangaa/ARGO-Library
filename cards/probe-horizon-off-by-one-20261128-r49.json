@@ -1,0 +1,24 @@
+{
+  "id": "probe-horizon-off-by-one-20261128-r49",
+  "title": "Generate the full asserted horizon before checking a cycle",
+  "mechanisms": [
+    "test-oracle-horizon",
+    "off-by-one",
+    "finite-trace-validation",
+    "failure-preservation"
+  ],
+  "problem": "A finite recurrence probe checked a period-six cycle and needed to compare the first six values with the next two generated values.",
+  "failure": "The first script generated values only through e[6] but asserted that e[7] existed. It stopped with an IndexError; this was a probe-horizon defect, not evidence against the recurrence.",
+  "correction": "Extend generation through the largest index used by the assertions, rerun with exact Fraction arithmetic, and preserve both the initial failure record and corrected stdout.",
+  "transfer": "When checking sequences, simulations, lifecycle logs, or generated artifacts, derive the largest index needed by each assertion and ensure the producer emits that horizon. Classify harness failures separately from model failures; rerun after the smallest correction and keep the failed attempt.",
+  "limits": "One bounded probe and one corrected rerun; no claim about general test quality or downstream learning. The original failure and correction are preserved in the R49 repository record.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/cca3c30ee2ce93cbb0b8c3054b2c7ee4731e44fe/information-need-price-feedback/R49/probe_first_attempt.log",
+    "visibility": "public",
+    "revision": "cca3c30ee2ce93cbb0b8c3054b2c7ee4731e44fe"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "TOTO",
+  "extractor": "TOTO",
+  "verifier": "R49 exact Fraction probe; bounded readback"
+}
