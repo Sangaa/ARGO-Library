@@ -1,0 +1,25 @@
+{
+  "id": "container-retrieval-order-prior-art-gate-20261128",
+  "title": "Check probabilistic retrieval-order prior art before treating pairwise ranking as new",
+  "mechanisms": [
+    "prior-art-gate",
+    "probabilistic-ranking",
+    "model-containment",
+    "container-yard-reshuffles",
+    "negative-result-preservation"
+  ],
+  "problem": "A proposed import-yard study compared direct pairwise retrieval-order prediction with scalar dwell-time forecasts converted to an order, using realized reshuffles as the operational outcome.",
+  "failure": "The initial framing treated pairwise order prediction as a potentially independent research direction before checking the closest probabilistic container-relocation literature. That risked investing in a comparison already substantially represented by prior work.",
+  "correction": "A bounded publisher-source review found a 2021 import-yard study comparing dwell-time prediction approaches using reshuffles, a 2024 prediction-plus-relocation-policy approach, and a 2025 paper that learns a Retrieval Probability Matrix for uncertain retrieval sequences and optimizes relocation. A joint distribution of retrieval times can derive pairwise probabilities. The exact fair benchmark was not located, but no distinct, predeclared contribution survived; close this candidate as NO-GO without claiming exhaustive prior art.",
+  "transfer": "Before opening a model-comparison experiment, identify the strongest relevant baseline and test representation containment: can its predictive distribution or joint state produce the proposed outputs? Then state a measurable held-out operational difference that survives this baseline. If none is established, preserve the negative result and stop before simulation.",
+  "limits": "Session-derived and non-canonical. Targeted, non-systematic prior-art search; 2021 full article reviewed, 2024 publisher abstract/highlights, 2025 publisher abstract/highlights with full matrix mathematics not audited. No terminal data, simulation, model training, experiment, statistical test, or human peer review. The no-go is not proof that the exact comparison was previously published.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/b26127586381c29c5a672352633bfd0f95d0b8e2/container-yard-retrieval-order/G01_PAIRWISE_VS_DWELL_TIME_PRIOR_ART.md",
+    "visibility": "public",
+    "revision": "b26127586381c29c5a672352633bfd0f95d0b8e2"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Owner's direction to continue new independent research; TOTO proposed and documented candidate; HORUS contributed a separate ChatGPT-conversation review",
+  "extractor": "TOTO",
+  "verifier": "TOTO checked the card against the cited lane record; no human or independent verifier"
+}
