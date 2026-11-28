@@ -19,6 +19,8 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [R01 — latent failures versus observed requests and fulfillment](failure-capture-vs-fulfillment-20261128-r01.json) — bounded denominator/partial-identification lesson; no field validation or novelty claim.
 - [R02 — bounded capture and finite-sample confidence set](bounded-capture-confidence-set-20261128-r02.json) — conservative binomial-tail inversion; non-canonical, no field data or novelty claim.
 - [R03 — heterogeneous capture needs per-unit probability bounds](heterogeneous-capture-unit-boundary-20261128-r03.json) — elementary Poisson-binomial coupling; average-only bounds insufficient; non-canonical, no field data or novelty claim.
+- [Observable-equivalence claim audit](observable-equivalence-claim-audit-20261128-r01.json) — known identifiability criterion applied across distinct public lanes; non-canonical synthesis, no novelty or empirical claim.
+- [Resolve live source paths before reading](resolve-live-source-path-before-reading-20261128.json) — source-only correction after guessed paths returned no content; no conclusion was drawn from the failed retrieval.
 - [Reconcile the live base before a concurrent PR merge](pr-main-diff-reconciliation-20261128.json) — one source-only incident: index duplication caught, stale-base comparison reconciled, history preserved.
 - [Audit frame must include unregistered events](audit-frame-must-include-unregistered-events-20261128.json) — source-only validation design; no audit or field data.
 - [Follow predecessor lineage before a novelty claim](research-prior-art-lineage-novelty-gate-20261128.json) — source-checked, bounded, non-canonical; 2019 full text unavailable.

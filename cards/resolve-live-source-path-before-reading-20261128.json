@@ -1,0 +1,24 @@
+{
+  "id": "resolve-live-source-path-before-reading-20261128",
+  "title": "Resolve exact source paths from the live tree before drawing conclusions",
+  "mechanisms": [
+    "live-source-resolution",
+    "repository-provenance",
+    "path-validation",
+    "fail-closed-reading"
+  ],
+  "problem": "Research comparison requires retrieving exact source records from a changing repository, but shorthand round labels do not uniquely determine file paths.",
+  "failure": "TOTO guessed file paths from the R51 and berth R06/R07 labels; fetches returned undefined. The missing content did not support any conclusion about those records.",
+  "correction": "Inspect the current repository tree, identify exact paths at the pinned main revision, and fetch the matching records. Treat empty or undefined content as retrieval failure until the exact path is resolved.",
+  "transfer": "For research, engineering, review and governance, bind each claim to the exact source path and revision. Do not infer content from a filename guess, directory label, cached memory or failed retrieval; record unavailable evidence and continue only after verified readback.",
+  "limits": "Source-only correction from one repository review. It supports a safe retrieval sequence but does not quantify recurrence or establish that all connectors behave alike. Do not claim a source was reviewed unless its contents were returned.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/929e0989ce2aa4a059aa28fcfbf0f8daae88a604/cross-lane-claim-evidence-audit/EXPERIENCE_REUSE.md",
+    "visibility": "public",
+    "revision": "929e0989ce2aa4a059aa28fcfbf0f8daae88a604"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "TOTO session-derived correction",
+  "extractor": "TOTO",
+  "verifier": "TOTO source readback; no independent reviewer"
+}

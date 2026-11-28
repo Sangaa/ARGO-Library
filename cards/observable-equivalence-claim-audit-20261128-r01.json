@@ -1,0 +1,25 @@
+{
+  "id": "observable-equivalence-claim-audit-20261128-r01",
+  "title": "Check whether admissible worlds share the evidence but differ on the target",
+  "mechanisms": [
+    "observational-equivalence",
+    "partial-identification",
+    "claim-scope",
+    "auxiliary-evidence",
+    "evidence-provenance"
+  ],
+  "problem": "A claim can exceed what an observation, proxy, model assumption or bounded proof establishes, even when the evidence itself is accurate.",
+  "failure": "Treating one realized record, equality of expected counts, or a downstream measure as though it uniquely fixes a latent target confuses evidence compatibility with equality of full data laws and can overstate identification.",
+  "correction": "State the target g and observable law P_theta. The target is point-identifiable exactly when g is constant across every pair of admissible states with the same observable law. To assess an extra stream, ask whether its joint law separates any previously equivalent states with different target values; if its conditional law given existing observations is parameter-free, it cannot do so. For deterministic proofs, use a parallel scope audit and do not call it statistical identifiability.",
+  "transfer": "Use across research, engineering, operations, review and governance: define the target and evidence object, list admissible alternatives, try to construct two alternatives preserving the evidence but changing the target, then name what additional evidence would separate them. Keep full-law equivalence, a finite-record compatibility set, model-scope limits, and source/provenance limits distinct.",
+  "limits": "Core observational-equivalence and partial-identification ideas are established, including Rothenberg (1971) and Manski's missing-data work. The source is a qualitative application to selected public ARGO research records, not a new theorem, exhaustive repo census, systematic literature review, experiment, or independently coded study. No independent HORUS session/review.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/929e0989ce2aa4a059aa28fcfbf0f8daae88a604/cross-lane-claim-evidence-audit/R01_CLAIM_EVIDENCE_EQUIVALENCE_AUDIT.md",
+    "visibility": "public",
+    "revision": "929e0989ce2aa4a059aa28fcfbf0f8daae88a604"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Owner-authorized cross-lane synthesis; TOTO applied established criteria",
+  "extractor": "TOTO",
+  "verifier": "TOTO readback of proof and source map; no independent reviewer"
+}
