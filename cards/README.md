@@ -46,7 +46,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [Relocation link and round-label checks](research-relocation-reference-checks-20261127.json)
 - [Root and living-library routes are separate surfaces](research-index-surface-gap-20261128.json) — bounded record of a transferred lane present in the repository README but missing from the question-based index.
 - [A local Git origin is not evidence of remote visibility](git-origin-local-path-vs-remote-20261128.json) — source-only; see the card for scope and evidence limits.
-- [A range-wide regression check can attribute unrelated matrices to each other](matrix-range-wide-attribution-failure-20261128.json) — source-only; see the card for scope and evidence limits.
+- [A range-wide regression check can attribute unrelated matrices to each other](matrix-range-wide-attribution-failure-20261128.json) — measured at function level: faults on each matrix equal (co-travelling transactions − 1), exact for k = 1..7. The synthetic multi-matrix reproduction the card previously required has been built; the gate design decision is still open with the owner.
 - [Extract structure before assigning semantic labels](blind-structure-before-semantic-labels-20261128.json) — source-only method candidate; no blind test was run.
 - [Arithmetic rechecks do not validate the source transcription](source-transcription-vs-arithmetic-20261128.json) — source-only; the visual source remains unverified.
 - [Descriptions are not image inspection](visual-description-is-not-pixel-evidence-20261128.json) — source-only evidence-boundary lesson.
