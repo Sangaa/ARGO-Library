@@ -1,0 +1,23 @@
+{
+  "id": "literature-review-adjacent-qualification-20261128",
+  "title": "Read the full source around evidence supporting a claim",
+  "mechanisms": [
+    "literature-review",
+    "counterevidence-search",
+    "claim-scope",
+    "source-reading"
+  ],
+  "problem": "A literature pass may read and accurately quote the section that appears to support a claim while missing a nearby section that materially qualifies it.",
+  "failure": "The source freeze log reports that one pass read a paper section describing a case as open but missed the preceding section resolving that case. A different research pass found the qualification.",
+  "correction": "Check the full cited work and nearby sections for counterclaims and qualifications before stating novelty or an open problem. Keep correctness and originality as separate questions, and state the search scope.",
+  "transfer": "When a source is used to support a research claim, inspect the surrounding argument and its conclusions, not only the passage matching the expected result. A single search should not be described as an exhaustive literature sweep.",
+  "limits": "SOURCE_ONLY: one reported literature-reading miss in the Singmaster research record. This card does not establish that every adjacent section resolves a claim or define an exhaustive search standard.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/3eaf98691b41af0b5f8c2960c33540ec3d632da8/pascal-singmaster/referee/FREEZE_LOG.md",
+    "visibility": "public",
+    "revision": "3eaf98691b41af0b5f8c2960c33540ec3d632da8"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE research record; lesson abstracted by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}

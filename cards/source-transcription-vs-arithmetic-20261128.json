@@ -1,0 +1,23 @@
+{
+  "id": "source-transcription-vs-arithmetic-20261128",
+  "title": "Arithmetic rechecks do not validate the source transcription",
+  "mechanisms": [
+    "input-provenance",
+    "transcription-validation",
+    "computation",
+    "evidence-class"
+  ],
+  "problem": "A calculation can be reproducible for a transcribed sequence even when that sequence may not match the underlying image.",
+  "failure": "The source session recomputed a sequence sum and found it disagreed with a secondary reported total. The discrepancy did not establish which count was correct because no archival pixels were rechecked.",
+  "correction": "Report the computed result as conditional on the transcription; separately validate the transcription against a cited primary image and preserve disagreements.",
+  "transfer": "Distinguish computation correctness from input correctness. A script that reproduces a number proves only the calculation on its inputs.",
+  "limits": "SOURCE_ONLY: one secondary-source transcription conflict in a session record. The folio count remains unverified; no primary image was processed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/846e49ac707e3b94d11fef44a3107aebe3605580/voynich-geometric-patterns/2026-10-24/VOYNICH_GEOMETRY_SESSION_REDACTED_DERIVATIVE.md",
+    "visibility": "public",
+    "revision": "846e49ac707e3b94d11fef44a3107aebe3605580"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE session record; distinction abstracted by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}

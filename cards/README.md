@@ -12,6 +12,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 ## Transferable experiences and errors
 
 - [Research subject versus storage path](research-lane-subject-vs-path-20261127.json)
+- [R01 — latent failures versus observed requests and fulfillment](failure-capture-vs-fulfillment-20261128-r01.json) — bounded denominator/partial-identification lesson; no field validation or novelty claim.
 - [Follow predecessor lineage before a novelty claim](research-prior-art-lineage-novelty-gate-20261128.json) — source-checked, bounded, non-canonical; 2019 full text unavailable.
 - [Fair baseline: representation versus prediction](fair-baseline-representation-vs-prediction-20261128.json) — bounded theoretical review; no fair distinct prediction derived; non-canonical.
 - [R49/R50 — recurrence boundaries and delay prior art](feedback-delay-recurrence-prior-art-20261128.json) — bounded re-derivation; known Levin–May criterion; non-canonical.
@@ -25,16 +26,30 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [R05 — gap-indexing failure and preserved traceback](research-probe-gap-indexing-error-20261127-r05.json)
 - [R04 — route/checkpoint precision correction](research-route-checkpoint-precision-20261127-r04.json)
 - [Review participant and session provenance](review-participant-provenance-20261127.json)
-- [Review independence and account boundaries](review-independence-account-boundary-20261128.json) — process and exact-target evidence, not a second account; source-only.
-- [Check ownership and claims before the first edit](prewrite-ownership-claim-check-20261128.json) — preserves the unresolved gate and historical records; source-only.
+- [Review independence and account boundaries](review-independence-account-boundary-20261128.json) — source-only; separate analysis and exact-target evidence, not a second account.
+- [Check ownership and claims before the first edit](prewrite-ownership-claim-check-20261128.json) — source-only; preserves unresolved claims and forbids bypassing a degraded gate.
+- [Read the full source around evidence supporting a claim](literature-review-adjacent-qualification-20261128.json) — source-only record of a missed qualifying section in one literature pass.
+- [Route pointer errata without rewriting frozen records](frozen-record-pointer-errata-20261128.json) — source-only record of one frozen-version pointer defect.
+- [System-authored memory is not independent corroboration](system-authored-memory-not-independent-corroboration-20261128.json) — source-only proposed method; no benchmark or real-person study.
 - [Relocation link and round-label checks](research-relocation-reference-checks-20261127.json)
+- [Root and living-library routes are separate surfaces](research-index-surface-gap-20261128.json) — bounded record of a transferred lane present in the repository README but missing from the question-based index.
+- [A local Git origin is not evidence of remote visibility](git-origin-local-path-vs-remote-20261128.json) — source-only; see the card for scope and evidence limits.
+- [A range-wide regression check can attribute unrelated matrices to each other](matrix-range-wide-attribution-failure-20261128.json) — source-only; see the card for scope and evidence limits.
+- [Extract structure before assigning semantic labels](blind-structure-before-semantic-labels-20261128.json) — source-only method candidate; no blind test was run.
+- [Arithmetic rechecks do not validate the source transcription](source-transcription-vs-arithmetic-20261128.json) — source-only; the visual source remains unverified.
+- [Descriptions are not image inspection](visual-description-is-not-pixel-evidence-20261128.json) — source-only evidence-boundary lesson.
+
 
 ## Gold Lab and review provenance
 
 - [R01 P001 — preserve the miss and baseline, with attribution limits](gold-lab-p001-baseline-miss-and-attribution-boundary-20261127.json)
 - [Verifier — mutation coverage and the untested target key](gold-lab-verifier-mutation-coverage-20261127.json)
 - [HORUS — internal analytic-agent provenance for berth R05](horus-internal-analytical-review-channel-robust-berth-r05-20261127.json)
+
 - [R06 — berth release versus channel queue coupling](berth-release-event-boundary-channel-coupling-20261127-r06.json) — owner-reported scope correction; non-canonical.
+
 - [R07 — finite holding capacity and upstream back-pressure](finite-holding-capacity-backpressure-20261127-r07.json) — owner-reported analogy; bounded deterministic example; non-canonical.
+
 - [Temporary augmentation — exact return condition](exact-return-temporary-augmentation-20261127.json) — owner-reported puzzle, exact arithmetic; non-canonical.
+
 - [R02 — exact seven-camel puzzle is known prior art](temporary-augmentation-known-puzzle-literature-boundary-20261127-r02.json) — source-only literature correction; non-canonical.

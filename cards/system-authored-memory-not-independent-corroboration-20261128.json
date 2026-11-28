@@ -1,0 +1,23 @@
+{
+  "id": "system-authored-memory-not-independent-corroboration-20261128",
+  "title": "System-authored memory is not independent corroboration",
+  "mechanisms": [
+    "memory-provenance",
+    "source-attribution",
+    "epistemic-status",
+    "uncertainty"
+  ],
+  "problem": "A conversational claim can be copied into an assistant's own memory and later appear more certain merely because the assistant can retrieve that memory.",
+  "failure": "The source is a research proposal that identifies this as a risk; it does not document a measured runtime incident. The failure mode would be treating a system-authored note as independent evidence of the original event.",
+  "correction": "Preserve the claim's original speaker and source, evidence status, context, alternatives, uncertainty, and subsequent corrections. Treat the assistant's prior note as a pointer to the original claim, not as independent corroboration.",
+  "transfer": "When a retrieved memory is used to support a factual claim, trace it back to its underlying evidence and count independent sources at the source level. A memory copy does not create a second witness.",
+  "limits": "SOURCE_ONLY: derived from two unapproved study proposals. No experiment, deployment, benchmark, or real-person evaluation was performed. The card records a proposed safeguard, not demonstrated system behavior or validated performance.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/5ea88730b3838b2e8212a24cf42f8d69a99709ed/conversation-claim-context-filter/README.md",
+    "visibility": "public",
+    "revision": "5ea88730b3838b2e8212a24cf42f8d69a99709ed"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "MAAT study proposals; method abstracted by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}
