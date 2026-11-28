@@ -39,6 +39,13 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [Extract structure before assigning semantic labels](blind-structure-before-semantic-labels-20261128.json) — source-only method candidate; no blind test was run.
 - [Arithmetic rechecks do not validate the source transcription](source-transcription-vs-arithmetic-20261128.json) — source-only; the visual source remains unverified.
 - [Descriptions are not image inspection](visual-description-is-not-pixel-evidence-20261128.json) — source-only evidence-boundary lesson.
+- [Read prior records before re-deriving](read-prior-record-before-rederiving-20261128.json) — source-only; private source ledger, no independent replay.
+- [Enumerate predicate branches before a fix](enumerate-predicate-branches-before-fixing-20261128.json) — source-only; one reported software incident.
+- [Show a regression test fail before the fix](regression-test-red-before-green-20261128.json) — source-only; historical source report, not independently reproduced here.
+- [Verify transferred artifact identity before execution](verify-artifact-identity-before-execution-20261128.json) — source-only; hash agreement does not prove correctness.
+- [Corroborate empty runtime signals](corroborate-empty-runtime-signals-20261128.json) — source-only; one endpoint-specific report.
+- [Preview and classify the delete set](preview-delete-set-before-removal-20261128.json) — source-only; no current cleanup operation performed.
+- [Bind each test to its invocation contract](test-each-files-invocation-contract-20261128.json) — source-only; not rerun in this transfer.
 
 
 ## Gold Lab and review provenance
