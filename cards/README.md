@@ -12,6 +12,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 ## Transferable experiences and errors
 
 - [Research subject versus storage path](research-lane-subject-vs-path-20261127.json)
+- [G03 — warranty spare-parts reporting and identification hold](warranty-spare-parts-reporting-identification-g03-20261128.json)
 - [R01 — berth-buffer placement](robust-berth-buffer-placement-20261127-r01.json)
 - [R02 — vessel-specific delay caps](robust-berth-vessel-specific-caps-20261127-r02.json)
 - [R03 — nonuniform gap costs and primal-dual checks](robust-berth-weighted-gap-costs-20261127-r03.json)
@@ -33,6 +34,6 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 
 - [R07 — finite holding capacity and upstream back-pressure](finite-holding-capacity-backpressure-20261127-r07.json) — owner-reported analogy; bounded deterministic example; non-canonical.
 
-- [Temporary augmentation — exact return condition](exact-return-temporary-augmentation-20261127.json) — owner-reported puzzle, exact arithmetic; non-canonical.
+- [Temporary augmentation — exact return condition](temporary-augmentation-exact-return-condition-20261127.json) — owner-reported puzzle, exact arithmetic; non-canonical.
 
 - [R02 — exact seven-camel puzzle is known prior art](temporary-augmentation-known-puzzle-literature-boundary-20261127-r02.json) — source-only literature correction; non-canonical.
