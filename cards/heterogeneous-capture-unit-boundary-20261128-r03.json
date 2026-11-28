@@ -1,0 +1,25 @@
+{
+  "id": "heterogeneous-capture-unit-boundary-20261128-r03",
+  "title": "Do not substitute an average capture bound for unit-level bounds",
+  "mechanisms": [
+    "poisson-binomial",
+    "heterogeneous-capture",
+    "stochastic-domination",
+    "confidence-coverage",
+    "assumption-scope"
+  ],
+  "problem": "A finite-sample confidence set for a latent event count uses lower and upper bounds on event-level detection probabilities, but the available evidence may constrain only their cohort average.",
+  "failure": "Treating a bound on average capture as though every event's capture probability lies in that interval invalidates the common-uniform stochastic sandwich and the resulting confidence-coverage argument.",
+  "correction": "For independent Bernoulli indicators with each q_i in the same valid interval [qL,qU], couple them using shared independent uniforms. The count is almost surely between Binomial(N,qL) and Binomial(N,qU), so R02's two-tail inversion remains conservative uniformly over those unit-level probabilities. The finite example shows equal average probabilities can still yield different count distributions. Do not use the result when only average bounds are known or capture indicators are dependent without a separate proof.",
+  "transfer": "Across research, engineering, operations, review and governance, state whether a probability bound applies to every unit or only to an aggregate average. Preserve dependence and sampling assumptions, and make downstream conclusions follow only from the level at which evidence constrains the parameter.",
+  "limits": "Elementary coupling derivation for one fixed cohort with independent Bernoulli capture, no false-positive/duplicate requests, and a valid common per-unit interval. Exact arithmetic certificate covers one finite counterexample only. No field audit, heterogeneous q_i measurements, systematic literature review, novel method, or independent human/HORUS review.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/01a6c28fb568f9a7dabb1987c6f89c40e76f73cf/failure-request-observation/R03_HETEROGENEOUS_CAPTURE_BOUNDS.md",
+    "visibility": "public",
+    "revision": "01a6c28fb568f9a7dabb1987c6f89c40e76f73cf"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "TOTO bounded derivation",
+  "extractor": "TOTO",
+  "verifier": "TOTO (coupling derivation and exact finite certificate readback; no independent reviewer)"
+}
