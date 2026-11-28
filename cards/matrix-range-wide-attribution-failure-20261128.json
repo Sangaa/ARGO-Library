@@ -8,16 +8,18 @@
     "fail-closed-diagnostics"
   ],
   "problem": "A regression checker reviewed protected target declarations after a branch range was refreshed from main.",
-  "failure": "The source reports that seven matrices faulted one another for undeclared targets during a range containing no changed matrix paths. The proposed cause is that every matrix was compared against all protected paths across the entire range.",
-  "correction": "No checker change was applied. Preserve the diagnosis as derived from one failing range; require a small synthetic multi-matrix reproduction or a transaction-attribution design before changing the gate.",
-  "transfer": "When a gate evaluates a history range, distinguish changes attributable to the transaction under review from unrelated merged history. Preserve fail-closed behavior while diagnosing; do not weaken the gate from a single failure report.",
-  "limits": "One reported failing range. The source explicitly says no minimal synthetic reproduction was built; the range-scoping cause is derived, not established.",
+  "failure": "Seven matrices faulted one another for undeclared targets during a range containing no changed matrix paths. The cause is now measured directly on the function: changed_guard() computes the range-wide changed-path list and passes that same list to protected_undeclared() inside its per-matrix loop, so each matrix is asked to declare every protected path any other transaction in the range wrote. Measured law: undeclared-target faults on each matrix equal (matrices co-travelling in the range - 1), exact at every k from 1 to 7. A range carrying one transaction is clean, which is why merges to main pass: a merge to main carries one PR. The behaviour is linear in how many transactions share the range, not a threshold a wide range trips.",
+  "correction": "No checker change was applied, and none should be applied by the analysing seat: the checker is a protected operational path, and writing oneself a mutation matrix to repair the checker that polices matrices is self-granted authority over the control plane. The synthetic multi-matrix reproduction this card previously required has now been built, so the gating condition for a design decision is met: the gate owner chooses between per-transaction attribution and documenting branch refresh across matrix merges as unsupported.",
+  "transfer": "When a gate evaluates a history range, distinguish changes attributable to the transaction under review from unrelated merged history. Measure the suspected scoping on synthetic input before believing it: a range-scoping diagnosis is cheap to assert and was twice wrong in this house for a different reason -- a stale comparison base in the caller, not the callee. A reproduction that uses no base, ref or range at all cannot carry that error.",
+  "limits": "Measured at function level only: protected_undeclared() on synthetic matrices, exhaustively for ranges of 1 to 7 transactions. It does NOT re-run the original failing CI range, so attributing that specific failure to this function remains derived. It does NOT decide whether the range-wide read is a defect or the intended design; that is the gate owner's call and remains open.",
   "source": {
     "url": "https://github.com/Sangaa/ARGO-Research/blob/main/matrix-regression-range-scope/2026-11-26/MATRIX_REGRESSION_RANGE_SCOPING_2026-11-26.md",
     "visibility": "public",
-    "revision": "dc910d605c25c2636a6c263f5e969fd4b07bc186"
+    "revision": "dc910d605c25c2636a6c263f5e969fd4b07bc186",
+    "reproduction_url": "https://github.com/Sangaa/ARGO-Research/blob/main/matrix-regression-range-scope/2026-11-28/ADDENDUM_MINIMAL_REPRODUCTION_2026-11-28.md",
+    "reproduction_certificate": "https://github.com/Sangaa/ARGO-Research/blob/main/matrix-regression-range-scope/2026-11-28/claude_range_scope_repro.py"
   },
-  "status": "SOURCE_ONLY",
-  "author": "CLAUDE source record; diagnosis remains its bounded analysis",
+  "status": "MEASURED_AT_FUNCTION_LEVEL; GATE DESIGN DECISION OPEN WITH THE OWNER",
+  "author": "CLAUDE source record and CLAUDE reproduction; the gate design decision is the gate owner's, not the analysing seat's",
   "extractor": "THOTH task curator; session identity UNKNOWN/UNREGISTERED"
 }
