@@ -1,0 +1,24 @@
+{
+  "id": "fair-baseline-representation-vs-prediction-20261128",
+  "title": "Give a decision baseline the same goal structure before claiming predictive novelty",
+  "mechanisms": [
+    "baseline-fairness",
+    "model-identifiability",
+    "representation-vs-prediction",
+    "predeclared-falsification"
+  ],
+  "problem": "A proposed model combined logical goal dependencies, information usefulness, confidence thresholds, and EVSI, but its remaining novelty claim was not yet tied to a distinct prediction.",
+  "failure": "The comparison risked treating the logical representation as outside decision theory or comparing it with an EVSI baseline that omitted the same goal formula. It also risked treating agent next-action systems or usefulness scores as evidence that humans themselves stop searching by the same mechanism.",
+  "correction": "A fully specified sequential decision model can encode the same logical goal formula in its terminal utility. This is representational capacity, not proof that all usefulness metrics, decision policies, or human behavior are equivalent. No fair, predeclared conflicting prediction was derived in R09, so the current experiment was closed as NO-GO / NO EXPERIMENT.",
+  "transfer": "Before human testing, provide every competing model the same goal formula, evidence, belief state, query reliability, utilities, costs, constraints and horizon. Define how each predicts the next query or stopping. Proceed only if the candidate makes a specific different prediction on those matched inputs and can show practical held-out improvement under a predeclared scoring rule. If the contrast disappears when the baseline is made fair, do not call it a novel mechanism.",
+  "limits": "This card records one session-derived, bounded theoretical review, not a proof of full EVSI equivalence and not a systematic literature review. The 2020 health-dialogue paper was checked via institutional abstract/record, the 2026 education paper via publisher full text, and the PRIMA 2020 follow-on remained only partially retrieved. No experiment, simulation, human review, or independent validation was performed. Non-canonical.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/64354531248f19a990a79d3256a7cc3541ccccf3/information-need-price-feedback/R09_FOLLOW_ON_AND_IDENTIFIABILITY_GATE.md",
+    "visibility": "public",
+    "revision": "64354531248f19a990a79d3256a7cc3541ccccf3"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Owner direction; TOTO documented the comparison; HORUS contributed a separate ChatGPT review",
+  "extractor": "TOTO",
+  "verifier": "TOTO reviewed the R09 source boundary; no human or independent verifier"
+}

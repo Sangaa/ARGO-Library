@@ -12,6 +12,8 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 ## Transferable experiences and errors
 
 - [Research subject versus storage path](research-lane-subject-vs-path-20261127.json)
+- [Follow predecessor lineage before a novelty claim](research-prior-art-lineage-novelty-gate-20261128.json) — source-checked, bounded, non-canonical; 2019 full text unavailable.
+- [Fair baseline: representation versus prediction](fair-baseline-representation-vs-prediction-20261128.json) — bounded theoretical review; no fair distinct prediction derived; non-canonical.
 - [R01 — berth-buffer placement](robust-berth-buffer-placement-20261127-r01.json)
 - [R02 — vessel-specific delay caps](robust-berth-vessel-specific-caps-20261127-r02.json)
 - [R03 — nonuniform gap costs and primal-dual checks](robust-berth-weighted-gap-costs-20261127-r03.json)
