@@ -1,0 +1,24 @@
+{
+  "id": "toto-summary-loss-query-geometry-20261128-r44",
+  "title": "Compression preserves some future questions but destroys others",
+  "mechanisms": [
+    "lossy-summary",
+    "query-relative-value",
+    "Walsh-Fourier",
+    "exact-recoverability",
+    "failed-hypothesis"
+  ],
+  "problem": "R43 asks what information is lost when future queries are not known at summary time.",
+  "failure": "Equal aggregate success rates conceal distinct event sequences. TOTO's initial conjecture that three-bit majority is optimal among one-bit summaries for uniform parity-query accuracy failed in exhaustive execution: majority 9/14, optimum 37/56.",
+  "correction": "A query is exactly recoverable iff constant on each summary fiber. For uniform binary states and nonzero parity queries, distinguish average Bayes accuracy from exact query count; at most M-1 nonzero parities are exact with M summary cells. Linear summaries attain this count, but nonlinear summaries may have better average accuracy. Retain the failed probe and corrected result.",
+  "transfer": "Declare the supported query family, retain source pointers when appropriate, and distinguish average predictive usefulness from exact evidence recovery. Preserve failed expectations and validate summary quality against future tasks rather than compression ratio alone.",
+  "limits": "Uniform finite binary states and independent uniform nonzero parity queries, deterministic summary, optimal decoder, no source recovery or costs. 4157 partitions and 5054 linear maps checked locally. No empirical memory, novelty, operational change or independent validation claim.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/d0fa13bd003c9e37d0f0e114744b14c4880caad4/polygon-lattice-walks/R44/TOTO_RESEARCH_SPARKS_R44.md",
+    "visibility": "public",
+    "revision": "d0fa13bd003c9e37d0f0e114744b14c4880caad4"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "TOTO",
+  "extractor": "TOTO"
+}
