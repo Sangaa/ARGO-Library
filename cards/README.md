@@ -13,6 +13,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 
 - [Research subject versus storage path](research-lane-subject-vs-path-20261127.json)
 - [R01 — latent failures versus observed requests and fulfillment](failure-capture-vs-fulfillment-20261128-r01.json) — bounded denominator/partial-identification lesson; no field validation or novelty claim.
+- [R02 — bounded capture and finite-sample confidence set](bounded-capture-confidence-set-20261128-r02.json) — conservative binomial-tail inversion; non-canonical, no field data or novelty claim.
 - [Audit frame must include unregistered events](audit-frame-must-include-unregistered-events-20261128.json) — source-only validation design; no audit or field data.
 - [Follow predecessor lineage before a novelty claim](research-prior-art-lineage-novelty-gate-20261128.json) — source-checked, bounded, non-canonical; 2019 full text unavailable.
 - [Fair baseline: representation versus prediction](fair-baseline-representation-vs-prediction-20261128.json) — bounded theoretical review; no fair distinct prediction derived; non-canonical.
