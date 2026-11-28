@@ -12,7 +12,8 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 ## Transferable experiences and errors
 
 - [Research subject versus storage path](research-lane-subject-vs-path-20261127.json)
-- [R01 — latent failures versus observed requests and fulfillment](failure-capture-vs-fulfillment-20261128-r01.json) — bounded denominator/partial-identification lesson; no field validation or novelty claim.
+- [R01 — latent failures versus observed requests and fulfillment](failure-capture-vs-fulfillment-20261128-r01.json)
+- [R02 — bounded capture and finite-sample confidence set](bounded-capture-confidence-set-20261128-r02.json) — conservative binomial-tail inversion under a validated q interval; non-canonical, no field data or novelty claim. — bounded denominator/partial-identification lesson; no field validation or novelty claim.
 - [Follow predecessor lineage before a novelty claim](research-prior-art-lineage-novelty-gate-20261128.json) — source-checked, bounded, non-canonical; 2019 full text unavailable.
 - [Fair baseline: representation versus prediction](fair-baseline-representation-vs-prediction-20261128.json) — bounded theoretical review; no fair distinct prediction derived; non-canonical.
 - [R49/R50 — recurrence boundaries and delay prior art](feedback-delay-recurrence-prior-art-20261128.json) — bounded re-derivation; known Levin–May criterion; non-canonical.
@@ -32,6 +33,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [Route pointer errata without rewriting frozen records](frozen-record-pointer-errata-20261128.json) — source-only record of one frozen-version pointer defect.
 - [System-authored memory is not independent corroboration](system-authored-memory-not-independent-corroboration-20261128.json) — source-only proposed method; no benchmark or real-person study.
 - [A handoff readback is not proof of behavioral transfer](handoff-readback-is-not-behavioral-transfer-20261128.json) — source-only safeguard proposal; no pilot or transfer result.
+- [An unactivated learning program has no measured outcome yet](unactivated-learning-program-is-not-outcome-evidence-20261128.json) — source-only owner correction; no independent outcome measurement.
 - [Relocation link and round-label checks](research-relocation-reference-checks-20261127.json)
 - [Root and living-library routes are separate surfaces](research-index-surface-gap-20261128.json) — bounded record of a transferred lane present in the repository README but missing from the question-based index.
 - [A local Git origin is not evidence of remote visibility](git-origin-local-path-vs-remote-20261128.json) — source-only; see the card for scope and evidence limits.

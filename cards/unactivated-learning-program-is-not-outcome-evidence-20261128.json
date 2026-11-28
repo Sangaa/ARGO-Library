@@ -1,0 +1,23 @@
+{
+  "id": "unactivated-learning-program-is-not-outcome-evidence-20261128",
+  "title": "An unactivated learning program has no measured outcome yet",
+  "mechanisms": [
+    "learning-evaluation",
+    "experiment-activation",
+    "evidence-status",
+    "baseline-control"
+  ],
+  "problem": "A team may treat infrastructure progress, planned practice or a paused program as evidence that learning succeeded or failed, even though the intended exposure and evaluation have not occurred.",
+  "failure": "A private source record preserves an owner correction: a learning program had not been scheduled or completed, while surrounding governance and engineering progress had been mistaken for proof of changed real-world behavior.",
+  "correction": "Track activation and outcome separately. Mark an unstarted or paused evaluation as NOT RUN / OUTCOME UNKNOWN. Only score learning after defining exposure, baseline, target behavior, measured tasks and confounds; distinguish owner-reported observation from independently inspected evidence.",
+  "transfer": "Before making a learning claim, verify that the planned intervention occurred, that outputs were measured against a stated baseline, and that alternative explanations were considered. Preserve partial evidence without upgrading it to general capability.",
+  "limits": "SOURCE_ONLY: abstracts one owner-originated correction from a private record. The underlying project output, audio, baseline and follow-up behavior were not independently measured in this transfer. No general learning-effect claim is made.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "source blob SHA-1 0b3de712e2e82d30479d3cd34e68243f123b221f"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "Human Owner correction; abstracted by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}
