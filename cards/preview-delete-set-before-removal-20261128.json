@@ -1,0 +1,22 @@
+{
+  "id": "preview-delete-set-before-removal-20261128",
+  "title": "Preview and classify the exact delete set before removal",
+  "mechanisms": [
+    "destructive-change",
+    "dry-run",
+    "tracked-file-safety"
+  ],
+  "problem": "Bulk cleanup can remove tracked or otherwise needed files when a command's target set is misunderstood or competing probes disagree.",
+  "failure": "A private source ledger records an earlier tracked-file deletion and a later recovery procedure that previewed candidates and separately checked tracked status before removal.",
+  "correction": "Run a non-mutating preview, enumerate the exact candidates, check tracked status with an authoritative source, and resolve disagreement before deleting. Preserve the preview and final result.",
+  "transfer": "Apply to bulk cleanup and other destructive file operations. Never infer the deletion set from a summary count alone.",
+  "limits": "SOURCE_ONLY: derived from a private operational ledger; no current cleanup operation was performed. Commands and repository-specific details are intentionally omitted.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP",
+    "visibility": "explicitly-cleared",
+    "revision": "CLAUDE experience ledger blob SHA-1 2f1903416849533e92867e0650daa9d4c1603f43"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE experience ledger; generalized by THOTH",
+  "extractor": "THOTH curator; session identity UNKNOWN/UNREGISTERED"
+}
