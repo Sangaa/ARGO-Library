@@ -1,0 +1,26 @@
+{
+  "id": "warranty-spare-parts-reporting-identification-g03-20261128",
+  "title": "Separate failure, reporting, stockout and fulfillment before claiming demand bias",
+  "mechanisms": [
+    "research-scope-boundary",
+    "warranty-reporting-delay",
+    "inventory-censoring",
+    "event-provenance",
+    "causal-identification",
+    "candidate-gate"
+  ],
+  "problem": "HORUS proposed a new spare-parts/warranty question about delayed reporting and stockout censoring. The first screen treated the two mechanisms as separate literatures and suggested their interaction might distinguish a candidate.",
+  "failure": "The first screen underweighted Arnold, Chukova & Hayakawa (2020), which already models delayed warranty-fault reporting as dependent on the underlying fault-generating process. It also treated stockout censoring too broadly: an unfilled request is still observed when the system records a backorder. The proposed behavioral variable initially conflated actual stock with what a customer or service center knows, and failure occurrence, first notification, registration, request, repair and claim posting were at risk of being collapsed.",
+  "correction": "TOTO's targeted publisher/source check surfaced the closer dependent-reporting precedent. HORUS reviewed the evidence in the separate ChatGPT conversation HORUS - HO281126164801 and accepted the under-screening. Keep physical failure, customer discovery, first notification, service registration, part request, inventory state, repair, claim submission and fulfillment as separate events. Treat actual stock and perceived availability as separate variables. Ordinary claim/fulfillment logs do not identify failures never reported, and shared stock depletion creates confounding. The result is HOLD at the identification/prior-art gate, NO-GO for experiments, with no novelty claim.",
+  "transfer": "Before opening a new demand-observation topic, (1) name whether the target is latent failure need, first reports, recorded requests, fulfilled units, or replenishment demand; (2) check dependent reporting models, not just reporting-delay and inventory-censoring papers in isolation; (3) distinguish unfulfilled-but-recorded backorders from missing requests; (4) specify who knew what about availability and when; and (5) require an independent failure denominator and credible identification design before interpreting stock-report associations causally.",
+  "limits": "Session-derived, non-canonical and bounded. Sources reviewed include publisher material for Babakmehr et al. (2024), Jain et al. (2015), Vodenicharova & Genova (2025), and Amniattalab et al. (2023), plus the institutional bibliographic record/abstract for Arnold et al. (2020); Arnold's full mathematical treatment was not audited. No company data, independent failure cohort, availability-information logs, causal design, simulation, experiment or tests were available. Whether a prior study directly models inventory-information effects on first notification remains unresolved. HORUS was a separate ChatGPT conversation, not an independent person/provider or human peer reviewer.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/b28c6980fc7ab3db12a8a136bf411fc6c9a2e8f1/candidate-gates/G03_SPARE_PARTS_REPORTING_IDENTIFICATION_SCREEN.md",
+    "visibility": "public",
+    "revision": "b28c6980fc7ab3db12a8a136bf411fc6c9a2e8f1"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Owner supplied the earlier installed-base/warranty motivation; HORUS proposed G03; TOTO checked targeted publisher/institutional records and repository boundaries",
+  "extractor": "TOTO",
+  "verifier": "TOTO checked this bounded card against the pinned G03 screening record. HORUS discussed the evidence in a separate ChatGPT conversation and accepted corrections; it did not verify this card or repository file. No human verifier."
+}
