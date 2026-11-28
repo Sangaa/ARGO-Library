@@ -14,9 +14,9 @@
   "transfer": "For a proposed subproblem, write the system event chain and decision unit beside the existing lane's actual state variables and resource constraints. If the new question uses the same coupled network, ask whether a bounded independent outcome or a proven gap exists; a changed stage, objective, fairness term, or input alone is not enough.",
   "limits": "Session-derived, non-canonical and bounded. G02 sources were checked at publisher abstract/highlight level; full mathematical models were not audited. TOTO read R06/R07 from the live main branch. HORUS reviewed the evidence summary in a separate ChatGPT conversation and acknowledged its initial boundary error, but did not independently inspect the repository files. No port data, simulation, operational rule validation, or human peer review. NO-GO does not prove exact prior publication.",
   "source": {
-    "url": "https://github.com/Sangaa/ARGO-Research/blob/dfdc1e4a4fb343b63305ba2c51c8e11706e5251f/candidate-gates/G02_PORT_CHANNEL_SCHEDULING_SCREEN.md",
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/c614e3f282e32cb1c6dd7ed1c18dc18956e33225/candidate-gates/G02_PORT_CHANNEL_SCHEDULING_SCREEN.md",
     "visibility": "public",
-    "revision": "dfdc1e4a4fb343b63305ba2c51c8e11706e5251f"
+    "revision": "c614e3f282e32cb1c6dd7ed1c18dc18956e33225"
   },
   "status": "VERIFIED_BOUNDED",
   "author": "Owner requested an independent candidate and supplied maritime boundary corrections; HORUS proposed G02; TOTO checked live R06/R07 and publisher records",
