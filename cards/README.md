@@ -32,6 +32,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [Route pointer errata without rewriting frozen records](frozen-record-pointer-errata-20261128.json) — source-only record of one frozen-version pointer defect.
 - [System-authored memory is not independent corroboration](system-authored-memory-not-independent-corroboration-20261128.json) — source-only proposed method; no benchmark or real-person study.
 - [A handoff readback is not proof of behavioral transfer](handoff-readback-is-not-behavioral-transfer-20261128.json) — source-only safeguard proposal; no pilot or transfer result.
+- [An unactivated learning program has no measured outcome yet](unactivated-learning-program-is-not-outcome-evidence-20261128.json) — source-only owner correction; no independent outcome measurement.
 - [Relocation link and round-label checks](research-relocation-reference-checks-20261127.json)
 - [Root and living-library routes are separate surfaces](research-index-surface-gap-20261128.json) — bounded record of a transferred lane present in the repository README but missing from the question-based index.
 - [A local Git origin is not evidence of remote visibility](git-origin-local-path-vs-remote-20261128.json) — source-only; see the card for scope and evidence limits.
