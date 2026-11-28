@@ -1,6 +1,6 @@
 # Cards
 
-One immutable JSON card per lesson. Do not publish private material. See [schema](../schema/card.schema.json), [architecture](../ARCHITECTURE.md), and [contribution protocol](../CONTRIBUTING_EXPERIENCE.md).
+One immutable JSON card per lesson. Do not publish private material. See [schema](../schema/card.schema.json), [architecture](../ARCHITECTURE.md), and [contribution protocol](../CONTRIBUTING_EXPERIENCE.md). Corrections become new cards; source revisions stay pinned.
 
 ## Polygon-walk research trail
 
