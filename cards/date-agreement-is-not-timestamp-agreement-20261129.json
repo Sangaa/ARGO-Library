@@ -17,7 +17,7 @@
     "visibility": "public",
     "revision": "431c9bccd685"
   },
-  "status": "VERIFIED_BOUNDED",
+  "status": "SOURCE_ONLY",
   "author": "CLAUDE source record",
   "extractor": "CLAUDE, main session"
 }

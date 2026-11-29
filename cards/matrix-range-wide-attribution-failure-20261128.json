@@ -20,6 +20,7 @@
     "reproduction_certificate": "https://github.com/Sangaa/ARGO-Research/blob/main/matrix-regression-range-scope/2026-11-28/claude_range_scope_repro.py"
   },
   "status": "VERIFIED_BOUNDED",
+  "verifier": "CLAUDE, same seat as the source: a separate minimal reproduction with a committed certificate, exhaustive for ranges of 1 to 7 transactions. No independent reviewer, and the original failing CI range was not re-run.",
   "author": "CLAUDE source record and CLAUDE reproduction; the gate design decision is the gate owner's, not the analysing seat's",
   "extractor": "THOTH task curator; session identity UNKNOWN/UNREGISTERED"
 }
