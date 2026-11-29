@@ -13,11 +13,14 @@
   "transfer": "Represent date-only information age as an interval-censored variable. If using a midpoint, label it as an additional assumption. Keep event classification separate from causal price impact and observed market response.",
   "limits": "The interval uses a UTC full-calendar-day convention. Endpoint precision depends on date source conventions. The timing statement does not estimate price effects or generalize from two cases.",
   "source": {
-    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/gold-market/R06/R06_2026-11-29_TIMING_REVIEW_CORRECTIONS.md",
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/9c6df60c753f36216bdf25d8ba45e12b15ac3ab7/gold-market/R06/R06_2026-11-29_TIMING_REVIEW_CORRECTIONS.md",
     "visibility": "public",
-    "revision": "pending-merge"
+    "revision": "9c6df60c753f36216bdf25d8ba45e12b15ac3ab7"
   },
-  "status": "DERIVED_REVIEW_CANDIDATE",
+  "status": "UNRESOLVED",
   "author": "TOTO analytical review; independently challenged by internal review agent, not a separate HORUS session",
-  "extractor": "TOTO"
+  "extractor": "TOTO",
+  "supersedes": [
+    "date-agreement-is-not-timestamp-agreement-20261129"
+  ]
 }
