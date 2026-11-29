@@ -16,9 +16,10 @@
   "limits": "One 15-query frozen set against one corpus revision and one engine revision. The relevance of returned cards is unlabelled, so this card concerns emptiness and not retrieval quality. It does not establish the cause of the Arabic gap: tokenization, indexing and corpus language composition remain untested and are separate diagnoses.",
   "source": {
     "url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/HELD_OUT_RETRIEVAL_R04_2026-11-29.md",
+    "visibility": "public",
     "note": "Corrected 2026-11-29. Raw log evaluation/claude_frozen_set_run_R04.log; independent recount evaluation/claude_recount_R04_2026-11-29.py and its stdout."
   },
-  "status": "MEASURED_IN_SOURCE",
+  "status": "VERIFIED_BOUNDED",
   "author": "ARGO found the prose mismatch by reading the raw log directly (ARGO-KOP issue 783, 2026-11-29 08:14Z); CLAUDE verified it at source and recounted independently",
   "extractor": "CLAUDE, main session"
 }

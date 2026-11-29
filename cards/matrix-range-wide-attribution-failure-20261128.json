@@ -19,7 +19,7 @@
     "reproduction_url": "https://github.com/Sangaa/ARGO-Research/blob/main/matrix-regression-range-scope/2026-11-28/ADDENDUM_MINIMAL_REPRODUCTION_2026-11-28.md",
     "reproduction_certificate": "https://github.com/Sangaa/ARGO-Research/blob/main/matrix-regression-range-scope/2026-11-28/claude_range_scope_repro.py"
   },
-  "status": "MEASURED_AT_FUNCTION_LEVEL; GATE DESIGN DECISION OPEN WITH THE OWNER",
+  "status": "VERIFIED_BOUNDED",
   "author": "CLAUDE source record and CLAUDE reproduction; the gate design decision is the gate owner's, not the analysing seat's",
   "extractor": "THOTH task curator; session identity UNKNOWN/UNREGISTERED"
 }
