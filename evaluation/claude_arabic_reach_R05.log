@@ -1,0 +1,72 @@
+============================================================================
+1. MECHANISM -- corpus language composition and the Arabic bridge
+============================================================================
+cards: 116
+card tokens: Arabic 102   non-Arabic 12851   -> Arabic share 0.79%
+cards containing ANY Arabic token: 19 of 116
+distinct Arabic tokens anywhere in the corpus: 56
+
+the Arabic->English bridge is the alias table:
+  9 groups, 20 distinct Arabic words
+
+the four exposed Arabic queries:
+    q  tokens  content  alias hits  shared w/ corpus  results
+  Q02      14       12           0                 0        0
+  Q05      12       10           0                 0        0
+  Q07      11        9           0                 0        0
+  Q10      10        7           0                 0        0
+
+  Zero alias hits and zero shared tokens, so the score is 0 and the
+  engine returns nothing. This is NOT a normalisation or tokenization
+  defect: the tokens are formed correctly, there is simply nothing on the
+  other side to intersect with.
+
+============================================================================
+2. DECISIVE CONTROL -- is the knowledge in the corpus at all?
+============================================================================
+Q02  Arabic 0 results | English 3 results
+         22  review-independence-account-boundary-20261128
+          9  toto-review-blindness-audit-coverage-20261127-r35
+          7  review-participant-provenance-20261127
+Q05  Arabic 0 results | English 3 results
+         15  review-independence-account-boundary-20261128
+          9  apply-symmetric-evidence-standard-to-corrections-20261128
+          7  observable-equivalence-claim-audit-20261128-r01
+Q07  Arabic 0 results | English 3 results
+          9  prewrite-ownership-claim-check-20261128
+          7  horus-internal-analytical-review-channel-robust-berth-r05-20261127
+          7  literature-review-adjacent-qualification-20261128
+Q10  Arabic 0 results | English 3 results
+         20  prewrite-ownership-claim-check-20261128
+          9  research-prior-art-lineage-novelty-gate-20261128
+          8  literature-review-adjacent-qualification-20261128
+
+  The same information need in English retrieves the obviously correct
+  cards. So the corpus HAS the answers; the Arabic path to them does not
+  exist. Diagnosis: a bridge/coverage failure, not relevance.
+
+============================================================================
+3. STRUCTURAL BOUND -- no test set involved
+============================================================================
+Arabic tokens that can EVER score > 0: 69
+  literally present in some card : 56
+  present via the alias bridge   : 20
+  overlap                        : 7
+
+Union of cards retrievable by ANY single Arabic token:
+  reachable   : 42 of 116  (36.2%)
+  UNREACHABLE : 74 of 116  (63.8%)
+  No Arabic query can exceed this union, however it is phrased, because
+  scoring is token intersection and this is every token that can match.
+
+control: distinct non-Arabic content tokens: 3260; English reach 116 of 116 (100%)
+usable query vocabulary, Arabic : non-Arabic = 69 : 3260 = 1 : 47
+
+============================================================================
+NO TUNING WAS DONE, DELIBERATELY
+============================================================================
+The four Arabic queries above are EXPOSED. Adding their concepts to the
+alias table and re-running them would be tuning on the test set and would
+prove nothing. The falsifiable prediction is stated in the record instead,
+and testing it needs NEW frozen Arabic queries authored by a seat that has
+not read this corpus. This seat has read it and cannot author them.
