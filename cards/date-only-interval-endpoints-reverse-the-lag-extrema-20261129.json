@@ -1,0 +1,23 @@
+{
+  "id": "date-only-interval-endpoints-reverse-the-lag-extrema-20261129",
+  "title": "Map interval endpoints through subtraction before naming extrema",
+  "mechanisms": [
+    "interval-censoring",
+    "timestamp-subtraction",
+    "endpoint-topology",
+    "arithmetic-review"
+  ],
+  "problem": "A date-only event timestamp is subtracted from a later exact label timestamp to bound information age.",
+  "failure": "The interval's two numeric bounds were right as a set, but the report called the lower age the earliest-post result and the upper age the latest-post result. Subtraction reverses endpoint order; a later endpoint in the event-time interval produces a smaller age.",
+  "correction": "For T = 2026-03-02 14:29:25 UTC and t in [2026-02-28 00:00, 2026-03-01 00:00), A=T-t lies in (138565,224965] seconds = (27713/12,44993/12] minutes. The limiting minimum is 2309.4166… minutes as t approaches March 1; the maximum 3749.4166… occurs at Feb 28 00:00. If source precision is whole seconds, say so explicitly: [138566,224965] integer seconds. Keep open/closed endpoint topology distinct from outward-rounded display values.",
+  "transfer": "When a monotone transformation is applied to an interval, transform both endpoints and re-evaluate order and openness before naming minima/maxima. Preserve exact bounds in the record; round only for display and outward when enclosing.",
+  "limits": "Conditional on interpreting the date as the entire UTC calendar interval and the label timestamp as correct. This arithmetic does not validate source timestamps, estimate market effects or establish novelty.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/ea965836587acdd2bf8d879abf220e85b56128e6/gold-market/R08/R08_2026-11-29_HORUS_CLOUD_REVIEW_AND_TIMING_ERRATA.md",
+    "visibility": "public",
+    "revision": "ea965836587acdd2bf8d879abf220e85b56128e6"
+  },
+  "status": "UNRESOLVED",
+  "author": "HORUS analytical review in a separate ChatGPT conversation; not a separate model provider or human review",
+  "extractor": "TOTO"
+}

@@ -76,6 +76,9 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [Isolate one variable and assert setup before testing](isolate-one-variable-and-assert-before-run-20261128.json) — source-only bounded comparison; range limits retained.
 - [Apply symmetric evidence standards to corrections](apply-symmetric-evidence-standard-to-corrections-20261128.json) — source-only; one reported self-correction episode.
 
+- [Date-only interval endpoints reverse the lag extrema](date-only-interval-endpoints-reverse-the-lag-extrema-20261129.json) — append-only correction: subtraction reverses endpoint order; distinguish continuous open/closed bounds from whole-second timestamp assumptions.
+- [Event-instant capture is not effect capture](event-instant-capture-is-not-effect-capture-20261129.json) — bounded correction: 1/24 is a conditional event-instant probability, not an effect attenuation estimate; use matrix rank when indicators are constant.
+
 ## Gold Lab and review provenance
 
 - [R01 P001 — preserve the miss and baseline, with attribution limits](gold-lab-p001-baseline-miss-and-attribution-boundary-20261127.json)

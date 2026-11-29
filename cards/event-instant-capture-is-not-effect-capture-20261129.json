@@ -1,0 +1,23 @@
+{
+  "id": "event-instant-capture-is-not-effect-capture-20261129",
+  "title": "Probability of capturing an event instant is not share of effect observed",
+  "mechanisms": [
+    "event-window-design",
+    "probability-vs-effect",
+    "matrix-rank",
+    "correlation-boundary"
+  ],
+  "problem": "A date-only event time is combined with a fixed-width event window and an interpretation of how much event response the study captures.",
+  "failure": "Under a uniform event-time assumption, 60/1440 = 1/24 is the chance the event instant falls in a fixed 60-minute window. R05 extended this to claim 95.83% of any market impact would be scored as noise, although response duration and shape were neither measured nor modeled. It also reported correlation 1 for identical-window indicators in an event-window-only sample where both columns are constant, making Pearson correlation undefined.",
+  "correction": "State 1/24 only as event-instant capture probability under the uniform-time and fixed-window assumptions. It is not a fraction of an outcome effect. A 24-hour window covers a date-only uncertainty interval only when positioned to cover that date, such as centered at noon UTC for the stated UTC-day convention. For identical indicators constant at 1 in a union-only sample, report design-matrix rank deficiency/linear dependence; Pearson r is undefined. With non-event rows, identical nonconstant indicators have r=1 but still cannot separate the two event coefficients. Full rank or low collinearity alone does not prove causal attribution.",
+  "transfer": "Keep four questions distinct: probability the event instant lies in a window; temporal support of any outcome response; design-matrix rank; causal identification. State sampling, centering and timing assumptions. Use rank diagnostics when columns are constant rather than interpreting an undefined correlation as 1.",
+  "limits": "No price series or market response was measured. The uniform event-time model is a stated assumption, not an empirical estimate. These corrections bound the interpretation of the described designs only.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/ea965836587acdd2bf8d879abf220e85b56128e6/gold-market/R08/R08_2026-11-29_HORUS_CLOUD_REVIEW_AND_TIMING_ERRATA.md",
+    "visibility": "public",
+    "revision": "ea965836587acdd2bf8d879abf220e85b56128e6"
+  },
+  "status": "UNRESOLVED",
+  "author": "HORUS analytical review in a separate ChatGPT conversation; not a separate model provider or human review",
+  "extractor": "TOTO"
+}
