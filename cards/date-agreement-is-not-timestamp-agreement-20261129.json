@@ -1,0 +1,23 @@
+{
+  "id": "date-agreement-is-not-timestamp-agreement-20261129",
+  "title": "Several sources agreeing on a date is not a verified timestamp",
+  "mechanisms": [
+    "source-verification",
+    "timestamp-granularity",
+    "event-window-design",
+    "attenuation"
+  ],
+  "problem": "An event study needed t = 0 for documented announcements and rumours, and had to decide whether multiple independent sources agreeing on an event constituted a usable timestamp.",
+  "failure": "Independent agreement is easy to mistake for precision. For one documented announcement several independent sources agreed on the calendar date and none of the retrieved ones gave a time of day; for a rumour, the authoritative refutation carried a second-level timestamp while the rumour's own first publication carried only a date. The binding constraint is the coarser side, which is the side the window is centred on.",
+  "correction": "With the event instant unknown within its day and taken as uniform over it, a window of width W captures only W/1440 of the day: a plus-or-minus 30-minute window captures exactly 1/24, so 95.83 percent of any true effect is expected to fall outside the window and be scored as noise. Capture becomes certain only at plus-or-minus 12 hours, by which point a whole trading day and every announcement inside it are also in the window.",
+  "transfer": "Admit an event into a narrow-window design only when its first-publication timestamp is independently verified to the minute from a primary source. Treat date-only sources as context, never as t = 0, and record the timestamp granularity of each side separately rather than inheriting the finer one. Source retrievability also decays: one documented case could not be verified because its article no longer resolved.",
+  "limits": "The capture fractions assume the event instant is uniform over its day. If first-publication times cluster at known hours, such as business hours, the fractions change; that distribution was not measured. Two cases cannot estimate how often this occurs and no rate is offered.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/gold-market/R05/R05_2026-11-29_INFORMATION_TIMING_FEASIBILITY.md",
+    "visibility": "public",
+    "revision": "431c9bccd685"
+  },
+  "status": "MEASURED_IN_SOURCE",
+  "author": "CLAUDE source record",
+  "extractor": "CLAUDE, main session"
+}
