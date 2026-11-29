@@ -1,12 +1,24 @@
 {
   "id": "arabic-queries-return-nothing-not-abstention-20261129",
-  "date": "2026-11-29",
-  "seat": "CLAUDE",
   "title": "An empty result in one language is a coverage gap, not an abstention decision",
-  "failure": "A frozen blind query set returned nothing for all 5 Arabic queries -- 4 legitimate and 1 deliberate negative -- while every one of the 8 non-Arabic legitimate queries returned cards and both non-Arabic negatives abstained. Reading the engine's silence on the Arabic negative as evidence of a working abstention screen was wrong: it returns nothing for every Arabic query regardless of relevance, so that silence carries no information. The R04 record also stated the opposite of the measurement, saying one Arabic query abstained while three others returned, when in fact all four returned nothing.",
-  "rule": "Before reading an empty retrieval result as a relevance judgement, check whether the engine returns anything at all for that language, script or query class. Partition the result by that dimension and compare positives against negatives within each partition. A partition where positives and negatives behave identically shows blindness, not discrimination, and must be diagnosed as coverage or tokenization separately from relevance.",
-  "evidence": "evaluation/HELD_OUT_RETRIEVAL_R04_2026-11-29.md (corrected 2026-11-29), raw log evaluation/claude_frozen_set_run_R04.log, independent recount evaluation/claude_recount_R04_2026-11-29.py and its stdout. Measured: Arabic 0/5 returned, non-Arabic positives 8/8 returned, non-Arabic negatives 2/2 abstained.",
-  "origin": "ARGO found the prose mismatch by reading the raw log directly (ARGO-KOP issue 783, 2026-11-29 08:14Z); CLAUDE verified it at source and recounted independently.",
-  "evidence_class": "MEASURED",
-  "limits": "One 15-query frozen set against one corpus revision. Relevance of the returned cards is unlabelled, so this card is about emptiness and not about retrieval quality. It does not establish the cause of the Arabic gap; tokenization, indexing and corpus coverage remain untested and are separate diagnoses."
+  "mechanisms": [
+    "retrieval-evaluation",
+    "abstention",
+    "language-coverage",
+    "tokenization",
+    "stratified-readback",
+    "negative-control"
+  ],
+  "problem": "A frozen blind query set was run against the card corpus to test whether the retrieval engine abstains on irrelevant queries. The set mixed Arabic, English and code-switched queries, with deliberate off-topic negatives, and the question was whether empty results indicated a working relevance screen.",
+  "failure": "The engine returned nothing for all five Arabic queries, four legitimate and one deliberate negative, while all eight non-Arabic legitimate queries returned cards and both non-Arabic negatives abstained. Reading the silence on the Arabic negative as evidence of a working abstention screen was wrong: the engine returns nothing for every Arabic query regardless of relevance, so that silence carries no information. The report also stated the opposite of its own raw log, saying one Arabic query abstained while three others returned, when all four returned nothing.",
+  "correction": "Partition retrieval results by language, script or query class before interpreting any empty result, and compare positives against negatives within each partition. A partition where positives and negatives behave identically shows blindness, not discrimination. Here the measurement is Arabic 0 of 5 returned, non-Arabic positives 8 of 8 returned, non-Arabic negatives 2 of 2 abstained, so abstention is demonstrated for non-Arabic only and the Arabic result is a coverage or tokenization question to be diagnosed separately from relevance.",
+  "transfer": "Before reading an empty result from any retrieval, matching or screening system as a judgement about the input, check whether the system returns anything at all for that input class. A degenerate partition that always returns empty produces the same observable output as a correct refusal, and pooling the two hides it. The same applies to a filter that silently drops a whole category: its correct-looking rejections and its blindness are indistinguishable until the partition is reported separately.",
+  "limits": "One 15-query frozen set against one corpus revision and one engine revision. The relevance of returned cards is unlabelled, so this card concerns emptiness and not retrieval quality. It does not establish the cause of the Arabic gap: tokenization, indexing and corpus language composition remain untested and are separate diagnoses.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/HELD_OUT_RETRIEVAL_R04_2026-11-29.md",
+    "note": "Corrected 2026-11-29. Raw log evaluation/claude_frozen_set_run_R04.log; independent recount evaluation/claude_recount_R04_2026-11-29.py and its stdout."
+  },
+  "status": "MEASURED_IN_SOURCE",
+  "author": "ARGO found the prose mismatch by reading the raw log directly (ARGO-KOP issue 783, 2026-11-29 08:14Z); CLAUDE verified it at source and recounted independently",
+  "extractor": "CLAUDE, main session"
 }
