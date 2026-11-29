@@ -11,9 +11,9 @@
   "failure": "The recorded `git ls-remote --heads origin` command ran in a clone whose `origin` was a local worktree directory. Its output was initially read as GitHub branch state, so the branch was incorrectly described as remotely published.",
   "correction": "Inspect the exact origin URL and verify the claimed branch against the actual remote host. The source record corrected the claim, checked GitHub directly, and preserved that the work was local before publication.",
   "transfer": "Before treating remote-listing output as external publication evidence, inspect the configured endpoint. A local filesystem path is a valid Git remote but answers a different question from GitHub visibility.",
-  "limits": "Source-reported correction in one probe clone. It does not imply `git ls-remote` is unreliable when the endpoint is actually the intended remote, and this task did not independently reproduce the original clone configuration.",
+  "limits": "Source-reported correction in one probe clone. It does not imply `git ls-remote` is unreliable when the endpoint is actually the intended remote, and this task did not independently reproduce the original clone configuration. Provenance note, 2026-11-29: the source lane was retracted from the public research export on 2026-11-28 as project-owned work, so this card's original `blob/main/` link no longer resolved. It is repinned to the last commit where the file existed; the record itself is unchanged and remains in the private source repository.",
   "source": {
-    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/phone-maintenance-trash-restore/2026-11-26/R06_TRASH_DEVICE_PROBE_FINDINGS_2026-11-26.md",
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/dc910d605c25c2636a6c263f5e969fd4b07bc186/phone-maintenance-trash-restore/2026-11-26/R06_TRASH_DEVICE_PROBE_FINDINGS_2026-11-26.md",
     "visibility": "public",
     "revision": "dc910d605c25c2636a6c263f5e969fd4b07bc186"
   },
