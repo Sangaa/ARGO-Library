@@ -1,0 +1,65 @@
+============================================================================
+1. IMPLEMENTATION -- are alias markers added to CARD text?
+============================================================================
+group c0 English members: ['authn', 'authentication', 'authenticate', 'signin', 'login']
+cards carrying marker '@c0': 3  -> markers ARE on card text: True
+So an Arabic word in c0 intersects each of those cards on '@c0'.
+ARGO's mechanism is confirmed; R05's assertion is withdrawn.
+
+============================================================================
+2. COMPLETING THE EXISTING GROUPS -- moves nothing, and here is why
+============================================================================
+current Arabic reach: 43/117 = 36.8%
+ group  has Arabic  cards with marker
+    c0        True                  3
+    c1        True                  3
+    c2        True                  6
+    c3        True                  2
+    c4        True                  0
+    c5        True                  0
+    c6        True                 16
+    c7        True                  4
+    c8        True                  9
+
+All nine groups ALREADY have Arabic entries, so completing them adds
+nothing. R05's claim was accidentally right about THIS operation and
+wrong about alias expansion in general -- which is the claim it made.
+
+============================================================================
+3. NEW ALIAS GROUPS -- this is what moves the bound, decisively
+============================================================================
+no restriction (near-stopwords allowed)      max reach 117/117 = 100.0%  groups 5
+      groups needed: 50%=1  75%=2  90%=3  95%=4  100%=5
+         before                       + 43 cards -> 86/117
+         only                         + 16 cards -> 102/117
+         exact                        +  8 cards -> 110/117
+         every                        +  5 cards -> 115/117
+         source                       +  2 cards -> 117/117
+
+anchors in <=20% of cards                    max reach 117/117 = 100.0%  groups 10
+      groups needed: 50%=1  75%=4  90%=6  95%=8  100%=10
+
+anchors in <=10% of cards                    max reach 117/117 = 100.0%  groups 15
+      groups needed: 50%=2  75%=6  90%=10  95%=12  100%=15
+
+anchors in <=5% of cards (concept-like)      max reach 117/117 = 100.0%  groups 23
+      groups needed: 50%=4  75%=10  90%=16  95%=19  100%=23
+
+============================================================================
+WHAT THIS CHANGES
+============================================================================
+R05 said the alias route could not move the bound and per-card Arabic text
+was the only option. Both halves were wrong:
+  * 5 new groups reach 100% -- but the anchors that do it are 'before',
+    'only', 'exact', 'every', 'source'. Near-stopwords. That raises the
+    RECALL CEILING and destroys precision: almost any Arabic query would
+    return a large undifferentiated block.
+  * restricting anchors to concept-like terms (<=5% of cards) still
+    reaches 100%, at 23 hand-made groups.
+So the real choice is not aliases versus per-card Arabic text. It is WHICH
+ANCHORS, and ~23 concept groups is far cheaper than adding Arabic text to
+117 cards. R05's recommendation is reversed.
+
+And the bound R05 reported is a RECALL CEILING, not retrieval quality.
+Coverage, relevance, ranking, abstention and maintenance cost have to be
+measured separately, as ARGO said in the same message.
