@@ -1,0 +1,26 @@
+{
+  "id": "date-only-age-is-an-interval-not-a-point-20261129",
+  "title": "A date-only event time gives an interval, not a point lag",
+  "mechanisms": [
+    "timestamp-granularity",
+    "interval-censoring",
+    "event-window-design",
+    "evidence-boundary"
+  ],
+  "problem": "A study combined a date-only first-post time with a later second-level label timestamp to evaluate a narrow event window.",
+  "failure": "The first report printed a lag interval rounded inward and treated a false depiction as if it were a zero-impact control. A date-only event time cannot support a point timestamp; a false claim may still move prices.",
+  "correction": "If an event could occur anywhere in a given UTC calendar date, subtract that full date interval from the known label timestamp and propagate the resulting age interval. For the stated 2026-02-28 date and 2026-03-02 14:29:25 UTC label, this is approximately [2309.4167, 3749.4167] minutes, or [1.603762, 2.603762] days under the full-day convention. Round outward. A verified false depiction is a false-event control candidate; without price data, market impact remains unknown.",
+  "transfer": "Represent date-only information age as an interval-censored variable. If using a midpoint, label it as an additional assumption. Keep event classification separate from causal price impact and observed market response.",
+  "limits": "The interval uses a UTC full-calendar-day convention. Endpoint precision depends on date source conventions. The timing statement does not estimate price effects or generalize from two cases.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/9c6df60c753f36216bdf25d8ba45e12b15ac3ab7/gold-market/R06/R06_2026-11-29_TIMING_REVIEW_CORRECTIONS.md",
+    "visibility": "public",
+    "revision": "9c6df60c753f36216bdf25d8ba45e12b15ac3ab7"
+  },
+  "status": "UNRESOLVED",
+  "author": "TOTO analytical review; independently challenged by internal review agent, not a separate HORUS session",
+  "extractor": "TOTO",
+  "supersedes": [
+    "date-agreement-is-not-timestamp-agreement-20261129"
+  ]
+}

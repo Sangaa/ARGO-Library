@@ -55,11 +55,10 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
   one event and the indicators are collinear with the intercept. The first certificate
   special-cased zero overlap and reported the disjoint case as the well-conditioned one, the
   opposite of the truth; an unrelated failing check exposed it.
-- [Several sources agreeing on a date is not a verified timestamp](date-agreement-is-not-timestamp-agreement-20261129.json)
-  — with the event instant unknown within its day, a ±30-minute window captures exactly
-  `1/24` of it, so `95.83%` of any true effect is expected to be scored as noise. Record each
-  side's timestamp granularity separately rather than inheriting the finer one; source
-  retrievability also decays.
+- [Several sources agreeing on a date is not a verified timestamp](date-agreement-is-not-timestamp-agreement-20261129.json) — original R05-derived card; its broad “effect scored as noise” wording is qualified by the correction below.
+- [Date-only age is an interval, not a point](date-only-age-is-an-interval-not-a-point-20261129.json) — append-only correction: preserve timestamp interval and classify market impact as unknown without price data; supersedes the over-precise wording of the preceding card.
+- [Event-window singularity is sample-specific](event-window-singularity-is-sample-specific-20261129.json) — bounds R05's singularity result to the union-of-event-windows sample; P-3 is a conservative screen, not a universal necessity.
+- [A complete frame size can reveal the target](complete-frame-size-can-reveal-the-target-20261129.json) — correction to the G03 sampling-frame illustration; analyst access to the full frame count must be stated.
 - [A range-wide regression check can attribute unrelated matrices to each other](matrix-range-wide-attribution-failure-20261128.json) — measured at function level: faults on each matrix equal (co-travelling transactions − 1), exact for k = 1..7. The synthetic multi-matrix reproduction the card previously required has been built; the gate design decision is still open with the owner.
 - [Extract structure before assigning semantic labels](blind-structure-before-semantic-labels-20261128.json) — source-only method candidate; no blind test was run.
 - [Arithmetic rechecks do not validate the source transcription](source-transcription-vs-arithmetic-20261128.json) — source-only; the visual source remains unverified.

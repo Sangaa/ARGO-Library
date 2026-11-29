@@ -1,0 +1,26 @@
+{
+  "id": "event-window-singularity-is-sample-specific-20261129",
+  "title": "Event-window singularity depends on which observations are sampled",
+  "mechanisms": [
+    "event-study-design",
+    "collinearity",
+    "identifiability",
+    "scope-control"
+  ],
+  "problem": "A two-event indicator design was evaluated for singularity when two events shared or separated event windows.",
+  "failure": "A bounded certificate for observations restricted to the union of two equal-length event windows was at risk of being described as a universal rule that every design must exclude any additional event in that interval.",
+  "correction": "For the specific event-window-only sample and the stated two equal-length indicators plus intercept, identical windows and fully disjoint windows are both singular. This does not prove that all event studies need a universal no-other-event exclusion: observations outside both windows or other independent variation can restore identification. Treat an exclusion such as P-3 as a conservative preregistered rule for that screen, not a theorem about every design.",
+  "transfer": "State the observation sample and design matrix before generalizing a singularity result. Test the intercept and all indicators at boundary cases, then state which extra observations or independent variation change the rank.",
+  "limits": "Exact scope is two equal-length windows and a sample containing only their union. It does not cover unequal windows, more events, weighting, clustering or real price series.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/9c6df60c753f36216bdf25d8ba45e12b15ac3ab7/gold-market/R06/R06_2026-11-29_TIMING_REVIEW_CORRECTIONS.md",
+    "visibility": "public",
+    "revision": "9c6df60c753f36216bdf25d8ba45e12b15ac3ab7"
+  },
+  "status": "UNRESOLVED",
+  "author": "TOTO analytical review; Claude asked for read-only challenge",
+  "extractor": "TOTO",
+  "supersedes": [
+    "event-separation-does-not-identify-20261129"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "complete-frame-size-can-reveal-the-target-20261129",
+  "title": "A complete sampling-frame count can reveal the target before sampling",
+  "mechanisms": [
+    "sampling-frame",
+    "information-leakage",
+    "identifiability",
+    "audit-design"
+  ],
+  "problem": "A constructed five-item audit sampled qualifying failures from a complete frame to distinguish two possible failure totals.",
+  "failure": "The example did not state whether the analyst could see the complete frame size. If visible, the count itself reveals the target total N, so the proposed sample adds no identifying information for N.",
+  "correction": "Keep the conditional hypergeometric calculation for specified N, M and sample size n, but state an access boundary: an independent custodian must sample from the complete frame while withholding its total and unsampled records from the analyst. If the analyst can see the complete frame count, N is already observed. The design additionally needs one-to-one frame coverage, valid random sampling and accurate request matching.",
+  "transfer": "For every proposed audit, list what the frame owner, sampler, analyst and decision-maker can observe, including row counts, unsampled units and metadata. Check whether the measurement leaks the target before valuing its sample.",
+  "limits": "No real failure frame, custodian or access-control design was observed. This corrects one illustrative design assumption; it is not a field result, novel theorem or operational validation.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/9c6df60c753f36216bdf25d8ba45e12b15ac3ab7/cross-lane-claim-evidence-audit/R03_REFERENCE_FRAME_INFORMATION_BOUNDARY.md",
+    "visibility": "public",
+    "revision": "9c6df60c753f36216bdf25d8ba45e12b15ac3ab7"
+  },
+  "status": "UNRESOLVED",
+  "author": "TOTO analysis with internal analytical cross-check; not a separate HORUS provider session",
+  "extractor": "TOTO"
+}
