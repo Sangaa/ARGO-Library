@@ -1,0 +1,24 @@
+{
+  "id": "readback-escape-sensitive-repository-text-20261129",
+  "title": "Read back escape-sensitive repository text before merging",
+  "mechanisms": [
+    "text-serialization",
+    "escape-sequences",
+    "pre-merge-review",
+    "artifact-readback",
+    "provenance"
+  ],
+  "problem": "A repository write can succeed at the API level while the saved document differs from the intended text because the source language interprets escapes.",
+  "failure": "In one R02 draft, a JavaScript template literal interpreted LaTeX backslash sequences as tabs or other escapes and removed some delimiters; a literal newline marker also appeared in the route index. The first draft was visible in an open pull request but was caught before merge.",
+  "correction": "Inspect the actual diff and fetch the written file back before merge, especially for backslashes, control characters and line breaks. Replace the malformed draft with escape-safe or plain-text notation, then verify the corrected readback. Preserve the intermediate failure and its correction instead of implying the first write was correct.",
+  "transfer": "For generated Markdown, code, JSON, formulas, paths, regexes and shell examples, distinguish API success from content fidelity. Use raw-string or structured generation where appropriate and perform a targeted readback of high-risk spans before publishing.",
+  "limits": "SOURCE_ONLY record of one corrected pre-merge incident. The malformed artifact was not merged to main; no secret or credential was involved. This does not prove the readback catches all defects, and no test suite was run for the content-only correction.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/108",
+    "visibility": "public",
+    "revision": "94fefb5baa40caa20dacf1bb86f6cdf43150885b"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "TOTO research documentation; one observed correction",
+  "extractor": "TOTO"
+}
