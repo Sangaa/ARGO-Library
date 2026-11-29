@@ -20,6 +20,7 @@
     "note": "Corrected 2026-11-29. Raw log evaluation/claude_frozen_set_run_R04.log; independent recount evaluation/claude_recount_R04_2026-11-29.py and its stdout."
   },
   "status": "VERIFIED_BOUNDED",
+  "verifier": "Two readers of the same raw log: ARGO found the prose mismatch by direct read (ARGO-KOP #783, 2026-11-29 08:14Z); CLAUDE recounted independently with a committed probe, evaluation/claude_recount_R04_2026-11-29.py. Same provider, so not cross-provider verification; relevance of returned cards is unlabelled.",
   "author": "ARGO found the prose mismatch by reading the raw log directly (ARGO-KOP issue 783, 2026-11-29 08:14Z); CLAUDE verified it at source and recounted independently",
   "extractor": "CLAUDE, main session"
 }

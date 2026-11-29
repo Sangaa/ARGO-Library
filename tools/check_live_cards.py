@@ -69,6 +69,22 @@ def main():
         print(f"FAIL: {SCHEMA_PATH} is missing; there is nothing to validate against")
         return 1
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    # The fallback FAILS CLOSED, on ARGO's challenge (ARGO-KOP #783, 12:55Z):
+    # "check fallback equivalence against actual JSON Schema, including
+    # unsupported future keywords fail closed."
+    #
+    # The earlier fallback checked only `required` and `additionalProperties`.
+    # The schema also uses enum, type, items, minItems, pattern and format -- so
+    # had jsonschema been unavailable, that fallback would have PASSED the exact
+    # invented-`status` enum violations repaired earlier the same day, while
+    # printing PASS. A partial validator that reports success is worse than no
+    # validator, because it answers the question it was not able to ask.
+    #
+    # So: the fallback now refuses to certify. It reports what it could and
+    # could not check and exits non-zero, rather than implying the corpus is
+    # clean. Equivalence with a real JSON Schema implementation is not something
+    # to approximate by hand.
+    SUPPORTED_BY_FALLBACK = {"$schema", "properties", "required", "additionalProperties"}
     try:
         import jsonschema
         validator = jsonschema.Draft202012Validator(schema)
@@ -104,14 +120,15 @@ def main():
                         break
                 problems.append((p.name, f"{where}: {err.message}{note}"))
         else:
+            # Partial, and reported as partial. See the fail-closed note above.
             for k in schema.get("required", []):
                 if k not in c:
-                    problems.append((p.name, f"missing required field {k!r} (fallback check)"))
+                    problems.append((p.name, f"missing required field {k!r} (partial fallback)"))
             allowed = set(schema.get("properties", {}))
             if schema.get("additionalProperties") is False:
                 for k in c:
                     if k not in allowed:
-                        problems.append((p.name, f"field {k!r} is not in the schema (fallback check)"))
+                        problems.append((p.name, f"field {k!r} is not in the schema (partial fallback)"))
 
         # Not expressible in a per-document schema: a card's id relates it to its path.
         if "id" in c and c["id"] != p.stem:
@@ -130,6 +147,34 @@ def main():
     except Exception as e:
         engine_ok, engine_err = False, f"{type(e).__name__}: {e}"
     print(f"live search() runs: {engine_ok}" + (f"   -> {engine_err}" if engine_err else ""))
+
+    # Fail closed when the fallback cannot cover the schema it was handed.
+    if validator is None:
+        used = set()
+        def _walk(n):
+            if isinstance(n, dict):
+                for k, v in n.items():
+                    if k in ("properties", "$defs", "definitions"):
+                        for vv in v.values():
+                            _walk(vv)
+                    else:
+                        used.add(k); _walk(v)
+            elif isinstance(n, list):
+                for x in n:
+                    _walk(x)
+        _walk(schema)
+        unchecked = sorted(used - SUPPORTED_BY_FALLBACK)
+        print()
+        print("FAIL (closed) -- the jsonschema package is unavailable and the")
+        print("built-in fallback cannot enforce this schema in full.")
+        print(f"  checked by the fallback : {sorted(SUPPORTED_BY_FALLBACK - {'$schema', 'properties'})}")
+        print(f"  NOT checked             : {unchecked}")
+        if problems:
+            print(f"  (it still found {len(problems)} problem(s) above, which are real)")
+        print("  An enum, pattern or type violation would pass unseen, so no PASS")
+        print("  is reported. Install jsonschema and run this again.")
+        print("LIVE_CARDS=FAIL_CLOSED")
+        return 1
 
     if problems or not engine_ok:
         print()
