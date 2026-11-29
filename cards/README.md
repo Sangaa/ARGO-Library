@@ -92,3 +92,5 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [Temporary augmentation — exact return condition](exact-return-temporary-augmentation-20261127.json) — owner-reported puzzle, exact arithmetic; non-canonical.
 
 - [R02 — exact seven-camel puzzle is known prior art](temporary-augmentation-known-puzzle-literature-boundary-20261127-r02.json) — source-only literature correction; non-canonical.
+
+- [Follow source references before declaring branch migration complete](cross-reference-before-branch-completeness-20261129.json) — bounded migration lesson: branch-name filters missed research embedded in a mixed-purpose source branch; transfer SHA matches do not validate research.
