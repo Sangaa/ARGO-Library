@@ -1,0 +1,24 @@
+{
+  "id": "cross-reference-before-branch-completeness-20261129",
+  "title": "Follow source references before declaring branch migration complete",
+  "mechanisms": [
+    "branch-inventory",
+    "cross-reference-following",
+    "source-tree-audit",
+    "semantic-file-classification",
+    "blob-sha-reconciliation"
+  ],
+  "problem": "A historical research migration was checked through the main tree and topic-filtered branch candidates, but this did not reveal all source material embedded in mixed-purpose historical branches.",
+  "failure": "The THOTH branch thoth/rr-external-record-multistep-20261007 was not surfaced by the initial topic-filtered pass. A Claude Quran-temporal review pointed to that branch; inspecting its full tree exposed Quran-temporal and lunar/calendar records that were absent from ARGO-Research. Branch names and top-level route indexes therefore gave incomplete migration coverage.",
+  "correction": "Follow citations and source links from reviewed records to their exact branches and commits; inspect the referenced full tree; classify each file by its actual research subject; compare source and destination Git blob SHAs; record a pinned manifest. Keep phone and dedicated-project work at its source repository.",
+  "transfer": "For repository recovery, combine broad branch enumeration with citation-driven source tracing and file-level semantic classification. Use blob SHA comparison to verify byte-preserving transfer, while keeping transfer provenance separate from scientific validation.",
+  "limits": "This is one bounded ARGO repository recovery incident. A census of 1,650 branch names and 71 topic-filtered candidates, followed by targeted citation tracing, does not prove that every file in every historical branch or external source was reviewed. Exact blob matches establish byte identity only, not correctness or completeness of the scientific work.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/139",
+    "visibility": "public",
+    "revision": "a6471f49094f8ee74a11c79d14f2b74e2af6d2ee"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "User-directed migration; source-gap identified during assistant/THOTH review; user specified phone and project exclusions",
+  "extractor": "Assistant; session identity UNKNOWN/UNREGISTERED"
+}
