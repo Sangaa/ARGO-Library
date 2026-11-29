@@ -1,0 +1,47 @@
+live corpus: 114 cards
+relevance proxy: at least one shared `mechanisms` tag (card data)
+
+CHANCE BASELINE: a uniformly random other card shares a mechanism tag
+  with the held-out card 2.5% of the time (mean over 114 cards)
+
+QUERY FORM = card `title`
+  target PRESENT   recall@1 = 114/114 (100.0%)   <- the artifact
+  target REMOVED   returned nothing (abstained) = 0/114 (0.0%)
+                   answered anyway              = 114/114 (100.0%)
+                   rank-1 shares a mechanism    = 39/114 (34.2%)   vs chance 2.5%
+
+QUERY FORM = card `problem`
+  target PRESENT   recall@1 = 104/114 (91.2%)   <- the artifact
+  target REMOVED   returned nothing (abstained) = 0/114 (0.0%)
+                   answered anyway              = 114/114 (100.0%)
+                   rank-1 shares a mechanism    = 39/114 (34.2%)   vs chance 2.5%
+
+======================================================================
+PREDICTIONS, CHECKED
+======================================================================
+(P1) the artifact reproduces on the live corpus: True  (114/114 with the target present)
+(P2) the engine rarely abstains when the answer is absent: True  (0/114 abstained)
+(P3) rank-1 relevance beats chance: True  (34.2% vs 2.5%)
+
+======================================================================
+WHAT THIS MEASURES, AND WHAT IT DOES NOT
+======================================================================
+  MEASURES: on the live corpus, how often the engine answers when the
+    right card has been removed, and whether what it returns shares a
+    mechanism tag with the removed card, against the chance rate from
+    the same corpus.
+  DOES NOT MEASURE: whether a returned card is USEFUL to a reader.
+    Shared tags are a proxy chosen because it is in the data; a card
+    can share a tag and still be the wrong answer, and vice versa.
+  DOES NOT MEASURE: performance on queries a reader would actually
+    type. Every query here is derived from the held-out card's own
+    text. Leave-one-out removes the VERBATIM self-match, not the fact
+    that the query was written from the target's vocabulary. A truly
+    independent query set still does not exist, and this does not
+    create one.
+  DOES NOT MEASURE: ranking quality beyond rank 1, or recall anywhere
+    else in the list.
+  EVIDENCE CLASS: MEASURED for every rate above. The chance baseline
+    is MEASURED from the corpus, not assumed.
+
+PROBE=PASS

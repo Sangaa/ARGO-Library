@@ -1,0 +1,38 @@
+top-1 score, leave-one-out, query = the held-out card's title
+  relevant (tag shared)  n=39   min=5 med=10 mean=10.49 max=18
+  irrelevant (no tag)    n=75   min=1 med=7 mean=7.48 max=18
+
+BEST SINGLE THRESHOLD: answer only when score >= 8
+  keeps 32/39 relevant (82.1%) and 28/75 irrelevant (37.3%)
+  Youden's J = 0.447   (0 = useless, 1 = perfect separation)
+
+the two score ranges overlap on [5, 18]
+  89.5% of all cases fall inside that overlapping band
+
+VERDICT (derived from the numbers above)
+  THE SCORE BUYS A PARTIAL SCREEN, NOT RELIABLE ABSTENTION.
+  At the best threshold found, answering only when score >= 8 keeps
+  32/39 relevant (82.1%) and drops 47/75 irrelevant (62.7%).
+  That is a real improvement over answering every time, and it would be
+  wrong to call it nothing. But J = 0.447 with 89.5% of cases
+  inside the overlapping score band [5, 18] means the
+  screen is NOT reliable: at that threshold 28 of 75 irrelevant
+  answers still pass, and 7 relevant ones are lost.
+
+  AND THE NUMBER IS OPTIMISTIC BY CONSTRUCTION. The threshold was chosen
+  ON this data, so J is an UPPER bound on what a threshold fixed in
+  advance would achieve. A prospective threshold would do worse.
+
+  SO THE HONEST READING, between the two overstatements available:
+   NOT 'abstention is impossible'    -- a partial screen exists.
+   NOT 'abstention is just tuning'   -- the band overlaps on 89% of cases
+                                        and the estimate is fitted.
+   The score carries SOME signal about relevance and not enough to
+   abstain on. Buying reliable abstention needs something the score does
+   not have, and a fixed threshold should be validated prospectively
+   before any claim is made for it.
+
+LIMITS: one query form (the title), rank 1 only, mechanism-tag overlap as
+  the relevance proxy, and the live corpus of today. The threshold is
+  chosen ON this data, so J here is an UPPER bound on what a threshold
+  fixed in advance would achieve -- it is optimistic by construction.
