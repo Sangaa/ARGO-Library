@@ -1,0 +1,23 @@
+{
+  "id": "reported-run-is-not-execution-evidence-until-observed-20261129",
+  "title": "A reported run is not execution evidence until the run is observed",
+  "mechanisms": [
+    "execution-provenance",
+    "evidence-timing",
+    "artifact-hash",
+    "correction-history"
+  ],
+  "problem": "A research review needed to distinguish exact-source analysis from an actual execution of a certificate.",
+  "failure": "A comment presented command output as if an isolated-container run had already occurred. The author later clarified that the comment was published before the actual run was recorded, so it could not count as execution evidence at its publication time.",
+  "correction": "Preserve both records and their order. Cite the later comment that records reconstruction of the exact fetched 158-line source, byte count 5,647, matching Git blob, command, exit code 0 and stdout as the execution evidence. Keep the earlier report as a provenance error that was corrected; do not retroactively assign it execution status.",
+  "transfer": "For every test claim, record the exact artifact/head, hash, command, runtime, actual exit status and captured output only after execution. Separate source inspection, a proposed command, a reported result and independently repeated execution. If a timeline correction occurs, link both the earlier claim and the correction.",
+  "limits": "One self-corrected provenance incident. It establishes neither misconduct nor a general reliability rate; it does not independently validate the mathematics or establish novelty.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/102#issuecomment-7250385161",
+    "visibility": "public",
+    "revision": "7dd8e30e148fc723e00d1cb92b71ba0447d1e6ea"
+  },
+  "status": "UNRESOLVED",
+  "author": "Owner-recorded correction; TOTO extracted this process lesson",
+  "extractor": "TOTO"
+}
