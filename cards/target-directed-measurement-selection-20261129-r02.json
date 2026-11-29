@@ -1,0 +1,24 @@
+{
+  "id": "target-directed-measurement-selection-20261129-r02",
+  "title": "Choose added evidence by testing whether it separates target-disagreeing worlds",
+  "mechanisms": [
+    "observational-equivalence",
+    "measurement-design",
+    "sampling-frame",
+    "partial-identification",
+    "evidence-provenance"
+  ],
+  "problem": "A study may collect more data without resolving the uncertainty that matters, because the new stream does not distinguish admissible states with different target values.",
+  "failure": "Treating a larger record, a downstream statistic, or a validation sample drawn only from registered events as identifying evidence can leave the same target-disagreeing worlds observationally equivalent.",
+  "correction": "Name a pair of admissible states with equal existing observation laws but different target values. Derive the candidate measurement's joint law in both states and require a difference for exact separation. A parameter-free post-processing kernel of existing observations preserves equal laws. For the G03 constructed example, an audit must sample failures from a frame that includes failures with no request; an audit drawn only from request records cannot measure the missing denominator.",
+  "transfer": "Before recommending added measurements, define the target and admissible states; write at least one target-disagreeing pair compatible with the current evidence; specify each candidate's frame, sampling unit, timing and error process; compare how the candidates change that pair's law under explicit cost constraints; preserve remaining uncertainty and transportability limits. Use established model-discrimination literature before novelty claims.",
+  "limits": "SOURCE_ONLY experience card extracted from a bounded public ARGO research note. The N=100 versus N=200, M=80, K=60 example and n=5 hypergeometric comparison are constructed calculations, not field evidence or a general power guarantee. The literature screen is targeted, not systematic. No independent HORUS review, external validation, novel theorem, or canonical learning is claimed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/58a2b05ac2dfe9b8f37e42f30e6530e53fa7262f/cross-lane-claim-evidence-audit/R02_DISCRIMINATING_MEASUREMENT.md",
+    "visibility": "public",
+    "revision": "58a2b05ac2dfe9b8f37e42f30e6530e53fa7262f"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "TOTO research synthesis; no independent reviewer",
+  "extractor": "TOTO"
+}
