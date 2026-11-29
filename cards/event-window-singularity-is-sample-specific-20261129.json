@@ -13,11 +13,14 @@
   "transfer": "State the observation sample and design matrix before generalizing a singularity result. Test the intercept and all indicators at boundary cases, then state which extra observations or independent variation change the rank.",
   "limits": "Exact scope is two equal-length windows and a sample containing only their union. It does not cover unequal windows, more events, weighting, clustering or real price series.",
   "source": {
-    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/gold-market/R06/R06_2026-11-29_TIMING_REVIEW_CORRECTIONS.md",
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/9c6df60c753f36216bdf25d8ba45e12b15ac3ab7/gold-market/R06/R06_2026-11-29_TIMING_REVIEW_CORRECTIONS.md",
     "visibility": "public",
-    "revision": "pending-merge"
+    "revision": "9c6df60c753f36216bdf25d8ba45e12b15ac3ab7"
   },
-  "status": "DERIVED_REVIEW_CANDIDATE",
+  "status": "UNRESOLVED",
   "author": "TOTO analytical review; Claude asked for read-only challenge",
-  "extractor": "TOTO"
+  "extractor": "TOTO",
+  "supersedes": [
+    "event-separation-does-not-identify-20261129"
+  ]
 }
