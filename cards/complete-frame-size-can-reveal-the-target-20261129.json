@@ -13,11 +13,11 @@
   "transfer": "For every proposed audit, list what the frame owner, sampler, analyst and decision-maker can observe, including row counts, unsampled units and metadata. Check whether the measurement leaks the target before valuing its sample.",
   "limits": "No real failure frame, custodian or access-control design was observed. This corrects one illustrative design assumption; it is not a field result, novel theorem or operational validation.",
   "source": {
-    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/cross-lane-claim-evidence-audit/R03_REFERENCE_FRAME_INFORMATION_BOUNDARY.md",
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/9c6df60c753f36216bdf25d8ba45e12b15ac3ab7/cross-lane-claim-evidence-audit/R03_REFERENCE_FRAME_INFORMATION_BOUNDARY.md",
     "visibility": "public",
-    "revision": "pending-merge"
+    "revision": "9c6df60c753f36216bdf25d8ba45e12b15ac3ab7"
   },
-  "status": "DERIVED_REVIEW_CANDIDATE",
-  "author": "TOTO analytical review with internal HORUS-style cross-check; not a separate provider session",
+  "status": "UNRESOLVED",
+  "author": "TOTO analysis with internal analytical cross-check; not a separate HORUS provider session",
   "extractor": "TOTO"
 }
