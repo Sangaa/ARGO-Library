@@ -1,0 +1,24 @@
+{
+  "id": "event-separation-does-not-identify-20261129",
+  "title": "Separating two events does not identify them; non-event observations do",
+  "mechanisms": [
+    "event-study-design",
+    "collinearity",
+    "identifiability",
+    "false-positive-readback",
+    "certificate-self-check"
+  ],
+  "problem": "A rumour event study had to establish whether a measured move could be attributed to a false rumour or to a verified real event occurring in the same period, and how far apart two events must be before a dummy-variable design can separate them.",
+  "failure": "The first certificate special-cased zero overlap, setting the indicator correlation to 0 and reporting a variance inflation factor of 1.000 at full separation. It therefore presented the disjoint case as the well-conditioned one and hid a second singularity completely. The error surfaced only because an unrelated monotonicity check failed; that check had itself been written for the wrong quantity, and chasing why it failed exposed the wrong formula underneath it.",
+  "correction": "Two equal-length event indicators over a sample that is only the union of their windows are exactly singular at BOTH extremes: identical at zero separation (r = 1) and perfectly anti-correlated at separation equal to the window (r = -1), because every observation then belongs to exactly one event and the indicators are collinear with the intercept. Identification comes from observations OUTSIDE both windows, not from the gap between the events.",
+  "transfer": "When a design distinguishes periods by indicator variables, check the conditioning of the whole design matrix including the intercept, at both ends of the separation range, not only where the windows overlap. A sample assembled exclusively from event windows is degenerate however far apart the events are. And prefer two independent consistency checks over one: here the surviving check was not the one that caught the defect.",
+  "limits": "Exact linear algebra for two equal-length windows, one intercept and a sample equal to their union. It does not cover unequal windows, more than two events, weighted or clustered designs, or any real price series, and it establishes nothing about any market.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/gold-market/R05/R05_2026-11-29_INFORMATION_TIMING_FEASIBILITY.md",
+    "visibility": "public",
+    "revision": "431c9bccd685"
+  },
+  "status": "MEASURED_IN_SOURCE",
+  "author": "CLAUDE source record; the defect and its correction are the same author's",
+  "extractor": "CLAUDE, main session"
+}
