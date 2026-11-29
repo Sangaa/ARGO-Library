@@ -22,10 +22,23 @@ So this check is the other half, and it must stay separate from the tests rather
 than be folded into them -- folding it in would re-create exactly the coupling
 the fixture corpus exists to avoid.
 
+AND A DEFECT IN THE FIRST VERSION OF THIS FILE. It hardcoded the six fields
+search.py dereferences. But `schema/card.schema.json` already existed, declaring
+TWELVE required fields and `additionalProperties: false` -- a formal spec that
+nothing in the repository validated against. So the card I broke the engine with
+violated a written schema, and the guard I wrote to prevent a recurrence
+duplicated a subset of that schema in a second place, where the two could drift.
+A schema nothing runs is a suggestion, and two sources of truth for one shape is
+the next defect waiting. This version reads `schema/card.schema.json` and
+enforces it, so there is one source of truth and it is the declared one.
+
 WHAT IT CHECKS
   1. every cards/*.json parses as JSON and is an object;
-  2. every field search.py reads is present and of the right type;
-  3. `id` is present and matches the filename stem;
+  2. every card validates against schema/card.schema.json -- all 12 required
+     fields, their declared types and patterns, and additionalProperties: false,
+     which also rejects a card carrying invented keys;
+  3. `id` matches the filename stem (not in the schema: it relates a card to its
+     path, which a per-document schema cannot express);
   4. search() actually runs against the live corpus and returns without raising.
 
 Step 4 is the one that would have caught the real breakage, because it exercises
@@ -44,14 +57,30 @@ import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-# Exactly the fields search._fields() dereferences, with the type it assumes.
-LIST_FIELDS = ("mechanisms",)
-STR_FIELDS = ("title", "problem", "failure", "correction", "transfer")
+SCHEMA_PATH = ROOT / "schema" / "card.schema.json"
+
+# Fields search._fields() dereferences, kept only to explain WHY a missing field
+# breaks the engine. The authority on the card shape is SCHEMA_PATH, not this.
+ENGINE_FIELDS = ("mechanisms", "title", "problem", "failure", "correction", "transfer")
 
 
 def main():
+    if not SCHEMA_PATH.is_file():
+        print(f"FAIL: {SCHEMA_PATH} is missing; there is nothing to validate against")
+        return 1
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    try:
+        import jsonschema
+        validator = jsonschema.Draft202012Validator(schema)
+    except ImportError:
+        validator = None
+
     cards = sorted((ROOT / "cards").glob("*.json"))
     print(f"live cards: {len(cards)}")
+    print(f"schema    : {SCHEMA_PATH.relative_to(ROOT)}  "
+          f"({len(schema.get('required', []))} required fields, "
+          f"additionalProperties={schema.get('additionalProperties', 'unset')})")
+    print(f"validator : {'jsonschema' if validator else 'built-in fallback'}")
     problems = []
 
     for p in cards:
@@ -63,20 +92,30 @@ def main():
         if not isinstance(c, dict):
             problems.append((p.name, f"top level is {type(c).__name__}, not an object"))
             continue
-        if "id" not in c:
-            problems.append((p.name, "missing 'id'"))
-        elif c["id"] != p.stem:
+        # The declared schema is the authority on shape.
+        if validator is not None:
+            for err in sorted(validator.iter_errors(c), key=lambda e: list(e.path)):
+                where = "/".join(str(x) for x in err.path) or "(root)"
+                note = ""
+                field = err.path[0] if err.path else None
+                for k in ENGINE_FIELDS:
+                    if field == k or (f"'{k}'" in err.message):
+                        note = f"  [search._fields() dereferences {k!r}, so this breaks the engine]"
+                        break
+                problems.append((p.name, f"{where}: {err.message}{note}"))
+        else:
+            for k in schema.get("required", []):
+                if k not in c:
+                    problems.append((p.name, f"missing required field {k!r} (fallback check)"))
+            allowed = set(schema.get("properties", {}))
+            if schema.get("additionalProperties") is False:
+                for k in c:
+                    if k not in allowed:
+                        problems.append((p.name, f"field {k!r} is not in the schema (fallback check)"))
+
+        # Not expressible in a per-document schema: a card's id relates it to its path.
+        if "id" in c and c["id"] != p.stem:
             problems.append((p.name, f"'id' is {c['id']!r} but the filename stem is {p.stem!r}"))
-        for k in LIST_FIELDS:
-            if k not in c:
-                problems.append((p.name, f"missing {k!r} -- search._fields() dereferences it"))
-            elif not isinstance(c[k], list) or not all(isinstance(x, str) for x in c[k]):
-                problems.append((p.name, f"{k!r} must be a list of strings, got {type(c[k]).__name__}"))
-        for k in STR_FIELDS:
-            if k not in c:
-                problems.append((p.name, f"missing {k!r} -- search._fields() dereferences it"))
-            elif not isinstance(c[k], str):
-                problems.append((p.name, f"{k!r} must be a string, got {type(c[k]).__name__}"))
 
     print(f"schema problems: {len(problems)}")
     for name, why in problems:
@@ -95,14 +134,17 @@ def main():
     if problems or not engine_ok:
         print()
         print("FAIL -- the live corpus is not readable by the engine.")
-        print("Fix the card's shape; do not relax the engine or delete the card.")
+        print("Fix the card's shape to match schema/card.schema.json.")
+        print("Do not relax the schema, the engine, or this check to make a card")
+        print("pass, and do not delete a card to clear the failure.")
         print("LIVE_CARDS=FAIL")
         return 1
 
     print()
     print("LIVE_CARDS=PASS")
-    print("SCOPE: shape and runnability only. It says nothing about whether any")
-    print("  card's claim is true, supported, honestly classified or unique.")
+    print("SCOPE: shape and runnability only, against the DECLARED schema. It says")
+    print("  nothing about whether any card's claim is true, supported, honestly")
+    print("  classified or unique, and a schema cannot check any of those.")
     return 0
 
 

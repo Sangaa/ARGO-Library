@@ -12,3 +12,17 @@ See [template](templates/REUSE.md). Use ISO 8601 time with timezone; state unkno
 
 ## Copyable lesson block
 See [template](templates/LESSON.md). A human-readable note in the work is sufficient initially; a derived searchable card uses the existing JSON schema. No canonical promotion, new review committee or paid CI by default.
+
+**Read the schema before writing a card, and run the check after.** The card shape is
+declared in [`schema/card.schema.json`](schema/card.schema.json): twelve required fields,
+`additionalProperties: false`, and closed enums for `status` and `source.visibility`. It is not
+advisory — `python3 -I tools/check_live_cards.py` validates every live card against that file
+and then runs `search()` over the live corpus, and it fails on any violation.
+
+Do not infer the shape from another card, and do not invent a field or a `status` value. On
+2026-11-29 both happened: a card written from memory in the wrong shape made `search()` raise
+`KeyError` on **every** query, and four cards were found carrying a `status` value outside the
+enum. Both test suites passed in each case, because they run against a frozen fixture corpus by
+design and cannot see a malformed live card. The schema had existed the whole time; nothing ran
+it. If the enum genuinely lacks a value you need, that is a schema change to raise with the
+house — not a value to invent in a card.

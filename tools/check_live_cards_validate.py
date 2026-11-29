@@ -8,9 +8,13 @@ A check that has only ever passed is unproven.
 import json, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BROKEN = "f07afde73e2bc9a71d111a0a7c28dc2af5f21dbc"   # the card merged in the wrong shape
-LIST_FIELDS = ("mechanisms",)
-STR_FIELDS = ("title", "problem", "failure", "correction", "transfer")
+# Two historical states worth testing, for two different defect classes.
+BROKEN = "f07afde73e2bc9a71d111a0a7c28dc2af5f21dbc"   # a card in the wrong shape: search() raised
+ENUM_BAD = "258a4038b1a07323967e39854d95bc43091d360e"  # shape fixed, but four cards carried an
+                                                       # invented `status` value; every check of
+                                                       # the day passed because nothing validated
+                                                       # against schema/card.schema.json
+SCHEMA_PATH = ROOT / "schema" / "card.schema.json"
 
 
 def sh(*a, z=False):
@@ -47,14 +51,17 @@ def evaluate(rev, label):
         names = [n for n in sh("git", "ls-tree", "-z", "--name-only", f"{commit}:cards", z=True)
                  if n.endswith(".json")]
         items = [(n, show(f"{commit}:cards/{n}")) for n in names]
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    import jsonschema
+    v = jsonschema.Draft202012Validator(schema)
     for n, txt in items:
         try:
             c = json.loads(txt)
         except Exception as e:
             bad.append((n, f"parse: {e}")); continue
-        for k in LIST_FIELDS + STR_FIELDS:
-            if k not in c:
-                bad.append((n, f"missing {k!r}"))
+        for err in sorted(v.iter_errors(c), key=lambda e: list(e.path)):
+            where = "/".join(str(x) for x in err.path) or "(root)"
+            bad.append((n, f"{where}: {err.message[:90]}"))
     verdict = "FAIL" if bad else "PASS"
     print(f"{label:<34} {where:<14} cards={len(items):<4} problems={len(bad):<3} -> {verdict}")
     for n, why in bad:
@@ -62,12 +69,21 @@ def evaluate(rev, label):
     return verdict
 
 
-before = evaluate(BROKEN, "the commit that broke the engine")
-after = evaluate(None, "current files on disk")
+a = evaluate(BROKEN,   "wrong shape: search() raised")
+b = evaluate(ENUM_BAD, "invented status values")
+c = evaluate(None,     "current files on disk")
 print()
-print(f"discriminating: {before == 'FAIL' and after == 'PASS'}")
-print("The rule fires on the card that really did raise KeyError for every query,")
-print("and passes once its shape is fixed. Note that BOTH test suites passed at")
-print("the broken commit, because they run against a fixture corpus by design --")
-print("which is why this check has to exist separately from them.")
+ok = a == "FAIL" and b == "FAIL" and c == "PASS"
+print(f"discriminating: {ok}")
+print()
+print("Two different real defects, both caught:")
+print("  1. a card in the wrong shape, which made search() raise KeyError for")
+print("     every query. BOTH test suites passed at that commit, because they run")
+print("     against a fixture corpus by design -- which is why this check must")
+print("     exist separately from them.")
+print("  2. four cards carrying a `status` value that is not in the schema's enum,")
+print("     invented by the same seat over several days. The engine ran fine, every")
+print("     check of the day passed, and nothing noticed -- because the formal")
+print("     schema at schema/card.schema.json existed and NOTHING VALIDATED")
+print("     AGAINST IT. A schema nothing runs is a suggestion.")
 sys.exit(0)

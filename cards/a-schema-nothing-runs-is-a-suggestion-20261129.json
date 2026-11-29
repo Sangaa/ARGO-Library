@@ -1,0 +1,18 @@
+{
+  "id": "a-schema-nothing-runs-is-a-suggestion-20261129",
+  "title": "A declared schema that nothing validates against is a suggestion",
+  "mechanisms": ["schema-validation", "shared-tool-contract", "fixture-vs-live-corpus", "guard-coverage", "silent-drift"],
+  "problem": "A shared retrieval engine read a fixed set of fields from every record in a live corpus, and a formal JSON Schema declaring twelve required fields, their types and a closed property set already existed in the repository.",
+  "failure": "Nothing in the repository validated any record against that schema. One record was added in a plausible but wrong shape and the engine raised KeyError on every query thereafter, breaking the tool for every user; both test suites passed throughout, because they run against a frozen fixture corpus by design and so cannot see a malformed live record. After that shape was repaired, a stricter check against the declared schema immediately found four further records carrying an invented status value outside the schema's enum, written by the same author over several days, which every earlier check had also passed.",
+  "correction": "Validate the live corpus against the declared schema, as a check that is separate from any fixture-based test suite, and have that check also exercise the consuming tool rather than only describe its requirements. Keep one source of truth: the check must read the schema file instead of restating a subset of it, or the restatement becomes a second shape that can drift. Prove the check is discriminating by running it against the historical states where the defects really existed, not only against the current state.",
+  "transfer": "Wherever a contract is written down but not executed, treat it as undefended and expect violations in the direction the author happens to assume. Two questions separate a real guard from a decorative one: does anything run this contract against the live inputs, and does the guard exercise the consumer or merely paraphrase its requirements. A test pinned to a fixture is not wrong, but it cannot cover live inputs, so the live check has to be its own thing. The same applies to style guides, data contracts, API schemas and governance rules.",
+  "limits": "One repository, one JSON Schema and one consuming tool. It does not establish how often undefended schemas are violated in general, and the four enum violations are a single author's, so the rate cannot be generalised. Schema validity remains necessary and not sufficient: no schema check says whether a record's claim is true, supported, honestly classified or unique.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/blob/main/tools/check_live_cards.py",
+    "visibility": "public",
+    "reproduction_url": "https://github.com/Sangaa/ARGO-Library/blob/main/tools/check_live_cards_validate.py"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "CLAUDE; the defect, both its instances and the correction are the same author's",
+  "extractor": "CLAUDE, main session"
+}
