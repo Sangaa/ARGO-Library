@@ -1,0 +1,42 @@
+queries parsed: 15   unresolved: 0 []
+
+  id lang   outcome
+ Q01   EN  returned
+ Q02   AR     EMPTY
+ Q03  MIX  returned
+ Q04   EN  returned
+ Q05   AR     EMPTY
+ Q06   EN  returned
+ Q07   AR     EMPTY
+ Q08  MIX  returned
+ Q09   EN  returned
+ Q10   AR     EMPTY
+ Q11  MIX  returned
+ Q12   EN  returned
+ N01   EN     EMPTY
+ N02   AR     EMPTY
+ N03  MIX     EMPTY
+
+positives: 12   empty 4
+negatives: 3   empty 3
+
+BY LANGUAGE
+  AR   positives 4 empty 4   negatives 1 empty 1
+  EN   positives 5 empty 0   negatives 1 empty 1
+  MIX  positives 3 empty 0   negatives 1 empty 1
+
+THE SPLIT
+  Arabic, ALL queries   : 5   returned nothing: 5
+  non-Arabic positives  : 8   returned a card: 8
+  non-Arabic negatives  : 2   abstained: 2
+
+So on non-Arabic the engine DISCRIMINATES: every positive returns, every
+negative abstains. On Arabic it returns nothing for EVERY query, positive
+or negative, so its silence on the Arabic negative is not evidence of a
+working abstention screen -- it is the same blindness.
+
+WHAT THE R04 RECORD SAID, AND WHY IT WAS WRONG
+  R04 said Q10 abstained WHILE Q02/Q05/Q07 returned results.
+  Measured: Q02, Q05, Q07 and Q10 ALL returned nothing, and they are
+  exactly the four Arabic positives. The prose was inverted, and the
+  note left for the relevance labeller pointed the wrong way.
