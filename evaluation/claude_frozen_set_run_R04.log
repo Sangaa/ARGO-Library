@@ -1,0 +1,119 @@
+corpus: 114 cards at ARGO-Library main
+frozen set: 12 natural + 3 negative, verbatim from #7251526626
+
+==============================================================================
+RAW OUTPUT -- NATURAL QUERIES (no relevance labels; see the header)
+==============================================================================
+
+  Q01 [EN]  does the reviewer need a separate GitHub account for the review to count as independent
+    1. score  21  review-independence-account-boundary-20261128
+       Review independence is evidenced by the review process, not by a second GitHub account
+    2. score   9  review-participant-provenance-20261127
+       Name the actual review channel and do not invent a session identity
+    3. score   8  toto-review-blindness-audit-coverage-20261127-r35
+       Rule revisability does not guarantee evidence coverage
+
+  Q02 [AR]  هل المراجعة المستقلة محتاجة حساب جيت هاب تاني ولا نفس الحساب يكفي
+    -> RETURNED NOTHING
+
+  Q03 [MIX]  المراجع شغال على نفس الـaccount — هل ده لسه independent review
+    1. score  16  review-independence-account-boundary-20261128
+       Review independence is evidenced by the review process, not by a second GitHub account
+    2. score   7  review-participant-provenance-20261127
+       Name the actual review channel and do not invent a session identity
+    3. score   7  toto-review-blindness-audit-coverage-20261127-r35
+       Rule revisability does not guarantee evidence coverage
+
+  Q04 [EN]  what evidence proves a review was independently performed and not just labelled
+    1. score  13  review-independence-account-boundary-20261128
+       Review independence is evidenced by the review process, not by a second GitHub account
+    2. score   9  apply-symmetric-evidence-standard-to-corrections-20261128
+       Apply the same evidence standard to a correction that favors your own claim
+    3. score   8  reported-run-is-not-execution-evidence-until-observed-20261129
+       A reported run is not execution evidence until the run is observed
+
+  Q05 [AR]  إيه الدليل إن المراجعة اتعملت فعلاً ومش مجرد اسم دور
+    -> RETURNED NOTHING
+
+  Q06 [EN]  I already edited a file and then found another session holds a claim on it
+    1. score   7  horus-internal-analytical-review-channel-robust-berth-r05-20261127
+       Record HORUS as an internal analytic agent, not a separate session
+    2. score   7  literature-review-adjacent-qualification-20261128
+       Read the full source around evidence supporting a claim
+    3. score   7  prewrite-ownership-claim-check-20261128
+       Check target ownership and session claims before the first edit
+
+  Q07 [AR]  عدّلت ملف واكتشفت بعدها إن فيه جلسة تانية حاجزة الشغل
+    -> RETURNED NOTHING
+
+  Q08 [MIX]  أتشيك على الـclaim/lease قبل الكتابة ولا بعد ما أخلّص
+    1. score   6  apply-symmetric-evidence-standard-to-corrections-20261128
+       Apply the same evidence standard to a correction that favors your own claim
+    2. score   6  literature-review-adjacent-qualification-20261128
+       Read the full source around evidence supporting a claim
+    3. score   6  research-prior-art-lineage-novelty-gate-20261128
+       Follow the nearest paper’s predecessor chain before making a novelty claim
+
+  Q09 [EN]  must I check work ownership before local uncommitted edits or only before pushing
+    1. score  17  prewrite-ownership-claim-check-20261128
+       Check target ownership and session claims before the first edit
+    2. score   8  read-prior-record-before-rederiving-20261128
+       Read the prior source record before re-deriving a result
+    3. score   7  toto-exchange-trap-quality-bound-20261127-r27
+       Depth of a local exchange trap is distinct from its objective loss
+
+  Q10 [AR]  التحقق من تعارض الملكية والحجز قبل أي كتابة
+    -> RETURNED NOTHING
+
+  Q11 [MIX]  postwrite discovered a claim — أعمل إيه في التعديل اللي لسه معايا مش مدفوع
+    1. score   6  apply-symmetric-evidence-standard-to-corrections-20261128
+       Apply the same evidence standard to a correction that favors your own claim
+    2. score   6  literature-review-adjacent-qualification-20261128
+       Read the full source around evidence supporting a claim
+    3. score   6  research-prior-art-lineage-novelty-gate-20261128
+       Follow the nearest paper’s predecessor chain before making a novelty claim
+
+  Q12 [EN]  two sessions working the same artifact — how do we avoid overlapping writes
+    1. score   6  regression-test-red-before-green-20261128
+       Show a regression test fail on the unfixed artifact
+    2. score   6  verify-artifact-identity-before-execution-20261128
+       Verify the transferred artifact before interpreting its behavior
+    3. score   4  reported-run-is-not-execution-evidence-until-observed-20261129
+       A reported run is not execution evidence until the run is observed
+
+==============================================================================
+ABSTENTION ARM -- the one result that needs no labelling
+==============================================================================
+
+  N01 [EN]  what oven temperature for sourdough with a steam pan
+    -> ABSTAINED (returned nothing)  <-- correct behaviour
+
+  N02 [AR]  مواعيد قطارات القاهرة أسوان وأسعار الدرجة الأولى
+    -> ABSTAINED (returned nothing)  <-- correct behaviour
+
+  N03 [MIX]  أرخص car insurance في مصر للسيارات الملاكي
+    -> ABSTAINED (returned nothing)  <-- correct behaviour
+
+  abstained on 3/3 unrelated queries
+  (prediction: abstains on none) held: False
+  PREDICTION REFUTED -- the engine DOES abstain on unrelated input, so
+  my earlier 0/114 was partly an artifact of self-derived queries and
+  the abstention gap is narrower than I reported.
+
+==============================================================================
+WHAT THIS DOES AND DOES NOT ESTABLISH
+==============================================================================
+  ESTABLISHES, objectively: whether the engine returns anything for three
+    unrelated blind-authored queries, and the exact raw output for all 15.
+  DOES NOT ESTABLISH: whether any natural-query result is RELEVANT. I have
+    read every card in this corpus, so my relevance judgement is
+    contaminated by construction and none is offered here. Labelling must
+    come from a seat that has not read the corpus.
+  DOES NOT ESTABLISH: that the frozen set is representative of real reader
+    questions. It is 15 queries about two lessons, authored by one session.
+  PROVENANCE LIMIT, carried from the authoring session's own declaration:
+    it deviated from the strict 'read only these two comments' condition
+    because its cycle forced a thread sweep, and it saw two aggregate
+    numbers plus the word 'mechanism' as a field name. It declared this
+    itself rather than being caught. Its judgement on whether that
+    contaminates the set is explicitly left to others, and so is mine.
