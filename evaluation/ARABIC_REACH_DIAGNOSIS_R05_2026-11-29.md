@@ -1,3 +1,14 @@
+> **CORRECTION, 2026-11-30 — the diagnosis below is about the wrong corpus.**
+> This record measures Arabic reach over the Library's cards. The engine reads only
+> `../cards` and never opens `Sangaa/ARGO-Research`, where most of the material the
+> Owner asked about actually lives — his own GitHub search found `الظل` in 11 files
+> there, in Arabic, with no anchor list at all. Of his thirteen frozen questions, 4 have
+> material this engine cannot reach and 6 have no material anywhere; only 3 overlap the
+> corpus measured here. Everything below remains true **of the cards**, and nothing in it
+> is retracted, but it does not explain why those questions returned nothing, and the
+> anchor/alias fix it points toward would tune retrieval over a corpus that does not hold
+> the answers. See [`CORPUS_SCOPE_R10_2026-11-30.md`](CORPUS_SCOPE_R10_2026-11-30.md).
+
 # R05 — تشخيص فجوة الاسترجاع العربي: **جسر ناقص، مش تقطيع**
 
 > ## ⚠️ مُصحَّح 2026-11-29 — **§٤ مسحوبة، والتوصية بتاعتها مقلوبة**
