@@ -1,0 +1,68 @@
+research files 828   library cards 120
+
+====================================================================================================
+question                    Research  cards   where it lives
+----------------------------------------------------------------------------------------------------
+البطاطس                            0      0   absent from both -- a real absence
+أبحاث الصفر                        5      0   RESEARCH ONLY -- the engine never opens that repo
+البصيرة والنظر                     1      0   RESEARCH ONLY -- the engine never opens that repo
+التعلم الذاتي                      0      0   absent from both -- a real absence
+لبن الإبل والماعز                  0      0   absent from both -- a real absence
+الهندسة السامرية                   0      0   absent from both -- a real absence
+الظل وقوانينه                      9      0   RESEARCH ONLY -- the engine never opens that repo
+فيثاغورس ومثلث باسكال            148     17   in both
+الزمن صفر                          2      0   RESEARCH ONLY -- the engine never opens that repo
+الطاقة السوداء                     0      0   absent from both -- a real absence
+الجمال السبعة                      9      2   in both
+الكوب الفارغ                       4      2   in both
+إسرائيل من هو                     15      0   RESEARCH ONLY -- the engine never opens that repo
+----------------------------------------------------------------------------------------------------
+
+Evidence for every non-zero count, so a reader can judge whether the TERM
+being present means the TOPIC is present:
+
+  أبحاث الصفر
+      reviews-cross-lane/CLAUDE_REV_THOTH_VISION_SELECTION_2026-11-28.md
+          حول الصفر**، فبيرفع **انحراف** العينه (0.971 → **1.449**) وبيسيب **المتوسط** عند الصفر
+      pascal-singmaster/toto-sparks/R01/TOTO_RESEARCH_SPARKS_R01.md
+          علي دايره الوحده `z=e^(iθ)`، الفرق في خطوه واحده هو `ε e^(−iθ) (1−e^(iθ))^d (1+e^(iθ))^(s+2−d)`، اي O(|θ|^d) ق
+
+  البصيرة والنظر
+      thoth-vision-perception/2026-10-21/THOTH_VISION_LOOKING_SEEING_META_AUDITION_SESSION_REENTRY_2026-10-21.md
+          - بصيره: a deeper discernment linked in his model to heart, value, consequence and conduct.
+
+  الظل وقوانينه
+      تدبرات/archive/legacy-2026-09-to-10/ARGO_TADABBUR_TOPIC_LEARNINGS_2026-09-09.md
+          ## E. الظل / الظلال / الظلل / الظليل
+      تدبرات/archive/legacy-2026-09-to-10/ARGO_TADABBUR_CAPTURE_INDEX_2026-09-09.md
+          - الظل / الظلال / الظلل / الظليل
+
+  فيثاغورس ومثلث باسكال
+      RESEARCH_STATUS_BOARD.md
+          | [pascal-singmaster](pascal-singmaster/README.md) | Multi-round mathematics program; frozen effective uniform
+      README.md
+          ### [`pascal-singmaster/`](pascal-singmaster/) — repeated values in Pascal's triangle
+
+  الزمن صفر
+      robust-berth-buffer-allocation/R07/DEVELOPMENT_LOG.md
+          Three vessels; fixed service order; all ready at time zero; one time unit per handling; first channel entry at
+      polygon-lattice-walks/R09/TOTO_RESEARCH_SPARKS_R09.md
+          A further standard consequence is recurrence of the A walk and transience of the exact B endpoint walk: sums o
+
+  الجمال السبعة
+      RESEARCH_STATUS_BOARD.md
+          | [temporary-resource-augmentation](temporary-resource-augmentation/README.md) | R01–R02 exact conservation an
+      README.md
+          A separate method lane for exact-return augmentation. R02 separates integer augmented-total and integer-alloca
+
+  الكوب الفارغ
+      robust-berth-buffer-allocation/R07/FINITE_HOLDING_CAPACITY_BACKPRESSURE_R07.md
+          This connects to the owner's analogy of using a temporarily empty cup/variable to transfer contents while pres
+      robust-berth-buffer-allocation/R07/DEVELOPMENT_LOG.md
+          - Owner-provided analogy, recovered from recent conversation record c379364222: a temporarily empty cup/variab
+
+  إسرائيل من هو
+      تدبرات/README.md
+          | [ادم وابليس وابراهيم واسراييل والعوده](sessions/2026-10-01__adam-iblis-ibrahim-israel-return/README.md) | سج
+      تدبرات/HISTORICAL_TRANSFER_MANIFEST.json
+          "destination_path": "تدبرات/sessions/2026-10-01__adam-iblis-ibrahim-israel-return/ARGO_TADABBUR_ADAM_IBLIS_IBR

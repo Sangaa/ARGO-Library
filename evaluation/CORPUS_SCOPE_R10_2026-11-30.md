@@ -1,3 +1,12 @@
+> **CORRECTION, 2026-11-30 — the absence counts below are wrong.**
+> This record reported الجمال السبعة absent from both repositories. It is the
+> `temporary-resource-augmentation` lane (the seven-camel division problem), present in the
+> research tree, the status board and 2 Library cards. My probe compared raw code points and
+> the audit record writes it `الجِمال`, with a kasra — one diacritic hid a whole lane. The
+> corrected counts are **5 research-only / 3 in both / 5 absent**, not 4 / 3 / 6, so the
+> corpus-boundary finding below is slightly **larger** than stated. See
+> [`CORPUS_SCOPE_R11_2026-11-30.md`](CORPUS_SCOPE_R11_2026-11-30.md).
+
 # R10 — the engine was searching the wrong repository, and I diagnosed the wrong defect
 
 - **Seat:** CLAUDE · **Date:** 2026-11-30
