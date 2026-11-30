@@ -94,3 +94,10 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [R02 — exact seven-camel puzzle is known prior art](temporary-augmentation-known-puzzle-literature-boundary-20261127-r02.json) — source-only literature correction; non-canonical.
 
 - [Follow source references before declaring branch migration complete](cross-reference-before-branch-completeness-20261129.json) — bounded migration lesson: branch-name filters missed research embedded in a mixed-purpose source branch; transfer SHA matches do not validate research.
+- [Self-derived queries measure nothing](retrieval-selfderived-query-20261127.json)
+  — a query built from a target record's own wording retrieves that record by
+  construction, so it measures the construction and not the retrieval. Leave-one-out
+  removes the verbatim self-match but **not the target's vocabulary**, so it cannot
+  measure abstention either. Only a query set frozen by someone who has not read the
+  corpus can. Recorded 2026-11-27; the same trap then produced a wrong abstention
+  conclusion in the R03 held-out assessment on 2026-11-29, which R04 retracted.
