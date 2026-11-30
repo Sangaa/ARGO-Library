@@ -31,7 +31,7 @@ Usage:
     python3 -I tools/build_research_index.py [path-to-ARGO-Research] [-o out.json]
 Default research path: $ARGO_RESEARCH_PATH, else a sibling `argo-research`.
 """
-import argparse, json, os, pathlib, re, subprocess, sys, datetime
+import argparse, json, os, pathlib, re, subprocess, sys, tempfile, datetime
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import search as _engine   # one tokenizer for the whole Library, never a second one
@@ -69,12 +69,30 @@ def title_of(text: str, path: pathlib.Path) -> str:
     return path.stem.replace("_", " ")
 
 
+def dirty_paths(root: pathlib.Path):
+    """Tracked or untracked changes in the source tree.
+
+    The builder reads the WORKING TREE, so an index can contain uncommitted or
+    untracked bytes while naming a commit that does not hold them. THOTH
+    demonstrated exactly that (Library #105, 2026-11-30): a dirty tracked file
+    and an untracked document were both indexed under an unchanged HEAD and the
+    checker still returned PASS. The index is not wrong about its commit -- it
+    is wrong about what it contains.
+
+    So the state is recorded rather than guessed at, and the checker refuses an
+    index built from a dirty tree.
+    """
+    out = git(root, "status", "--porcelain")
+    return [l[3:] for l in out.splitlines() if l.strip()][:50]
+
+
 def build(research: pathlib.Path) -> dict:
     if not research.is_dir():
         sys.exit(f"research repository not found: {research}\n"
                  f"pass it as an argument or set ARGO_RESEARCH_PATH")
     commit = git(research, "rev-parse", "HEAD")
     remote = git(research, "config", "--get", "remote.origin.url")
+    dirty = dirty_paths(research)
     docs, skipped = [], 0
     for p in sorted(research.rglob("*")):
         if not p.is_file() or p.suffix.lower() not in INDEXED_SUFFIX:
@@ -111,6 +129,8 @@ def build(research: pathlib.Path) -> dict:
         "indexed_suffixes": sorted(INDEXED_SUFFIX),
         "document_count": len(docs),
         "unreadable_skipped": skipped,
+        "source_tree_clean": not dirty,
+        "source_tree_dirty_paths": dirty,
         "scope_note": ("An index, not a copy. Matching uses the UNORDERED SET of "
                        "content tokens of the whole document, so a term is found "
                        "wherever it appears; the document cannot be reconstructed "
@@ -132,7 +152,20 @@ def main() -> int:
         pathlib.Path(__file__).resolve().parent.parent / "index" / "research_index.json")
     idx = build(research.resolve())
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # Atomic. A direct write interrupted part-way leaves a truncated JSON file
+    # where a valid index used to be, and every search then fails on a file that
+    # looks like ours. THOTH showed the five cases (Library #105): staged writes
+    # preserve the old bytes on interruption, a direct write destroys them.
+    fd, tmp = tempfile.mkstemp(dir=str(out.parent), prefix=".index-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(idx, ensure_ascii=False, indent=1) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        json.loads(pathlib.Path(tmp).read_text(encoding="utf-8"))   # never publish unparseable
+        os.replace(tmp, out)
+    finally:
+        pathlib.Path(tmp).unlink(missing_ok=True)
     ntok = sum(len(d["tokens"]) for d in idx["documents"])
     print(f"indexed {idx['document_count']} documents from {research}")
     print(f"  commit      {idx['source_commit']}")
@@ -140,6 +173,10 @@ def main() -> int:
           f"{ntok//max(1,idx['document_count'])} per document on average")
     print(f"  basis       whole document, not an excerpt")
     print(f"  unreadable  {idx['unreadable_skipped']}")
+    if not idx["source_tree_clean"]:
+        print(f"  SOURCE TREE DIRTY: {len(idx['source_tree_dirty_paths'])} path(s). The index")
+        print(f"    names commit {idx['source_commit'][:12]} but holds working-tree bytes that")
+        print(f"    commit does not contain. check_research_index.py will refuse it.")
     print(f"  written     {out}")
     return 0
 

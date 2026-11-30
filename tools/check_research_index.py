@@ -58,6 +58,14 @@ def main():
         if missing:
             fail.append(f"DOC_MISSING {d.get('path','<no path>')}: {', '.join(missing)}")
             break
+    if idx.get("source_tree_clean") is False:
+        fail.append(f"BUILT_FROM_DIRTY_TREE {len(idx.get('source_tree_dirty_paths') or [])} "
+                    f"path(s) differed from the commit this index names, so it holds bytes "
+                    f"that commit does not contain")
+    elif "source_tree_clean" not in idx:
+        fail.append("NO_TREE_STATE this index predates the clean-tree record and cannot say "
+                    "whether it holds uncommitted bytes; rebuild it")
+
     empty = [d["path"] for d in docs if not d.get("tokens")]
     if empty:
         fail.append(f"NO_TOKENS {len(empty)} document(s) indexed with an empty token set, "

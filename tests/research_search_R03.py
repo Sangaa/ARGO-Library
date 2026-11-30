@@ -83,6 +83,7 @@ def main():
     good = {"schema": "ARGO-LIBRARY-RESEARCH-INDEX/V1", "source_repository": "x",
             "source_commit": "a" * 40, "built_at": "2026-11-30T00:00:00Z",
             "match_basis": "token_set_of_whole_document", "document_count": 1,
+            "source_tree_clean": True, "source_tree_dirty_paths": [],
             "scope_note": "n", "documents": [{"path": "a.md", "title": "A", "headings": [],
                                               "tokens": ["x"], "excerpt": "", "url": "u"}]}
     check("a well-formed index passes", guard(good).returncode == 0)
@@ -103,6 +104,41 @@ def main():
 
     missing = json.loads(json.dumps(good)); del missing["source_commit"]
     check("an index with no commit identity FAILS", guard(missing).returncode == 1)
+
+    # THOTH, Library #105: the builder reads the WORKING TREE, so an index can
+    # hold uncommitted or untracked bytes while naming a commit that does not
+    # contain them. Demonstrated with a dirty tracked file and an untracked
+    # document both indexed under an unchanged HEAD, checker still PASS.
+    dirty = json.loads(json.dumps(good))
+    dirty["source_tree_clean"] = False
+    dirty["source_tree_dirty_paths"] = ["a.md", "extra.md"]
+    r_ = guard(dirty)
+    check("an index built from a dirty source tree FAILS",
+          r_.returncode == 1 and "BUILT_FROM_DIRTY_TREE" in r_.stdout)
+
+    old = json.loads(json.dumps(good))
+    old.pop("source_tree_clean"); old.pop("source_tree_dirty_paths")
+    r_ = guard(old)
+    check("an index that cannot say whether its tree was clean FAILS",
+          r_.returncode == 1 and "NO_TREE_STATE" in r_.stdout)
+
+    # THOTH, Library #105: a direct write interrupted part-way destroys a valid
+    # index; a staged write preserves it. The builder now stages, validates the
+    # staged bytes, then os.replace.
+    src = (ROOT / "tools" / "build_research_index.py").read_text(encoding="utf-8")
+    check("the builder stages and replaces rather than writing in place",
+          "mkstemp" in src and "os.replace" in src and "fsync" in src
+          and "out.write_text(" not in src)
+
+    wf = (ROOT / ".github" / "workflows" / "refresh-research-index.yml")
+    if wf.is_file():
+        y = wf.read_text()
+        check("CI passes ARGO_RESEARCH_PATH so no assertion skips there",
+              "ARGO_RESEARCH_PATH" in y and ".research-checkout" in y)
+        check("CI refuses a run in which any test skipped",
+              "REFUSING: a test skipped" in y)
+        check("CI compares the SOURCE COMMIT, not the file, before committing",
+              "source commit unchanged" in y)
 
     r_ = guard(good)
     check("an unreachable checkout is reported UNVERIFIED, never fresh",
