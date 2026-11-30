@@ -1,0 +1,53 @@
+==============================================================================
+1. SCOPE -- what the engine reads, and what it cannot
+==============================================================================
+  reads      : ['correction', 'failure', 'mechanisms', 'problem', 'title', 'transfer']
+  cannot read: ['author', 'extractor', 'id', 'limits', 'source', 'status', 'supersedes', 'verifier']
+  characters read 142154, not read 79580  (35.9% invisible)
+
+  tokens found ONLY in unread fields: 1482
+    provenance (hashes, slugs, ids)  : 307
+    PROSE words a person might type  : 1175
+  where those prose words live: {'limits': 2280, 'source': 1609, 'author': 404, 'extractor': 249, 'verifier': 230, 'id': 150, 'status': 118, 'supersedes': 3}
+
+  `limits` is the largest source. A reader asking what a card does NOT
+  establish largely cannot reach it -- in a corpus whose whole discipline
+  is declaring exactly that. The scope defect is real and it is NOT small.
+
+==============================================================================
+2. BUT SCOPE IS NOT THE CAUSE OF THE ARABIC ZEROS
+==============================================================================
+  Arabic characters inside the read fields : 460
+  Arabic characters outside them           : 0
+  Widening the scope therefore adds NO Arabic at all.
+  distinct Arabic tokens anywhere in a card: 58
+  distinct Arabic tokens the engine can read: 58
+
+  id  ar words  readable  anywhere  query
+ A01         6         0         0  هات نتيجة البطاطس من المكتبة
+ A02         4         0         0  تقرير عن ابحاث الصفر
+ A03         5         0         0  البصيرة والنظر ما الفرق
+ A04         4         0         0  التعلم الذاتي
+ A05         7         0         0  الفرق بين لبن الابل والماعز
+ A06         4         0         0  الهندسة السامرية
+ A07         2         0         0  الظل وقوانينه
+ A08         4         0         0  علاقة فيساغورس بمثلث باسكال
+ A09         3         0         0  الزمن صفر
+ A10         4         0         0  الطاقة السوداء
+ A11         4         0         0  الجمال السبعة
+ A12         4         0         0  الكوب الفارغ
+ A13         1         0         0  اسرائيل من هو
+
+  Zero in both columns for every question. Not a scope bug: the words are
+  absent from the corpus entirely.
+
+==============================================================================
+3. THE ENGINE'S ARABIC MACHINERY EXISTS AND WORKS
+==============================================================================
+  layers: ('norm', 'article', 'stop', 'content', 'alias')
+    'إختبار' and 'اختبار' normalise alike: True
+    'الصلاحيات' and 'صلاحيات' normalise alike: True
+    'مُراجعة' and 'مراجعة' normalise alike: True
+  So normalisation, the additive definite article, the stopword discount,
+  the content gate and the aliases are all present. The machinery is not
+  the problem; it has nothing Arabic to act on.
