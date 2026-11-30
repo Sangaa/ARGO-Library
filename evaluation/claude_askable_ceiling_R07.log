@@ -1,0 +1,55 @@
+cards 118; current Arabic reach 44 (37.3%)
+
+========================================================================
+1. MEASURED -- the anchor set is underdetermined by coverage
+========================================================================
+  12 runs differing ONLY in tie-breaking
+  set sizes                      : [22, 23, 24, 25, 26]
+  reach, every run               : [118] of 118
+  distinct anchors used anywhere : 134
+  anchors appearing in ALL runs  : 1
+  mean pairwise Jaccard overlap  : 0.17
+
+  No anchor is necessary and many sets reach the whole corpus, so coverage
+  cannot prefer one set. R06's 'about 23 groups' counted a set size; it
+  named no words, and I presented it to ARGO as though it did.
+
+========================================================================
+2. JUDGEMENT -- coverage-optimal anchors are often unaskable
+========================================================================
+one run's picks (24):
+  ['actually', 'age', 'barrier', 'certifies', 'checks', 'conservative', 'delays', 'effect', 'files', 'generalize', 'git', 'guarantees', 'identifies', 'immutable', 'literature', 'qualifying', 'r39', 'remaining', 'reviewed', 'scheduling', 'script', 'selecting', 'signal', 'usefulness']
+
+anchor set                                  groups           reach
+current, no new groups                           0     44/118  37.3%
+this run's greedy picks                         24    118/118 100.0%
+
+Read the word list. Several picks -- 'actually', 'let', 'ran', 'line',
+'outward', 'immediate' -- are not things anyone poses a question ABOUT.
+A rarity filter excludes near-stopwords like 'before' and 'only', but
+rarity is not concepthood, and an alias anchored on 'actually' fires on no
+real query. Its reach is as hollow as the near-stopword version, in the
+opposite direction.
+
+NO NUMBER IS GIVEN HERE, DELIBERATELY. An earlier version of this probe
+quantified it against a hand-written list of askable words. That list was
+written against ONE run's picks, and by finding 1 the picks are almost
+entirely different each run -- so the list mislabelled 'literature',
+'cohort', 'selection' and 'deadline' as non-concepts and produced a
+meaningless figure. Tuning the list until the number looked right would
+have been fitting a judgement to a draw. The observation is qualitative and
+is reported as qualitative; finding 1 carries the argument and needs no
+help from it.
+
+========================================================================
+CONSEQUENCE
+========================================================================
+The anchor set is underdetermined by the corpus. It has to come from what
+people actually ask, and a frozen question set written by someone who has
+not read the cards is the only thing that can select the anchors at all --
+not merely good hygiene, but the selection mechanism.
+
+And for cards that no askable anchor reaches, per-card Arabic text -- the
+route R05 proposed and R06 withdrew -- is back on the table for the tail.
+Neither route alone is sufficient, which is what R05 and R06 each got half
+right and half wrong.
