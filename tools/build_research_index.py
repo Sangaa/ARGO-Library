@@ -78,7 +78,7 @@ def build(research: pathlib.Path) -> dict:
     if not commit:
         raise ValueError("research repository has no resolvable HEAD commit")
     remote = git(research, "config", "--get", "remote.origin.url")
-    docs, skipped = [], 0
+    docs = []
     git_command = ["git", "--no-replace-objects", "-C", str(research)]
     entries = subprocess.check_output(
         [*git_command, "ls-tree", "-r", "-z", "--full-tree", commit], timeout=60
@@ -97,9 +97,10 @@ def build(research: pathlib.Path) -> dict:
         )
         try:
             text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
-        except UnicodeDecodeError:
-            skipped += 1
-            continue
+        except UnicodeDecodeError as exc:
+            raise ValueError(
+                f"SOURCE_UNVERIFIED: {rel!r} at {commit} is not valid UTF-8"
+            ) from exc
         heads = [m.group(2).strip() for m in HEADING.finditer(text)][:40]
         body = re.sub(r"\s+", " ", text).strip()
         toks = sorted(_engine.content(_engine.tokens(text)))
@@ -123,7 +124,7 @@ def build(research: pathlib.Path) -> dict:
         "match_basis": "token_set_of_whole_document",
         "indexed_suffixes": sorted(INDEXED_SUFFIX),
         "document_count": len(docs),
-        "unreadable_skipped": skipped,
+        "unreadable_skipped": 0,
         "scope_note": ("An index, not a copy. Matching uses the UNORDERED SET of "
                        "content tokens of the whole document, so a term is found "
                        "wherever it appears; the document cannot be reconstructed "
@@ -143,7 +144,10 @@ def main() -> int:
     research = pathlib.Path(a.research) if a.research else default_research_path()
     out = pathlib.Path(a.out) if a.out else (
         pathlib.Path(__file__).resolve().parent.parent / "index" / "research_index.json")
-    idx = build(research.resolve())
+    try:
+        idx = build(research.resolve())
+    except ValueError as exc:
+        ap.error(str(exc))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     ntok = sum(len(d["tokens"]) for d in idx["documents"])
