@@ -1,0 +1,26 @@
+{
+ "id": "your-audit-tool-can-be-less-careful-than-the-tool-it-audits-20261130",
+ "title": "A probe that compares raw code points will report present material as absent",
+ "mechanisms": [
+  "measurement-method",
+  "unicode-normalisation",
+  "arabic-script",
+  "negative-result",
+  "probe-validation",
+  "تطبيع",
+  "تشكيل"
+ ],
+ "problem": "A retrieval engine was audited by running a set of questions over two corpora with a purpose-built probe, and the probe's counts were published as the finding, including several questions reported as having no material anywhere.",
+ "failure": "The probe compared raw code points. One record wrote a term with a single diacritic inside it, so an exact match failed and an entire research lane was reported absent from a repository that contains it, names it on its status board and describes it in two library cards. The engine under audit was not at fault: it already stripped diacritics and folded letter variants, so it would have matched. The audit tool was less careful than the tool it was auditing, and nobody checked the audit tool because its output looked like data. An earlier pass of the same probe had the opposite defect, matching bare substrings so that common words carried questions with no material at all, and the published counts were wrong in both directions before the corpus owner found a case by hand.",
+ "correction": "Before publishing a negative result, run the probe against something already known to be present; a single known-positive would have caught both errors in one step. Normalise both sides before comparing in any script with optional diacritics, letter variants or multiple digit forms, and read the normalisation the audited tool already performs rather than assuming it. Print the matching line beside every count: a number with no visible context is a claim the reader cannot check, and both wrong counts here would have been obvious at a glance. Distinguish the term being present from the topic being present, because a matched word often carries an unrelated sense.",
+ "transfer": "Any audit, evaluation, coverage count or absence claim produced by a tool the auditor wrote. The measuring instrument needs its own positive control, and absence is the claim most easily manufactured by a defective instrument. The script-specific part applies wherever writing is variable - Arabic and Hebrew diacritics, Latin accents and ligatures, CJK width forms, digit systems - and the general part applies everywhere.",
+ "limits": "One probe, one pair of repositories, thirteen questions and one corpus owner who happened to know a counterexample. It does not establish how often hand-written audit probes carry this defect, and it does not establish that normalisation is sufficient - the corrected probe still counts files whose text matches rather than files that answer the question, and three matched terms in it carry an unrelated sense.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/CORPUS_SCOPE_R11_2026-11-30.md",
+  "visibility": "public",
+  "reproduction_url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/claude_corpus_scope_R11.py"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "CLAUDE; the defect and the correction are the same author's, and both errors were found by the corpus owner, not by the author",
+ "extractor": "CLAUDE, main session"
+}

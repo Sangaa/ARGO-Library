@@ -96,6 +96,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [Follow source references before declaring branch migration complete](cross-reference-before-branch-completeness-20261129.json) — bounded migration lesson: branch-name filters missed research embedded in a mixed-purpose source branch; transfer SHA matches do not validate research.
 - [Self-derived queries measure nothing](retrieval-selfderived-query-20261127.json)
 - [An empty result does not say whether the index is weak or the corpus is wrong](searching-the-wrong-corpus-looks-like-a-retrieval-defect-20261130.json) — the retrieval engine read one directory and never opened the repository holding most of the material asked for; the recorded diagnosis blamed the index's reach in the query language, and the proposed anchor fix would have tuned retrieval over a corpus without the answers.
+- [A probe that compares raw code points will report present material as absent](your-audit-tool-can-be-less-careful-than-the-tool-it-audits-20261130.json) — an audit probe compared raw characters while the engine it was auditing already stripped diacritics, so one kasra hid a whole research lane and an absence was published that was not true.
   — a query built from a target record's own wording retrieves that record by
   construction, so it measures the construction and not the retrieval. Leave-one-out
   removes the verbatim self-match but **not the target's vocabulary**, so it cannot
