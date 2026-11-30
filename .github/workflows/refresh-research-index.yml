@@ -14,6 +14,13 @@
 #
 # Both repositories are public, so this runs on free minutes.
 #
+# AUTHORITY. This job pushes to main, which no seat here is allowed to do. It
+# was raised explicitly in PR #105 rather than buried, and Human Authority
+# approved it on 2026-11-30: «لا سيبه مش مشكلة والمهمة تمام ما احنا عايزين كده
+# الدنيا تشتغل لوحدها». So this is an authorized exception for one generated
+# file, not a precedent: it does not widen what any seat may push, and a job
+# that needed to write anything else would need its own decision.
+#
 # It commits ONLY index/research_index.json. If anything else differs, it stops
 # and says so rather than committing a change it did not intend to make.
 
