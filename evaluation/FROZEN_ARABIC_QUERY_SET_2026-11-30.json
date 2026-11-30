@@ -1,0 +1,29 @@
+{
+  "schema": "ARGO-LIBRARY-FROZEN-ARABIC-QUERY-SET/V1",
+  "frozen_on": "2026-11-30",
+  "author": "Human Authority (Essam)",
+  "author_exposure": {
+    "read_the_card_corpus": false,
+    "read_card_text_or_raw_retrieval_output": false,
+    "knows_lane_topics_from_CLAUDE_reports": true,
+    "note": "Partial TOPIC exposure, zero CARD-TEXT exposure. The author knows which lanes exist from spoken summaries but has not read the cards, so these questions cannot have been built from card vocabulary -- which is the contamination that disqualified CLAUDE and ARGO."
+  },
+  "engine_revision_at_baseline": "f9a02d40dad62fc9fac35557281d24ecfec42fc2",
+  "rule": "Run against the UNMODIFIED engine first and record the result. No alias, card or engine change before this baseline exists.",
+  "queries": [
+    {"id": "A01", "text": "هات نتيجة البطاطس من المكتبة"},
+    {"id": "A02", "text": "تقرير عن ابحاث الصفر"},
+    {"id": "A03", "text": "البصيرة والنظر ما الفرق"},
+    {"id": "A04", "text": "التعلم الذاتي"},
+    {"id": "A05", "text": "الفرق بين لبن الابل والماعز"},
+    {"id": "A06", "text": "الهندسة السامرية"},
+    {"id": "A07", "text": "الظل وقوانينه"},
+    {"id": "A08", "text": "علاقة فيساغورس بمثلث باسكال"},
+    {"id": "A09", "text": "الزمن صفر"},
+    {"id": "A10", "text": "الطاقة السوداء"},
+    {"id": "A11", "text": "الجمال السبعة"},
+    {"id": "A12", "text": "الكوب الفارغ"},
+    {"id": "A13", "text": "اسرائيل من هو"}
+  ],
+  "not_labelled": "Which queries SHOULD have an answer is deliberately not recorded here. CLAUDE has read the corpus and must not supply that; it has to come from someone who has not."
+}

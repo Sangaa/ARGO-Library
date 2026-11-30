@@ -1,0 +1,85 @@
+================================================================================
+1. ARABIC BASELINE -- unmodified engine
+================================================================================
+engine revision declared in the frozen set: f9a02d40dad6
+  id  results  query
+ A01        0  هات نتيجة البطاطس من المكتبة
+ A02        0  تقرير عن ابحاث الصفر
+ A03        0  البصيرة والنظر ما الفرق
+ A04        0  التعلم الذاتي
+ A05        0  الفرق بين لبن الابل والماعز
+ A06        0  الهندسة السامرية
+ A07        0  الظل وقوانينه
+ A08        0  علاقة فيساغورس بمثلث باسكال
+ A09        0  الزمن صفر
+ A10        0  الطاقة السوداء
+ A11        0  الجمال السبعة
+ A12        0  الكوب الفارغ
+ A13        0  اسرائيل من هو
+
+  returned nothing: 13 of 13
+  returned anything: 0 of 13
+
+  The engine gave the potato question and the Pascal question the same
+  answer. On Arabic it does not distinguish any question from any other.
+
+================================================================================
+2. CAPABILITY CHECK -- can the library answer these at all?
+================================================================================
+  CLAUDE's paraphrases, declared contaminated. Capability, not relevance.
+  id  AR  EN  top card returned in English
+ A01   0   3  container-retrieval-order-prior-art-gate-20261128
+ A02   0   3  port-channel-scheduling-candidate-independence-gate-20261128
+ A03   0   3  toto-same-field-spectrum-ambiguity-20261127-r17
+ A04   0   3  horus-internal-analytical-review-channel-robust-berth-r05-20261127
+ A05   0   3  temporary-augmentation-known-puzzle-literature-boundary-20261127-r02
+ A06   0   2  toto-dodecagon-model-boundary-20261127-r16
+ A07   0   3  observable-equivalence-claim-audit-20261128-r01
+ A08   0   3  toto-radial-triple-ambiguity-20261127-r21
+ A09   0   3  date-only-age-is-an-interval-not-a-point-20261129
+ A10   0   0  -
+ A11   0   3  temporary-augmentation-known-puzzle-literature-boundary-20261127-r02
+ A12   0   3  arabic-queries-return-nothing-not-abstention-20261129
+ A13   0   0  -
+
+  English returns something for 11 of 13; Arabic for 0 of 13.
+  And English returns cards for the POTATO question, the GOAT MILK question
+  and the EMPTY CUP. So English is not the working case to aim at: it is
+  indiscriminate where Arabic is blind. Both are degenerate.
+
+================================================================================
+3. WHAT GOVERNS AN EMPTY RESULT -- and a retraction of R04
+================================================================================
+query (EN paraphrase)                       content  in corpus  results
+dark energy                                       2          0        0
+who is israel                                     1          0        0
+potato result                                     2          1        3
+time zero                                         2          2        3
+camel milk versus goat milk                       4          2        3
+the empty cup                                     2          2        3
+samarian geometry                                 2          1        2
+pythagoras pascal triangle singmaster             4          3        3
+
+  Every query with at least one content token in the corpus returned
+  cards. Every query with none returned nothing. There is ONE rule:
+      return cards sharing any content token, otherwise nothing.
+
+  RETRACTION. R04 reported that the non-Arabic negatives ABSTAINED, 2 of 2,
+  and read that as a working relevance screen on non-Arabic. It is not a
+  screen. Those two negatives happened to contain no corpus vocabulary at
+  all -- the SAME mechanism that empties every Arabic query. One behaviour,
+  two appearances. With the owner's wider nonsense set, English abstains on
+  only the two queries whose every word is absent from the corpus, and
+  answers the rest.
+
+  And the matches are of two kinds, both unusable:
+   * hollow -- 'potato result' matched ONLY on 'result' (25 of 118 cards);
+     'time zero' only on 'time' and 'zero'. The subject contributed nothing.
+   * topic drift -- 'camel milk' matched 'camel' (2 cards), a genuinely rare
+     word used in a different sense: dividing camels, not milking them.
+     Rare enough to look like a subject match, and still the wrong topic.
+
+  CONSEQUENCE. Adding Arabic aliases would make Arabic indiscriminate like
+  English, not correct like English, because English is not correct. The
+  hollow-coverage failure predicted for near-stopword anchors is ALREADY
+  the engine's live English behaviour, not a hypothetical risk of a fix.
