@@ -57,9 +57,23 @@ jobs:
           python3 -I tools/build_research_index.py .research-checkout
 
       - name: the index must be valid before it is committed
+        # ARGO_RESEARCH_PATH is REQUIRED here. The research repo is checked out
+        # INSIDE the library at .research-checkout, and search.py's discovery
+        # looks at the env var or at a SIBLING directory -- so without this the
+        # five self-refresh assertions in research_search_R03.py skip silently
+        # and the job reports a full pass it did not run. THOTH found this
+        # (Library #105, 2026-11-30) and it is my defect: the PR that added this
+        # workflow claimed it validated with the whole suite.
+        env:
+          ARGO_RESEARCH_PATH: ${{ github.workspace }}/.research-checkout
         run: |
           python3 -I tools/check_research_index.py .research-checkout
-          python3 -I tests/research_search_R03.py
+          out=$(python3 -I tests/research_search_R03.py)
+          echo "$out"
+          if echo "$out" | grep -q "^skip"; then
+            echo "REFUSING: a test skipped in CI. Every assertion must run here."
+            exit 1
+          fi
 
       - name: commit only the index, or explain why not
         run: |
@@ -74,6 +88,17 @@ jobs:
             echo "but these paths differ:"
             echo "$changed"
             exit 1
+          fi
+          # built_at is written on every build, so a daily run would commit a
+          # new timestamp even when the research repo has not moved. THOTH
+          # raised this; compare the SOURCE COMMIT, not the file.
+          indexed=$(python3 -c "import json;print(json.load(open('index/research_index.json'))['source_commit'])")
+          head=$(git -C .research-checkout rev-parse HEAD)
+          if [ "$indexed" = "$head" ] && git diff --quiet -- index/research_index.json \
+               || [ "$(git show HEAD:index/research_index.json | python3 -c "import json,sys;print(json.load(sys.stdin)['source_commit'])")" = "$head" ]; then
+            echo "source commit unchanged ($head); not committing a new timestamp"
+            git checkout -- index/research_index.json
+            exit 0
           fi
           commit=$(git -C .research-checkout rev-parse --short HEAD)
           git config user.name  "argo-library-index"
