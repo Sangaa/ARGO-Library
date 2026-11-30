@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""
+Is the Library's research index still telling the truth?
+
+The index is a snapshot of Sangaa/ARGO-Research at one commit. A snapshot goes
+stale silently: searches keep returning results, and the results quietly
+describe a repository that has moved. That is worse than no index, because a
+seat trusts what it is shown.
+
+This check fails when the index is missing a declared field, when it is empty,
+when its shape does not match what search.py reads, and -- when a local
+research checkout is reachable -- when the indexed commit is not that
+checkout's HEAD. It does NOT reach the network: a tree it cannot see is
+reported as unverified, never as fresh.
+
+    python3 -I tools/check_research_index.py [path-to-ARGO-Research]
+"""
+import json, os, pathlib, subprocess, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+INDEX = ROOT / "index" / "research_index.json"
+REQUIRED = ("schema", "source_repository", "source_commit", "built_at",
+            "match_basis", "document_count", "scope_note", "documents")
+DOC_FIELDS = ("path", "title", "headings", "tokens", "excerpt", "url")
+
+
+def git_head(root):
+    try:
+        r = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                           capture_output=True, text=True, timeout=60, check=True)
+        return r.stdout.strip()
+    except (subprocess.SubprocessError, OSError):
+        return None
+
+
+def main():
+    fail = []
+    if not INDEX.is_file():
+        print(f"RESEARCH_INDEX=ABSENT  {INDEX}")
+        print("  Card search still works. Research search returns nothing until")
+        print("  tools/build_research_index.py has been run.")
+        return 0                      # absent is a state, not a defect
+
+    idx = json.loads(INDEX.read_text(encoding="utf-8"))
+    for k in REQUIRED:
+        if k not in idx:
+            fail.append(f"MISSING_FIELD {k}")
+    docs = idx.get("documents") or []
+    if not docs:
+        fail.append("EMPTY_INDEX no documents")
+    if idx.get("document_count") != len(docs):
+        fail.append(f"COUNT_MISMATCH declared {idx.get('document_count')}, actual {len(docs)}")
+    if idx.get("match_basis") != "token_set_of_whole_document":
+        fail.append(f"MATCH_BASIS is {idx.get('match_basis')!r}; search.py reads whole-document "
+                    f"token sets, so an excerpt-based index would silently narrow every query")
+    for d in docs[:len(docs)]:
+        missing = [f for f in DOC_FIELDS if f not in d]
+        if missing:
+            fail.append(f"DOC_MISSING {d.get('path','<no path>')}: {', '.join(missing)}")
+            break
+    empty = [d["path"] for d in docs if not d.get("tokens")]
+    if empty:
+        fail.append(f"NO_TOKENS {len(empty)} document(s) indexed with an empty token set, "
+                    f"e.g. {empty[0]}")
+
+    arg = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("ARGO_RESEARCH_PATH")
+    cand = pathlib.Path(arg) if arg else ROOT.parent / "argo-research"
+    head = git_head(cand) if cand.is_dir() else None
+    print(f"indexed commit   {idx.get('source_commit')}")
+    print(f"built at         {idx.get('built_at')}")
+    print(f"documents        {len(docs)}")
+    if head is None:
+        print(f"freshness        UNVERIFIED -- no research checkout at {cand}")
+        print("                 The index may be current or stale; this check cannot tell,")
+        print("                 and does not claim it is fresh.")
+    elif head != idx.get("source_commit"):
+        fail.append(f"STALE indexed {idx.get('source_commit')[:12]} but {cand} is at {head[:12]}")
+        print(f"freshness        STALE -- rebuild with tools/build_research_index.py")
+    else:
+        print(f"freshness        current with {cand}")
+
+    if fail:
+        print(f"\nRESEARCH_INDEX=FAIL ({len(fail)})")
+        for f in fail:
+            print("  -", f)
+        return 1
+    print("\nRESEARCH_INDEX=PASS")
+    print("SCOPE: the index's shape, completeness and commit identity. It says")
+    print("  nothing about whether any indexed document is correct, current in")
+    print("  substance, or relevant to any query.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

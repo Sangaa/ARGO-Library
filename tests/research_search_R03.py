@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""
+The research corpus: that it is reachable, that the index guard can fail, and
+above all that adding it did not change what `search()` already returned.
+
+The engine's own docstring records why that last one matters: an earlier change
+returned triples unconditionally and broke another seat's consumer. A shared
+tool does not get to change the shape of its return value to add a feature.
+"""
+import json, pathlib, shutil, subprocess, sys, tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import search  # noqa: E402
+
+CHECK = ROOT / "tools" / "check_research_index.py"
+results = []
+
+
+def main():
+
+
+    def check(name, ok, detail=""):
+        ok = bool(ok)   # an `and` chain can return a truthy string, not a bool
+        print(f"{'ok   ' if ok else 'FAIL '} {name}")
+        if not ok and detail:
+            print(f"         {detail}")
+        results.append(bool(ok))
+
+
+    # ---------------------------------------------------------------- contract
+    r = search.search("retrieval scope")
+    check("search() still returns (score, card) pairs",
+          isinstance(r, list) and all(isinstance(x, tuple) and len(x) == 2 for x in r),
+          f"got {r[:1]!r}")
+    r3 = search.search("retrieval scope", with_concepts=True)
+    check("search(with_concepts=True) still returns triples",
+          all(len(x) == 3 for x in r3))
+    check("search() ignores the research corpus entirely",
+          all(isinstance(c, dict) and "status" in c for _, c in r))
+
+    # ---------------------------------------------------------------- reachable
+    idx = search.load_research_index()
+    if idx is None:
+        check("research index present (build it to run the rest)", False)
+    else:
+        check("research index loads", True)
+        hits = search.search_research("الظل")
+        check("a term deep inside a document is found (الظل)", len(hits) > 0,
+              "an excerpt-based index would miss this; the token set must cover the whole file")
+        kasra = search.search_research("الجِمال")
+        plain = search.search_research("الجمال")
+        check("a diacritic does not change the result (الجِمال == الجمال)",
+              [d["path"] for _, d in kasra] == [d["path"] for _, d in plain])
+        check("an absent term returns nothing (بطاطس)",
+              search.search_research("بطاطس") == [])
+        trip = search.search_research("الظل", with_concepts=True)
+        check("with_concepts exposes which tokens matched",
+              all(len(x) == 3 and x[2] for x in trip))
+        common = search.search_research("من في على")
+        check("a question of only common words returns nothing",
+              common == [], f"got {len(common)} hit(s)")
+        allr = search.search_all("الظل")
+        check("search_all keeps the two corpora apart",
+              set(allr) == {"cards", "research", "research_index"}
+              and allr["research_index"]["source_commit"])
+
+    # ---------------------------------------------- the guard must be able to fail
+    def guard(tree_index):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        try:
+            shutil.copytree(ROOT / "tools", tmp / "tools")
+            (tmp / "index").mkdir()
+            (tmp / "index" / "research_index.json").write_text(
+                json.dumps(tree_index, ensure_ascii=False), encoding="utf-8")
+            return subprocess.run([sys.executable, "-I", str(tmp / "tools" / "check_research_index.py"),
+                                   str(tmp / "no-such-checkout")],
+                                  capture_output=True, text=True, timeout=120)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+    good = {"schema": "ARGO-LIBRARY-RESEARCH-INDEX/V1", "source_repository": "x",
+            "source_commit": "a" * 40, "built_at": "2026-11-30T00:00:00Z",
+            "match_basis": "token_set_of_whole_document", "document_count": 1,
+            "scope_note": "n", "documents": [{"path": "a.md", "title": "A", "headings": [],
+                                              "tokens": ["x"], "excerpt": "", "url": "u"}]}
+    check("a well-formed index passes", guard(good).returncode == 0)
+
+    bad_count = json.loads(json.dumps(good)); bad_count["document_count"] = 99
+    check("a miscounted index FAILS", guard(bad_count).returncode == 1)
+
+    bad_basis = json.loads(json.dumps(good)); bad_basis["match_basis"] = "excerpt"
+    r_ = guard(bad_basis)
+    check("an excerpt-based index FAILS, naming the narrowing",
+          r_.returncode == 1 and "MATCH_BASIS" in r_.stdout)
+
+    no_tok = json.loads(json.dumps(good)); no_tok["documents"][0]["tokens"] = []
+    check("a document with no tokens FAILS", guard(no_tok).returncode == 1)
+
+    empty = json.loads(json.dumps(good)); empty["documents"] = []; empty["document_count"] = 0
+    check("an empty index FAILS", guard(empty).returncode == 1)
+
+    missing = json.loads(json.dumps(good)); del missing["source_commit"]
+    check("an index with no commit identity FAILS", guard(missing).returncode == 1)
+
+    r_ = guard(good)
+    check("an unreachable checkout is reported UNVERIFIED, never fresh",
+          "UNVERIFIED" in r_.stdout and "current with" not in r_.stdout)
+
+    print(f"\n{sum(results)}/{len(results)} passed")
+    return 0 if all(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

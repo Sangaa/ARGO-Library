@@ -1,0 +1,27 @@
+{
+ "id": "an-index-of-excerpts-cannot-find-what-is-deep-in-the-document-20261130",
+ "title": "An excerpt index silently narrows every query to the top of each file",
+ "mechanisms": [
+  "retrieval",
+  "indexing",
+  "corpus-coverage",
+  "idf",
+  "ranking",
+  "snapshot-staleness",
+  "فهرسة",
+  "نطاق البحث"
+ ],
+ "problem": "A retrieval engine was extended to a second, much larger corpus of long documents. The first indexer stored each document's opening characters so that a query had something to match, which keeps the index small and looks like a reasonable summary of the document.",
+ "failure": "87% of the documents were longer than the cap, so any term appearing deeper in a file could never be matched, and the engine would have returned confident empty results for material the corpus plainly contained. A second defect appeared once coverage was fixed: scoring by counting shared tokens let a long question match hundreds of documents on ordinary words, and admitting documents on the SUM of weighted tokens made it worse, because a document sharing one genuinely rare term scored below a document sharing four common ones; measured precision fell from 34% to 15%.",
+ "correction": "Index the unordered set of content tokens of the whole document rather than an excerpt: it matches anywhere, it is small, and it cannot reconstruct the text, so it is an index and not a copy. Weight each shared token by how rare it is in that corpus, read off the corpus rather than chosen. Admit a document on its STRONGEST shared token, not on the sum, so one distinctive match outranks several ordinary ones. Sweep the admission floor and report the precision it buys instead of asserting it, and say plainly how much noise remains when no labelled relevance set exists to tune against. Keep a snapshot index honest with a check that fails on staleness and reports an unverifiable tree as unverified rather than fresh.",
+ "transfer": "Any index built over documents longer than the thing stored about them, and any ranking carried from a small hand-written corpus to a large one. Two defaults that are safe at small scale fail at large scale: storing a prefix, and counting matches without weighting them. The staleness point applies to every snapshot, cache or mirror that keeps answering after its source moves.",
+ "limits": "One engine, one pair of corpora, 120 cards against 584 documents, and thirteen questions from one owner. Relevance was proxied by whether a returned document contains the question's own distinctive term, which is not a relevance judgement, so the 49% figure bounds nothing beyond that proxy. It does not establish that the chosen floor is optimal, only that it was measured rather than guessed, and roughly half of what the extended search returns is still noise.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/RESEARCH_CORPUS_R13_2026-11-30.md",
+  "visibility": "public",
+  "reproduction_url": "https://github.com/Sangaa/ARGO-Library/blob/main/tests/research_search_R03.py"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "CLAUDE, on an instruction from Human Authority after he demonstrated the gap with an outside code search",
+ "extractor": "CLAUDE, main session"
+}
