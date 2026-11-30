@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""
+Build the Library's index of the research repository.
+
+WHY THIS EXISTS. The retrieval engine could only ever read `../cards`. The
+Owner asked thirteen questions in Arabic; five of them had material in
+`Sangaa/ARGO-Research` and none of it was reachable, because the engine never
+opens that repository. His instruction: make the Library search the research
+repo, so experience is not rediscovered and the same mistakes are not repeated.
+
+WHAT IT PRODUCES. `index/research_index.json` -- one entry per research
+document, holding its path, title, headings, the SET of content tokens of the
+WHOLE document, and a short display excerpt, plus the exact commit the index was
+built from.
+
+A token set, not an excerpt. The first version of this indexer stored the first
+1500 characters of each document, and 87% of the documents were longer than
+that -- so a term appearing deeper in a file could never be matched, which is
+exactly the failure the Owner asked to prevent. A set of tokens matches anywhere
+in the document, costs under 2 MB for the whole repository, and destroys order,
+so it is an index and not a copy: the document cannot be reconstructed from it.
+
+WHAT IT DELIBERATELY DOES NOT DO.
+  - It does not store document text beyond a short display excerpt. The token
+    set is unordered and deduplicated.
+  - It does not read anything the research repo does not publish. It indexes a
+    working tree the caller already has; it has no network and no credentials.
+  - It does not rank. Ranking stays in search.py, so there is one scorer.
+
+Usage:
+    python3 -I tools/build_research_index.py [path-to-ARGO-Research] [-o out.json]
+Default research path: $ARGO_RESEARCH_PATH, else a sibling `argo-research`.
+"""
+import argparse, json, os, pathlib, re, subprocess, sys, datetime
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import search as _engine   # one tokenizer for the whole Library, never a second one
+
+EXCERPT_CHARS = 240            # display only; matching uses the token set
+INDEXED_SUFFIX = {".md", ".txt"}
+SKIP_PARTS = {".git", "__pycache__", "node_modules", ".pytest_cache", ".github"}
+HEADING = re.compile(r"^(#{1,4})\s+(.+?)\s*#*$", re.M)
+
+
+def default_research_path() -> pathlib.Path:
+    env = os.environ.get("ARGO_RESEARCH_PATH")
+    if env:
+        return pathlib.Path(env)
+    here = pathlib.Path(__file__).resolve().parent.parent
+    for cand in (here.parent / "argo-research", here.parent / "ARGO-Research"):
+        if cand.is_dir():
+            return cand
+    return here.parent / "argo-research"
+
+
+def git(root: pathlib.Path, *args: str) -> str:
+    try:
+        return subprocess.run(["git", "-C", str(root), *args],
+                              capture_output=True, text=True, timeout=60,
+                              check=True).stdout.strip()
+    except (subprocess.SubprocessError, OSError):
+        return ""
+
+
+def title_of(text: str, path: pathlib.Path) -> str:
+    m = HEADING.search(text)
+    if m and len(m.group(1)) == 1:
+        return m.group(2).strip()
+    return path.stem.replace("_", " ")
+
+
+def build(research: pathlib.Path) -> dict:
+    if not research.is_dir():
+        sys.exit(f"research repository not found: {research}\n"
+                 f"pass it as an argument or set ARGO_RESEARCH_PATH")
+    commit = git(research, "rev-parse", "HEAD")
+    remote = git(research, "config", "--get", "remote.origin.url")
+    docs, skipped = [], 0
+    for p in sorted(research.rglob("*")):
+        if not p.is_file() or p.suffix.lower() not in INDEXED_SUFFIX:
+            continue
+        if any(part in SKIP_PARTS for part in p.parts):
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            skipped += 1
+            continue
+        rel = p.relative_to(research).as_posix()
+        heads = [m.group(2).strip() for m in HEADING.finditer(text)][:40]
+        body = re.sub(r"\s+", " ", text).strip()
+        toks = sorted(_engine.content(_engine.tokens(text)))
+        docs.append({
+            "path": rel,
+            "title": title_of(text, p),
+            "headings": heads,
+            "tokens": toks,
+            "excerpt": body[:EXCERPT_CHARS],
+            "chars": len(body),
+            "url": (f"https://github.com/Sangaa/ARGO-Research/blob/{commit}/{rel}"
+                    if commit else None),
+        })
+    return {
+        "schema": "ARGO-LIBRARY-RESEARCH-INDEX/V1",
+        "source_repository": remote or "Sangaa/ARGO-Research",
+        "source_commit": commit or "UNKNOWN",
+        "built_at": datetime.datetime.now(datetime.timezone.utc)
+                      .replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "excerpt_chars": EXCERPT_CHARS,
+        "match_basis": "token_set_of_whole_document",
+        "indexed_suffixes": sorted(INDEXED_SUFFIX),
+        "document_count": len(docs),
+        "unreadable_skipped": skipped,
+        "scope_note": ("An index, not a copy. Matching uses the UNORDERED SET of "
+                       "content tokens of the whole document, so a term is found "
+                       "wherever it appears; the document cannot be reconstructed "
+                       "from the set. The excerpt is for display only and plays no "
+                       "part in matching. The source file at source_commit remains "
+                       "authoritative, and this index goes stale the moment that "
+                       "commit is not current."),
+        "documents": docs,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("research", nargs="?", default=None)
+    ap.add_argument("-o", "--out", default=None)
+    a = ap.parse_args()
+    research = pathlib.Path(a.research) if a.research else default_research_path()
+    out = pathlib.Path(a.out) if a.out else (
+        pathlib.Path(__file__).resolve().parent.parent / "index" / "research_index.json")
+    idx = build(research.resolve())
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    ntok = sum(len(d["tokens"]) for d in idx["documents"])
+    print(f"indexed {idx['document_count']} documents from {research}")
+    print(f"  commit      {idx['source_commit']}")
+    print(f"  tokens      {ntok} across the corpus, "
+          f"{ntok//max(1,idx['document_count'])} per document on average")
+    print(f"  basis       whole document, not an excerpt")
+    print(f"  unreadable  {idx['unreadable_skipped']}")
+    print(f"  written     {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

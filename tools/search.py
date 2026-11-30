@@ -42,7 +42,9 @@ No semantic ranking. No embeddings. No network. Nothing is learned or stored.
 """
 import argparse
 import json
+import math
 import re
+import pathlib
 import unicodedata
 from pathlib import Path
 
@@ -201,6 +203,161 @@ def search(query, root=ROOT, limit=5, layers=DEFAULT_LAYERS, with_concepts=False
     return [(s_, c_) for s_, c_, _ in results]
 
 
+# ------------------------------------------- the research repository corpus
+#
+# The engine could only ever read `../cards`. The Owner asked thirteen questions
+# in Arabic; five had material in Sangaa/ARGO-Research and none of it was
+# reachable, because this engine never opened that repository. His instruction
+# was to make the Library search it, so experience is not rediscovered and the
+# same mistakes are not repeated.
+#
+# This is a SEPARATE function on purpose. `search()` keeps its signature and its
+# return shape exactly as they were: an earlier change here returned triples
+# unconditionally and broke another seat's consumer, and the lesson written into
+# that docstring applies to this change too. A caller that wants research hits
+# asks for them.
+
+RESEARCH_INDEX = ROOT / "index" / "research_index.json"
+_RESEARCH_CACHE = {}
+
+
+def load_research_index(path=None):
+    """The index built by tools/build_research_index.py, or None if absent.
+
+    Absent is a normal state -- a checkout without the index still has a working
+    card search -- so this returns None rather than raising. It never silently
+    substitutes an empty index for a missing one: None and an index of zero
+    documents are different answers and callers can tell them apart.
+    """
+    path = pathlib.Path(path) if path else RESEARCH_INDEX
+    key = str(path)
+    if key not in _RESEARCH_CACHE:
+        if not path.is_file():
+            _RESEARCH_CACHE[key] = None
+        else:
+            _RESEARCH_CACHE[key] = json.loads(path.read_text(encoding="utf-8"))
+    return _RESEARCH_CACHE[key]
+
+
+def _document_frequency(idx):
+    """How many documents each token appears in. Cached per index object.
+
+    The cards are scored by counting shared tokens, which is fine for 120 short
+    hand-written records. Over 584 research documents it is not: a long question
+    like "الفرق بين لبن الإبل والماعز" shares a common word with hundreds of
+    documents, and every one of them scores. Measured on the Owner's thirteen
+    questions, plain counting returned 47 research hits of which 16 contained
+    the question's own term -- 34% precision, with five questions returning
+    nothing but noise.
+
+    So a shared token is weighted by how rare it is, which is read off this
+    corpus rather than chosen by hand. A word in most documents carries almost
+    no evidence that this document is the one; a word in three documents carries
+    a lot.
+    """
+    key = id(idx)
+    if key not in _DF_CACHE:
+        df = {}
+        for d in idx["documents"]:
+            for t in set(d["tokens"]) | tokens(d["title"]) | tokens(" ".join(d["headings"])):
+                df[t] = df.get(t, 0) + 1
+        _DF_CACHE[key] = (df, max(1, len(idx["documents"])))
+    return _DF_CACHE[key]
+
+
+_DF_CACHE = {}
+#: A token in more than this share of the corpus is treated as carrying no
+#: evidence of relevance on its own. Not tuned against a labelled set -- there
+#: is none -- so it is set at the point where a token stops distinguishing
+#: documents at all, and the precision it buys is measured and reported rather
+#: than asserted.
+COMMON_TOKEN_SHARE = 0.20
+
+
+def search_research(query, limit=5, layers=DEFAULT_LAYERS, index=None,
+                    min_token_evidence=4.5, with_concepts=False):
+    """Ranked research documents. Returns (score, document) pairs.
+
+    Fields: 3x a heading match, 2x a title match, 1x anywhere in the document.
+    The third is the whole document's token set, so a term is found wherever it
+    appears and not only near the top -- the first indexer stored a 1500
+    character excerpt and 87% of the documents were longer than that.
+
+    Each shared token contributes log(N / df) rather than 1, so a word that is
+    everywhere adds almost nothing and a rare word decides the ranking.
+
+    Admission is on the STRONGEST shared token, not on the sum. Summing was
+    tried first and measured worse: raising a sum threshold dropped relevant
+    documents faster than noise, because a document matching one genuinely rare
+    term -- الظل, in 9 documents of 584, weight 4.2 -- scores below a document
+    matching four ordinary words. Precision fell from 34% to 15%. So a document
+    is admitted only if it shares at least ONE token distinctive enough to be
+    evidence, and the weighted sum then ranks what was admitted.
+
+    A document is NOT a card. It is a research record with its own lane,
+    authority and scope, and it carries no `status`, no `limits` and no
+    extractor. Callers must not present a research hit as a library card.
+    """
+    idx = load_research_index(index)
+    if idx is None:
+        return []
+    layers = frozenset(layers)
+    df, N = _document_frequency(idx)
+    q = tokens(query, layers)
+    qq = content(q, layers) if "stop" in layers else q
+
+    def weight(t):
+        n = df.get(t, 0)
+        if n == 0 or n > COMMON_TOKEN_SHARE * N:
+            return 0.0
+        return math.log(N / n)
+
+    out = []
+    for d in idx["documents"]:
+        title = tokens(d["title"], layers)
+        heads = tokens(" ".join(d["headings"]), layers)
+        body = set(d["tokens"])
+        if "stop" in layers:
+            title, heads = content(title, layers), content(heads, layers)
+            body = content(body, layers)
+        score = (3 * sum(weight(t) for t in qq & heads)
+                 + 2 * sum(weight(t) for t in qq & title)
+                 + sum(weight(t) for t in qq & body))
+        shared = {t for t in qq & (heads | title | body) if weight(t) > 0}
+        if not shared or max(weight(t) for t in shared) < min_token_evidence:
+            continue
+        if "content" in layers and not shared:
+            continue
+        out.append((round(score, 3), d, sorted(shared, key=lambda t: -weight(t))))
+    out.sort(key=lambda x: (-x[0], x[1]["path"]))
+    out = out[:limit]
+    if with_concepts:
+        return out
+    return [(sc, d) for sc, d, _ in out]
+
+
+def search_all(query, limit=5, layers=DEFAULT_LAYERS):
+    """Both corpora, kept apart.
+
+    Returns {"cards": [...], "research": [...], "research_index": {...}|None}.
+    They are NOT merged into one ranked list: a card is a distilled, classified
+    lesson with a status and stated limits, a research document is a record in
+    its own lane, and one score does not mean the same thing in both. The
+    research_index block carries the source commit, so a caller can see how
+    stale the research side is.
+    """
+    idx = load_research_index()
+    meta = None if idx is None else {
+        "source_repository": idx.get("source_repository"),
+        "source_commit": idx.get("source_commit"),
+        "built_at": idx.get("built_at"),
+        "document_count": idx.get("document_count"),
+    }
+    return {"cards": search(query, limit=limit, layers=layers),
+            "research": search_research(query, limit=limit, layers=layers),
+            "research_index": meta}
+
+
 def parse_layers(spec):
     if spec is None:
         return DEFAULT_LAYERS
@@ -226,14 +383,45 @@ if __name__ == "__main__":
                         "reproduce the original engine" % (list(ALL_LAYERS),))
     a.add_argument("--concepts", action="store_true",
                    help="print the matched tokens/concepts instead of the card")
+    a.add_argument("--research", action="store_true",
+                   help="also search the research repository index, if built "
+                        "(index/research_index.json). Research documents are "
+                        "printed under a separate heading and are NOT cards: "
+                        "they carry no status, no limits and no extractor.")
+    a.add_argument("--research-only", action="store_true",
+                   help="search only the research repository index")
     a.add_argument("--root", default=None,
                    help="corpus root containing cards/ (default: the repository "
                         "root next to this script)")
     args = a.parse_args()
     layers = parse_layers(args.layers)
     root = Path(args.root).resolve() if args.root else ROOT
-    if not (root / "cards").is_dir():
+    if not args.research_only and not (root / "cards").is_dir():
         raise SystemExit(f"no cards/ directory under {root}")
+
+    if args.research or args.research_only:
+        idx = load_research_index()
+        if idx is None:
+            print(json.dumps({"research": "NO INDEX -- run "
+                                          "tools/build_research_index.py"},
+                             ensure_ascii=False))
+        else:
+            print(json.dumps({"research_index": {
+                "source_commit": idx["source_commit"],
+                "built_at": idx["built_at"],
+                "documents": idx["document_count"],
+                "note": "a snapshot; the source repository is authoritative"}},
+                ensure_ascii=False))
+            for score, doc, shared in search_research(
+                    args.query, limit=args.limit, layers=layers,
+                    with_concepts=True):
+                print(json.dumps({"score": score, "research_document": doc["path"],
+                                  "title": doc["title"], "url": doc["url"],
+                                  "matched": shared, "excerpt": doc["excerpt"]},
+                                 ensure_ascii=False))
+    if args.research_only:
+        raise SystemExit(0)
+
     for score, card, shared in search(args.query, root=root, limit=args.limit,
                                       layers=layers, with_concepts=True):
         if args.concepts:

@@ -97,6 +97,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [Self-derived queries measure nothing](retrieval-selfderived-query-20261127.json)
 - [An empty result does not say whether the index is weak or the corpus is wrong](searching-the-wrong-corpus-looks-like-a-retrieval-defect-20261130.json) — the retrieval engine read one directory and never opened the repository holding most of the material asked for; the recorded diagnosis blamed the index's reach in the query language, and the proposed anchor fix would have tuned retrieval over a corpus without the answers.
 - [A probe that compares raw code points will report present material as absent](your-audit-tool-can-be-less-careful-than-the-tool-it-audits-20261130.json) — an audit probe compared raw characters while the engine it was auditing already stripped diacritics, so one kasra hid a whole research lane and an absence was published that was not true.
+- [An excerpt index silently narrows every query to the top of each file](an-index-of-excerpts-cannot-find-what-is-deep-in-the-document-20261130.json) — 87% of the documents were longer than the stored prefix, and once coverage was fixed, admitting documents on a weighted sum let four ordinary words outrank one genuinely rare term.
   — a query built from a target record's own wording retrieves that record by
   construction, so it measures the construction and not the retrieval. Leave-one-out
   removes the verbatim self-match but **not the target's vocabulary**, so it cannot

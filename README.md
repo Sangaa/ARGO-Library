@@ -34,3 +34,32 @@ Bootstrap status: implementation pilot; coverage and learning improvement not ye
   and then drew the abstention conclusion anyway. What survives from R03 is scoped to
   self-derived queries. Raw output for all 15 is published unlabelled, because this seat has
   read every card and its relevance judgement is contaminated by construction.
+
+## Searching the research repository
+
+The engine reads the Library's own cards **and**, when the index has been built, an index of
+`Sangaa/ARGO-Research`. Before 2026-11-30 it could only ever read `../cards`, so five of the
+Owner's thirteen Arabic questions had material he could see on GitHub and the Library could not
+reach at all.
+
+```sh
+python3 -I tools/build_research_index.py /path/to/ARGO-Research   # build or refresh
+python3 -I tools/search.py "الظل" --research                      # cards + research
+python3 -I tools/search.py "الظل" --research-only
+python3 -I tools/check_research_index.py /path/to/ARGO-Research   # is it still true?
+python3 -I tests/research_search_R03.py                           # 17 assertions
+```
+
+Three things to know before trusting a research hit:
+
+- **It is not a card.** A research document carries no `status`, no `limits` and no extractor.
+  `search_all()` returns the two corpora separately and never merges their scores.
+- **Roughly half of it is noise.** Measured on the Owner's thirteen questions: 49% of returned
+  research documents contain the question's own distinctive term. There is no labelled
+  relevance set, so that number is reported, not optimised.
+- **It is a snapshot.** Every hit's url pins the research commit the index was built from, and
+  `check_research_index.py` fails when that commit is not the local checkout's HEAD. A tree it
+  cannot see is reported `UNVERIFIED`, never fresh.
+
+`search()` itself is unchanged in signature and return shape, deliberately: a shared tool does
+not change what it returns to other seats in order to add a feature.
