@@ -1,0 +1,78 @@
+# The research index refreshes itself.
+#
+# WHY. The index is a snapshot of Sangaa/ARGO-Research. A snapshot goes stale
+# silently: searches keep answering, and the answers quietly describe a
+# repository that has moved. The Owner asked that nobody be the person who
+# remembers to rebuild it.
+#
+# There are two mechanisms and they cover different people.
+#   - A seat with a local ARGO-Research checkout never needs this: search.py
+#     compares the checkout's HEAD with the indexed commit and rebuilds on the
+#     spot before answering. That is the path that matters for daily work.
+#   - This workflow covers everyone else -- a fresh clone, a reader on the web,
+#     any seat without the research repo beside the library.
+#
+# Both repositories are public, so this runs on free minutes.
+#
+# It commits ONLY index/research_index.json. If anything else differs, it stops
+# and says so rather than committing a change it did not intend to make.
+
+name: refresh research index
+
+on:
+  schedule:
+    - cron: "17 4 * * *"        # daily, off the hour so it does not queue with everyone else
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-research-index
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check out the library
+        uses: actions/checkout@v4
+
+      - name: check out the research repository
+        uses: actions/checkout@v4
+        with:
+          repository: Sangaa/ARGO-Research
+          path: .research-checkout
+          fetch-depth: 1
+
+      - name: rebuild the index
+        run: |
+          python3 -I tools/build_research_index.py .research-checkout
+
+      - name: the index must be valid before it is committed
+        run: |
+          python3 -I tools/check_research_index.py .research-checkout
+          python3 -I tests/research_search_R03.py
+
+      - name: commit only the index, or explain why not
+        run: |
+          set -euo pipefail
+          changed=$(git status --porcelain -- . ':!.research-checkout' | awk '{print $2}')
+          if [ -z "$changed" ]; then
+            echo "index already current; nothing to commit"
+            exit 0
+          fi
+          if [ "$changed" != "index/research_index.json" ]; then
+            echo "REFUSING TO COMMIT: this job writes only index/research_index.json,"
+            echo "but these paths differ:"
+            echo "$changed"
+            exit 1
+          fi
+          commit=$(git -C .research-checkout rev-parse --short HEAD)
+          git config user.name  "argo-library-index"
+          git config user.email "noreply@anthropic.com"
+          git add index/research_index.json
+          git commit \
+            -m "index: refresh the research index to ${commit}" \
+            -m "Rebuilt by .github/workflows/refresh-research-index.yml so that no seat has to remember to do it. Only index/research_index.json is written; the job fails rather than committing anything else. A seat with a local ARGO-Research checkout does not depend on this: search.py rebuilds on the spot when the checkout HEAD is not the indexed commit."
+          git push
