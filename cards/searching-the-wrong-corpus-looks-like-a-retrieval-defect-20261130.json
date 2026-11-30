@@ -1,0 +1,25 @@
+{
+ "id": "searching-the-wrong-corpus-looks-like-a-retrieval-defect-20261130",
+ "title": "An empty result does not say whether the index is weak or the corpus is wrong",
+ "mechanisms": [
+  "retrieval",
+  "corpus-boundary",
+  "scope",
+  "negative-result",
+  "diagnosis-before-tuning",
+  "نطاق البحث"
+ ],
+ "problem": "Thirteen questions in one language were run against a retrieval engine over a bounded corpus. Almost nothing came back. The finding recorded was that the engine's lexical index had no reach in that language, an anchor and alias set was proposed as the fix, and a decision on which anchors to use was put to the corpus owner.",
+ "failure": "The engine read only one directory of the repository it lived in, and said so in its own docstring. Most of the material asked for sat in a different repository that the engine never opens. The owner demonstrated it in one step by running the same query through an outside code search, which found the material immediately and in the same language. Measured afterwards: 4 of the 13 questions had material the engine could not reach at all, 6 had no material anywhere, and only 3 overlapped the searched corpus. Tuning anchors would have improved the retrieval numbers over a corpus that does not hold the answers, and the decision put to the owner was the wrong decision.",
+ "correction": "Before diagnosing a retrieval failure, establish where the material is. Run the same queries against the whole candidate corpus with a tool of known and wider scope - an outside code search is enough - and compare. Read the engine's own statement of what it reads before measuring what it finds. An empty result from a weak index and an empty result from the wrong corpus are identical at the output and call for opposite work, so the output alone cannot choose between them.",
+ "transfer": "Any search, index, evaluation or audit over a bounded corpus. A negative result is evidence about the corpus that was actually searched and nothing else, and that corpus is rarely the one the question is about. The same confusion appears wherever a measurement's scope is narrower than the claim it is used to support.",
+ "limits": "One engine, one pair of repositories and thirteen questions from one owner. It does not establish how often retrieval failures are corpus-boundary failures rather than index failures, and it does not establish that widening the corpus is the right fix here - only that the diagnosis was wrong. The counts measure files containing a question's distinctive term, not files that answer the question, and two of the counts are inflated by generic patterns, as the record states.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/CORPUS_SCOPE_R10_2026-11-30.md",
+  "visibility": "public",
+  "reproduction_url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/claude_corpus_scope_R10.py"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "CLAUDE; the wrong diagnosis and the correction are the same author's, and the correction came from the corpus owner, not from the author",
+ "extractor": "CLAUDE, main session"
+}

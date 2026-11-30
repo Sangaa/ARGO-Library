@@ -1,0 +1,49 @@
+research files 828   library cards 119
+
+question                      Research   cards   verdict
+--------------------------------------------------------------------------------------------
+البطاطس                              0       0   absent from both -- a real absence
+أبحاث الصفر                          5       0   IN RESEARCH ONLY -- the engine never opens that repo
+البصيرة والنظر                       1       0   IN RESEARCH ONLY -- the engine never opens that repo
+التعلم الذاتي                        0       0   absent from both -- a real absence
+لبن الإبل والماعز                    0       0   absent from both -- a real absence
+الهندسة السامرية                     0       0   absent from both -- a real absence
+الظل وقوانينه                        9       0   IN RESEARCH ONLY -- the engine never opens that repo
+فيثاغورس ومثلث باسكال               65       3   in both
+الزمن صفر                           27       1   in both
+الطاقة السوداء                       0       0   absent from both -- a real absence
+الجمال السبعة                        0       0   absent from both -- a real absence
+الكوب الفارغ                         4       2   in both
+إسرائيل من هو                       13       0   IN RESEARCH ONLY -- the engine never opens that repo
+--------------------------------------------------------------------------------------------
+IN RESEARCH BUT NOT IN THE CARDS : 4/13
+in both                          : 3/13
+absent from both                 : 6/13
+
+sample files behind each non-zero Research count, so the number can be checked:
+  أبحاث الصفر
+      gold-market/R12/R12_2026-11-30_HOW_MUCH_THE_GATES_PROVE.md
+      pascal-singmaster/toto-sparks/R01/TOTO_RESEARCH_SPARKS_R01.md
+      polygon-lattice-walks/reviews/CLAUDE_REV_R42_2026-11-28.md
+  البصيرة والنظر
+      thoth-vision-perception/2026-10-21/THOTH_VISION_LOOKING_SEEING_META_AUDITION_SESSION_REENTRY_2026-10-21.md
+  الظل وقوانينه
+      تدبرات/archive/legacy-2026-09-to-10/ARGO_TADABBUR_CAPTURE_INDEX_2026-09-09.md
+      تدبرات/archive/legacy-2026-09-to-10/ARGO_TADABBUR_METHOD_AND_EVIDENCE_LADDER_2026-09-09.md
+      تدبرات/archive/legacy-2026-09-to-10/ARGO_TADABBUR_TOPIC_LEARNINGS_2026-09-09.md
+  فيثاغورس ومثلث باسكال
+      README.md
+      RESEARCH_STATUS_BOARD.md
+      candidate-gates/G03_SPARE_PARTS_REPORTING_IDENTIFICATION_SCREEN.md
+  الزمن صفر
+      active-perception/blackwell-order/RESEARCH_NOISY_CONTINUUM_MINIMAL_CUBS_AND_PHYSICAL_COUPLING.md
+      active-perception/blackwell-order/RESEARCH_NOISY_COUPLING_POSTERIOR_GEOMETRY.md
+      gold-market/R05/R05_2026-11-29_INFORMATION_TIMING_FEASIBILITY.md
+  الكوب الفارغ
+      robust-berth-buffer-allocation/R07/DEVELOPMENT_LOG.md
+      robust-berth-buffer-allocation/R07/FINITE_HOLDING_CAPACITY_BACKPRESSURE_R07.md
+      تدبرات/archive/legacy-2026-09-to-10/ARGO_TADABBUR_CAPTURE_INDEX_2026-09-09.md
+  إسرائيل من هو
+      تدبرات/archive/legacy-2026-09-to-10/ARGO_TADABBUR_CAPTURE_INDEX_2026-09-09.md
+      تدبرات/archive/legacy-2026-09-to-10/ARGO_TADABBUR_CAPTURE_INDEX_2026-10-01.md
+      تدبرات/archive/legacy-2026-09-to-10/ARGO_TADABBUR_TOPIC_LEARNINGS_2026-09-09.md
