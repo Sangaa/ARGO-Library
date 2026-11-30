@@ -57,6 +57,28 @@ class ResearchIndexSnapshot(unittest.TestCase):
             self.assertTrue(docs["record.md"]["url"].endswith(f"/{head}/record.md"))
             self.assertEqual(docs["nested/record.md"]["title"], "Nested")
 
+    def test_invalid_utf8_blob_preserves_previous_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            git(root, "init", "-q")
+            git(root, "config", "user.name", "Fixture")
+            git(root, "config", "user.email", "fixture@example.invalid")
+            (root / "valid.md").write_bytes(b"# Valid\nCommitted evidence\n")
+            (root / "invalid.md").write_bytes(b"# Invalid\n\xff\n")
+            git(root, "add", ".")
+            git(root, "commit", "-qm", "Fixture")
+            output = root / "index.json"
+            output.write_bytes(b"previous output")
+            builder = pathlib.Path(__file__).resolve().parents[1] / "tools" / "build_research_index.py"
+            result = subprocess.run(
+                [sys.executable, "-IB", str(builder), str(root), "-o", str(output)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("SOURCE_UNVERIFIED", result.stderr)
+            self.assertIn("invalid.md", result.stderr)
+            self.assertEqual(output.read_bytes(), b"previous output")
+
 
 if __name__ == "__main__":
     unittest.main()

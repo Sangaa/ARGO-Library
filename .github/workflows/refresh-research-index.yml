@@ -61,6 +61,7 @@ jobs:
         run: |
           python3 -I tools/check_research_index.py .research-checkout
           python3 -I tests/research_search_R03.py
+          python3 -IB tests/research_index_snapshot.py
 
       - name: commit only the index, or explain why not
         run: |
