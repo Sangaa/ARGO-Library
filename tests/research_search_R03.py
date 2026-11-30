@@ -7,7 +7,7 @@ The engine's own docstring records why that last one matters: an earlier change
 returned triples unconditionally and broke another seat's consumer. A shared
 tool does not get to change the shape of its return value to add a feature.
 """
-import json, pathlib, shutil, subprocess, sys, tempfile
+import json, os, pathlib, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -107,6 +107,49 @@ def main():
     r_ = guard(good)
     check("an unreachable checkout is reported UNVERIFIED, never fresh",
           "UNVERIFIED" in r_.stdout and "current with" not in r_.stdout)
+
+    # ------------------------------------------------- the index heals itself
+    # The Owner asked that nobody be the person who remembers to rebuild the
+    # index. These pin the mechanism that makes that true, and the pin that
+    # lets a measurement freeze a corpus on purpose.
+    live = ROOT / "index" / "research_index.json"
+    if not live.is_file():
+        check("self-refresh (needs a built index)", False)
+    elif search._research_checkout() is None:
+        print("skip  self-refresh -- no local research checkout to compare against")
+    else:
+        backup = live.read_text(encoding="utf-8")
+        try:
+            stale = json.loads(backup)
+            real_commit, real_count = stale["source_commit"], stale["document_count"]
+            stale["source_commit"] = "0" * 40
+            stale["documents"] = stale["documents"][:3]
+            stale["document_count"] = 3
+            live.write_text(json.dumps(stale, ensure_ascii=False), encoding="utf-8")
+
+            search._RESEARCH_CACHE.clear(); search._REFRESH_ATTEMPTED.clear()
+            os.environ["ARGO_LIBRARY_NO_AUTO_INDEX"] = "1"
+            pinned = search.load_research_index()
+            check("ARGO_LIBRARY_NO_AUTO_INDEX=1 pins a stale index on purpose",
+                  pinned["source_commit"] == "0" * 40 and pinned["document_count"] == 3)
+
+            os.environ.pop("ARGO_LIBRARY_NO_AUTO_INDEX", None)
+            search._RESEARCH_CACHE.clear(); search._REFRESH_ATTEMPTED.clear()
+            hits = search.search_research("الظل")
+            healed = search.load_research_index()
+            check("a stale index rebuilds itself during an ordinary search",
+                  healed["source_commit"] == real_commit
+                  and healed["document_count"] == real_count,
+                  f"got {healed['source_commit'][:12]} / {healed['document_count']}")
+            check("and the search that triggered it still returns results", len(hits) > 0)
+            check("the healed index is written to disk, not just held in memory",
+                  json.loads(live.read_text(encoding="utf-8"))["source_commit"] == real_commit)
+            check("a refresh is attempted once per process, never in a loop",
+                  str(live) in search._REFRESH_ATTEMPTED)
+        finally:
+            live.write_text(backup, encoding="utf-8")
+            search._RESEARCH_CACHE.clear(); search._REFRESH_ATTEMPTED.clear()
+            os.environ.pop("ARGO_LIBRARY_NO_AUTO_INDEX", None)
 
     print(f"\n{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

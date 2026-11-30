@@ -43,6 +43,9 @@ No semantic ranking. No embeddings. No network. Nothing is learned or stored.
 import argparse
 import json
 import math
+import os
+import subprocess
+import sys
 import re
 import pathlib
 import unicodedata
@@ -221,22 +224,96 @@ RESEARCH_INDEX = ROOT / "index" / "research_index.json"
 _RESEARCH_CACHE = {}
 
 
-def load_research_index(path=None):
+def _research_checkout():
+    """A local ARGO-Research working tree, if one is reachable. Else None."""
+    env = os.environ.get("ARGO_RESEARCH_PATH")
+    cands = [pathlib.Path(env)] if env else []
+    cands += [ROOT.parent / "argo-research", ROOT.parent / "ARGO-Research"]
+    for c in cands:
+        if (c / ".git").exists():
+            return c
+    return None
+
+
+def _head_of(root):
+    try:
+        r = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                           capture_output=True, text=True, timeout=30, check=True)
+        return r.stdout.strip() or None
+    except (subprocess.SubprocessError, OSError):
+        return None
+
+
+def refresh_research_index(path=None, research=None):
+    """Rebuild the index from a local research checkout. Returns the new index,
+    or None if it could not be built.
+
+    Never raises into a search. A failed refresh leaves whatever index was
+    already there, which is the safer of the two wrong answers: a stale index
+    that says which commit it is from beats no results at all, and the staleness
+    is reported rather than hidden.
+    """
+    research = research or _research_checkout()
+    if research is None:
+        return None
+    path = pathlib.Path(path) if path else RESEARCH_INDEX
+    builder = pathlib.Path(__file__).resolve().parent / "build_research_index.py"
+    if not builder.is_file():
+        return None
+    try:
+        subprocess.run([sys.executable, "-I", str(builder), str(research),
+                        "-o", str(path)],
+                       capture_output=True, text=True, timeout=600, check=True)
+    except (subprocess.SubprocessError, OSError):
+        return None
+    _RESEARCH_CACHE.pop(str(path), None)
+    return load_research_index(path, auto_refresh=False)
+
+
+def load_research_index(path=None, auto_refresh=None):
     """The index built by tools/build_research_index.py, or None if absent.
 
     Absent is a normal state -- a checkout without the index still has a working
     card search -- so this returns None rather than raising. It never silently
     substitutes an empty index for a missing one: None and an index of zero
     documents are different answers and callers can tell them apart.
+
+    SELF-UPDATING. A snapshot index goes stale silently, and the Owner asked
+    that nobody have to remember to refresh it. So when a local research
+    checkout is reachable and its HEAD is not the commit this index was built
+    from, the index is rebuilt here, on the spot, before the search runs. One
+    `git rev-parse` decides it, the rebuild happens only when the commit has
+    actually moved, and the result is cached for the process.
+
+    Set ARGO_LIBRARY_NO_AUTO_INDEX=1 to turn this off -- a measurement that
+    needs a fixed corpus must be able to pin one, and a tool that silently
+    rebuilds the thing you are measuring is a tool that cannot be measured.
     """
     path = pathlib.Path(path) if path else RESEARCH_INDEX
     key = str(path)
     if key not in _RESEARCH_CACHE:
-        if not path.is_file():
-            _RESEARCH_CACHE[key] = None
-        else:
-            _RESEARCH_CACHE[key] = json.loads(path.read_text(encoding="utf-8"))
-    return _RESEARCH_CACHE[key]
+        _RESEARCH_CACHE[key] = (json.loads(path.read_text(encoding="utf-8"))
+                                if path.is_file() else None)
+    idx = _RESEARCH_CACHE[key]
+
+    if auto_refresh is None:
+        auto_refresh = os.environ.get("ARGO_LIBRARY_NO_AUTO_INDEX", "") != "1"
+    if not auto_refresh or key in _REFRESH_ATTEMPTED:
+        return idx
+
+    research = _research_checkout()
+    if research is None:
+        return idx                      # nothing to compare against; say nothing
+    head = _head_of(research)
+    if head is None or (idx is not None and head == idx.get("source_commit")):
+        return idx
+
+    _REFRESH_ATTEMPTED.add(key)         # one attempt per process, never a loop
+    rebuilt = refresh_research_index(path, research)
+    return rebuilt if rebuilt is not None else idx
+
+
+_REFRESH_ATTEMPTED = set()
 
 
 def _document_frequency(idx):
