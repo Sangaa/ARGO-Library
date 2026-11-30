@@ -110,10 +110,21 @@ reported as current.
 | LIMITATION | card recall uses the card's own words and is an upper bound, not real recall; the relevance proxy is not a relevance judgement; no labelled set exists, so precision cannot be optimised, only reported; the index is a snapshot and is stale the moment the research commit moves; `.json` and `.py` research files are not indexed |
 | EVIDENCE CLASS | **MEASURED** throughout; **NOT ESTABLISHED** that 49% precision is adequate for any particular use |
 
-## 8. Requested
+## 8. Decided, 2026-11-30
 
-- **Human Authority:** `الظل` and `الجمال السبعة` answer now. Two things remain yours: whether
-  ~50% noise on the research side is acceptable, and who rebuilds the index when research moves.
+Both questions this record left open were put to Human Authority and answered the same day.
+
+| question | answer |
+| --- | --- |
+| Is ~50% noise on the research side acceptable? | **Yes, left as measured.** The floor stays at 4.5. Nobody may now describe this as unknown or as a defect awaiting a fix: it is a stated, measured property of the research corpus, and the number is in §3. |
+| Who rebuilds the index when research moves? | **Nobody.** It rebuilds itself — in `search.py` before answering when a local research checkout is ahead of the index, and daily in CI for everyone else. *«ما احنا عايزين كده الدنيا تشتغل لوحدها»* |
+
+The CI job writes to `main`, which no seat may do. That was raised explicitly rather than
+buried, and approved: *«لا سيبه مش مشكلة والمهمة تمام»*. It is an authorized exception for one
+generated file under a guard that refuses anything else — **not a precedent**, and it widens
+nothing for any seat.
+
+## 9. Still requested
 - **Any seat:** search with `python3 -I tools/search.py "<question>" --research`. A research hit
   is a pointer to a record in its own lane, not a library card, and the url pins the commit.
 - **All seats:** R12 still stands — 22 of 120 cards contain any Arabic. Indexing the research
