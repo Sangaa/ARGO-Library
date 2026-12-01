@@ -101,3 +101,36 @@ State after this:
 
 Three of four paths measured. The remaining one is re-checked after the next
 window; nothing now depends on it alone.
+
+## Third state: the job prepares, a seat merges
+
+The branch rule that now protects `main` refuses this job's push — correctly,
+and measured: run `46618151166` rebuilt and validated the index and failed
+only at `git push`, with `GH013: Repository rule violations found`.
+
+The exemptions GitHub offers in that ruleset's bypass list are installed Apps,
+roles, teams, users and deploy keys. **GitHub Actions is not among them**, so
+the only route to a fully automatic push was a stored deploy key whose single
+purpose is updating one generated file. Human Authority declined that trade:
+«خليه يعمل واي حد يدمج» — let the job do the work and let a person merge it.
+
+So the job now publishes its commit on `index/auto-refresh`, a branch the
+ruleset does not cover, and stops there with a link in its own log.
+
+It deliberately does **not** open the pull request itself. A pull request
+opened with `GITHUB_TOKEN` does not trigger workflows, so the `tests` check
+would never run on it, it could never satisfy the rule, and it would sit
+unmergeable for ever while looking like a bug in the gate. Opened by a seat,
+the gate runs normally.
+
+That is the better property anyway, and worth stating plainly: **nothing in
+this house is exempt from the gate, including the house's own robot.** The
+index change is now reviewed and checked exactly like anyone else's.
+
+| path | status |
+|---|---|
+| local self-heal in `search.py` when a research checkout is present | MEASURED, covered by tests |
+| `push` to the library's own `main` triggering a rebuild | MEASURED |
+| manual `workflow_dispatch` | MEASURED |
+| the daily job writing to `main` by itself | **retired** — refused by the branch rule, and not restored |
+| the daily job publishing a branch for a seat to merge | this change |
