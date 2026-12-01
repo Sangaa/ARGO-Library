@@ -77,3 +77,27 @@ correct, committed, enabled and scheduled, and reported that the index updates
 itself — without once asking whether it had ever actually run. The question
 "has this fired, even once?" costs one call and it is now part of shipping
 anything scheduled.
+
+## Confirmation of the second path, 2026-12-01 07:34 UTC
+
+Merging the change that added the `push` trigger exercised it immediately, as
+intended. Run `46599465933`, event `push`, head `5545c42a`: completed,
+success.
+
+The loop guard holds and is measured rather than argued: the run history shows
+exactly two runs — the manual one and this push one — and no third. The push
+run found the index already current and therefore committed nothing, so there
+was no push of `index/research_index.json` to ignore; had there been one,
+`paths-ignore` would have dropped it. Either way the chain terminates.
+
+State after this:
+
+| path | status |
+|---|---|
+| local self-heal in `search.py` when a research checkout is present | MEASURED, covered by tests |
+| manual `workflow_dispatch` | MEASURED, one successful run that pushed a real refresh |
+| `push` to the library's own `main` | MEASURED, one successful run, no loop |
+| `schedule` (`17 4 * * *`) firing by itself | **still unobserved** |
+
+Three of four paths measured. The remaining one is re-checked after the next
+window; nothing now depends on it alone.
