@@ -66,6 +66,16 @@ jobs:
         with:
           python-version: "3.12"
 
+      # check_live_cards.py validates against schema/card.schema.json and FAILS
+      # CLOSED when `jsonschema` is missing, because its built-in fallback can
+      # only enforce `required` and `additionalProperties` -- an enum, pattern
+      # or type violation would pass unseen, and a partial validator that
+      # reports success is worse than none. The gate's very first run failed
+      # here for exactly that reason, which is the design working: install the
+      # package rather than weaken the check.
+      - name: install the schema validator the card check requires
+        run: python3 -m pip install --disable-pip-version-check jsonschema==4.23.0
+
       - name: every live card is readable by the engine, and the engine runs
         run: python3 tools/check_live_cards.py
 

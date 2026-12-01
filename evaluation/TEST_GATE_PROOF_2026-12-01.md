@@ -66,3 +66,31 @@ Every live card is readable by the engine, the engine runs, the published index
 is bound to committed inputs, and every suite exited zero with nothing skipped.
 It is not a claim that any card's content is true, and schema validity has
 never been sufficient for that.
+
+## The gate's first real run failed, and it was right to
+
+Run `46609830926`, the first `pull_request` run of this workflow, failed at the
+card check — not on a card, but on the runner:
+
+```
+live cards: 125        schema problems: 0        live search() runs: True
+FAIL (closed) -- the jsonschema package is unavailable and the
+built-in fallback cannot enforce this schema in full.
+  checked by the fallback : ['additionalProperties', 'required']
+  NOT checked             : ['enum', 'format', 'items', 'minItems', 'pattern', 'type']
+LIVE_CARDS=FAIL_CLOSED
+```
+
+Every card was valid and the engine ran. What was missing was the validator
+itself: `jsonschema` is not preinstalled on the runner, and
+`check_live_cards.py` refuses to report PASS when it can only check two of the
+schema's keywords, because an `enum`, `pattern` or `type` violation would pass
+unseen.
+
+Two things are worth keeping from this. First, the fail-closed decision made
+earlier in that tool is what turned a silent hole into a visible failure
+twenty seconds into the gate's life; had it degraded to a partial check it
+would have printed PASS and nobody would have known the runner was validating
+nothing. Second, the repair is to install the package at a pinned version, not
+to relax the check — the moment a gate is weakened to make it green, it stops
+being a gate.
