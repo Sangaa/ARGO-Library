@@ -83,6 +83,7 @@ def main():
     good = {"schema": "ARGO-LIBRARY-RESEARCH-INDEX/V1", "source_repository": "x",
             "source_commit": "a" * 40, "built_at": "2026-11-30T00:00:00Z",
             "match_basis": "token_set_of_whole_document", "document_count": 1,
+            "input_source": "working_tree",
             "source_tree_clean": True, "source_tree_dirty_paths": [],
             "scope_note": "n", "documents": [{"path": "a.md", "title": "A", "headings": [],
                                               "tokens": ["x"], "excerpt": "", "url": "u"}]}
@@ -117,10 +118,27 @@ def main():
           r_.returncode == 1 and "BUILT_FROM_DIRTY_TREE" in r_.stdout)
 
     old = json.loads(json.dumps(good))
-    old.pop("source_tree_clean"); old.pop("source_tree_dirty_paths")
+    old.pop("input_source"); old.pop("source_tree_clean"); old.pop("source_tree_dirty_paths")
     r_ = guard(old)
-    check("an index that cannot say whether its tree was clean FAILS",
-          r_.returncode == 1 and "NO_TREE_STATE" in r_.stdout)
+    check("an index that cannot say how it read its inputs FAILS",
+          r_.returncode == 1 and "NO_INPUT_SOURCE" in r_.stdout)
+
+    # The stronger design: HERMUZ reads blobs out of the pinned commit, so the
+    # working tree cannot leak in and there is no tree state to record. The
+    # first version of this guard demanded source_tree_clean outright and would
+    # have failed every such index -- measured on a real merge of #107+#108.
+    blobs = json.loads(json.dumps(good))
+    blobs.pop("source_tree_clean"); blobs.pop("source_tree_dirty_paths")
+    blobs["input_source"] = "committed_blobs"
+    r_ = guard(blobs)
+    check("an index built from committed blobs PASSES without tree state",
+          r_.returncode == 0, r_.stdout)
+
+    halfway = json.loads(json.dumps(good))
+    halfway.pop("source_tree_clean"); halfway.pop("source_tree_dirty_paths")
+    r_ = guard(halfway)
+    check("declaring working_tree without the tree state FAILS",
+          r_.returncode == 1 and "WORKING_TREE_WITHOUT_STATE" in r_.stdout)
 
     # THOTH, Library #105: a direct write interrupted part-way destroys a valid
     # index; a staged write preserves it. The builder now stages, validates the
