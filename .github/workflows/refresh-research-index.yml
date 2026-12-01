@@ -63,6 +63,16 @@
 # workflow was for, and for that reader the index is as fresh as the last
 # human-merged rebuild -- which the checker will say.
 #
+# SUPERSEDED, 2026-12-01: the AUTHORITY paragraph above records a decision
+# that no longer applies. This job no longer pushes to main and no longer
+# needs that exception. main is now protected by a ruleset requiring the
+# `tests` check, the push was refused with GH013 the first time it ran under
+# it, and the only available exemption was a stored deploy key. Human
+# Authority chose not to store one: «خليه يعمل واي حد يدمج». The job now
+# publishes its commit on the side branch `index/auto-refresh` and stops; a
+# seat opens the pull request and merges it after the gate passes. The
+# paragraph above is kept because it was true when written.
+#
 # It commits ONLY index/research_index.json. If anything else differs, it stops
 # and says so rather than committing a change it did not intend to make.
 
@@ -125,6 +135,8 @@ jobs:
           fi
 
       - name: commit only the index, or explain why not
+        env:
+          BRANCH: index/auto-refresh
         run: |
           set -euo pipefail
           changed=$(git status --porcelain -- . ':!.research-checkout' | awk '{print $2}')
@@ -156,4 +168,31 @@ jobs:
           git commit \
             -m "index: refresh the research index to ${commit}" \
             -m "Rebuilt by .github/workflows/refresh-research-index.yml so that no seat has to remember to do it. Only index/research_index.json is written; the job fails rather than committing anything else. A seat with a local ARGO-Research checkout does not depend on this: search.py rebuilds on the spot when the checkout HEAD is not the indexed commit."
-          git push
+
+          # This job used to push straight to main. It cannot any more, and it
+          # SHOULD not: main is protected by a ruleset requiring the `tests`
+          # check, and a brand-new commit has no check to show, so the push is
+          # refused with GH013. That refusal is the rule working.
+          #
+          # The exemptions available were a stored deploy key or nothing, and
+          # Human Authority chose nothing: «خليه يعمل واي حد يدمج» -- let the
+          # job do the work, and let a person merge it. So the job publishes
+          # its commit on a side branch, which the ruleset does not cover, and
+          # stops there.
+          #
+          # It deliberately does NOT open the pull request itself. A pull
+          # request opened with GITHUB_TOKEN does not trigger workflows, so the
+          # `tests` check would never run on it and it could never satisfy the
+          # rule -- it would sit unmergeable for ever, looking like a bug in
+          # the gate. Opened by a seat, the gate runs normally and the bot's
+          # change is held to exactly the same standard as everyone else's.
+          # Nothing in this house is exempt from the gate, this job included.
+          git push --force origin "HEAD:${BRANCH}"
+          echo
+          echo "=============================================================="
+          echo "The index is behind and a refreshed one is now on:  ${BRANCH}"
+          echo "Open a pull request from that branch and merge it once the"
+          echo "tests check is green. Any seat can do this; nobody is the"
+          echo "designated person."
+          echo "  https://github.com/${GITHUB_REPOSITORY}/compare/${BRANCH}?expand=1"
+          echo "=============================================================="
