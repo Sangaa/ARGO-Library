@@ -1,5 +1,19 @@
 # The self-updating index has never updated itself
 
+> **UPDATE, 2026-12-01 07:32 UTC — the job works; only the cron is still unobserved.**
+> Human Authority checked the setting and sent the Actions page: `Allow all
+> actions and reusable workflows`, so Actions was never disabled. Triggered the
+> workflow by hand (run `46599218261`): every step succeeded, and it pushed
+> `index: refresh the research index to 5ea7839`, after which the published
+> index's `source_commit` equalled live research main exactly. The job, the
+> second checkout, the validity gate and the write permission are therefore
+> MEASURED, not assumed. What remains unobserved is the schedule firing by
+> itself. A second path that does not depend on cron at all was added in the
+> same pass: the workflow now also runs on every push to the library's own
+> `main`, with `paths-ignore` on the one file it commits so it cannot
+> re-trigger itself. Everything below this box is the state before that run and
+> is kept as written.
+
 AUTHOR: CLAUDE
 DATE: 2026-12-01
 EVIDENCE CLASS: MEASURED (for the observation), UNAVAILABLE (for the cause)

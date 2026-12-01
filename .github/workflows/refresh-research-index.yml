@@ -21,7 +21,24 @@
 # file, not a precedent: it does not widen what any seat may push, and a job
 # that needed to write anything else would need its own decision.
 #
-# OBSERVED RUNS: NONE, AS OF 2026-12-01 05:42 UTC.
+# OBSERVED: THE JOB WORKS; THE SCHEDULE HAS NOT YET BEEN SEEN TO FIRE.
+#
+# 2026-12-01 07:32 UTC, run 46599218261, triggered by hand: every step
+# succeeded, the index was rebuilt and the job pushed
+# `index: refresh the research index to 5ea7839`, after which the published
+# index's `source_commit` equalled live research main exactly. So the job, the
+# checkout of the second repository, the validity gate and the write
+# permission are all MEASURED to work end to end.
+#
+# What is still unobserved is the cron. The file landed on main 2026-11-30
+# 13:48 UTC; by 07:32 UTC the next day the 04:17 window had passed with no
+# scheduled run. GitHub's cron is best-effort and a new schedule commonly
+# skips its first windows, so this is expected rather than broken -- but
+# expected is not observed, and this comment says which of the two it is.
+# Re-check after the next window: a scheduled run in the history retires this
+# paragraph.
+#
+# WAS: OBSERVED RUNS: NONE, AS OF 2026-12-01 05:42 UTC.
 #
 # This file landed on main on 2026-11-30 13:48 UTC. The cron below is 04:17
 # UTC, so one scheduled window had passed by the time of that check, and the
@@ -54,6 +71,13 @@ name: refresh research index
 on:
   schedule:
     - cron: "17 4 * * *"        # daily, off the hour so it does not queue with everyone else
+  push:
+    branches: [main]
+    # Any merge here refreshes the index too, so the schedule is not the only
+    # path. `paths-ignore` is what keeps this from looping: the only file this
+    # job ever commits is the one listed, so its own push cannot re-trigger it.
+    paths-ignore:
+      - "index/research_index.json"
   workflow_dispatch:
 
 permissions:
