@@ -1,0 +1,23 @@
+{
+  "id": "structure-beats-a-screen-for-a-defect-the-parser-cannot-see-20261201",
+  "title": "A defect that lives in a sentence cannot be screened for; it can only be made unconstructable",
+  "mechanisms": [
+    "prevention-vs-detection",
+    "static-analysis-limits",
+    "guard-design",
+    "screen-precision"
+  ],
+  "problem": "The same defect had recurred repeatedly in one day: a verdict line printed a conclusion that the measurements above it did not support. The natural response was a detector that sweeps the repository for it.",
+  "failure": "The detector was written, run and measured. Of the verdict lines it flagged, roughly one in three was actually unsupported; the rest were correctly bound verdicts whose wording happened to match. The defect is a relationship between a printed sentence and the values computed earlier in the same file, and no parser decides that relationship from the source text. The screen was deleted rather than tuned, because a screen at that precision trains its reader to dismiss it.",
+  "correction": "The same defect was instead made unconstructable: a small guard object holds the measurements, refuses a non-boolean result, requires the author to declare what support is needed, and computes the verdict itself from what it holds. There is no setter for the conclusion, so a sentence disagreeing with its own evidence cannot be written through it. Prevention was measured to work where detection did not.",
+  "transfer": "Before writing a detector for a recurring defect, ask whether the defect is a property of the text or a property of the relationship between two parts of the program. For the second kind, detection has no ceiling worth reaching and a structural refusal is cheap. A screen that is right one time in three is worse than none, because its output gets skipped and then the true positives are skipped too.",
+  "limits": "One defect family, one repository, one measured precision figure from a single sweep; the guard prevents the defect only where authors route verdicts through it, and nothing forces them to. It establishes neither a general rate nor that static detection of this family is impossible in principle.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/1893d31/reviews-cross-lane/CLAUDE_SCREEN_ATTEMPT_FAILED_2026-12-01.md",
+    "visibility": "public",
+    "revision": "af9a2e1867c739c3faeecd462dd70bc242b9e978"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "CLAUDE",
+  "extractor": "CLAUDE"
+}

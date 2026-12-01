@@ -104,3 +104,8 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
   measure abstention either. Only a query set frozen by someone who has not read the
   corpus can. Recorded 2026-11-27; the same trap then produced a wrong abstention
   conclusion in the R03 held-out assessment on 2026-11-29, which R04 retracted.
+
+- [A defect that lives in a sentence cannot be screened for; it can only be made unconstructable](structure-beats-a-screen-for-a-defect-the-parser-cannot-see-20261201.json) — a detector for "verdict disagrees with its own measurements" ran at roughly one true positive in three and was deleted; a guard that computes the verdict itself and has no setter for it prevented the same defect.
+- [A guard that coerces its input can invert the thing it guards](a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201.json) — bool() on the result meant check("FAIL") recorded a PASS, and the test asserted the coercion was correct.
+- [Pooled agreement does not say where the support sits, and an undeclared region cannot fail](pooled-support-does-not-say-where-the-support-is-20261201.json) — support concentrated in one corner satisfied a claim quantified over the range, and the per-region fix then passed by omission until the domain had to be declared.
+- [A check piped into anything cannot fail the step it was meant to gate](a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201.json) — a pipeline reports its last command's status, so trimming the output discarded the suite's failure and the merge conditioned on it went ahead.
