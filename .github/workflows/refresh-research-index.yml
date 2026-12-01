@@ -21,6 +21,31 @@
 # file, not a precedent: it does not widen what any seat may push, and a job
 # that needed to write anything else would need its own decision.
 #
+# OBSERVED RUNS: NONE, AS OF 2026-12-01 05:42 UTC.
+#
+# This file landed on main on 2026-11-30 13:48 UTC. The cron below is 04:17
+# UTC, so one scheduled window had passed by the time of that check, and the
+# Actions run list for this repository reported a total of ZERO runs -- not a
+# failed run, not a skipped run: none, for any workflow, ever.
+#
+# So the scheduled path is UNVERIFIED. A workflow that has never executed is a
+# plan, not a guard, and this comment exists so that nobody reads the file as
+# evidence that it works. Why it has not run cannot be determined from here:
+# the Actions permissions endpoints are not reachable through this session's
+# proxy, so whether Actions is enabled for this repository or restricted at the
+# organization level is a question for Human Authority in GitHub settings. No
+# seat here changes that setting.
+#
+# WHAT IS ACTUALLY LOAD-BEARING MEANWHILE. The mechanism that is measured is
+# the other one: search.py compares the local ARGO-Research checkout's HEAD
+# against the indexed commit and rebuilds before answering, and
+# check_research_index.py reports UNVERIFIED rather than `fresh` when it cannot
+# reach the tree. A seat working with both repositories present is therefore
+# never served a silently stale index, with or without this workflow. A reader
+# without the research repository beside the library is exactly who this
+# workflow was for, and for that reader the index is as fresh as the last
+# human-merged rebuild -- which the checker will say.
+#
 # It commits ONLY index/research_index.json. If anything else differs, it stops
 # and says so rather than committing a change it did not intend to make.
 
