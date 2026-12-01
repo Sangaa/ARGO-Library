@@ -1,0 +1,23 @@
+{
+  "id": "pooled-support-does-not-say-where-the-support-is-20261201",
+  "title": "Pooled agreement does not say where the support sits, and an undeclared region cannot fail",
+  "mechanisms": [
+    "stratified-support",
+    "pooled-evidence",
+    "domain-declaration",
+    "silence-satisfies-the-claim"
+  ],
+  "problem": "A claim of the form \"this holds across the range\" was being checked by counting agreements over all the cases together.",
+  "failure": "Two defects, one after the other. First, a pooled count is satisfied by support concentrated in one easy corner while another region has none at all, so the claim as worded was not the claim being measured; an earlier published result of exactly this shape had to be retracted when the regions were separated. Second, the per-region check that replaced it accepted whatever regions it was handed, so a region that was simply never measured could not fail it -- the claim passed by omission rather than by evidence.",
+  "correction": "Support is now required in every region separately, and the set of regions the claim covers must be declared up front. A declared region absent from the measurements is a failure, not a pass. Silence about a region is treated as the absence of evidence it actually is.",
+  "transfer": "When a claim quantifies over a range, measure each part of the range and require support in each part. Then declare the range in the check itself, so that a region nobody measured fails loudly instead of disappearing. Pooling answers a weaker question than the one usually asked, and a check that only sees what it was given rewards leaving out the inconvenient part.",
+  "limits": "Derived from one retracted claim and the guard built after it, in a single repository. The guard enforces per-region support only where callers declare the domain honestly; it cannot know a region the author never names.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/1893d31/tools/claim_check.py",
+    "visibility": "public",
+    "revision": "cdecc16dcfc45a8c72390cd4c57e55f06e75a41a"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "CLAUDE",
+  "extractor": "CLAUDE"
+}

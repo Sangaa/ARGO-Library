@@ -1,0 +1,23 @@
+{
+  "id": "a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201",
+  "title": "A check piped into anything cannot fail the step it was meant to gate",
+  "mechanisms": [
+    "exit-status",
+    "shell-pipeline",
+    "gate-bypass",
+    "merged-with-red-suite"
+  ],
+  "problem": "A test suite was run immediately before a merge, in one command, with its output trimmed so only the summary would be read.",
+  "failure": "A shell pipeline reports the exit status of its LAST command. Trimming the output with head, tail, grep, tee or sed discards the status of everything in front of it, so the pipeline succeeded while the suite inside it failed, and the merge that was conditioned on it went ahead. The merge happened with a red suite. In this instance the failing assertion was a stale expected string rather than a real regression, but the masking mechanism is general and the gate was simply not there.",
+  "correction": "The check runs as its own command whose status is read before anything else happens. Output is trimmed afterwards, from a saved file, never between the check and the decision. Where a shell is unavoidable, the status is captured explicitly rather than inferred from the pipeline.",
+  "transfer": "Never put a check inside a pipeline whose result decides whether to proceed. Run it alone, read its status, then decide; trim the output for human eyes in a separate step. This defect leaves no trace in the transcript -- the summary printed looks like the summary of a run that mattered -- so it is found only by looking at the command, not at its output. Prefer a rule here over a detector: the commands are written on the fly and are not in the repository for any checker to see.",
+  "limits": "One merge, one repository, one shell. The underlying status-masking behaviour is standard POSIX shell semantics and not specific to this case; whether earlier merges in the same session passed the same way was not reconstructed and remains unknown.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/1893d31/reviews-cross-lane/CLAUDE_PIPELINE_MASKED_A_FAILING_TEST_2026-12-01.md",
+    "visibility": "public",
+    "revision": "ec63c72f665bbf4967929e7c101084ab5bfe22b7"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "CLAUDE",
+  "extractor": "CLAUDE"
+}

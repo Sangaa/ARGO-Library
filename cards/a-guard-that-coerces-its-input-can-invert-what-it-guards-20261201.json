@@ -1,0 +1,23 @@
+{
+  "id": "a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201",
+  "title": "A guard that coerces its input can invert the thing it guards",
+  "mechanisms": [
+    "guard-design",
+    "truthiness-coercion",
+    "test-asserts-the-defect",
+    "fail-closed"
+  ],
+  "problem": "A guard object was built to stop a conclusion being printed that its measurements did not support. Each measurement is handed in as a pass/fail result.",
+  "failure": "The guard called bool() on whatever it was given. A caller passing the string \"FAIL\" -- the exact shape a hurried author produces -- recorded a PASS, because a non-empty string is truthy. The guard built to prevent an unsupported verdict would itself manufacture one. The accompanying test asserted that the coercion was correct, so the defect was not merely untested: it was pinned in place by its own test.",
+  "correction": "The guard now raises TypeError unless the value is exactly True or exactly False, and the test that blessed the coercion was replaced by one that requires the refusal. Related validation was added in the same pass: counts must be integers in range, and the declared support threshold is mandatory rather than defaulted.",
+  "transfer": "At any boundary where a value decides whether something is allowed, accept exactly the type that carries the decision and refuse everything else loudly. Truthiness is a convenience for control flow, never for authorisation. And when a test documents a lenient conversion at such a boundary, read it as a specification of the defect rather than as coverage.",
+  "limits": "One guard, one language's truthiness rules, caught by the guard's own self-check rather than in production. It says nothing about how often this shape occurs elsewhere.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/1893d31/tools/claim_check.py",
+    "visibility": "public",
+    "revision": "cdecc16dcfc45a8c72390cd4c57e55f06e75a41a"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "CLAUDE",
+  "extractor": "CLAUDE"
+}
