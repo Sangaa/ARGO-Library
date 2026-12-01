@@ -1,0 +1,22 @@
+{
+  "id": "bind-scheduled-execution-to-work-capable-session-20261201",
+  "title": "Bind scheduled execution tasks to a work-capable session",
+  "mechanisms": [
+    "automation-routing",
+    "session-capability",
+    "execution-verification"
+  ],
+  "problem": "A scheduled prompt can arrive in a conversation-style context that does not produce the repository or tool actions expected from an execution task.",
+  "failure": "In one user-reported case, the scheduled conversation produced no demonstrated work; the user reports that the same prompt in a work-capable session produced substantial output. Neither side was independently reconstructed from run logs in this record.",
+  "correction": "Before relying on a recurring execution task, establish that its selected session exposes the required work tools and files. Run a bounded end-to-end task and verify its command result and artifact. Keep prompt delivery, session capability, execution evidence and task completion as separate states.",
+  "transfer": "Treat environment assignment as part of the task contract. A schedule describes when to invoke a prompt; it does not prove that an execution workspace is available or that work occurred. Use a work-capable session for execution-oriented schedules and an explicit NO_EXECUTION/BLOCKED result when that capability is absent.",
+  "limits": "Operational lesson derived from one user report. It is not an experiment, a measured reliability rate, a verified diagnosis of a particular automation provider, or evidence of model learning.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/issues/118#issuecomment-7317408595",
+    "visibility": "explicitly-cleared",
+    "revision": "issuecomment-7317408595"
+  },
+  "status": "USER_REPORTED",
+  "author": "User-reported (captured with explicit publication instruction; identity not independently authenticated in this public record)",
+  "extractor": "Assistant (sanitized paraphrase; no independent verification)"
+}
