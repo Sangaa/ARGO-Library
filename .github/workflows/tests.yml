@@ -1,0 +1,132 @@
+# The test gate for ARGO-Library.
+#
+# WHY. This repository holds the house's experience cards and the retrieval
+# engine that finds them. Until today nothing checked either automatically:
+# a malformed card once broke `search()` for every seat while both suites kept
+# passing, which is exactly the shape a gate exists to catch. Authorized by
+# Human Authority on 2026-12-01, after the same gate was proven in
+# Sangaa/ARGO-Research. Both repositories are public, so it runs free.
+#
+# THE RULES IT ENFORCES ON ITSELF, each from a defect the house produced:
+#
+#   1. Every suite's exit status is read on its own line, never through a
+#      pipe. A pipeline reports its LAST command's status, which is how a
+#      merge went in on a red suite in the research repository today.
+#   2. If no test module is found, the gate FAILS. A gate that passes with
+#      nothing to run is a probe that cannot report failure.
+#   3. A SKIPPED assertion is a FAILURE here. `research_search_R03` skips its
+#      cross-repository assertions when it cannot find the research checkout,
+#      and a skip that nobody sees is how this repository previously claimed
+#      CI coverage it did not have. The detection anchors to the start of a
+#      line: the same suite names assertions ABOUT skipping, and a bare
+#      substring match would fail the job on the very assertion that proves
+#      skips are refused. That near-miss was caught before this shipped.
+#   4. The card check runs against the LIVE cards, not a fixture. The fixture
+#      suites deliberately cannot see a malformed live card; that is the whole
+#      reason `check_live_cards.py` is separate from them.
+#
+# A green tick means: every card is readable by the engine, the engine runs,
+# and every suite exited zero with nothing skipped. It is not a claim that any
+# card's content is true.
+
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check out the library
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # R03's cross-repository assertions need the research tree. Without it
+      # they skip, and rule 3 then fails the job rather than letting a quiet
+      # skip look like coverage.
+      - name: check out the research repository
+        uses: actions/checkout@v4
+        with:
+          repository: Sangaa/ARGO-Research
+          path: .research-checkout
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # check_live_cards.py validates against schema/card.schema.json and FAILS
+      # CLOSED when `jsonschema` is missing, because its built-in fallback can
+      # only enforce `required` and `additionalProperties` -- an enum, pattern
+      # or type violation would pass unseen, and a partial validator that
+      # reports success is worse than none. The gate's very first run failed
+      # here for exactly that reason, which is the design working: install the
+      # package rather than weaken the check.
+      - name: install the schema validator the card check requires
+        run: python3 -m pip install --disable-pip-version-check jsonschema==4.23.0
+
+      - name: every live card is readable by the engine, and the engine runs
+        run: python3 tools/check_live_cards.py
+
+      - name: the published index must be bound to committed inputs
+        run: python3 tools/check_research_index.py
+
+      - name: run every suite, each status read on its own, no skips allowed
+        env:
+          ARGO_RESEARCH_PATH: ${{ github.workspace }}/.research-checkout
+        run: |
+          set -u
+          shopt -s nullglob
+          modules=(tests/*_R[0-9][0-9].py)
+
+          # rule 2
+          if [ ${#modules[@]} -eq 0 ]; then
+            echo "FAIL: no suite matched tests/*_R[0-9][0-9].py."
+            echo "Either the suites moved or this gate stopped looking where they live."
+            exit 1
+          fi
+
+          echo "found ${#modules[@]} suites"
+          failed=()
+          skipped=()
+          for m in "${modules[@]}"; do
+            echo "::group::$m"
+            # rule 1: run it, write the output to a file, THEN read the status.
+            # The redirect is not a pipe; $? is this command's own status.
+            python3 "$m" > "$RUNNER_TEMP/out.txt" 2>&1
+            status=$?
+            cat "$RUNNER_TEMP/out.txt"
+            echo "::endgroup::"
+            if [ "$status" -ne 0 ]; then
+              echo "::error file=$m::exited $status"
+              failed+=("$m:$status")
+            fi
+            # rule 3: a skip is a failure, checked on the saved output.
+            # The pattern anchors to the start of a line, because a suite
+            # names assertions ABOUT skipping ("ok  CI refuses a run in which
+            # any test skipped") and a bare substring match would fail the
+            # job on the assertion that proves skips are refused. A real skip
+            # is reported as a line beginning "skip".
+            if grep -qiE '^[[:space:]]*skip' "$RUNNER_TEMP/out.txt"; then
+              echo "::error file=$m::reported a skip; this gate does not accept skipped assertions"
+              skipped+=("$m")
+            fi
+          done
+
+          if [ ${#failed[@]} -ne 0 ] || [ ${#skipped[@]} -ne 0 ]; then
+            [ ${#failed[@]} -ne 0 ] && echo "FAILED: ${failed[*]}"
+            [ ${#skipped[@]} -ne 0 ] && echo "SKIPPED: ${skipped[*]}"
+            exit 1
+          fi
+          echo "all ${#modules[@]} suites exited 0 with no skip"
