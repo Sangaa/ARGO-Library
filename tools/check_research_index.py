@@ -58,13 +58,38 @@ def main():
         if missing:
             fail.append(f"DOC_MISSING {d.get('path','<no path>')}: {', '.join(missing)}")
             break
-    if idx.get("source_tree_clean") is False:
-        fail.append(f"BUILT_FROM_DIRTY_TREE {len(idx.get('source_tree_dirty_paths') or [])} "
-                    f"path(s) differed from the commit this index names, so it holds bytes "
-                    f"that commit does not contain")
-    elif "source_tree_clean" not in idx:
-        fail.append("NO_TREE_STATE this index predates the clean-tree record and cannot say "
-                    "whether it holds uncommitted bytes; rebuild it")
+    # The guarantee: the index holds only bytes the commit it names actually
+    # contains. There are two ways to meet it, and an index must say which.
+    #
+    #   committed_blobs -- the builder read blobs out of the pinned commit, so
+    #                      the working tree cannot leak in at all. Strictly
+    #                      stronger: prevention rather than detection. This is
+    #                      HERMUZ's R16 design (Library #107/#108).
+    #   working_tree    -- the builder read files from disk and recorded whether
+    #                      the tree was clean. Weaker, and only as good as the
+    #                      status check.
+    #
+    # Stated this way because the first version demanded source_tree_clean
+    # outright, which would have FAILED EVERY INDEX built the stronger way --
+    # measured, not guessed: resolving #107+#108 onto this main crashed the
+    # builder with KeyError('source_tree_clean') and then failed the checker
+    # with NO_TREE_STATE on a perfectly sound index.
+    src = idx.get("input_source")
+    if src == "committed_blobs":
+        pass
+    elif src == "working_tree" or "source_tree_clean" in idx:
+        if idx.get("source_tree_clean") is False:
+            fail.append(
+                f"BUILT_FROM_DIRTY_TREE {len(idx.get('source_tree_dirty_paths') or [])} "
+                f"path(s) differed from the commit this index names, so it holds bytes "
+                f"that commit does not contain")
+        elif "source_tree_clean" not in idx:
+            fail.append("WORKING_TREE_WITHOUT_STATE declared input_source=working_tree "
+                        "but did not record whether the tree was clean")
+    else:
+        fail.append("NO_INPUT_SOURCE this index does not say whether it was built from "
+                    "committed blobs or from a working tree, so it cannot say whether it "
+                    "holds uncommitted bytes; rebuild it")
 
     empty = [d["path"] for d in docs if not d.get("tokens")]
     if empty:

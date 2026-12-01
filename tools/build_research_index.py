@@ -129,6 +129,7 @@ def build(research: pathlib.Path) -> dict:
         "indexed_suffixes": sorted(INDEXED_SUFFIX),
         "document_count": len(docs),
         "unreadable_skipped": skipped,
+        "input_source": "working_tree",
         "source_tree_clean": not dirty,
         "source_tree_dirty_paths": dirty,
         "scope_note": ("An index, not a copy. Matching uses the UNORDERED SET of "
@@ -173,7 +174,7 @@ def main() -> int:
           f"{ntok//max(1,idx['document_count'])} per document on average")
     print(f"  basis       whole document, not an excerpt")
     print(f"  unreadable  {idx['unreadable_skipped']}")
-    if not idx["source_tree_clean"]:
+    if idx.get("source_tree_clean") is False:
         print(f"  SOURCE TREE DIRTY: {len(idx['source_tree_dirty_paths'])} path(s). The index")
         print(f"    names commit {idx['source_commit'][:12]} but holds working-tree bytes that")
         print(f"    commit does not contain. check_research_index.py will refuse it.")
