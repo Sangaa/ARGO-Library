@@ -1,0 +1,22 @@
+{
+  "id": "scheduled-chat-session-without-work-evidence-20261201",
+  "title": "A scheduled conversation session produced no demonstrated work",
+  "mechanisms": [
+    "scheduled-execution",
+    "execution-environment",
+    "execution-evidence"
+  ],
+  "problem": "A user reports that one ChatGPT scheduled-task invocation ran in a conversation-style assistant session and produced no demonstrated repository or research work, while the same operational prompt in a work-capable session produced multiple studies and tasks.",
+  "failure": "The scheduled invocation returned without source-backed commands or artifacts that would establish execution. The contrast with the work-capable session is user-reported; the scheduled-task transcript and identity were not independently retrieved.",
+  "correction": "Keep the event classified USER_REPORTED. Route execution-oriented scheduled tasks to a work-capable session and require an observed command result and artifact readback before claiming work completed. If only a conversation response is available, report that execution was not demonstrated.",
+  "transfer": "For scheduled work, verify separately that the prompt was delivered and that an execution-capable environment actually ran it. Preserve command, exact source/head, exit status and produced artifact as separate evidence. Do not infer a platform-wide defect from one report.",
+  "limits": "One user-reported incident only. No automation run log, task ID, exact head, or independent replay was available. This does not establish that all scheduled tasks use conversation-only sessions or that the user-reported work-session outcome was independently verified.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/issues/118#issuecomment-7317408595",
+    "visibility": "explicitly-cleared",
+    "revision": "issuecomment-7317408595"
+  },
+  "status": "USER_REPORTED",
+  "author": "User-reported (captured with explicit publication instruction; identity not independently authenticated in this public record)",
+  "extractor": "Assistant (sanitized paraphrase; no independent verification)"
+}
