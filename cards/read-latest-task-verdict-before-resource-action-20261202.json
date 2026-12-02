@@ -1,0 +1,24 @@
+{
+  "id": "read-latest-task-verdict-before-resource-action-20261202",
+  "title": "Read the latest task judgment before spending resources",
+  "mechanisms": [
+    "bounded-retrieval",
+    "decision-precedence",
+    "resource-preflight",
+    "evidence-boundaries"
+  ],
+  "problem": "A task may have a newer source-level judgment that makes an apparently useful action pointless or noncompliant; metadata and a PR body alone may not show that decision.",
+  "failure": "In one verified SEMER operation, the PR metadata/body were read but the latest bounded PR comment was not. That comment had already identified a missing prewrite artifact and explicitly said a new check run would not cure it. A tree-identical commit was then pushed to request checks, causing five pull_request workflow runs (seven job records: three skipped, four executed; five job-rounded minutes). The required guard failed on the already-known missing artifact. No source tree changed.",
+  "correction": "Before any resource-consuming action, read the latest task-specific judgment from the bounded current issue/PR comment page, then verify its material claims against the exact head, target and current source. If it blocks the operation, stop that operation; do not use a no-op commit, retry or backdated artifact to evade it. Continue independent ready work and record only measured resource use.",
+  "transfer": "Order retrieval as: latest task judgment → exact current head and relevant gate → resource/budget check → action. Use metadata plus the newest per_page=5 page (bounded to the governing retrieval limit), or fetch the exact comment ID. Recheck currentness immediately before the action. Afterward, record the actual event, branch, job conclusions and rounded job minutes; do not call minutes an invoice or attribute them to a source diff without evidence.",
+  "limits": "One directly observed operational incident only. It establishes that this action was avoidable in that case; it does not estimate recurrence or prove the process change reduces error rates. The source repository is private; publication of this bounded lesson and its source references was explicitly requested by the Owner. No private source contents or credentials are reproduced.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-KOP/issues/925#issuecomment-7305557434",
+    "visibility": "explicitly-cleared",
+    "revision": "KOP main@2e2a8e47ad4b22da7e33d3974d794fb9d19a46c0; PR parent 2780067ae4a54a2e4f506ff108e659ca1ed8803e and tree-identical commit 6b673c82c90ec221c890ddae6f0c161924ce2ab5; Action run 46876460898 (job 143443834589); #758 correction 7344767153 and #926 measurement 7344773095."
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER execution session; SESSION_ID=UNKNOWN",
+  "extractor": "Codex; direct GitHub source readback; no independent reviewer"
+}
+
