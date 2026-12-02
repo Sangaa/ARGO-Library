@@ -205,9 +205,63 @@ def main():
             search._RESEARCH_CACHE.clear(); search._REFRESH_ATTEMPTED.clear()
             os.environ.pop("ARGO_LIBRARY_NO_AUTO_INDEX", None)
 
+    # ------------------------------------------- the index cannot misattribute
+    # Every document url was once hardcoded to Sangaa/ARGO-Research while
+    # source_repository came from the indexed checkout's remote, so an index
+    # built against any other repository claimed ARGO-Research as the source of
+    # documents that were never in it. These pin the two to one string.
+    sys.path.insert(0, str(ROOT / "tools"))
+    import build_research_index as bri  # noqa: E402
+    check("a github remote yields a blob base, in any spelling",
+          bri.github_blob_base("https://github.com/o/r") == "https://github.com/o/r/blob"
+          and bri.github_blob_base("https://github.com/o/r.git") == "https://github.com/o/r/blob"
+          and bri.github_blob_base("git@github.com:o/r.git") == "https://github.com/o/r/blob")
+    check("a non-github or empty remote yields no url rather than a wrong one",
+          bri.github_blob_base("https://gitlab.com/o/r") is None
+          and bri.github_blob_base("") is None)
+    check("the remote's own casing is preserved, never re-guessed",
+          bri.github_blob_base("https://github.com/Sangaa/ARGO-Research")
+          == "https://github.com/Sangaa/ARGO-Research/blob")
+    # The live index happens to sit in the repository the old code hardcoded, so
+    # reading it proves nothing. Build one from a checkout with a DIFFERENT
+    # remote: that is the case the bug got wrong, and the only one that can
+    # catch it coming back.
+    with tempfile.TemporaryDirectory() as td:
+        src = pathlib.Path(td) / "src"
+        (src / "sub").mkdir(parents=True)
+        (src / "sub" / "note.md").write_text("# note\nbody\n", encoding="utf-8")
+        for cmd in (["init", "-q", "-b", "main"],
+                    ["config", "user.email", "t@example.invalid"],
+                    ["config", "user.name", "t"],
+                    ["remote", "add", "origin", "https://github.com/other-owner/Other-Repo.git"],
+                    ["add", "-A"], ["commit", "-qm", "x"]):
+            subprocess.run(["git", "-C", str(src)] + cmd, check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        built = bri.build(src.resolve())
+        urls = [d["url"] for d in built["documents"] if d.get("url")]
+        check("an index built elsewhere links to THAT repository, not to ARGO-Research",
+              bool(urls) and all(
+                  u.startswith("https://github.com/other-owner/Other-Repo/blob/") for u in urls),
+              f"got {urls[:1]}")
+        check("and its source_repository names the same repository as its urls",
+              bri.github_blob_base(built["source_repository"])
+              == "https://github.com/other-owner/Other-Repo/blob")
+
     print(f"\n{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # An ordinary search inside this file heals a stale index by rebuilding it
+    # and writing it to disk. That happens before the self-refresh section takes
+    # its own backup, so that backup restores an already-rewritten file and a
+    # clean checkout is left dirty -- an index built from whoever ran the tests.
+    # Snapshot before anything runs, and put the committed bytes back after.
+    _live = ROOT / "index" / "research_index.json"
+    _before = _live.read_bytes() if _live.is_file() else None
+    try:
+        _code = main()
+    finally:
+        if _before is not None and _live.read_bytes() != _before:
+            _live.write_bytes(_before)
+    sys.exit(_code)
