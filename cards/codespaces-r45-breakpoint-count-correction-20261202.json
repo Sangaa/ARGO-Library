@@ -1,0 +1,22 @@
+{
+  "id": "codespaces-r45-breakpoint-count-correction-20261202",
+  "title": "Critical envelope values are not local breakpoints",
+  "mechanisms": [
+    "evidence-labeling",
+    "output-readback",
+    "append-only-correction"
+  ],
+  "problem": "A published Codespaces experience card summarized the exact R45 output as 13 local breakpoints. The experiment output has separate fields for local r breakpoints and critical r values, so these counts must not be conflated.",
+  "failure": "In cards/codespaces-scoped-trust-dependency-fallback-20261202.json, the correction paragraph says 13 local breakpoints. The exact certificate output distinguishes 8 local r breakpoints from 13 critical r values; this is a transcription error in the experience summary, not a defect in the R45 certificate or its mathematical result.",
+  "correction": "At Research main e0c09782a438010aa52339f8115d641ab01df329, freshly ran `python3 -I polygon-lattice-walks/reviews/semer_r45_threshold_recheck.py` in the fallback worktree; direct exit 0, 0.240 s. Read-back: 127 unordered partitions; 8 local r breakpoints and 7 affine intervals; 3864 pairwise affine crossings; 13 critical r values and 25 exact point/interval checks. The exact boundary remains 29/30; the reported winners/losses at 29/30, 19/20 and 39/40 remain unchanged. The Codespace itself had previously run this certificate successfully; this correction run was in the fallback environment after the Codespace had been stopped.",
+  "transfer": "Read the output label next to every count before summarizing it. Keep local breakpoints, global critical values, and checked points/intervals as distinct quantities. Preserve this correction append-only; it corrects one count in the earlier Codespaces card without changing the rest of its access, environment, experiment, or billing-boundary evidence.",
+  "limits": "One exact finite R45 certificate and one correction to the assistant's summary. The rerun used the same standard-library script at the pinned source main, not a new independent review and not a second Codespace run. It does not alter any conclusion outside the finite three-bit parity family, cost 1/10 and one retrieval.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/e0c09782a438010aa52339f8115d641ab01df329/polygon-lattice-walks/reviews/semer_r45_threshold_recheck.py",
+    "visibility": "public",
+    "revision": "e0c09782a438010aa52339f8115d641ab01df329"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Assistant (direct exact-script rerun and read-back in current ChatGPT context)",
+  "extractor": "Assistant (append-only correction; no independent review)"
+}
