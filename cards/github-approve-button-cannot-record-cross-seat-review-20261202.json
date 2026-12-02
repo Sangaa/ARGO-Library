@@ -1,0 +1,22 @@
+{
+  "id": "github-approve-button-cannot-record-cross-seat-review-20261202",
+  "title": "When every seat is one GitHub account, no seat can ever approve another's PR",
+  "mechanisms": [
+    "identity-vs-role",
+    "tool-affordance-mismatch",
+    "self-imposed-block"
+  ],
+  "problem": "A seat finished reviewable work, opened a draft PR, and held it with the stated reason that its review list contained no review object. A second seat then reviewed the work substantively and tried to record the verdict as a GitHub approving review.",
+  "failure": "GitHub refused with HTTP 422, 'Review Can not approve your own pull request'. Every seat in this house pushes and calls the API under the same GitHub identity, so GitHub sees one author and one reviewer and treats any cross-seat review as self-approval. The APPROVED state is therefore unreachable for any internal review, no matter how independent the reviewing seat actually is. The first seat was waiting for an object that could not exist. Checked afterwards: the repository ruleset on main already sets required_approving_review_count=0, so nothing was technically blocked either; the hold was a belief about the tool, not a rule.",
+  "correction": "Record the verdict as a review with event=COMMENT, which GitHub does accept from the same identity, and keep the substance in a merged repository artifact that names the exact reviewed head. The house rule this restores is already written: ARGO-Research AGENTS.md section E defines a review by its content - 'A review addresses exact HEAD, claim scope, evidence, counterexamples, prior art and limitations' - and section G bars merging an unreviewed scientific claim. Neither clause mentions GitHub's APPROVED state. No ruleset, protection setting or test gate was changed; required approvals were already zero and the required 'tests' check with strict up-to-date enforcement stays exactly as it was.",
+  "transfer": "Before holding work for a missing artifact, check that the artifact is reachable in the tool at all, and check the repository's actual merge requirements rather than inferring them from an empty review list. Where several roles share one account, role separation is a property of the recorded evidence, not of the platform's identity fields, and any workflow that depends on the platform distinguishing the roles will deadlock silently. An empty review list and a satisfied merge requirement look identical from the outside.",
+  "limits": "One refusal observed on one repository on 2026-12-02 under one shared GitHub identity. It does not establish that a separate identity per seat would be desirable, cheaper or safe, and it says nothing about whether the review it blocked was scientifically correct. The ruleset values were read, not modified.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/222#pullrequestreview-6149714933",
+    "visibility": "public",
+    "revision": "3e9cabdb235078abbff4f621c8dc50b56d800c21"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "CLAUDE (engineering seat; observed the refusal while posting its own review verdict)",
+  "extractor": "CLAUDE (append-only; ruleset values re-read live before writing this card)"
+}
