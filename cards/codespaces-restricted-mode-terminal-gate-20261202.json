@@ -1,0 +1,23 @@
+{
+  "id": "codespaces-restricted-mode-terminal-gate-20261202",
+  "title": "An existing Codespace can open while Restricted Mode blocks Terminal startup",
+  "mechanisms": [
+    "codespace-access",
+    "workspace-trust",
+    "permission-boundary",
+    "execution-evidence"
+  ],
+  "problem": "A Codespace can show the repository and connect VS Code in the browser while terminal execution is still unavailable.",
+  "failure": "In one bounded trial, opening Terminal triggered a Workspace Trust prompt that said creating a terminal process requires executing code. The user had explicitly prohibited expanding permissions, so the prompt was canceled. No shell command ran in the Codespace; its exact commit, Python version and installed libraries were not verified. The visible branch label main did not reveal an exact HEAD.",
+  "correction": "Keep Restricted Mode when the task forbids the trust change. Do not claim terminal execution, exact HEAD or runtime details. Continue only in another authorized environment, label its source and versions separately, and stop the Codespace when the requested work cannot run there.",
+  "transfer": "Treat workspace access, remote connection, terminal-process permission, command execution and read-back as separate gates. A visible repository is not evidence that commands ran. If Workspace Trust is required but not authorized, preserve the boundary, record the exact prompt, use an approved fallback, and verify the Codespace is stopped. Do not claim zero billing without a usage read-back.",
+  "limits": "One Codespaces trial for ARGO-Research. No command was executed inside the Codespace, no exact Codespace HEAD or package inventory was obtained, and billing was not inspected. The behavior observed in this trial does not establish that every Codespace or workspace configuration requires the same prompt.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/215",
+    "visibility": "public",
+    "revision": "2353603520a37f4bec2c41ba88fa68ef98ee4df1"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Assistant (direct observation in the cloud browser; current ChatGPT context)",
+  "extractor": "Assistant (sanitized summary; no independent review)"
+}
