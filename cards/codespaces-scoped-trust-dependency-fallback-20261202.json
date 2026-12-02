@@ -1,0 +1,27 @@
+{
+  "id": "codespaces-scoped-trust-dependency-fallback-20261202",
+  "title": "Scoped Workspace Trust cleared the terminal gate; package gaps still shape the experiment",
+  "mechanisms": [
+    "codespace-access",
+    "workspace-trust",
+    "dependency-gating",
+    "research-reproducibility",
+    "execution-evidence"
+  ],
+  "problem": "An existing ARGO-Research Codespace opened in the browser, but its repository was in Restricted Mode and terminal creation required explicit Workspace Trust. The owner initially had not authorized that trust action, so the first trial stopped before any command ran.",
+  "failure": "The first attempt correctly canceled the trust prompt and obtained no Codespace command evidence. After the owner explicitly authorized Trust Folder & Continue for the ARGO-Research Codespace only, the trusted path was /workspaces/ARGO-Research. At main@e0c09782a438010aa52339f8115d641ab01df329, Python 3.14.2 was present; import discovery found numpy, scipy, mpmath, sympy, pytest, and mpfr unavailable. The planned R19 size-ladder command failed before its calculations with ModuleNotFoundError: No module named 'numpy' (direct exit 1, 0.074 s). No package was installed.",
+  "correction": "Treat Workspace Trust as a separate execution gate and accept it only within the owner's explicit scope. Verify repository path, branch, exact HEAD and runtime from the terminal after trust. When a planned replay is blocked by a missing dependency and no package installation is authorized, do not present it as a scientific result; select an existing experiment whose declared dependencies are available. The standard-library-only R45 exact-envelope check then ran at the same HEAD with `python3 -I polygon-lattice-walks/reviews/semer_r45_threshold_recheck.py`: direct exit 0 in 0.544 s; 127 partitions, 13 local breakpoints, 25 exact point/interval checks; the exact coordinate/singleton envelope boundary was 29/30, with a tie at 29/30, singleton loss 17/160 versus coordinate loss 3/28 at 19/20 (excess 1/1120), and coordinate optimal at 39/40.",
+  "transfer": "Separate repository visibility, remote connection, folder trust, shell creation, dependency availability, command exit, and read-back. Record the dependency failure, then run an already-present, bounded, standard-library experiment if one answers a ready question. Do not install libraries or expand account/security settings merely to force a preferred experiment. After work, stop the same Codespace and verify its stopped state; an observed stop/restart cycle does not prove billing was zero.",
+  "limits": "One existing 2-core/8GB/32GB Codespace for Sangaa/ARGO-Research. The visible editor showed branch main, while terminal verified exact HEAD e0c09782a438010aa52339f8115d641ab01df329, clean main/origin-main status, Python 3.14.2, and the listed module absences. R19 size-ladder calculations did not run inside Codespaces. R45 is an exact finite enumeration for its existing three-bit parity family, cost 1/10 and one retrieval; this does not establish a general theorem, empirical reliability, or novelty. The Codespace was stopped, then opened/restarted to test access, and stopped again with UI confirmation. No new Codespace was created or resized; billing was not inspected.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/102",
+    "visibility": "public",
+    "revision": "e0c09782a438010aa52339f8115d641ab01df329"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Assistant (direct terminal and cloud-browser observation in current ChatGPT context)",
+  "extractor": "Assistant (sanitized summary; no independent review)",
+  "supersedes": [
+    "codespaces-restricted-mode-terminal-gate-20261202"
+  ]
+}
