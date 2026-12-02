@@ -86,12 +86,33 @@ def dirty_paths(root: pathlib.Path):
     return [l[3:] for l in out.splitlines() if l.strip()][:50]
 
 
+def github_blob_base(remote: str) -> str | None:
+    """https blob base for a github remote, or None when it is not one.
+
+    Accepts the https and ssh spellings and an optional .git suffix. Case is
+    preserved exactly as the remote spells it: the remote is the only evidence
+    of the real owner/repo here, and silently re-casing it would reintroduce
+    the guess this function exists to remove.
+    """
+    if not remote:
+        return None
+    m = re.match(r"(?:https://github\.com/|git@github\.com:)([^/]+)/(.+?)(?:\.git)?/?$",
+                 remote.strip())
+    return f"https://github.com/{m.group(1)}/{m.group(2)}/blob" if m else None
+
+
 def build(research: pathlib.Path) -> dict:
     if not research.is_dir():
         sys.exit(f"research repository not found: {research}\n"
                  f"pass it as an argument or set ARGO_RESEARCH_PATH")
     commit = git(research, "rev-parse", "HEAD")
     remote = git(research, "config", "--get", "remote.origin.url")
+    # Every document url used to be hardcoded to Sangaa/ARGO-Research while this
+    # remote decided source_repository, so an index built against any other
+    # checkout silently attributed its documents to ARGO-Research. Derive both
+    # from the same string, and emit no url at all when it cannot be derived --
+    # a missing link is recoverable, a confidently wrong one is not.
+    blob_base = github_blob_base(remote)
     dirty = dirty_paths(research)
     docs, skipped = [], 0
     for p in sorted(research.rglob("*")):
@@ -115,8 +136,8 @@ def build(research: pathlib.Path) -> dict:
             "tokens": toks,
             "excerpt": body[:EXCERPT_CHARS],
             "chars": len(body),
-            "url": (f"https://github.com/Sangaa/ARGO-Research/blob/{commit}/{rel}"
-                    if commit else None),
+            "url": (f"{blob_base}/{commit}/{rel}"
+                    if commit and blob_base else None),
         })
     return {
         "schema": "ARGO-LIBRARY-RESEARCH-INDEX/V1",
