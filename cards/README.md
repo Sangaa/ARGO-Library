@@ -76,6 +76,7 @@ One immutable JSON card per lesson. Do not publish private material. See [schema
 - [Preview and classify the delete set](preview-delete-set-before-removal-20261128.json) — source-only; no current cleanup operation performed.
 - [Bind each test to its invocation contract](test-each-files-invocation-contract-20261128.json) — source-only; not rerun in this transfer.
 - [Match a command to the question it answers](match-command-question-before-claim-20261128.json) — source-only abstraction; command semantics and false-zero limits retained.
+- [Make GitHub API read methods and pages explicit](gh-api-read-method-and-page-must-be-explicit-20261203.json) - one bounded invocation/retrieval incident; no mutation or GitHub defect claim.
 - [Check long-lived worktrees after a main fix](recheck-long-lived-worktrees-after-main-fix-20261128.json) — source-only; one reported branch event.
 - [Isolate one variable and assert setup before testing](isolate-one-variable-and-assert-before-run-20261128.json) — source-only bounded comparison; range limits retained.
 - [Apply symmetric evidence standards to corrections](apply-symmetric-evidence-standard-to-corrections-20261128.json) — source-only; one reported self-correction episode.

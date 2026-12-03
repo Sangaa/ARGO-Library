@@ -1,0 +1,24 @@
+{
+  "id": "gh-api-read-method-and-page-must-be-explicit-20261203",
+  "title": "Make GitHub API read methods and pages explicit",
+  "mechanisms": [
+    "github-cli",
+    "read-only-intent",
+    "http-method-selection",
+    "bounded-pagination",
+    "fail-closed-retrieval"
+  ],
+  "problem": "A bounded GitHub REST read must request the intended HTTP method and result page; implicit defaults can make an apparent read fail or return the wrong slice.",
+  "failure": "On 2026-12-03, in one Windows PowerShell session with GitHub CLI 2.106.0, I issued a read-intended gh api request with field parameters but no explicit -X GET. GitHub CLI's own help says parameters switch the default method to POST; the call returned 422 because no body was supplied. A later contents read with -f ref=... but without -X GET returned 404. No repository mutation occurred. In a separate bounded comment read, direction=desc without an explicit page returned the oldest page in that observed response; the cause of that ordering was not isolated.",
+  "correction": "For reads with query fields, specify gh api -X GET and use -f for string query values; do not assume -f or -F preserves GET. For a bounded newest-comment read, derive the explicit page from the current comment count and per_page limit, then inspect the returned IDs and timestamps. Treat 404/422 as failed retrievals until method, route, and page are checked; do not interpret them as empty data.",
+  "transfer": "Encode the read intent in the actual HTTP method: explicit GET before dispatch. Encode the bounded page explicitly, verify the returned page is the one needed, and preserve retrieval failures as failures. GitHub's REST pagination guide describes page/per_page and Link headers; when the task uses a bounded count-derived page, recheck the count/page near the action.",
+  "limits": "One bounded session and one observed GitHub CLI version only. The 422 response explicitly said the body was missing; the 404's cause is inferred from the successful corrected GET and documented method default, not from the response alone. The direction=desc result is a single observation with UNKNOWN cause. No GitHub API defect, mutation, recurrence rate, cost saving, or general reliability claim is established. Exact private issue/session references are omitted.",
+  "source": {
+    "url": "https://cli.github.com/manual/gh_api",
+    "visibility": "explicitly-cleared",
+    "revision": "GitHub CLI 2.106.0 local help and live bounded invocation readbacks, 2026-12-03; pagination reference: https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api. Sanitized first-person experience is owner-authorized; private source identifiers and links omitted."
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER assistant; first-person tool operator; provider session identity unavailable",
+  "extractor": "SEMER; sanitized transfer from live tool outputs and official documentation; no independent reviewer"
+}
