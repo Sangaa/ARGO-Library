@@ -1,0 +1,23 @@
+=== populations ===
+thread Sangaa/ARGO-KOP#783 page1 rows: desc=100 asc=100 none=100 fabricated=100
+enumeration: declared=1216 enumerated=1216 unique=1216 pages=13
+local MAX = 7367729640 @ 2026-12-03T04:30:49Z
+local MIN = 6910337029 @ 2026-11-16T07:34:35Z
+control endpoint /issues: desc[0]=#919 asc[0]=#2
+
+=== V arms ===
+[ OK ] V0 declared == enumerated == unique == 1216
+[ OK ] V1 desc == asc == no-params, id sequence identical -> sort/direction not applied
+[ OK ] V2 direction=zzz_fabricated_20261203 returns the identical population, HTTP 200
+[ OK ] V3 control /issues discriminates (#919 vs #2)
+[ OK ] V4 desc rows[0] == local MIN (6910337029), != local MAX (7367729640)
+[ OK ] V5 returned row is older than the true newest (2026-11-16T07:34:35Z < 2026-12-03T04:30:49Z)
+
+=== must-fail arms (shape-asserted, LESSONS C108/C111) ===
+[ OK ] M1 fails as designed: 'the comments endpoint honours direction' (same predicate, comments) is false
+[ OK ] M2 fails as designed: 'the control endpoint also ignores direction' (same predicate, /issues) is false
+
+RESULT=PASS
+FINDING: on repos/{owner}/{repo}/issues/{n}/comments, `sort` and `direction` are
+accepted with HTTP 200 and dropped. A newest-comment read must enumerate and take
+max() locally; deriving a last page from the comment count races a live thread.

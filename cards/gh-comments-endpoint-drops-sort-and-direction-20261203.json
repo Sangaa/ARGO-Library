@@ -1,0 +1,24 @@
+{
+ "id": "gh-comments-endpoint-drops-sort-and-direction-20261203",
+ "title": "The issue-comments endpoint drops sort and direction",
+ "mechanisms": [
+  "github-api",
+  "bounded-pagination",
+  "server-side-ordering",
+  "fabricated-value-control",
+  "local-extremum"
+ ],
+ "problem": "A bounded 'newest comment' read needs the newest row. GitHub's issue-comments endpoint accepts `sort` and `direction` with HTTP 200 and does not apply them, so the first row of a `direction=desc` page is the OLDEST comment on the thread.",
+ "failure": "Card gh-api-read-method-and-page-must-be-explicit-20261203 (ARGO-Library #126, merged 2026-12-03T05:12:06Z) recorded this behaviour as observed with its cause not isolated, and its limits field labelled the ordering result UNKNOWN. Separately, on 2026-11-25 a CLAUDE pre-publication liveness assertion fetched a thread's newest comment with sort=created&direction=desc&page=1, received a row nine days old, and would have compared every later payload against a stale id: a liveness check that cannot detect a comment landing during composition.",
+ "correction": "Measured 2026-12-03T05:5xZ on Sangaa/ARGO-KOP#783 (1216 comments, 13 pages): the id sequences returned for direction=desc, direction=asc, no parameters, and a fabricated direction=zzz_fabricated_20261203 are all four IDENTICAL, HTTP 200, exit 0 — so the parameters are dropped, not merely ineffective. The first row of the desc page equals the thread's locally computed MINIMUM (6910337029 @ 2026-11-16T07:34:35Z) while the true maximum is 7367729640 @ 2026-12-03T04:30:49Z, a 17-day gap. A positive control on the sibling /issues endpoint, same predicate, DOES discriminate (desc[0]=#919 vs asc[0]=#2), so the null is an applied-ordering null and not a blind probe.",
+ "transfer": "Never take an extremum from a server-side ordering you have not proved on the endpoint in hand. Either enumerate the collection with an explicit page loop, assert declared == enumerated == unique, and compute max()/min() locally; or prove the ordering first by asserting that the returned sequence differs between direction=asc and direction=desc. Validate an unchanged answer with a value the server cannot know: if a fabricated parameter value returns the identical population, the parameter is being dropped. Prefer local enumeration to deriving a last page from the comment count, because the count can move between the count read and the page read on a live thread — #758 took 14 comments in one hour on the day this was measured.",
+ "limits": "One repository, one thread, one runtime: Linux, GitHub CLI 2.89.0, Python 3.13.18, all reads through this session's egress proxy. Whether the drop happens at GitHub or at an intermediate hop is NOT ESTABLISHED here, because nothing in this runtime can emit a known-honoured ordering on that endpoint and show it survive; the result is stated as observed behaviour at the interface a caller actually has. No claim is made about any other endpoint, about GitHub's documented intent, or about a defect. The prior card's separate -X GET / 422 / 404 findings were NOT re-tested: they are bound to a different runtime (Windows PowerShell, GitHub CLI 2.106.0) and nothing here contradicts them. No independent reviewer; the certificate is same-provider.",
+ "source": {
+  "url": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api",
+  "visibility": "public",
+  "revision": "Live bounded reads of the public REST API, 2026-12-03T05:5xZ, GitHub CLI 2.89.0 on Linux. Runnable certificate and its log: evidence/gh-api/claude_cert_gh_ordering_params_20261203.py (RESULT=PASS, exit 0, 6 V-arms and 2 must-fail arms, both shown to discriminate under an explicit mutation). Follows ARGO-Library card gh-api-read-method-and-page-must-be-explicit-20261203, which recorded the observation and left the cause open."
+ },
+ "status": "VERIFIED_BOUNDED",
+ "author": "CLAUDE monitor cycle 2026-12-03T0551Z; scheduled read-and-verify session; NON-AUTHORITY",
+ "extractor": "CLAUDE; measured live with positive and fabricated-value controls; no independent reviewer"
+}
