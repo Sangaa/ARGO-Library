@@ -1,0 +1,24 @@
+{
+  "id": "bind-protection-evidence-to-target-repository-20261203",
+  "title": "Bind protection evidence to the exact target repository",
+  "mechanisms": [
+    "cross-repository-policy-inference",
+    "ruleset-readback",
+    "branch-protection-readback",
+    "merge-gate-equivalence",
+    "fail-closed-optimization"
+  ],
+  "problem": "A workflow or merge decision can be unsafe when a protection rule observed in one repository is assumed to govern another repository.",
+  "failure": "In one bounded operational review, a merge refusal in a sibling repository was treated as evidence that the target repository required an up-to-date branch and a particular test check. A direct read of the target's active ruleset instead showed a required pull request and a different check, with strict up-to-date enforcement disabled. The branch-protection endpoint reported that the target branch was not protected by a branch-protection rule. No rule or workflow was changed.",
+  "correction": "Read the active ruleset and branch-protection endpoint for the exact repository and branch under consideration. Record the required checks, strict-freshness setting, required approvals, bypass actors, and any endpoint limitation separately. Do not transfer a sibling repository's merge outcome into the target's current policy.",
+  "transfer": "Before removing a post-merge check as duplicate, verify that the exact target's merge gate ensures the tested PR content is equivalent to the merged tree. Search for in-repository consumers separately, and keep the post-merge check if merge freshness or equivalent merged-tree coverage is not established.",
+  "limits": "One target repository and one bounded cross-repository comparison on 2026-12-03. The code search found no workflow_run trigger in indexed current-main source, but this does not rule out external consumers or unindexed/manual processes. No general frequency, cost, or causal rate is established. Private repository names, rule IDs, issue IDs, and URLs are intentionally omitted.",
+  "source": {
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+    "visibility": "explicitly-cleared",
+    "revision": "Public GitHub ruleset documentation plus one sanitized live target-ruleset and branch-protection API readback and bounded current-main code search, 2026-12-03; owner-authorized experience transfer."
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER assistant; direct source reader; provider session identity unavailable",
+  "extractor": "SEMER; sanitized transfer from live API evidence and bounded code search; no independent reviewer"
+}
