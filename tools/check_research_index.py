@@ -118,9 +118,8 @@ def main():
             print("  -", f)
         return 1
     print("\nRESEARCH_INDEX=PASS")
-    print("SCOPE: the index's shape, completeness and commit identity. It says")
-    print("  nothing about whether any indexed document is correct, current in")
-    print("  substance, or relevant to any query.")
+    print("SCOPE: index structure and declared commit versus checkout HEAD when available.")
+    print("  Exact inputs, publication provenance and relevance are unverified.")
     return 0
 
 

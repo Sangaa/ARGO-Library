@@ -23,8 +23,9 @@ so it is an index and not a copy: the document cannot be reconstructed from it.
 WHAT IT DELIBERATELY DOES NOT DO.
   - It does not store document text beyond a short display excerpt. The token
     set is unordered and deduplicated.
-  - It does not read anything the research repo does not publish. It indexes a
-    working tree the caller already has; it has no network and no credentials.
+  - It reads regular blobs from the caller's pinned HEAD commit. A local HEAD
+    may be unpublished. Publish only indexes built from verified public input.
+    The scheduled refresh checks out public Sangaa/ARGO-Research main.
   - It does not rank. Ranking stays in search.py, so there is one scorer.
 
 Usage:
@@ -62,7 +63,7 @@ def git(root: pathlib.Path, *args: str) -> str:
         return ""
 
 
-def title_of(text: str, path: pathlib.Path) -> str:
+def title_of(text: str, path: pathlib.PurePath) -> str:
     m = HEADING.search(text)
     if m and len(m.group(1)) == 1:
         return m.group(2).strip()
@@ -105,7 +106,9 @@ def build(research: pathlib.Path) -> dict:
     if not research.is_dir():
         sys.exit(f"research repository not found: {research}\n"
                  f"pass it as an argument or set ARGO_RESEARCH_PATH")
-    commit = git(research, "rev-parse", "HEAD")
+    commit = git(research, "rev-parse", "HEAD^{commit}")
+    if not commit:
+        raise ValueError("research repository has no resolvable HEAD commit")
     remote = git(research, "config", "--get", "remote.origin.url")
     # Every document url used to be hardcoded to Sangaa/ARGO-Research while this
     # remote decided source_repository, so an index built against any other
@@ -115,17 +118,27 @@ def build(research: pathlib.Path) -> dict:
     blob_base = github_blob_base(remote)
     dirty = dirty_paths(research)
     docs, skipped = [], 0
-    for p in sorted(research.rglob("*")):
-        if not p.is_file() or p.suffix.lower() not in INDEXED_SUFFIX:
+    git_command = ["git", "--no-replace-objects", "-C", str(research)]
+    entries = subprocess.check_output(
+        [*git_command, "ls-tree", "-r", "-z", "--full-tree", commit], timeout=60
+    )
+    for entry in entries.split(b"\0")[:-1]:
+        metadata, name = entry.split(b"\t", 1)
+        mode, _, oid = metadata.split()
+        if mode not in (b"100644", b"100755"):
             continue
-        if any(part in SKIP_PARTS for part in p.parts):
+        rel = name.decode("utf-8")
+        p = pathlib.PurePosixPath(rel)
+        if p.suffix.lower() not in INDEXED_SUFFIX or SKIP_PARTS.intersection(p.parts):
             continue
+        raw = subprocess.check_output(
+            [*git_command, "cat-file", "blob", oid.decode("ascii")], timeout=60
+        )
         try:
-            text = p.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
+            text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+        except UnicodeDecodeError:
             skipped += 1
             continue
-        rel = p.relative_to(research).as_posix()
         heads = [m.group(2).strip() for m in HEADING.finditer(text)][:40]
         body = re.sub(r"\s+", " ", text).strip()
         toks = sorted(_engine.content(_engine.tokens(text)))
@@ -142,7 +155,7 @@ def build(research: pathlib.Path) -> dict:
     return {
         "schema": "ARGO-LIBRARY-RESEARCH-INDEX/V1",
         "source_repository": remote or "Sangaa/ARGO-Research",
-        "source_commit": commit or "UNKNOWN",
+        "source_commit": commit,
         "built_at": datetime.datetime.now(datetime.timezone.utc)
                       .replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "excerpt_chars": EXCERPT_CHARS,

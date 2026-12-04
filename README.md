@@ -37,6 +37,8 @@ Bootstrap status: implementation pilot; coverage and learning improvement not ye
 
 ## Searching the research repository
 
+The research builder reads regular Git blobs from one pinned local `HEAD`, excluding symlinks and worktree-only changes. A local commit may be unpublished. Publish the generated index only from a verified public research commit. The scheduled refresh checks out public `Sangaa/ARGO-Research` `main`. The checker validates structure and compares the declared commit against checkout `HEAD` when available. Its PASS does not verify index inputs or publication provenance.
+
 The engine reads the Library's own cards **and**, when the index has been built, an index of
 `Sangaa/ARGO-Research`. Before 2026-11-30 it could only ever read `../cards`, so five of the
 Owner's thirteen Arabic questions had material he could see on GitHub and the Library could not
@@ -57,7 +59,7 @@ Three things to know before trusting a research hit:
 - **Roughly half of it is noise.** Measured on the Owner's thirteen questions: 49% of returned
   research documents contain the question's own distinctive term. There is no labelled
   relevance set, so that number is reported, not optimised.
-- **It is a snapshot.** Every hit's url pins the research commit the index was built from, and
+- **It is a snapshot of committed regular files.** Every hit's url pins the research commit the index was built from, and
   `check_research_index.py` fails when that commit is not the local checkout's HEAD. A tree it
   cannot see is reported `UNVERIFIED`, never fresh.
 
