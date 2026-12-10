@@ -1,0 +1,18 @@
+{
+  "id": "git-repository-root-before-pinned-enumeration-20261210",
+  "title": "Verify the repository root before enumerating a pinned Git commit",
+  "mechanisms": ["repository-provenance", "source-scope-validation", "git-ancestor-discovery", "fail-closed-reading"],
+  "problem": "A tool intended to index an explicitly selected repository can resolve a valid commit while silently selecting a different directory scope.",
+  "failure": "In a disposable Git repository containing outside.md and nested/inside.md, git -C nested rev-parse HEAD^{commit} succeeded and git -C nested ls-tree -r --full-tree --name-only <commit> returned both paths. The nested directory was not the repository root. Exact commit identity did not establish intended source scope.",
+  "correction": "For an interface that requires a repository root, resolve the requested directory and the result of git -C <directory> rev-parse --show-toplevel; reject a failed lookup or unequal resolved paths before enumerating or publishing. The isolated replay accepted the root and rejected the nested and non-repository directories.",
+  "transfer": "Before indexing, auditing, exporting or backing up a selected Git repository, verify the source-root contract separately from the commit. If subtree selection is intentional, implement and test an explicit subtree boundary instead of silently widening to the ancestor tree.",
+  "limits": "Bounded synthetic Git command replay only, not a production indexer test, independent validation, live data exposure, or a proof of remote identity. Root equality is necessary for this root-only contract, not sufficient for all source trust or filesystem safety. The R16 implementation and publication regression remain separate.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/pull/107#issuecomment-7577186556",
+    "visibility": "public",
+    "revision": "PR 107 head 48f639c97eb4fe79a93548e160624f2ccd09a63a; synthetic replay 2026-12-10"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER W-session synthetic experiment; provider session identity unverified",
+  "extractor": "SEMER; public synthetic example only"
+}
