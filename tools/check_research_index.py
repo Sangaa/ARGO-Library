@@ -31,6 +31,7 @@ import datetime, json, os, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index" / "research_index.json"
 STALE_AFTER_HOURS = 48   # how long an unverified index may go unchecked
+SKEW_TOLERANCE_HOURS = 1  # a built_at this far ahead is clock skew; further is a fault
 REQUIRED = ("schema", "source_repository", "source_commit", "built_at",
             "match_basis", "document_count", "scope_note", "documents")
 DOC_FIELDS = ("path", "title", "headings", "tokens", "excerpt", "url")
@@ -135,6 +136,15 @@ def main():
         age = index_age_hours(idx.get("built_at"))
         if age is None:
             fail.append("built_at is unreadable, so the index's age cannot bound its freshness")
+        elif age < -SKEW_TOLERANCE_HOURS:
+            # A future built_at makes the age negative, and a negative age passes every
+            # "older than" test. Found by SEMER on the first version of this rule: an
+            # index dated 2098 sailed through. An age bound that a bad clock can switch
+            # off is not a bound.
+            fail.append(
+                f"built_at is {-age:.0f}h in the FUTURE (skew tolerance "
+                f"{SKEW_TOLERANCE_HOURS}h): the age bound cannot be applied to it, and a "
+                f"negative age must never stand in for a fresh one")
         elif age > STALE_AFTER_HOURS:
             fail.append(
                 f"UNVERIFIED and {age:.0f}h old (limit {STALE_AFTER_HOURS}h): freshness has "
@@ -143,11 +153,13 @@ def main():
         else:
             print(f"                 built {age:.0f}h ago, within the {STALE_AFTER_HOURS}h "
                   f"limit for an unverified index.")
+            print("freshness_basis  AGE_POLICY -- not verified against any research tree")
     elif head != idx.get("source_commit"):
         fail.append(f"STALE indexed {idx.get('source_commit')[:12]} but {cand} is at {head[:12]}")
         print(f"freshness        STALE -- rebuild with tools/build_research_index.py")
     else:
         print(f"freshness        current with {cand}")
+        print("freshness_basis  VERIFIED_IDENTITY -- indexed commit equals that checkout's HEAD")
 
     if fail:
         print(f"\nRESEARCH_INDEX=FAIL ({len(fail)})")
