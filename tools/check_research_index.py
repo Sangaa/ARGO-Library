@@ -13,12 +13,24 @@ research checkout is reachable -- when the indexed commit is not that
 checkout's HEAD. It does NOT reach the network: a tree it cannot see is
 reported as unverified, never as fresh.
 
+An unverified index used to pass. On 2026-12-11 the index on main was found
+pinned 15 commits behind ARGO-Research, having sat that way since 2026-12-07,
+while every run of this check printed UNVERIFIED and exited 0. The check was
+honest and the honesty was read as a pass.
+
+So freshness that cannot be verified is now bounded by AGE, which needs no
+network and no checkout: an index whose own built_at is older than
+STALE_AFTER_HOURS and whose commit identity could not be checked is a FAIL.
+A recently built one still passes with the warning. The rule catches exactly
+the case that occurred -- an index nobody verified, quietly ageing.
+
     python3 -I tools/check_research_index.py [path-to-ARGO-Research]
 """
-import json, os, pathlib, subprocess, sys
+import datetime, json, os, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index" / "research_index.json"
+STALE_AFTER_HOURS = 48   # how long an unverified index may go unchecked
 REQUIRED = ("schema", "source_repository", "source_commit", "built_at",
             "match_basis", "document_count", "scope_note", "documents")
 DOC_FIELDS = ("path", "title", "headings", "tokens", "excerpt", "url")
@@ -30,6 +42,20 @@ def git_head(root):
                            capture_output=True, text=True, timeout=60, check=True)
         return r.stdout.strip()
     except (subprocess.SubprocessError, OSError):
+        return None
+
+
+def index_age_hours(built_at):
+    """Age of the index from its own built_at. Local only: no network, no checkout."""
+    if not built_at:
+        return None
+    try:
+        s = str(built_at).replace("Z", "+00:00")
+        then = datetime.datetime.fromisoformat(s)
+        if then.tzinfo is None:
+            then = then.replace(tzinfo=datetime.timezone.utc)
+        return (datetime.datetime.now(datetime.timezone.utc) - then).total_seconds() / 3600.0
+    except (ValueError, TypeError):
         return None
 
 
@@ -106,6 +132,17 @@ def main():
         print(f"freshness        UNVERIFIED -- no research checkout at {cand}")
         print("                 The index may be current or stale; this check cannot tell,")
         print("                 and does not claim it is fresh.")
+        age = index_age_hours(idx.get("built_at"))
+        if age is None:
+            fail.append("built_at is unreadable, so the index's age cannot bound its freshness")
+        elif age > STALE_AFTER_HOURS:
+            fail.append(
+                f"UNVERIFIED and {age:.0f}h old (limit {STALE_AFTER_HOURS}h): freshness has "
+                f"not been checked against a research tree since it was built. Pass a checkout "
+                f"path or set ARGO_RESEARCH_PATH, or rebuild with tools/build_research_index.py")
+        else:
+            print(f"                 built {age:.0f}h ago, within the {STALE_AFTER_HOURS}h "
+                  f"limit for an unverified index.")
     elif head != idx.get("source_commit"):
         fail.append(f"STALE indexed {idx.get('source_commit')[:12]} but {cand} is at {head[:12]}")
         print(f"freshness        STALE -- rebuild with tools/build_research_index.py")
