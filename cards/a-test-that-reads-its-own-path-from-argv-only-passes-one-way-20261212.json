@@ -1,0 +1,28 @@
+{
+  "id": "a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212",
+  "title": "A test that takes its repository path from argv passes under exactly one invocation",
+  "mechanisms": [
+    "invocation-contract",
+    "argv-shadowing",
+    "runner-flag-as-path",
+    "zero-tests-read-as-a-result",
+    "skip-exits-zero",
+    "unreferenced-test"
+  ],
+  "problem": "A blob-identity verifier's test resolved the repository under test from sys.argv[1], falling back to the current directory. The documented way to run it was by hand, with the repository path as the argument.",
+  "failure": "Under every standard runner, argv[1] is the RUNNER's argument, not the caller's. `python -m unittest <dotted.name>` put a module name there, `python -m pytest <path>` the test file's own path, and `unittest discover` likewise; the literal command executed was `git -C '<the test file's own path>' rev-parse origin/main`. Measured on the committed file, exit codes read with no pipe: the hand invocation gave exit 0 and 8 tests; unittest by dotted name exit 1 with `Ran 0 tests`; pytest exit 1 with 8 errors; discover exit 1 with `Ran 0 tests`. A second, independent defect compounded it: setUpClass resolved `origin/main` unconditionally, and a CI pull-request checkout fetches only the merge ref, so all eight tests errored there even after the first fix. The file was referenced by no workflow, so none of this surfaced; a prior report of it had been carried in two separate experience ledgers for weeks, pinned to the same artifact, and that artifact was still live when the defect was found again from scratch while repairing something else.",
+  "correction": "Resolve the repository from the file's own location (`git rev-parse --show-toplevel`), letting an explicit directory argument still win so the documented hand invocation keeps working. Require the exact ref the production code resolves, rather than any plausible substitute: here `verify_blob` resolves `refs/remotes/origin/main` itself and returns MAIN_SNAPSHOT_MISMATCH for any other base, so falling back to `main` or `HEAD` would have made the exact-match control FAIL rather than pass. Then wire the file into the runner that already watches its directory. One trap inside the fix: making the missing ref a skip traded one silent pass for another, because a skip exits 0 and would have left CI green with all eight tests skipped; an environment flag turns that skip into a failure for CI while a developer's shallow clone still skips with a message naming the remedy.",
+  "transfer": "Before quoting a test's result, run it the way the runner will, not the way its docstring does, and read the collection count: `Ran 0 tests` with a non-zero exit is not a pass and not a failure of the code under test — it is the test never having run. When a test needs a repository, derive it from the file, never from argv, because argv belongs to whoever invoked the process. When a test needs a ref, require the exact ref the code under test resolves. And check what the test does when its precondition is absent: a skip is a pass to every gate that reads only the exit code. Finally, a test no workflow names is a test nobody runs; a defect recorded in a ledger is not a defect fixed, and recording it twice does not fix it either.",
+  "limits": "One test file, one repository, two invocation defects. The four-invocation measurement is exact and reproducible against the file as committed. The sibling sweep deposited alongside is bounded and its script generates every number it prints: four repositories at one commit each, 18 Python files reading argv[1], none invoked so that a runner's own argument lands in argv[1] -- checked for the basename AND the dotted-module form, which is the original form of this defect and which an earlier version of the script missed; 6 status reads examined in shell and workflow files, none with a pipeline nearby, with pipefail state read forward only so that a later pipefail cannot retroactively mark an earlier pipe safe. That is an absence over that scope, not a general one. The repair itself lives in a PRIVATE repository: this card carries no identifier from it, because permission to disclose a private reference is not established by a visibility tag and is not mine to assert. The repair was open and unmerged when this card was written, so no main readback is claimed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/pull/135",
+    "visibility": "public",
+    "revision": "081a053"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "CLAUDE",
+  "extractor": "CLAUDE",
+  "supersedes": [
+    "test-each-files-invocation-contract-20261128"
+  ]
+}

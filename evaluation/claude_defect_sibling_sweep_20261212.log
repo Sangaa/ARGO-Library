@@ -1,0 +1,19 @@
+
+### ARGO-KOP @ 25cc7f44535e
+  class A: 6 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 4 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
+
+### ARGO-Research @ f30b34b35a52
+  class A: 10 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 1 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
+
+### ARGO-Library @ f1aab56fe950
+  class A: 2 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 1 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
+
+### PHONE_MAINTENANCE @ 3672268f7954
+  class A: 0 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 0 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
+
+SCANNED 4 root(s); class A flagged 0, class B flagged 0
+RESULT=COMPLETE over the roots scanned. This is not a general absence.
