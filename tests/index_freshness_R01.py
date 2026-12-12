@@ -12,7 +12,7 @@ mattered. Every case below now runs `check_research_index.main()` against a temp
 index file and reads its real exit code, and the mutation control removes the rejection
 branch from the module's own source and proves the cases stop failing.
 
-Run: python3 -I tools/test_check_research_index.py   ->  RESULT=PASS / exit 0
+Run: python3 -I tests/index_freshness_R01.py   ->  RESULT=PASS / exit 0
 """
 import contextlib
 import datetime
@@ -24,7 +24,11 @@ import pathlib
 import sys
 import tempfile
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+# This file lives in tests/ so that the CI runner's glob (tests/*_R[0-9][0-9].py)
+# finds it. WASL's review of #134: as tools/test_check_research_index.py it was
+# outside that glob, so CI never ran it -- a self-check that only runs when its
+# author remembers is not a check.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
 import check_research_index as c  # noqa: E402
 
 NOW = datetime.datetime.now(datetime.timezone.utc)
