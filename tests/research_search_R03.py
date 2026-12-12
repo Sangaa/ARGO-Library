@@ -7,7 +7,7 @@ The engine's own docstring records why that last one matters: an earlier change
 returned triples unconditionally and broke another seat's consumer. A shared
 tool does not get to change the shape of its return value to add a feature.
 """
-import json, os, pathlib, shutil, subprocess, sys, tempfile
+import datetime, json, os, pathlib, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -66,6 +66,20 @@ def main():
               and allr["research_index"]["source_commit"])
 
     # ---------------------------------------------- the guard must be able to fail
+    # built_at was a fixed date, 2026-11-30. That was incidental to every
+    # assertion here -- none of them is about freshness -- but once
+    # check_research_index.py grew an age bound (STALE_AFTER_HOURS, #134) a
+    # fixed date aged past it and silently turned the two POSITIVE cases red:
+    # "a well-formed index passes" and "an index built from committed blobs
+    # PASSES without tree state". The date is now relative, so the fixture
+    # stays well-formed as time passes and the age bound is exercised by the
+    # two cases added below instead of leaking into unrelated ones.
+    def _iso(hours_ago):
+        return (datetime.datetime.now(datetime.timezone.utc)
+                - datetime.timedelta(hours=hours_ago)).isoformat().replace("+00:00", "Z")
+
+    FRESH = _iso(1)
+
     def guard(tree_index):
         tmp = pathlib.Path(tempfile.mkdtemp())
         try:
@@ -81,7 +95,7 @@ def main():
 
 
     good = {"schema": "ARGO-LIBRARY-RESEARCH-INDEX/V1", "source_repository": "x",
-            "source_commit": "a" * 40, "built_at": "2026-11-30T00:00:00Z",
+            "source_commit": "a" * 40, "built_at": FRESH,
             "match_basis": "token_set_of_whole_document", "document_count": 1,
             "input_source": "working_tree",
             "source_tree_clean": True, "source_tree_dirty_paths": [],
@@ -131,6 +145,7 @@ def main():
     blobs.pop("source_tree_clean"); blobs.pop("source_tree_dirty_paths")
     blobs["input_source"] = "committed_blobs"
     r_ = guard(blobs)
+
     check("an index built from committed blobs PASSES without tree state",
           r_.returncode == 0, r_.stdout)
 
@@ -246,6 +261,21 @@ def main():
         check("and its source_repository names the same repository as its urls",
               bri.github_blob_base(built["source_repository"])
               == "https://github.com/other-owner/Other-Repo/blob")
+
+    # The age bound added in #134 had no case in this suite, which is the suite
+    # CI actually runs. Written here with their own result variables: a first
+    # draft put them between `guard(blobs)` and the check reading its result, so
+    # the committed-blobs assertion silently graded the future-dated index and
+    # failed. Measured, not reasoned about -- the run printed built_at
+    # 2026-12-13 under that assertion.
+    r_stale = guard({**good, "built_at": _iso(293)})
+    check("an unverified index past the age limit FAILS",
+          r_stale.returncode == 1 and "limit" in r_stale.stdout, r_stale.stdout)
+
+    r_future = guard({**good, "built_at": _iso(-24)})
+    check("an index dated in the FUTURE FAILS, because a negative age passes every "
+          "older-than test",
+          r_future.returncode == 1 and "FUTURE" in r_future.stdout, r_future.stdout)
 
     print(f"\n{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
