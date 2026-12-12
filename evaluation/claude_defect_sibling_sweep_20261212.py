@@ -56,13 +56,26 @@ def scan_class_a(root: pathlib.Path):
             try: hay.append((q, q.read_text(encoding="utf-8", errors="replace")))
             except OSError: pass
     for p, _ in readers:
-        name = p.name
+        # A basename match misses the ORIGINAL form of this defect:
+        # `python -m unittest pkg.test_probe`, where the module is dotted and the
+        # file name never appears. SEMER's control, #928 2026-12-12T08:10Z.
+        rel = p.relative_to(root)
+        dotted = str(rel.with_suffix("")).replace("/", ".")
+        needles = {p.name, dotted}
+        # also the dotted form from any parent directory, since -m is run from a root
+        parts = dotted.split(".")
+        for k in range(1, len(parts)):
+            needles.add(".".join(parts[k:]))
         calls = []
         for q, txt in hay:
             if q == p: continue
             for i, l in enumerate(txt.splitlines(), 1):
-                if name in l and any(r in l for r in RUNNERS):
-                    calls.append((str(q.relative_to(root)), i, l.strip()[:120]))
+                if not any(r in l for r in RUNNERS): continue
+                # longest needle first: a set's arbitrary order once matched
+                # "audit_helper" instead of "audit_helper.py", and arg_after then
+                # found no token ENDING with it, so a real flag was lost.
+                hit = next((n for n in sorted(needles, key=len, reverse=True) if n in l), None)
+                if hit: calls.append((str(q.relative_to(root)), i, l.strip()[:120], hit))
         invocations[p] = calls
     return readers, invocations
 
@@ -115,13 +128,24 @@ def scan_class_b(root: pathlib.Path):
                 if s.startswith("#"): continue
                 if B_STAT.search(s): examined += 1
                 window = "\n".join(ls[i-1:min(i+2, len(ls))])
+                # pipefail only protects a pipeline that comes AFTER it. Looking at a
+                # window let a LATER `set -o pipefail` mark an earlier pipe safe --
+                # SEMER's control, #928 2026-12-12T08:10Z. State is read forward only,
+                # and `set +o pipefail` turns it back off.
+                def safe_at(line_no, text):
+                    on = False
+                    for prev in ls[:line_no-1]:
+                        if re.search(r"set\s+-o\s+pipefail", prev): on = True
+                        elif re.search(r"set\s+\+o\s+pipefail", prev): on = False
+                    return on or ("PIPESTATUS" in text)
                 if B_PIPE.search(s) and B_STAT.search(window):
-                    sites.append((str(p.relative_to(root)), i, s[:120],
-                                  bool(B_SAFE.search(window))))
+                    hit = (str(p.relative_to(root)), i, s[:120], safe_at(i, window))
+                    if hit[:2] not in {h[:2] for h in sites}: sites.append(hit)
                 # a status read whose preceding line is a pipeline
                 elif B_STAT.search(s) and i >= 2 and B_PIPE.search(ls[i-2]):
-                    sites.append((str(p.relative_to(root)), i-1, ls[i-2].strip()[:120],
-                                  bool(B_SAFE.search("\n".join(ls[max(0,i-3):i+1])))))
+                    w = "\n".join(ls[max(0,i-3):i+1])
+                    hit = (str(p.relative_to(root)), i-1, ls[i-2].strip()[:120], safe_at(i-1, w))
+                    if hit[:2] not in {h[:2] for h in sites}: sites.append(hit)
     return sites, examined
 
 def selftest():
@@ -138,6 +162,11 @@ def selftest():
             "jobs:\n  j:\n    steps:\n"
             "      - run: python -m pytest test_detected.py\n"
             "      - run: python3 audit_helper.py -v\n")
+        # A4: SEMER's control -- dotted module invocation, the ORIGINAL form
+        (r / "pkg").mkdir()
+        (r / "pkg" / "__init__.py").write_text("")
+        (r / "pkg" / "test_probe.py").write_text("import sys\nREPO=sys.argv[1]\n")
+        (r / "run_dotted.sh").write_text("python -m unittest pkg.test_probe\n")
         # A3: a legitimate CLI, invoked with a deliberate positional argument
         (r / "cli_ok.py").write_text("import sys\nTARGET=sys.argv[1]\n")
         (r / "run.sh").write_text("python3 cli_ok.py ../..\n"
@@ -152,22 +181,31 @@ def selftest():
                                   "rc3=$?\n"
                                   # B4: safe, pipefail declared
                                   "set -o pipefail\nfalse | tail -1\nrc4=$?\n")
+        # B5: SEMER's control -- a LATER pipefail must not make an EARLIER pipe safe
+        (r / "later_pipefail.sh").write_text(
+            "set +o pipefail\nfalse | cat\nrc=$?\nset -o pipefail\nprintf '%s\\n' \"$rc\"\n")
         readers, inv = scan_class_a(r)
         names = sorted(p.name for p, _ in readers)
-        if names != ["audit_helper.py", "cli_ok.py", "test_detected.py"]:
+        if names != ["audit_helper.py", "cli_ok.py", "test_detected.py", "test_probe.py"]:
             fails.append(f"class A readers: {names}")
         flagged = []
         for p, _ in readers:
-            for rel, i, cmd in inv[p]:
-                hz, _ = hazardous(cmd, p.name)
+            for rel, i, cmd, hit in inv[p]:
+                hz, _ = hazardous(cmd, hit)
                 if hz: flagged.append(p.name)
-        if sorted(set(flagged)) != ["audit_helper.py", "test_detected.py"]:
-            fails.append(f"class A flagged: {sorted(set(flagged))} (want both, not cli_ok)")
+        if sorted(set(flagged)) != ["audit_helper.py", "test_detected.py", "test_probe.py"]:
+            fails.append(f"class A flagged: {sorted(set(flagged))} "
+                         f"(want the three hazardous, including the dotted-module one, not cli_ok)")
         sites, examined = scan_class_b(r)
         unsafe = sorted({(i) for _, i, _, safe in sites if not safe})
         # B1 at line 2, B2 at line 4 of run.sh; B4 is safe
         if len(unsafe) < 2:
             fails.append(f"class B unsafe sites: {sites}")
+        later = [s for s in sites if s[0] == "later_pipefail.sh"]
+        if len(later) != 1:
+            fails.append(f"later-pipefail control: {len(later)} site(s), want exactly 1 (dedupe)")
+        elif later[0][3]:
+            fails.append("later-pipefail control: a LATER pipefail marked an earlier pipe safe")
         if any(safe is False and "pipefail" in cmd for _, _, cmd, safe in sites):
             fails.append("pipefail site misclassified")
     print("SELFTEST " + ("PASS" if not fails else "FAIL"))
@@ -175,7 +213,8 @@ def selftest():
     print("  controls: A1 test-named+flag, A2 runner-invoked without a test name,")
     print("            A3 legitimate CLI with a positional argument (must NOT flag),")
     print("            B1 pipe to tail then $?, B2 pipe to cat then $?, B3 redirect (safe),")
-    print("            B4 pipe under set -o pipefail (safe)")
+    print("            B4 pipe under set -o pipefail (safe), B5 pipe BEFORE a later pipefail (unsafe),")
+    print("            A4 dotted-module invocation python -m unittest pkg.test_probe (hazardous)")
     return 0 if not fails else 1
 
 def main(argv):
@@ -199,8 +238,8 @@ def main(argv):
         flagged = []
         for p, lines in readers:
             bad = []
-            for rel, i, cmd in inv[p]:
-                hz, why = hazardous(cmd, p.name)
+            for rel, i, cmd, hit in inv[p]:
+                hz, why = hazardous(cmd, hit)
                 if hz: bad.append((rel, i, cmd, why))
             if bad: flagged.append((p, lines, bad))
         sites, examined = scan_class_b(r)
