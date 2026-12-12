@@ -1,34 +1,19 @@
-Sibling sweep for two defect classes, four repositories, one commit each.
-ARGO-KOP 25cc7f44535e  ARGO-Research f30b34b35a52  ARGO-Library f1aab56fe950  PHONE_MAINTENANCE 3672268f7954
 
-CLASS A -- a test reading its repository path from argv
-  18 Python files across the four repositories read sys.argv[1].
-  Exactly one is a test file: ARGO-KOP/Execution/Role_Routing/test_source_verifier_761.py,
-  the known case, repaired in ARGO-KOP #946 and unmerged at the time of this sweep.
-  Every workflow invocation of the other 17 passes a deliberate positional argument
-  ('../..', 'reconcile', 'execute-b3') or none, so a runner flag cannot land in argv[1].
-  LIVE SIBLINGS FOUND: 0, over this scope.
+### ARGO-KOP @ 25cc7f44535e
+  class A: 6 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 4 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
 
-CLASS B -- an exit status read from or after a pipeline
-  7 occurrences of $? in shell and workflow files; 0 occurrences of PIPESTATUS anywhere.
-  Each $? site inspected with its preceding command:
-    topology-migration-executor.yml:51  RC=$? after a command substitution, no pipe
-    ejr-430/431/432-vacancy-proof.yml:26  code=$? after a redirect to a file, no pipe
-    ARGO-Research tests.yml:97   status=$? after a bare run, commented 'No pipe, no tail, no tee'
-    ARGO-Library  tests.yml:108  status=$? after a redirect, commented 'The redirect is not a pipe'
-  The one pipeline that does gate a decision, full-stack-audit.yml:152, uses 'set -o pipefail'.
-  LIVE SIBLINGS FOUND: 0, over this scope.
+### ARGO-Research @ f30b34b35a52
+  class A: 10 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 1 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
 
-So both classes are absent from committed code and live in ad-hoc session commands.
-That is what the 2026-12-01 card already argued for class B -- 'prefer a rule here over a
-detector: the commands are written on the fly and are not in the repository for any checker
-to see.' This sweep is the measurement that argument did not have.
+### ARGO-Library @ f1aab56fe950
+  class A: 2 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 1 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
 
-METHOD: regex over every .py for argv[1]; over every .sh/.yml/.yaml/.bash for $? and
-PIPESTATUS; then each hit read with its surrounding lines. A first, narrower pass found 1
-class-A file and 0 class-B sites and was WRONG to stop there -- it required a test-file name
-for class A and a pipe-to-trimmer adjacent to $? for class B. Widening changed class A from
-1 candidate to 18 and class B from 0 candidates to 7. The conclusions held; the first pass's
-confidence did not deserve to.
-LIMITATION: four repositories at one commit each. An absence over that scope, not in general.
-EVIDENCE CLASS: MEASURED
+### PHONE_MAINTENANCE @ 3672268f7954
+  class A: 0 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 0 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
+
+SCANNED 4 root(s); class A flagged 0, class B flagged 0
+RESULT=COMPLETE over the roots scanned. This is not a general absence.
