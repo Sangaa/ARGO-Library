@@ -331,14 +331,52 @@ def _document_frequency(idx):
     corpus rather than chosen by hand. A word in most documents carries almost
     no evidence that this document is the one; a word in three documents carries
     a lot.
+
+    FROM ONE REFERENCE COLLECTION, since 2026-12-13, and this is not a
+    refinement -- how df is computed decides what the engine can find at all.
+
+    The Library's own records were added to the corpus that day. They are
+    documents ABOUT queries: its retrieval evaluations quote the very terms
+    they study. Pooling them with the research corpus measured this, exactly:
+
+      الظل    research alone  df 6/645  weight 4.68  -> admitted
+              pooled          df 11/664 weight 4.10  -> REJECTED
+              (5 of the 11 are Library documents discussing the term)
+
+      بطاطس   research alone  df 0      -> correctly returns nothing
+              pooled          df 4/664  weight 5.11  -> ADMITTED,
+              and all four are Library documents using it as the worked
+              example of a word nothing contains.
+
+    So pooling suppressed the term a reader is looking for and surfaced the one
+    chosen because it is absent.
+
+    Per-source df was tried next and is also wrong, measured the same way: the
+    Library collection is 19 documents, and IDF over 19 documents is noise --
+    a term in 5 of them looks "common", so the Library's own evaluation records
+    became unfindable by the very words they are about.
+
+    What is actually needed is a REFERENCE collection: df is read off the
+    research corpus alone, and every document is scored with those weights.
+    Rarity then means "rare in the body of research", which is the question a
+    reader is really asking, and a small satellite collection becomes
+    searchable without voting on what counts as rare. A term absent from the
+    research corpus gets weight 0 and admits nothing, which is what keeps
+    بطاطس returning nothing even though four Library documents name it.
     """
     key = id(idx)
     if key not in _DF_CACHE:
+        srcs = [s.get("name") for s in (idx.get("sources") or []) if s.get("name")]
+        reference = srcs[0] if srcs else None       # the first source is the corpus proper
+        ref_docs = [d for d in idx["documents"] if d.get("source") == reference] \
+            if reference else idx["documents"]
+        if not ref_docs:                            # a V1 index, or labels missing
+            ref_docs = idx["documents"]
         df = {}
-        for d in idx["documents"]:
+        for d in ref_docs:
             for t in set(d["tokens"]) | tokens(d["title"]) | tokens(" ".join(d["headings"])):
                 df[t] = df.get(t, 0) + 1
-        _DF_CACHE[key] = (df, max(1, len(idx["documents"])))
+        _DF_CACHE[key] = (df, max(1, len(ref_docs)))
     return _DF_CACHE[key]
 
 
