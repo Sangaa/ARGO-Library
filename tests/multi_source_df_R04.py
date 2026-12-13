@@ -27,7 +27,7 @@ document is scored with those weights. This file holds that behaviour.
 
 Run: python3 -I tests/multi_source_df_R04.py     exit 0 only if every case holds.
 """
-import json, pathlib, sys, tempfile
+import json, os, pathlib, sys, tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
 import search as E
@@ -59,6 +59,19 @@ def index(reference_docs, satellite_docs):
 
 
 def main():
+    # Pin the fixture. A stale index rebuilds itself during an ordinary search,
+    # so with a research checkout in reach -- which CI provides and a bare
+    # developer machine may not -- the engine replaces this file's fixture with
+    # the real corpus and the test measures the wrong thing. It passed locally
+    # and failed in CI for exactly that reason before this line existed.
+    os.environ["ARGO_LIBRARY_NO_AUTO_INDEX"] = "1"
+    try:
+        return _main()
+    finally:
+        os.environ.pop("ARGO_LIBRARY_NO_AUTO_INDEX", None)
+
+
+def _main():
     # A reference corpus of 200 documents. `rare` is in 2 of them, so its weight
     # is log(200/2) = 4.6, just over the 4.5 admission bar -- the fixture has to
     # be big enough for the real threshold, which a 40-document first attempt
