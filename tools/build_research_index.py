@@ -39,6 +39,27 @@ import search as _engine   # one tokenizer for the whole Library, never a second
 EXCERPT_CHARS = 240            # display only; matching uses the token set
 INDEXED_SUFFIX = {".md", ".txt"}
 SKIP_PARTS = {".git", "__pycache__", "node_modules", ".pytest_cache", ".github"}
+
+
+def nested_repo_dirs(root: pathlib.Path) -> set:
+    """Directories under `root` that are themselves checkouts, so the walk stops.
+
+    Indexing more than one source made this necessary and its absence was a real
+    failure, not a hypothetical: CI clones the research repository INTO the
+    Library working tree at `.research-checkout`, so once the Library became a
+    source the walk descended into that clone and indexed the whole research
+    corpus a second time, under the wrong provenance. The suite that rebuilds
+    the index died with no output.
+
+    Detected by the presence of `.git`, not by name, because the name is
+    incidental and the next one will be called something else.
+    """
+    out = set()
+    for p in root.rglob(".git"):
+        d = p.parent
+        if d != root:
+            out.add(d)
+    return out
 HEADING = re.compile(r"^(#{1,4})\s+(.+?)\s*#*$", re.M)
 
 
@@ -167,10 +188,13 @@ def build(roots) -> dict:
             "dirty_paths": r_dirty,
         })
         docs_before = len(docs)
+        nested = nested_repo_dirs(root)
         for p in sorted(root.rglob("*")):
             if not p.is_file() or p.suffix.lower() not in INDEXED_SUFFIX:
                 continue
             if any(part in SKIP_PARTS for part in p.parts):
+                continue
+            if any(n in p.parents for n in nested):
                 continue
             try:
                 text = p.read_text(encoding="utf-8")
