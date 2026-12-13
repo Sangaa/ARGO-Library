@@ -38,36 +38,75 @@ A_READ  = re.compile(r"sys\.argv\s*\[\s*1\s*\]")
 # runner has put its own argument in argv[1]. Counting it as a guard (first attempt,
 # 2026-12-13) silently zeroed the class across a whole corpus: 10 real readers in one
 # root were reported as 0. Control A6 holds this.
-GUARDED = re.compile(r"is_dir\(|isdir\(|exists\(|is_file\(")
 # any pipe at all, then a status read on the same line or within the next two
 B_PIPE  = re.compile(r"[^|]\|[^|]")
 B_STAT  = re.compile(r"\$\?|PIPESTATUS")
 B_SAFE  = re.compile(r"PIPESTATUS|set\s+-o\s+pipefail")
 RUNNERS = ("python", "python3", "pytest", "unittest", "bash", "sh")
 
-def argv1_code_lines(txt: str):
-    """Line numbers where sys.argv[1] is subscripted IN CODE. None if unparseable.
+def _shape(expr):
+    return ast.dump(ast.parse(expr, mode="eval").body)
 
-    Added 2026-12-13. A text search cannot tell a read from a sentence about a read,
-    and this script's own corpus contains files whose docstrings describe this very
-    defect. Those were being counted as instances of it.
+
+_ARG = _shape("sys.argv[1]")
+_CHECKS = {_shape(f"{ctor}(sys.argv[1]).{method}()")
+           for ctor in ("Path", "pathlib.Path")
+           for method in ("is_dir", "is_file", "exists")}
+_CHECKS.update(_shape(f"os.path.{method}(sys.argv[1])")
+               for method in ("isdir", "isfile", "exists"))
+
+
+def argv1_code_lines(txt: str):
+    """Potentially unguarded reads, or None for the conservative text fallback.
+
+    Recognize direct positive checks and short-circuit conjunctions. This is
+    syntactic screening, not alias analysis, filesystem or argument validation.
     """
     try:
         tree = ast.parse(txt)
     except SyntaxError:
         return None
     found = set()
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Subscript):
-            continue
-        v = node.value
-        if not (isinstance(v, ast.Attribute) and v.attr == "argv"
-                and isinstance(v.value, ast.Name) and v.value.id == "sys"):
-            continue
-        idx = node.slice
-        if isinstance(idx, ast.Constant) and idx.value == 1:
-            found.add(node.lineno)
+
+    def validates(node):
+        if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.And):
+            return any(validates(term) for term in node.values)
+        return isinstance(node, ast.Call) and ast.dump(node) in _CHECKS
+
+    def visit(node, guarded=False):
+        if isinstance(node, ast.Subscript) and ast.dump(node) == _ARG:
+            if not guarded:
+                found.add(node.lineno)
+            return
+        if isinstance(node, ast.Call) and validates(node):
+            return  # the operand of the check itself
+        if isinstance(node, (ast.If, ast.IfExp)):
+            visit(node.test, guarded)
+            yes = guarded or validates(node.test)
+            if isinstance(node, ast.IfExp):
+                visit(node.body, yes)
+                visit(node.orelse, guarded)
+            else:
+                # Do not carry an assumption across intervening statements.
+                for i, stmt in enumerate(node.body):
+                    visit(stmt, yes and i == 0)
+                for stmt in node.orelse:
+                    visit(stmt, guarded)
+            return
+        if isinstance(node, ast.BoolOp) and isinstance(node.op, ast.And):
+            for term in node.values:
+                visit(term, guarded)
+                guarded = guarded or validates(term)
+            return
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef,
+                             ast.Lambda, ast.GeneratorExp)):
+            guarded = False
+        for child in ast.iter_child_nodes(node):
+            visit(child, guarded)
+
+    visit(tree)
     return sorted(found)
+
 
 def scan_class_a(root: pathlib.Path):
     """files reading argv[1], and for each, how any runner in the tree invokes it."""
@@ -76,7 +115,7 @@ def scan_class_a(root: pathlib.Path):
         if "/.git/" in str(p): continue
         try: txt = p.read_text(encoding="utf-8", errors="replace")
         except OSError: continue
-        if not A_READ.search(txt): continue
+        if "argv" not in txt: continue
         # Which lines really READ sys.argv[1] as code? Decided with the parser, not a
         # regex, because a regex counts a docstring that merely NAMES the defect as an
         # occurrence of it -- which is exactly what happened on 2026-12-13: the repaired
@@ -88,12 +127,6 @@ def scan_class_a(root: pathlib.Path):
         if not code_lines: continue
         src = txt.splitlines()
         lines = [(i, src[i-1].strip()) for i in code_lines if 0 < i <= len(src)]
-        # A GUARDED read is not this defect. The repair reads argv[1] only behind
-        # `len(sys.argv)>1 and Path(sys.argv[1]).is_dir()`, so a runner's flag or dotted
-        # module name can never become the repo path. The hazard is an argv[1] read USED
-        # as a path unvalidated, not the mere appearance of argv[1]. Control A5.
-        if lines and all(GUARDED.search(l) for _, l in lines):
-            continue
         readers.append((p, lines))
     # how is each invoked anywhere in the tree?
     invocations = {}
@@ -204,6 +237,24 @@ def selftest():
     with tempfile.TemporaryDirectory() as d:
         r = pathlib.Path(d)
         (r / ".github" / "workflows").mkdir(parents=True)
+        # A7: check actual expression scope, independent of line layout.
+        read = "ROOT = Path(sys.argv[1])"
+        check = "Path(sys.argv[1]).is_dir()"
+        cases = [
+            (read, [1]), (read + " # " + check, [1]),
+            (read + "; note=" + repr(check), [1]),
+            ("if " + check + ": " + read, []),
+            ("if " + check + ":\n    " + read, []),
+            ("if not " + check + ": " + read, [1]),
+            ("if " + check + " or flag: " + read, [1]),
+            ("if Path(other).is_dir(): " + read, [1]),
+            ("if " + check + ": pass\nelse: " + read, [2]),
+            ("x=sys.argv[1] if " + check + " else None", []),
+            (check + "; " + read, [1]), ("x = sys.argv[1", None),
+        ]
+        for source, expected in cases:
+            if argv1_code_lines(source) != expected:
+                fails.append(f"A7 guard scope: {source!r}")
         # A1: a test-named file reading argv[1], invoked by a runner with a flag
         (r / "test_detected.py").write_text("import sys\nREPO=sys.argv[1]\n")
         # A2: the case the first version MISSED -- no `test` in the name, runner-invoked
@@ -281,6 +332,7 @@ def selftest():
             fails.append("pipefail site misclassified")
     print("SELFTEST " + ("PASS" if not fails else "FAIL"))
     for f in fails: print("  " + f)
+    print("  A7: 12 expression-scope and fallback controls")
     print("  controls: A1 test-named+flag, A2 runner-invoked without a test name,")
     print("            A3 legitimate CLI with a positional argument (must NOT flag),")
     print("            B1 pipe to tail then $?, B2 pipe to cat then $?, B3 redirect (safe),")
