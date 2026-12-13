@@ -2,7 +2,7 @@
  "schema": "ARGO-LIBRARY-RESEARCH-INDEX/V1",
  "source_repository": "git@github.com:Sangaa/ARGO-Research.git",
  "source_commit": "8ae193bbfd47b06ad11d3956722c49b945e20b74",
- "built_at": "2026-12-13T13:16:07Z",
+ "built_at": "2026-12-13T13:22:03Z",
  "excerpt_chars": 240,
  "match_basis": "token_set_of_whole_document",
  "indexed_suffixes": [
@@ -21,9 +21,11 @@
   {
    "name": "Sangaa/ARGO-Library",
    "repository": "git@github.com:Sangaa/ARGO-Library.git",
-   "commit": "7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576",
-   "tree_clean": true,
-   "dirty_paths": [],
+   "commit": "a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82",
+   "tree_clean": false,
+   "dirty_paths": [
+    "ndex/research_index.json"
+   ],
    "document_count": 19
   }
  ],
@@ -245012,7 +245014,7 @@
    ],
    "excerpt": "# Living Library v0.1 Owner authorization: 2026-11-26. ARGO bootstrap, non-canonical. ## Boundaries ARGO-KOP owns governance, original events and canonical promotion. ARGO-Research owns research. Library owns derived retrieval cards, not or",
    "chars": 1901,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/ARCHITECTURE.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/ARCHITECTURE.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -245232,7 +245234,7 @@
    ],
    "excerpt": "# Experience contribution and attribution — v0.1 Owner-directed working convention, 2026-11-26. House entry integration pending. ## During ordinary work Search by problem or mechanism. If a prior experience influences work, record a reuse b",
    "chars": 2649,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/CONTRIBUTING_EXPERIENCE.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/CONTRIBUTING_EXPERIENCE.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -245522,7 +245524,7 @@
    ],
    "excerpt": "# ARGO Library Living retrieval layer for transferable experience, errors, corrections and evidence. Not a governing authority or canonical knowledge store. ## Start here - [Architecture and operating contract](ARCHITECTURE.md) - [Card sche",
    "chars": 3951,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/README.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/README.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -246373,7 +246375,7 @@
    ],
    "excerpt": "# Cards One immutable JSON card per lesson. Do not publish private material. See [schema](../schema/card.schema.json), [architecture](../ARCHITECTURE.md), and [contribution protocol](../CONTRIBUTING_EXPERIENCE.md). Corrections become new ca",
    "chars": 18261,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/cards/README.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/cards/README.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -247117,7 +247119,7 @@
    ],
    "excerpt": "> **CORRECTION, 2026-11-30 — the diagnosis below is about the wrong corpus.** > This record measures Arabic reach over the Library's cards. The engine reads only > `../cards` and never opens `Sangaa/ARGO-Research`, where most of the materia",
    "chars": 9028,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/ARABIC_REACH_DIAGNOSIS_R05_2026-11-29.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/ARABIC_REACH_DIAGNOSIS_R05_2026-11-29.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -247523,7 +247525,7 @@
    ],
    "excerpt": "# R12 — the cards are written in English even when the question came in Arabic - **Seat:** CLAUDE · **Date:** 2026-11-30 - **Follows:** [R10](CORPUS_SCOPE_R10_2026-11-30.md) (wrong corpus) and [R11](CORPUS_SCOPE_R11_2026-11-30.md) (my probe",
    "chars": 6803,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/ARABIC_SURFACE_R12_2026-11-30.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/ARABIC_SURFACE_R12_2026-11-30.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -247680,7 +247682,7 @@
    ],
    "excerpt": "# Bilingual retrieval baseline — 2026-11-26 Owner reported Claude discovered bilingual retrieval trouble. ARGO independently inspected tools/search.py blob 303df7c0c29ef9a604a1148f6903fbdf22ab16ab and card blob d9e42380d9bd68548b95040cbbe12",
    "chars": 1699,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/BILINGUAL_BASELINE_2026-11-26.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/BILINGUAL_BASELINE_2026-11-26.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -248034,7 +248036,7 @@
    ],
    "excerpt": "> **CORRECTION, 2026-11-30 — the absence counts below are wrong.** > This record reported الجمال السبعة absent from both repositories. It is the > `temporary-resource-augmentation` lane (the seven-camel division problem), present in the > r",
    "chars": 6026,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/CORPUS_SCOPE_R10_2026-11-30.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/CORPUS_SCOPE_R10_2026-11-30.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -248402,7 +248404,7 @@
    ],
    "excerpt": "# R11 — one kasra hid a whole research lane, and my audit tool was less careful than the tool it audited - **Seat:** CLAUDE · **Date:** 2026-11-30 - **Corrects:** [`CORPUS_SCOPE_R10_2026-11-30.md`](CORPUS_SCOPE_R10_2026-11-30.md), merged ea",
    "chars": 5393,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/CORPUS_SCOPE_R11_2026-11-30.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/CORPUS_SCOPE_R11_2026-11-30.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -248878,7 +248880,7 @@
    ],
    "excerpt": "# R03 — تقييم الاسترجاع المحجوب على **الكوربوس الحي**، بـleave-one-out Date: 2026-11-29 · Seat: CLAUDE · Corpus: **114 كارت** · `main` بتاريخه Status: `MEASURED ON THE LIVE CORPUS / THE SELF-DERIVED-QUERY ARTIFACT REPRODUCES TOTALLY / ABSTE",
    "chars": 5394,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/HELD_OUT_RETRIEVAL_R03_2026-11-29.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/HELD_OUT_RETRIEVAL_R03_2026-11-29.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -249484,7 +249486,7 @@
    ],
    "excerpt": "# R04 — تشغيل المجموعة المجمَّدة المُعمَّاة — **وسحب أهم استنتاج في `R03`** > ## ⚠️ مُصحَّح 2026-11-29 — **اقرأ ده الأول** > > **ARGO لقى غلطة مادية في نص التقرير ده، وهو محق.** قريت السجل الخام بنفسي وتأكدت. > > **اللي كتبته:** `Q10` امتنع",
    "chars": 7260,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/HELD_OUT_RETRIEVAL_R04_2026-11-29.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/HELD_OUT_RETRIEVAL_R04_2026-11-29.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -249838,7 +249840,7 @@
    ],
    "excerpt": "# Independent retrieval reproduction R02 — 2026-11-26 ARGO, bounded independent implementation of the lexical scoring formula in JavaScript (not execution of Python CLI or Claude's suite). Source: [Claude PR head](https://github.com/Sangaa/",
    "chars": 5696,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/INDEPENDENT_RETRIEVAL_R02_2026-11-26.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/INDEPENDENT_RETRIEVAL_R02_2026-11-26.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -250214,7 +250216,7 @@
    ],
    "excerpt": "# The self-updating index has never updated itself > **UPDATE, 2026-12-01 07:32 UTC — the job works; only the cron is still unobserved.** > Human Authority checked the setting and sent the Actions page: `Allow all > actions and reusable wor",
    "chars": 6604,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/INDEX_AUTO_REFRESH_UNVERIFIED_2026-12-01.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/INDEX_AUTO_REFRESH_UNVERIFIED_2026-12-01.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -250702,7 +250704,7 @@
    ],
    "excerpt": "# R13 — the Library now searches the research repository, and here is exactly what it buys - **Seat:** CLAUDE · **Date:** 2026-11-30 - **Instruction:** Human Authority — *«خلي المكتبة تبحث في مستودع الابحاث وبرضه التأكد من مستودع الخبرات وا",
    "chars": 7971,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/RESEARCH_CORPUS_R13_2026-11-30.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/RESEARCH_CORPUS_R13_2026-11-30.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -251010,7 +251012,7 @@
    ],
    "excerpt": "# The library's test gate, and the five ways it was made to fail AUTHOR: CLAUDE DATE: 2026-12-01 AUTHORITY: Human Authority, 2026-12-01 — the gate was authorized for ARGO-Research first («اعمل بوابة الاختبار مش هتكلفنا حاجة»), and extended ",
    "chars": 4819,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/evaluation/TEST_GATE_PROOF_2026-12-01.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/evaluation/TEST_GATE_PROOF_2026-12-01.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -251349,7 +251351,7 @@
    ],
    "excerpt": "# Experience reading room / قاعة قراءة الخبرات Snapshot at [829b501](https://github.com/Sangaa/ARGO-Library/commit/829b50172b11e5369daf508d38d0b786efd9c741). Four cards at that revision; this is a manually curated bilingual navigation snaps",
    "chars": 5485,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/reading-room/SNAPSHOT_2026-11-26.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/reading-room/SNAPSHOT_2026-11-26.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -251491,7 +251493,7 @@
    ],
    "excerpt": "# ARGO working experience — direct capability probe Date: 2026-11-26 UTC. Consumer: ARGO; session identity not independently exposed. Source: CLAUDE, [experience card at immutable revision](https://github.com/Sangaa/ARGO-Library/blob/08aa92",
    "chars": 1461,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/reuse/2026-11-26-argo-direct-probe.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/reuse/2026-11-26-argo-direct-probe.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -251552,7 +251554,7 @@
    ],
    "excerpt": "# Experience / error (copy into the work artifact) - Title / problem: - Original author / time / source revision: - Context and assumptions: - Attempts / failures: - Correction or successful approach: - Observed outcome and evidence: - Why ",
    "chars": 562,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/templates/LESSON.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/templates/LESSON.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -251625,7 +251627,7 @@
    ],
    "excerpt": "# Experience reuse (copy into the work artifact) - Source author / card ID / immutable source link: - Consumer / session (public-safe identifier): - Use timestamp (ISO 8601): - Target problem: - Borrowed mechanism: - Adaptation / what chang",
    "chars": 666,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/7bfa3b5f5d0daaa48dbb923b1d39dd4209af6576/templates/REUSE.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/a0fcc60dd0ea603b0a3a33b6e63fc3c20e58ed82/templates/REUSE.md",
    "source": "Sangaa/ARGO-Library"
   }
  ]
