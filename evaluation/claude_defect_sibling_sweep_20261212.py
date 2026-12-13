@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sibling sweep for two defect classes. THIS script generates the counts it reports.
 
-Rewritten 2026-12-12 after WASL's audit of the first version (ARGO-KOP #928,
-2026-12-12T07:16Z), which found four real defects in it:
+Rewritten 2026-12-12 after an independent reviewer's audit of the first version, which
+found four real defects in it:
 
   1. With the four repository folders absent it exited 0 and reported 0/0, i.e. it
      reported an absence it had not measured. A missing checkout is now UNVERIFIED and
@@ -16,24 +16,58 @@ Rewritten 2026-12-12 after WASL's audit of the first version (ARGO-KOP #928,
      it accompanies is not evidence. This version produces every number it prints.
 
 CLASS A -- a file reads sys.argv[1] as a path AND is invoked by something that supplies
-its own arguments (a test runner, or a workflow step passing flags). Recorded as MX X-11
-and ME E-11, repaired in ARGO-KOP #946.
+its own arguments (a test runner, or a workflow step passing flags). Recorded in this
+seat's own defect ledger and repaired in the originating repository.
 
 CLASS B -- an exit status read from or after a pipeline, so the status belongs to the
-pipeline's last command. Recorded as ME E-07, distilled into no lesson layer.
+pipeline's last command. Recorded in this seat's own defect ledger.
 
-Usage:  python3 -I claude_defect_sibling_sweep_20261212.py <dir> [<dir> ...]
+Usage:  python3 -I claude_defect_sibling_sweep_20261212.py <dir> [<dir> ...] [--name-roots]
         python3 -I claude_defect_sibling_sweep_20261212.py --selftest
 Exit 0 only when every requested root was present and scanned, or when --selftest passes.
 """
-import os, re, subprocess, sys, tempfile, pathlib
+import ast, os, re, subprocess, sys, tempfile, pathlib
+
+# Publication control: see the note in the output loop.
+NAME_ROOTS = "--name-roots" in sys.argv
 
 A_READ  = re.compile(r"sys\.argv\s*\[\s*1\s*\]")
+# A guard here means the VALUE is validated as a path before use: is_dir / isdir /
+# exists / is_file. A length test is NOT a guard and must never be counted as one --
+# `len(sys.argv) > 1` is TRUE in exactly the situation this class is about, where a
+# runner has put its own argument in argv[1]. Counting it as a guard (first attempt,
+# 2026-12-13) silently zeroed the class across a whole corpus: 10 real readers in one
+# root were reported as 0. Control A6 holds this.
+GUARDED = re.compile(r"is_dir\(|isdir\(|exists\(|is_file\(")
 # any pipe at all, then a status read on the same line or within the next two
 B_PIPE  = re.compile(r"[^|]\|[^|]")
 B_STAT  = re.compile(r"\$\?|PIPESTATUS")
 B_SAFE  = re.compile(r"PIPESTATUS|set\s+-o\s+pipefail")
 RUNNERS = ("python", "python3", "pytest", "unittest", "bash", "sh")
+
+def argv1_code_lines(txt: str):
+    """Line numbers where sys.argv[1] is subscripted IN CODE. None if unparseable.
+
+    Added 2026-12-13. A text search cannot tell a read from a sentence about a read,
+    and this script's own corpus contains files whose docstrings describe this very
+    defect. Those were being counted as instances of it.
+    """
+    try:
+        tree = ast.parse(txt)
+    except SyntaxError:
+        return None
+    found = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Subscript):
+            continue
+        v = node.value
+        if not (isinstance(v, ast.Attribute) and v.attr == "argv"
+                and isinstance(v.value, ast.Name) and v.value.id == "sys"):
+            continue
+        idx = node.slice
+        if isinstance(idx, ast.Constant) and idx.value == 1:
+            found.add(node.lineno)
+    return sorted(found)
 
 def scan_class_a(root: pathlib.Path):
     """files reading argv[1], and for each, how any runner in the tree invokes it."""
@@ -43,7 +77,23 @@ def scan_class_a(root: pathlib.Path):
         try: txt = p.read_text(encoding="utf-8", errors="replace")
         except OSError: continue
         if not A_READ.search(txt): continue
-        lines = [(i, l.strip()) for i, l in enumerate(txt.splitlines(), 1) if A_READ.search(l)]
+        # Which lines really READ sys.argv[1] as code? Decided with the parser, not a
+        # regex, because a regex counts a docstring that merely NAMES the defect as an
+        # occurrence of it -- which is exactly what happened on 2026-12-13: the repaired
+        # file documents its own former defect in its docstring, so a text match saw an
+        # unguarded read in prose and reported the repair as the defect.
+        code_lines = argv1_code_lines(txt)
+        if code_lines is None:                      # unparseable: fall back to text
+            code_lines = [i for i, l in enumerate(txt.splitlines(), 1) if A_READ.search(l)]
+        if not code_lines: continue
+        src = txt.splitlines()
+        lines = [(i, src[i-1].strip()) for i in code_lines if 0 < i <= len(src)]
+        # A GUARDED read is not this defect. The repair reads argv[1] only behind
+        # `len(sys.argv)>1 and Path(sys.argv[1]).is_dir()`, so a runner's flag or dotted
+        # module name can never become the repo path. The hazard is an argv[1] read USED
+        # as a path unvalidated, not the mere appearance of argv[1]. Control A5.
+        if lines and all(GUARDED.search(l) for _, l in lines):
+            continue
         readers.append((p, lines))
     # how is each invoked anywhere in the tree?
     invocations = {}
@@ -58,7 +108,7 @@ def scan_class_a(root: pathlib.Path):
     for p, _ in readers:
         # A basename match misses the ORIGINAL form of this defect:
         # `python -m unittest pkg.test_probe`, where the module is dotted and the
-        # file name never appears. SEMER's control, #928 2026-12-12T08:10Z.
+        # file name never appears. Added from a reviewer's control case.
         rel = p.relative_to(root)
         dotted = str(rel.with_suffix("")).replace("/", ".")
         needles = {p.name, dotted}
@@ -113,7 +163,7 @@ def scan_class_b(root: pathlib.Path):
     """Returns (hazard sites, number of status reads examined).
 
     The denominator matters: "0 hazard sites" is only meaningful beside how many
-    status reads were looked at. WASL's audit of the first version could not
+    status reads were looked at. The independent audit of the first version could not
     reproduce its 7 from the script, because the script never printed it.
     """
     sites = []
@@ -130,7 +180,7 @@ def scan_class_b(root: pathlib.Path):
                 window = "\n".join(ls[i-1:min(i+2, len(ls))])
                 # pipefail only protects a pipeline that comes AFTER it. Looking at a
                 # window let a LATER `set -o pipefail` mark an earlier pipe safe --
-                # SEMER's control, #928 2026-12-12T08:10Z. State is read forward only,
+                # Reviewer's control case. State is read forward only,
                 # and `set +o pipefail` turns it back off.
                 def safe_at(line_no, text):
                     on = False
@@ -162,11 +212,27 @@ def selftest():
             "jobs:\n  j:\n    steps:\n"
             "      - run: python -m pytest test_detected.py\n"
             "      - run: python3 audit_helper.py -v\n")
-        # A4: SEMER's control -- dotted module invocation, the ORIGINAL form
+        # A4: reviewer's control -- dotted module invocation, the ORIGINAL form
         (r / "pkg").mkdir()
         (r / "pkg" / "__init__.py").write_text("")
         (r / "pkg" / "test_probe.py").write_text("import sys\nREPO=sys.argv[1]\n")
         (r / "run_dotted.sh").write_text("python -m unittest pkg.test_probe\n")
+        # A5: a REPAIRED file -- reads argv[1] only behind a validation guard, and is
+        # runner-invoked. Must NOT flag. Added 2026-12-13 after the published version of
+        # this script flagged exactly this shape in a tree where the defect had just been
+        # fixed, i.e. it reported the repair as the defect.
+        (r / "test_repaired.py").write_text(
+            "import sys\nfrom pathlib import Path\n"
+            "def repo():\n"
+            "    if len(sys.argv)>1 and Path(sys.argv[1]).is_dir(): return Path(sys.argv[1])\n"
+            "    return Path(__file__).resolve().parent\n")
+        (r / "run_repaired.sh").write_text("python -m pytest test_repaired.py\n")
+        # A6: guarded ONLY by a length test and runner-invoked. MUST flag: a length
+        # test does not stop a runner's own argument from becoming the path.
+        (r / "test_lenonly.py").write_text(
+            "import sys\nfrom pathlib import Path\n"
+            "REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('.')\n")
+        (r / "run_lenonly.sh").write_text("python -m pytest test_lenonly.py\n")
         # A3: a legitimate CLI, invoked with a deliberate positional argument
         (r / "cli_ok.py").write_text("import sys\nTARGET=sys.argv[1]\n")
         (r / "run.sh").write_text("python3 cli_ok.py ../..\n"
@@ -181,19 +247,24 @@ def selftest():
                                   "rc3=$?\n"
                                   # B4: safe, pipefail declared
                                   "set -o pipefail\nfalse | tail -1\nrc4=$?\n")
-        # B5: SEMER's control -- a LATER pipefail must not make an EARLIER pipe safe
+        # B5: reviewer's control -- a LATER pipefail must not make an EARLIER pipe safe
         (r / "later_pipefail.sh").write_text(
             "set +o pipefail\nfalse | cat\nrc=$?\nset -o pipefail\nprintf '%s\\n' \"$rc\"\n")
         readers, inv = scan_class_a(r)
         names = sorted(p.name for p, _ in readers)
-        if names != ["audit_helper.py", "cli_ok.py", "test_detected.py", "test_probe.py"]:
+        if names != ["audit_helper.py", "cli_ok.py", "test_detected.py",
+                     "test_lenonly.py", "test_probe.py"]:
             fails.append(f"class A readers: {names}")
+        if "test_repaired.py" in names:
+            fails.append("A5: a guarded argv[1] read was collected as a class-A reader; "
+                         "the repaired shape must not be reported as the defect")
         flagged = []
         for p, _ in readers:
             for rel, i, cmd, hit in inv[p]:
                 hz, _ = hazardous(cmd, hit)
                 if hz: flagged.append(p.name)
-        if sorted(set(flagged)) != ["audit_helper.py", "test_detected.py", "test_probe.py"]:
+        if sorted(set(flagged)) != ["audit_helper.py", "test_detected.py",
+                                   "test_lenonly.py", "test_probe.py"]:
             fails.append(f"class A flagged: {sorted(set(flagged))} "
                          f"(want the three hazardous, including the dotted-module one, not cli_ok)")
         sites, examined = scan_class_b(r)
@@ -214,7 +285,9 @@ def selftest():
     print("            A3 legitimate CLI with a positional argument (must NOT flag),")
     print("            B1 pipe to tail then $?, B2 pipe to cat then $?, B3 redirect (safe),")
     print("            B4 pipe under set -o pipefail (safe), B5 pipe BEFORE a later pipefail (unsafe),")
-    print("            A4 dotted-module invocation python -m unittest pkg.test_probe (hazardous)")
+    print("            A4 dotted-module invocation python -m unittest pkg.test_probe (hazardous),\n"
+          "            A5 repaired shape: guarded argv[1] read, runner-invoked (must NOT flag),\n"
+          "            A6 length-test-only guard, runner-invoked (MUST flag)")
     return 0 if not fails else 1
 
 def main(argv):
@@ -230,7 +303,7 @@ def main(argv):
         print("A missing checkout is not an empty result. Nothing is claimed for it.")
         if not present: return 2
     totA = totB = 0
-    for r in present:
+    for i_root, r in enumerate(present, 1):
         head = subprocess.run(["git", "-C", str(r), "rev-parse", "HEAD"],
                               capture_output=True, text=True)
         sha = head.stdout.strip()[:12] if head.returncode == 0 else "not-a-git-tree"
@@ -244,7 +317,12 @@ def main(argv):
             if bad: flagged.append((p, lines, bad))
         sites, examined = scan_class_b(r)
         unsafe = [s for s in sites if not s[3]]
-        print(f"\n### {r.name} @ {sha}")
+        # Root identities are withheld by default: this script and its log are published,
+        # and the roots it is normally run over are private repositories. The label is the
+        # argument's position, so a published log carries the measurement without carrying
+        # the corpus. Pass --name-roots for a private run where the names are wanted.
+        label = f"{r.name} @ {sha}" if NAME_ROOTS else f"root {i_root} of {len(present)} (identity withheld)"
+        print(f"\n### {label}")
         print(f"  class A: {len(readers)} file(s) read argv[1]; "
               f"{len(flagged)} invoked so that a runner's own argument lands in argv[1]")
         for p, lines, bad in flagged:
