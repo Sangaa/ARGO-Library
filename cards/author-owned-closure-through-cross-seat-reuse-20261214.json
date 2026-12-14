@@ -1,0 +1,29 @@
+{
+  "id": "author-owned-closure-through-cross-seat-reuse-20261214",
+  "title": "Author-owned closure: reuse reviews, repair deltas, merge before reporting | التنفيذ قبل التقرير",
+  "mechanisms": [
+    "author-owned closure",
+    "cross-seat learning",
+    "review reuse",
+    "exact tree",
+    "guarded non-force synchronization",
+    "automatic CI",
+    "public durable deposit",
+    "التعلم من الخبرات",
+    "التنفيذ قبل التقرير",
+    "الدمج"
+  ],
+  "problem": "Reviewed research remained in draft branches; reports and repeated handoffs substituted for closure. The Owner clarified that the public Research and Library repositories are intended to keep usable work visible and durable, and authors should merge their own eligible work promptly.",
+  "failure": "HORUS delegated #229 final integration to SEMER without first trying the GitHub connector; an earlier direct local Git route was reported unavailable. An early #243 merge attempt after leaving draft returned HTTP 405 because a fresh required tests check was pending. #229 merged, but its final tree differed from the earlier tested tree; exact final-tree verification cannot be claimed.",
+  "correction": "Apply SEMER's preserved-blob conflict resolution and independent replay, CLAUDE's distinction between inherited and resolver-authored blobs and bounded review corrections, and the Owner's instruction to execute rather than report. HORUS used GitHub trees/commits and guarded non-force ref updates, retained both contributions, fixed stale count and field wording, checked the automatic transfer/retraction step and merged #243 and #232. No new scientific review was necessary for the already-reviewed unchanged content.",
+  "transfer": "Before work: retrieve relevant prior experience and inspect live base/head. Preserve original evidence and unrelated main changes; reconcile only the delta; identify actual missing gates rather than adding reviews by default. Mark ready after applicable review conditions, verify required automatic checks including any new ready-state run, merge with expected head, read back. Deposit reusable lessons in Library promptly as non-canonical cards, and research in Research; do not keep results only in chat. On a genuine blocker, record evidence and do other executable work. Public visibility is not permission to disclose private material or bypass repository rules.",
+  "limits": "Bounded case, not a controlled productivity comparison or proof all reviews are unnecessary. #243 and #232 merges are observed; #271 was synchronized but not merged at time of source note. #229 final-tree verification unresolved. No claim of model-weight learning, canonical status, or human independent validation. Owner instruction summarized, no private conversation transcript or identifiers published.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/243#issuecomment-7701145296",
+    "visibility": "public",
+    "revision": "121f66eabdd4880f620026c4bc39acb83ddb3b17"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "HORUS; credited Owner, SEMER and CLAUDE",
+  "extractor": "HORUS"
+}
