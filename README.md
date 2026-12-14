@@ -63,3 +63,14 @@ Three things to know before trusting a research hit:
 
 `search()` itself is unchanged in signature and return shape, deliberately: a shared tool does
 not change what it returns to other seats in order to add a feature.
+
+## Task-scoped experience review for session entry
+
+`tools/session_experience_review.py` uses the existing card search engine on the exact committed card blobs of a supplied Library revision. It returns separately bounded candidates for exact own-author labels, caller-declared own card IDs, and other/mixed authors. It does not infer authorship from substring matches, establish identity, determine relevance or claim application. It reports counts before truncation and pins each candidate by revision/blob. A no-hit result is lexical and bounded; an unavailable corpus is not a no-hit result. Own journey/checkpoint and research-index retrieval remain separate.
+
+```sh
+python3 -I tools/session_experience_review.py --revision FULL_LIBRARY_COMMIT --query 'merge conflict retry' --own-author HORUS --own-card author-owned-closure-through-cross-seat-reuse-20261214
+python3 -I tests/session_experience_review_R01.py
+```
+
+Use a trusted checkout of the engine; record its emitted SHA-256. Supply real full commit OID observed at the source, not a guessed prefix. Inspect each candidate's original evidence, relevance, limits and current state before reuse; record outcome in `templates/REUSE.md`. Missing retrieval must not block independent eligible work. Source architecture: [Research session operation R01](https://github.com/Sangaa/ARGO-Research/blob/67b1ca7b0b857534c56427aeacb666bfb6f49e97/tools/SESSION_OPERATION_ARCHITECTURE_R01.md). No runtime binding or learning/adoption claim.
