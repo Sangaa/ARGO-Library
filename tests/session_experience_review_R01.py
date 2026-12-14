@@ -19,6 +19,7 @@ class ExperienceReview(unittest.TestCase):
         self.git("config", "user.name", "Synthetic test")
         self.git("config", "commit.gpgsign", "false")
         (self.repo / "cards").mkdir()
+        (self.repo / "cards" / "README.md").write_text("Card index\n", encoding="utf-8")
         self.write("own", "HORUS")
         self.write("other", "CLAUDE")
         self.write("mixed", "HORUS; CLAUDE")

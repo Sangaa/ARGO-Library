@@ -50,6 +50,9 @@ def review(repo, revision, query, own_authors, own_ids, limit):
         meta, path = item.split(b"\t", 1)
         mode, kind, sha = meta.decode("ascii").split()
         path = path.decode("utf-8")
+        # The Library has a documented non-card entry alongside JSON cards.
+        if path == "cards/README.md" and kind == "blob" and mode in ("100644", "100755"):
+            continue
         match = CARD_PATH.fullmatch(path)
         if not match or kind != "blob" or mode not in ("100644", "100755"):
             raise ValueError("unsupported cards entry: " + path)
