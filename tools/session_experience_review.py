@@ -19,6 +19,7 @@ import tempfile
 # arbitrary corpus checkout. Isolated Python mode does not add tools/ to sys.path.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import search
+import portable_card_corpus as portable
 
 OID = re.compile(r"[0-9a-f]{40}")
 CARD_PATH = re.compile(r"cards/([a-z0-9-]+)\.json")
@@ -38,10 +39,6 @@ def review(repo, revision, query, own_authors, own_ids, limit):
         raise ValueError("full observed Library commit OID required")
     if git(repo, "cat-file", "-t", revision).strip() != b"commit":
         raise ValueError("revision is not a commit")
-    if not query.strip() or not own_authors or any(not x.strip() for x in own_authors):
-        raise ValueError("task query and explicit own author labels required")
-    if not 1 <= limit <= 20:
-        raise ValueError("limit must be 1..20 per group")
     raw = git(repo, "ls-tree", "-rz", "--full-tree", revision, "--", "cards/")
     entries = {}
     for item in raw.split(b"\0"):
@@ -60,8 +57,17 @@ def review(repo, revision, query, own_authors, own_ids, limit):
         if card_id in entries:
             raise ValueError("duplicate card ID: " + card_id)
         entries[card_id] = (path, sha)
+    return rank(entries, lambda cid, sha: git(repo, "cat-file", "blob", sha),
+                revision, query, own_authors, own_ids, limit, "COMMITTED_CARD_DIRECTORY")
+
+
+def rank(entries, read_blob, revision, query, own_authors, own_ids, limit, scope):
+    if not query.strip() or not own_authors or any(not x.strip() for x in own_authors):
+        raise ValueError("task query and explicit own author labels required")
+    if not 1 <= limit <= 20:
+        raise ValueError("limit must be 1..20 per group")
     if not entries or len(entries) > MAX_CARDS:
-        raise ValueError("empty or over-limit committed corpus")
+        raise ValueError("empty or over-limit corpus")
     if set(own_ids) - entries.keys():
         raise ValueError("declared own card not found in pinned corpus")
     engine = Path(search.__file__).resolve()
@@ -70,7 +76,7 @@ def review(repo, revision, query, own_authors, own_ids, limit):
         root = Path(d)
         (root / "cards").mkdir()
         for card_id, (path, sha) in entries.items():
-            blob = git(repo, "cat-file", "blob", sha)
+            blob = read_blob(card_id, sha)
             if hashlib.sha1(b"blob %d\0" % len(blob) + blob).hexdigest() != sha:
                 raise ValueError("blob identity mismatch")
             card = json.loads(blob)
@@ -110,6 +116,7 @@ def review(repo, revision, query, own_authors, own_ids, limit):
     return {
         "status": "LEXICAL_CANDIDATES" if hits else "NO_LEXICAL_HIT_IN_PINNED_CARDS",
         "authority": "NONE", "library_revision": revision,
+        "corpus_scope": scope,
         "engine_sha256": engine_digest, "cards_read": len(entries),
         "query": query, "own_author_labels": sorted(set(own_authors)),
         "declared_own_card_ids": sorted(set(own_ids)),
@@ -118,7 +125,7 @@ def review(repo, revision, query, own_authors, own_ids, limit):
         "next": "ASSESS_SCOPE_AND_REUSE_OR_PROCEED_INDEPENDENTLY",
         "limit": "Lexical candidates only; exact author label/declared IDs do not "
                  "authenticate identity; mixed labels may contain own contributions. "
-                 "Cards only, no journey or research-index coverage, no current remote "
+                 "A selected capsule covers ONLY its included cards. No journey or research-index coverage, no current remote "
                  "freshness, no semantic relevance, application or learning proof."
     }
 
@@ -127,13 +134,25 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repo", default=str(Path(__file__).resolve().parents[1]))
     p.add_argument("--revision", required=True)
+    p.add_argument("--capsule", help="explicit selected-card capsule; no Git read in this mode")
+    p.add_argument("--expected-capsule-blob", help="trusted exact Git blob of capsule")
     p.add_argument("--query", required=True)
     p.add_argument("--own-author", action="append", required=True)
     p.add_argument("--own-card", action="append", default=[])
     p.add_argument("--limit", type=int, default=3)
     a = p.parse_args()
     try:
-        out = review(a.repo, a.revision, a.query, a.own_author, a.own_card, a.limit)
+        if a.capsule is not None:
+            with open(a.capsule, "rb") as f:
+                raw = f.read(portable.MAX_BYTES + 1)
+            entries, sources = portable.load(raw, a.expected_capsule_blob, a.revision)
+            out = rank(entries, lambda cid, sha: sources[cid], a.revision, a.query,
+                       a.own_author, a.own_card, a.limit, "SELECTED_CARDS_ONLY")
+            out["capsule_blob"] = a.expected_capsule_blob
+        else:
+            if a.expected_capsule_blob is not None:
+                raise ValueError("capsule blob requires explicit capsule")
+            out = review(a.repo, a.revision, a.query, a.own_author, a.own_card, a.limit)
     except (ValueError, OSError, TypeError, KeyError, subprocess.SubprocessError) as e:
         print(json.dumps({"status": "UNAVAILABLE", "authority": "NONE",
                           "error": str(e), "next": "CONTINUE_ELIGIBLE_WORK_WITH_LIMIT"},
