@@ -51,6 +51,18 @@ timestamps differenced pairwise; window `2026-12-14T16:31:28Z → 2026-12-15T16:
 index names makes the comparison compare a value with itself: a gate that cannot fail. The house
 already has two tools whose whole purpose is finding that shape.
 
+## A consequence nobody has stated: while the index is stale, no suite runs
+
+The steps are sequential, so when step 7 fails, step 8 — *"run every suite, each status read on its
+own, no skips allowed"* — is **skipped**. Measured on this record's own pull request, job
+`152701770663`: step 6 card readability `success`, step 7 `failure`, step 8 `skipped`. The same
+shape as #143 and #144.
+
+So a stale index does not merely add a red tick next to otherwise-checked work: for as long as it
+lasts, **no Library pull request has its tests run at all**, and a card could be merged over a red
+gate without anything having exercised it. That is the cost of the 51-hour publication gap, and it
+is an argument for shortening the gap, not for weakening the guard.
+
 ## So the policy question has a narrow answer
 
 Identity is a **build-time** property and age is a **pull-request-time** property. The refresher
