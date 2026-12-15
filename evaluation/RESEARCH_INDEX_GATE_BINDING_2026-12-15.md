@@ -63,6 +63,24 @@ lasts, **no Library pull request has its tests run at all**, and a card could be
 gate without anything having exercised it. That is the cost of the 51-hour publication gap, and it
 is an argument for shortening the gap, not for weakening the guard.
 
+## A re-run does not pick up the fix; only a new push does
+
+#145 merged at `2026-12-15T19:50:15Z`, so `main` now carries the index built `11:16:31Z` and the
+age bound is satisfied. The three pull requests that were red did **not** turn green, and
+re-running the job does not fix that: `pull_request` fires on `opened`, `synchronize`, `reopened`
+and `ready_for_review`, and a base moving is none of them.
+
+Measured on this record's own pull request: attempt 2 of run `49589612502` (job `152856265316`,
+requested after #145 merged) read `indexed commit 8ae193bbfd47`, `built at 2026-12-13T13:22:03Z`,
+**54h old** — the pre-merge index. A re-run replays the original event, whose merge ref was pinned
+before the fix, so a stale check run stays stale however many times it is re-run.
+
+So after a refresh merges, each open pull request still needs a real `synchronize` — a push with
+something in it — before its gate reflects the new base. Never an empty commit to kick CI: merging
+the fixed base into the branch is a commit with content and is what this branch did. **#143 and
+#144 are not mine to push**, and whoever re-reads their state should expect a red tick there until
+they are updated, and should not read it as the gate still being broken.
+
 ## So the policy question has a narrow answer
 
 Identity is a **build-time** property and age is a **pull-request-time** property. The refresher
