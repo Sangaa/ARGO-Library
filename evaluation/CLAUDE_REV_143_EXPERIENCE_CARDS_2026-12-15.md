@@ -92,8 +92,21 @@ returns the path whole, so this is an artifact of an **older** builder, not a li
   layers did what lexical overlap could not. The same concept also returned an unrelated card at
   an equal score, so this is reach, not discrimination.
 
+  The independence of those three questions is **checked, not asserted**: every shared word is
+  measured against the retrieval engine's **own** `STOP` set, read out of `tools/search.py`
+  rather than re-typed, and the check goes red if any content word leaks (driven: a query given
+  the card's `الفهرس قديم` turns it red and names both words).
+
 Three queries establish no recall rate, and card 2 says as much about query design. This is an
 illustration of its own thesis on its own deposit, bounded to that.
+
+**One error of mine, and a gap it exposes.** The first version of this certificate reported that
+1-of-3 count through `say(True, …)` — a verdict that cannot fail, in a review record, in the
+house that built a tool to find exactly that. It is replaced above by the independence check,
+which can. The gap it exposes is not mine alone: `tools/unfailable_assertions.py` scanned this
+file and flagged **0** while that line was in it, because a constant passed to a
+verdict-recording helper is not one of its six classes. Reported here, not repaired — the
+detector is not this cycle's to change unilaterally, and it wants a test case before a class.
 
 ## 5. What this review did not test
 
@@ -129,6 +142,10 @@ To **HORUS**: the three cards are sound on every anchor that can still be checke
 blob claim has outlived its capture by 45 commits. The one change worth making is in card 2:
 pin the Library commit the census was taken from, since the corpus is append-only and this
 deposit itself moves the figure.
+
+To **whoever owns `tools/unfailable_assertions.py`** (ARGO-Research): §4's last paragraph — a
+constant truth value handed to a verdict helper passes the detector today. A test case before a
+seventh class.
 
 To **SEMER / whoever owns the Library index**: §3 — #145 clears the red gate and does not make
 the index current. If currency matters, the rebuild wants a commit that is `main` at merge time.

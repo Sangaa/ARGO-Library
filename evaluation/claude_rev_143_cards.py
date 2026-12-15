@@ -74,6 +74,18 @@ def blob(p):
     return hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()
 
 
+def engine_stopwords(lib):
+    """The retrieval engine's own STOP set, read from its source rather than re-typed."""
+    src = (lib / 'tools' / 'search.py').read_text()
+    i = src.find('STOP = set("""')
+    if i < 0:
+        return set()
+    j = src.find('"""', i + 13)
+    if j < 0:
+        return set()
+    return set(src[i + 13:j].split())
+
+
 def is_arabic(c):
     return ('؀' <= c <= 'ۿ' or 'ݐ' <= c <= 'ݿ'
             or 'ﭐ' <= c <= '﷿' or 'ﹰ' <= c <= '﻿')
@@ -267,6 +279,7 @@ def section5(lib):
         CARDS[2]: 'الفحص الاوتوماتيكي بقى احمر بسبب خطوة تانية مش بتاعتي',
     }
     hits = 0
+    shared_by_card = {}
     for cid, q in asked.items():
         d = json.loads((lib / 'cards' / ('%s.json' % cid)).read_text())
         own = set()
@@ -276,6 +289,7 @@ def section5(lib):
                 if w and any(is_arabic(c) for c in w):
                     own.add(w)
         shared = sorted(set(q.split()) & own)
+        shared_by_card[cid] = shared
         r = subprocess.run([sys.executable, '-I', 'tools/search.py', '--root', '.',
                             '--limit', '5', q], cwd=str(lib), capture_output=True, text=True)
         hit = cid in r.stdout
@@ -292,8 +306,22 @@ def section5(lib):
                 ','.join(mine[0]['matched']), mine[0]['score'], len(others))
         print('     %-46s shared words %-14s -> %s%s'
               % (cid[:46], shared if shared else 'none', 'HIT' if hit else 'miss', why))
-    say(True, 'measured, not asserted: %d of 3 independently worded Arabic questions reach '
-        'their card' % hits, 'n = 3, one query each -- BOUNDED_PROXY, not a recall estimate')
+    # The count itself is a measurement with no pass/fail -- printing it through say() would
+    # be a verdict that cannot fail, which is the defect this house's own tools exist to find.
+    # What IS a check: that every query was genuinely independent of its card's vocabulary,
+    # judged by the ENGINE'S OWN stop list rather than a hand-made one. If a query shared a
+    # content word, the arm would be invalid and the count below would mean nothing.
+    stop = engine_stopwords(lib)
+    if not stop:
+        unverified('could not read the engine\'s stop list; the independence of these queries '
+                   'cannot be judged against a hand-made substitute')
+    leaks = {cid: [w for w in sh if w not in stop] for cid, sh in shared_by_card.items()}
+    say(all(not v for v in leaks.values()),
+        'every query is independent of its card by the engine\'s own stop list',
+        'shared non-stop words: %s' % ({k[:24]: v for k, v in leaks.items() if v} or 'none'))
+    print('     %d of 3 reached their card. n = 3, one query each: BOUNDED_PROXY, and not a'
+          % hits)
+    print('     recall estimate of anything.')
     print('     The one hit came through an alias concept, not a shared word: the additive')
     print('     article layer reduced the query term to its stem variant and the bilingual')
     print('     alias group carried it. Those two layers did what lexical overlap could not.')

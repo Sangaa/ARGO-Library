@@ -36,7 +36,9 @@
      mergeability-snapshot-is-not-merge-refusal-202 shared words none           -> miss
      retrieval-vocabulary-coverage-not-language-alo shared words ['مش']         -> miss
      retrieved-freshness-guard-explains-unrelated-c shared words none           -> HIT via @c3, score 3, 1 other card(s) at or above it
-  PASS  measured, not asserted: 1 of 3 independently worded Arabic questions reach their card   [n = 3, one query each -- BOUNDED_PROXY, not a recall estimate]
+  PASS  every query is independent of its card by the engine's own stop list   [shared non-stop words: none]
+     1 of 3 reached their card. n = 3, one query each: BOUNDED_PROXY, and not a
+     recall estimate of anything.
      The one hit came through an alias concept, not a shared word: the additive
      article layer reduced the query term to its stem variant and the bilingual
      alias group carried it. Those two layers did what lexical overlap could not.
