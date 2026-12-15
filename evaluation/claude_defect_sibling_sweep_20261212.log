@@ -1,0 +1,56 @@
+# Sibling sweep -- PUBLISHED artifact. Root identities are withheld by design; see the
+# note in the script. Regenerated 2026-12-13. Two reasons, and the second matters more:
+#
+#   1. A publication review found the previous log named private repositories and their
+#      snapshots. Root labels are now positional.
+#   2. Re-running the sweep against a tree where the defect had just been REPAIRED
+#      exposed three defects in this script, found in sequence, each by fixing the one
+#      before it:
+#        - a guarded argv[1] read was reported as hazardous, i.e. the repair itself was
+#          reported as the defect  -> control A5;
+#        - a docstring that merely DESCRIBED the defect was counted as an instance of
+#          it, because detection was a text match -> detection is now done with the
+#          Python parser, so prose cannot be read as code;
+#        - worst: a length test (len(sys.argv) > 1) was counted as a guard. It is not.
+#          It is TRUE in exactly the situation this class is about. Counting it zeroed
+#          the class across a whole corpus -- 10 real readers in one root reported as 0
+#          -> control A6.
+#      All three are mutation-checked: reverting each fix makes the named control fail.
+
+## 1. Self-contained control suite -- reproducible by anyone, no corpus needed
+$ python3 -I claude_defect_sibling_sweep_20261212.py --selftest
+SELFTEST PASS
+  controls: A1 test-named+flag, A2 runner-invoked without a test name,
+            A3 legitimate CLI with a positional argument (must NOT flag),
+            B1 pipe to tail then $?, B2 pipe to cat then $?, B3 redirect (safe),
+            B4 pipe under set -o pipefail (safe), B5 pipe BEFORE a later pipefail (unsafe),
+            A4 dotted-module invocation python -m unittest pkg.test_probe (hazardous),
+            A5 repaired shape: guarded argv[1] read, runner-invoked (must NOT flag),
+            A6 length-test-only guard, runner-invoked (MUST flag)
+exit: 0
+
+## 2. Sweep over four private roots, one snapshot each, identities withheld
+$ python3 -I claude_defect_sibling_sweep_20261212.py <root> <root> <root> <root>
+
+### root 1 of 4 (identity withheld)
+  class A: 5 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 4 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
+
+### root 2 of 4 (identity withheld)
+  class A: 10 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 1 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
+
+### root 3 of 4 (identity withheld)
+  class A: 2 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 1 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
+
+### root 4 of 4 (identity withheld)
+  class A: 0 file(s) read argv[1]; 0 invoked so that a runner's own argument lands in argv[1]
+  class B: 0 status read(s) examined; 0 with a pipeline nearby; 0 of those without PIPESTATUS or pipefail
+
+SCANNED 4 root(s); class A flagged 0, class B flagged 0
+RESULT=COMPLETE over the roots scanned. This is not a general absence.
+
+# Readers found: 5 + 10 + 2 + 0 = 17. The previously published figure was 18, at an
+# older snapshot of root 1. The difference is exactly one file: the test that this card
+# is about, which has since been repaired and is now correctly excluded as guarded.
