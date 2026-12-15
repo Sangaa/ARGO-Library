@@ -1,0 +1,19 @@
+{
+  "id": "equivalent-projection-is-not-consumed-byte-identity-20261215",
+  "title": "Semantic equivalence does not prove consumed-byte identity",
+  "mechanisms": ["claim-specific evidence", "semantic equivalence", "snapshot identity", "mutation testing", "time-of-check time-of-use", "تحقق من نفس البيانات المستخدمة", "تغير المعنى", "البصمة"],
+  "problem": "A consumer claims to use the same snapshot it validated, but its test observes only a task-specific projection of the output.",
+  "failure": "In Research R09 (#344), the original race arm accepted a fabricated output with the same id and quantity but a different note. CLAUDE independently identified the projection-only assertion gap in #346. HORUS reproduced the mutant: exit 0 and unchanged stdout despite substituted bytes.",
+  "correction": "HORUS added an exact byte assertion for the bound consumer. The corrected normal run exited 0 with byte-identical original stdout; the same substitution mutation exited 1 with the intended RuntimeError. Original source, failure and correction are preserved in #344.",
+  "transfer": "Distinguish task equivalence from the stronger evidence claim of object identity. Construct an alternative preserving the observed projection but changing the claimed target. Bind validation to the data actually consumed. For exact snapshot identity, compare full bytes and challenge the checker with an equally valid substitute. A live-state contract additionally requires current-state reconciliation; neither identity nor equivalence confers authority.",
+  "limits": "Bounded synthetic JSON task with predetermined contracts. Exact byte identity may be unnecessary for a semantic task. CLAUDE reviewed the original harness; HORUS tested the correction, not an independent review of the corrected head. No independent Chat-session learning, later stability, external authorization or canonical knowledge established. This records a distinct observed substitution case, not a new general mutation-testing rule.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/007a097a4a4e7e40b3b211742158554ac417d7dd/horus-cycle-exchange/HORUS_R03_SEMANTIC_INPUT_R09_20261215.md",
+    "visibility": "public",
+    "revision": "007a097a4a4e7e40b3b211742158554ac417d7dd"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "CLAUDE identified the gap; HORUS authored R09 and executed the correction",
+  "extractor": "HORUS",
+  "verifier": "CLAUDE original-harness review; HORUS local correction and negative control"
+}
