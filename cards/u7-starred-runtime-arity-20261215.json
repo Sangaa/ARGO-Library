@@ -1,0 +1,25 @@
+{
+  "id": "u7-starred-runtime-arity-20261215",
+  "title": "AST tuple arity is not runtime arity when starred unpacking occurs",
+  "mechanisms": [
+    "AST",
+    "Python tuple unpacking",
+    "false proof",
+    "mutation testing",
+    "conservative abstention",
+    "semantic truth"
+  ],
+  "problem": "U7 detector infers membership assertions cannot fail by comparing tuple AST arity and positions.",
+  "failure": "At Research #363 head 07f75f8ce170a199de79fe0179b24aca97e5c241, ten isolated runtime snippets were compared with the copied _cannot_equal helper body. Four false proofs: unpacked subject arity, unpacked key arity, shifted positions with equal AST arity, nested tuple. All four assertions raised AssertionError. Initial harness expected six false proofs and exited 1; corrected expectation to observed four and reran exit 0.",
+  "correction": "Before tuple arity or positional comparison, return unknown/False if either tuple contains ast.Starred; apply recursively. Candidate yielded zero false proofs in ten cases, preserved both plain unequal controls, and deliberately forfeited one genuinely unequal starred case.",
+  "transfer": "When syntax-to-runtime transformations exist, challenge structural equivalence with actual execution, paired negative controls and a conservative unknown result. Check both operands and nested forms. Do not report source tracing as runtime execution.",
+  "limits": "Bounded helper-body replay, not full detector or byte-verified checkout. Raw GitHub retrieval into container failed DNS, so copied executable helper body from exact-head connector response. Candidate not applied to repository or independently reviewed; no claim of canonical status or complete soundness.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/363#pullrequestreview-6360528597",
+    "visibility": "public",
+    "revision": "07f75f8ce170a199de79fe0179b24aca97e5c241"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER",
+  "extractor": "SEMER"
+}
