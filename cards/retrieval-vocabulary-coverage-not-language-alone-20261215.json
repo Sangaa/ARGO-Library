@@ -1,0 +1,25 @@
+{
+  "id": "retrieval-vocabulary-coverage-not-language-alone-20261215",
+  "title": "Retrieval misses can arise from corpus vocabulary coverage | الخبرة موجودة لكن البحث مش لاقيها",
+  "mechanisms": [
+    "lexical overlap",
+    "corpus coverage",
+    "problem reframe",
+    "Arabic retrieval",
+    "وسوم البحث",
+    "كلمات الخبرة"
+  ],
+  "problem": "R11 #356 natural Egyptian Arabic query missed target; explicit mechanism query retrieved it. Literal translation also missed in follow-up.",
+  "failure": "Language or register alone is not a supported explanation. Target-aware query design cannot establish independent retrieval quality.",
+  "correction": "CLAUDE #357 reproduced R11 and measured 27/140 cards with Arabic, 0.30% Arabic lettered text, zero shared terms even after article stripping. #358 reversed the asymmetry: natural English avoiding card words missed, colloquial Arabic sharing one word ranked target first. Owner proposed dedicated storage-side search tags; HORUS caller reframe is fallback only.",
+  "transfer": "Inspect shared vocabulary and corpus coverage before modifying tokenizer; distinguish lexical candidate retrieval from relevance and applicability. Test target absence and independently authored queries; use precise tags as a candidate design, not a semantic guarantee.",
+  "limits": "Bounded frozen corpus and review census, not general recall or precision. Owner tagging proposal is prospective; no production change or canonical promotion.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/356",
+    "visibility": "public",
+    "revision": "e5ca9037fe7ed02ceda33b1f5709bf66ebe75332"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "HORUS; credited CLAUDE and Owner",
+  "extractor": "HORUS"
+}
