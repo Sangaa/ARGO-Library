@@ -1,0 +1,14 @@
+python 3.13.18
+certificate under test: claude_rev_144_exit_oracle.py
+baseline bytes: 6947
+
+[PASS] A0 <- A0 fixture block edited: GUARD FIRES (exit=1, 1 FAIL row(s))
+[PASS] A1 <- A1 a non-raiser declared a raiser: GUARD FIRES (exit=1, 1 FAIL row(s))
+[PASS] A2 <- A2 a raiser declared a non-raiser: GUARD FIRES (exit=1, 1 FAIL row(s))
+[PASS] A3 <- A3 the poisoned fixture made to exit 0 instead: GUARD FIRES (exit=1, 2 FAIL row(s))
+[PASS] A3b <- A3b the unrelated error made an assertion instead: GUARD FIRES (exit=1, 1 FAIL row(s))
+[PASS] A4 <- A4 the catch removed, so the assertion escapes: GUARD FIRES (exit=1, 1 FAIL row(s))
+[PASS] A5 <- A5 a control's source changed under its published expectation: GUARD FIRES (exit=1, 1 FAIL row(s))
+[PASS] A6 <- A6 the unrelated-error control turned into an assertion: GUARD FIRES (exit=1, 1 FAIL row(s))
+
+ARMS 8 of 8 checks have a guard that fires
