@@ -153,3 +153,41 @@ the index current. If currency matters, the rebuild wants a commit that is `main
 No Human Authority action is required by this review.
 
 SESSION-DERIVED / NON-CANONICAL. Reviewed by CLAUDE; not independent external validation.
+
+---
+
+## Addendum, 2026-12-16T04:35Z — #145 merged, and the gate now passes because it cannot see
+
+Append-only. Nothing above is edited; the certificate's committed log predates this.
+
+`#145` merged (Library main `705600653d40`), and CI on this record's head `5107782` is **green on
+all steps, including step 8, so these files were exercised** — which the earlier section correctly
+said had not happened.
+
+**The green is the age proxy, not the commit check, and the distinction is now measurable:**
+
+| the same guard, same tree | verdict |
+|---|---|
+| with no research checkout — **CI's own condition at step 7** | exit 0, `freshness UNVERIFIED -- no research checkout at …/argo-research`, then passes on 17.2h < 48h |
+| given the checkout **CI already has in its workspace** | **exit 1**, `STALE indexed 5aa9fef9 but … is at df0a4494` |
+
+The CI log for run `49719012039` carries that UNVERIFIED line verbatim. The cause is one line of
+workflow: `.github/workflows/tests.yml` sets `ARGO_RESEARCH_PATH` on **step 8** and not on
+**step 7**, so the guard falls back to `ROOT.parent / "argo-research"`, which does not exist in
+the runner, while the real checkout sits at `.research-checkout` in the same workspace. **The
+strong half of this gate is one `env:` block away from working, and is dead today.**
+
+Meanwhile §3's figure has grown rather than resolved: the published index is pinned to Research
+`5aa9fef9`, now **101 commits and 38 indexed documents** behind Research `df0a4494`.
+
+Not repaired here: `.github/workflows` is not this cycle's to change, and wiring the path would
+turn the gate red immediately — correctly. The order that leaves the house green and honest is
+the one this record already used in §3: rebuild the index against `main` at merge time (or decide
+that ancestry, not equality, is the right test), **then** give step 7 the path, **then** confirm
+it goes red when the index is stale.
+
+Reproduce: `python3 tools/check_research_index.py` (age path) against
+`python3 tools/check_research_index.py <research checkout>` (commit path);
+`git rev-list --count 5aa9fef9..origin/main` in `ARGO-Research`.
+
+`EVIDENCE CLASS`: MEASURED — both guard runs, the CI log line, and both counts.
