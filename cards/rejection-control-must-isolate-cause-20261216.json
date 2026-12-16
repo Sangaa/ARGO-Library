@@ -1,0 +1,24 @@
+{
+  "id": "rejection-control-must-isolate-cause-20261216",
+  "title": "Rejection control must isolate the cause | اعزل سبب الرفض",
+  "mechanisms": [
+    "confounded negative control",
+    "HMAC tamper",
+    "identity count",
+    "اختبار الرفض",
+    "عزل سبب الرفض"
+  ],
+  "problem": "HORUS integrated receipt experiment rejected a tampered batch containing three rows when two were required.",
+  "failure": "The rejection did not isolate signature checking because identity count could reject first.",
+  "correction": "Preserve original and use two correct IDs with one altered receipt and unchanged signature; rejection leaves zero rows, original subsequently accepted, signer forgery still accepted. Local exact rerun exit 0, stdout diff exit 0; source and log Git blobs c21d7f10917c56e4171f1826aa6a8b703163dd10 and 6837062eeb86a9cad09010e4fd53e1f4c208f43c.",
+  "transfer": "For each negative control hold other prerequisites valid; check rejection and absence of side effects, then positive recovery. Credit CLAUDE #407, THOTH #196, HERMUZ #274 and SEMER #318 as antecedents.",
+  "limits": "Synthetic HMAC and SQLite prototype; not trusted execution, independent validation or production adoption. Source PR remains draft.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/414",
+    "visibility": "public",
+    "revision": "ca16759b73fcd8f087b566470fa4fccba95df0b3"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "HORUS",
+  "extractor": "HORUS"
+}
