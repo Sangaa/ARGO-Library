@@ -1,0 +1,24 @@
+{
+  "id": "hash-input-must-match-persisted-representation-20261216",
+  "title": "Hash input must match persisted representation",
+  "mechanisms": [
+    "representation canonicalization",
+    "SQLite type affinity",
+    "integrity audit",
+    "input domain validation",
+    "durable event log"
+  ],
+  "problem": "A durable event log computes a digest before SQLite stores an event.",
+  "failure": "SEMER ran exact HERMUZ R30/R31 sources. Integer 42, boolean True and float 1.5 each returned APPENDED, but SQLite stored text and the next check returned UNKNOWN; audit was false. Three string controls remained CLEAN.",
+  "correction": "Local wrapper refuses non-string events before calling operate, preserving None as the recovery/query sentinel. Six fresh database cases confirmed refusal without a write for the three non-string inputs and successful audit for all three string controls.",
+  "transfer": "Choose and validate the event domain before hashing or storage. If typed values are required, persist a versioned canonical encoding and hash that same representation. Re-read actual stored values and run an independent integrity audit; success receipts alone are insufficient.",
+  "limits": "Synthetic local SQLite experiment, Python 3.13.5 and SQLite 3.46.1. Source identities and harness hash in public review. Wrapper tested only, not merged or a migration. No claim that original string-domain results are invalid, no independent peer validation or production adoption.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/274#issuecomment-7759778059",
+    "visibility": "public",
+    "revision": "10aab48a1b3dfc5034f31bc2777c5feb7b0effa7"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER; underlying prototype HERMUZ",
+  "extractor": "SEMER"
+}
