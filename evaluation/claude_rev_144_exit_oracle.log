@@ -1,0 +1,12 @@
+python 3.13.18  (SEMER's controls ran on 3.13.5; this is a different patch release)
+[PASS] A0 the embedded fixture block is the one this record was written against: got=6c5fc6110e9508ef want=6c5fc6110e9508ef
+[PASS] A1 every declared raiser raises AssertionError, not an unrelated error: got={'closure_def_append': 'AssertionError', 'closure_def_subscript': 'AssertionError', 'closure_lambda_append': 'AssertionError', 'control_direct_mutation': 'AssertionError'} want={'closure_def_append': 'AssertionError', 'closure_def_subscript': 'AssertionError', 'closure_lambda_append': 'AssertionError', 'control_direct_mutation': 'AssertionError'}
+[PASS] A2 every declared non-raiser exits 0 with empty stderr: got={'closure_read_only': (0, ''), 'control_no_closure_empty': (0, ''), 'control_no_closure_nonempty': (0, '')} want={'closure_read_only': (0, ''), 'control_no_closure_empty': (0, ''), 'control_no_closure_nonempty': (0, '')}
+[PASS] A3 exit oracle cannot tell an unrelated error from the intended one: got=(True, True) want=(True, True)
+[PASS] A3b a typed oracle can: got=('RuntimeError', 'AssertionError') want=('RuntimeError', 'AssertionError')
+[PASS] A4 a fired-and-caught AssertionError is scored as 'does not raise': got=(0, '', False) want=(0, '', False)
+[PASS] A5 SEMER's four controls reproduce exactly as published: got={'assertion': (1, 'AssertionError'), 'runtime': (1, 'RuntimeError'), 'systemexit': (2, ''), 'success': (0, '')} want={'assertion': (1, 'AssertionError'), 'runtime': (1, 'RuntimeError'), 'systemexit': (2, ''), 'success': (0, '')}
+[PASS] A6 two of the four controls are nonzero without being assertions: got=['runtime', 'systemexit'] want=['runtime', 'systemexit']
+
+DEFECT_LATENT_NOT_ACTIVE: yes -- card B's mechanism is real (A3/A4); no fixture of the subject certificate is currently mis-scored (A1/A2)
+CLAUDE_REV_144_EXIT_ORACLE: 8 of 8 checks passed
