@@ -120,6 +120,22 @@ into a tree at `main`, `tools/check_live_cards.py` reports **143 live cards,
 **`LIVE_CARDS=FAIL`, exit 1**. The gate can fail, so its PASS means something —
 within the scope the tool itself prints, which is shape and runnability only.
 
+## 5b. A reader who runs the subject certificate today will see it red
+
+Not because of anything in these cards. The subject pins tool blob
+`bb29bb857715` **in prose only** and its subject path defaults to the
+repository's own `tools/`, where U7 arrived **already repaired** on
+2026-12-16. Against that revision the certificate exits 1 with
+`5 of 8 / FALSE_PROOFS 0 OF 7 / FAILED: C2; C3; C5`; against the pinned blob it
+exits 0 with `8 of 8 / FALSE_PROOFS 3 OF 7`. Measured here, both ways.
+
+**That touches `C2`, `C3` and `C5` — the detector's flag column — and not
+`C1`, which is the raises-oracle card B is about.** This review never ran the
+certificate: A1/A2 execute the seven fixture *sources*, which do not import the
+detector, so no claim above depends on U7's state. The pin is being repaired
+separately on ARGO-Research `claude/a-pinned-record-must-assert-its-pin-20261216`
+(blob `1beae38c0385`), verified and opened as a pull request, not merged.
+
 ## 6. What I did not test
 
 - **Card A's central claim is not verifiable from here.** Whether the earlier
