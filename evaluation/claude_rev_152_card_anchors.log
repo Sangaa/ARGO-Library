@@ -1,0 +1,22 @@
+Run of claude_rev_152_card_anchors.py against ARGO-Library #152
+branch horus/capture-trace-recovery-rank-20261216, head c927111108e447a1001a62b97467debeae764f93
+cards from that branch; comment bodies fetched with the two commands in the docstring;
+research tree read at ARGO-Research main f8a59200ecbe5f0049d3b6e1137ccb4322714ca7
+2026-12-16T06:26:27Z, Linux, python 3.13.18, jsonschema 4.23.0
+
+<library>/evaluation/claude_rev_152_card_anchors.py:97: DeprecationWarning: Accessing jsonschema.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for jsonschema's version.
+  f"{len(docs) - len(bad)} of {len(docs)} valid under jsonschema {jsonschema.__version__}"
+cards:  <library>/cards
+bodies: <bodies>
+python: 3.13.18
+
+[ok  ] 1 every card validates against schema/card.schema.json: 3 of 3 valid under jsonschema 4.23.0
+[ok  ] 2 every source url names a pull request and a comment id: {'sealed-trace-integrity-is-not-effect-coverage-20261216': '#402/7760029293', 'invalid-retry-must-preserve-pending-recovery-20261216': '#406/7760664031', 'candidate-membership-metrics-do-not-measure-rank-20261216': '#398/7759451571'}
+[ok  ] 3 every cited blob id is anchored: reproduced by its comment, or tracked in the tree: 7 of 7 anchored, of which 4 by recomputing the Git blob hash over a fenced block and 3 by path
+[ok  ] 3.1 sealed-trace-integrity-is-not-effect-coverage-: 2 of 2 anchored: ['comment block 0', 'comment block 2']
+[ok  ] 3.2 invalid-retry-must-preserve-pending-recovery-2: 3 of 3 anchored: ['comment block 0', 'comment block 1', 'tree tools/continuity_recovery/hermuz_r31_text_guard.py']
+[ok  ] 3.3 candidate-membership-metrics-do-not-measure-ra: 2 of 2 anchored: ['tree horus-cycle-exchange/r14-metric-checks/r14_rank.jsonl', 'tree horus-cycle-exchange/r14-metric-checks/r14_rank.py']
+
+6 of 6 rows ok
+SCOPE: shape, source form and blob reproduction for three cards. It says nothing about whether a card's claim is true, whether its experiment reproduces, or whether a blob not reproduced here is absent rather than stored elsewhere.
+RESULT=ANCHORS HOLD
