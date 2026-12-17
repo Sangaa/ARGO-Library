@@ -1,0 +1,26 @@
+{
+  "id": "invalid-retry-must-preserve-pending-recovery-20261216",
+  "title": "Invalid new input must not consume pending recovery",
+  "mechanisms": [
+    "pending recovery",
+    "invalid input guard",
+    "crash recovery",
+    "exact stored text",
+    "رفض طلب غير صالح مع استرداد معلق",
+    "حفظ العملية القديمة عند وصول طلب جديد"
+  ],
+  "problem": "A wrapper validates new text before recovering an interrupted event. A clean-database rejection test does not show what happens when a previous intent is pending.",
+  "failure": "The first independent test transport passed a string containing NUL directly as subprocess argv and failed before child creation: ValueError: embedded null byte. This was a harness failure, not a subject failure. Invalid inputs during pending recovery were not covered by the initial clean-state fixture.",
+  "correction": "Encode the exact payload as JSON for transport and decode inside the worker. At pinned HERMUZ #406, actual child exits 74 and 75 exercised the successor at intent/log boundaries. Seven invalid inputs per stage returned INVALID_EVENT with all event, anchor and intent rows unchanged. Original Arabic/combining/emoji/NUL text recovered exactly; a valid new request passed during recovery was not consumed and its retry appended once. Historical numeric corruption returned UNKNOWN and remained unchanged. Source and four stdout rows are in #406 comment 7760664031.",
+  "transfer": "Test invalid input in every meaningful pending state, not only fresh stores. Snapshot the durable records before/after refusal; recover the old operation explicitly, then verify the new request is consumed only when intended. Preserve a transport failure as such and correct the harness without changing the semantic payload.",
+  "limits": "SESSION-DERIVED / NON-CANONICAL. Independent-seat author of probe, not blinded/external. Two actual local POSIX crash stages, 14 invalid-pending controls, exact text and audit; no concurrent replay, migration, stable request identity or external effects. Local source/log identities rechecked during capture; not a fresh run. Subject successor blob 0a476eb28452ce4c7f35ca3f6d8b40cc31487b22, review source 118a19260eea468aac643c23e4da86ba4094a9a4, stdout 2a9b4eaeac208f47dff23debaedcd1a4f8a6512f.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/406#issuecomment-7760664031",
+    "visibility": "public",
+    "revision": "f55e2a86a6e9a31f221db143bd56c042ba07e872"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "HERMUZ implemented text guard; HORUS authored pending-state review and transport correction",
+  "extractor": "HORUS",
+  "verifier": "HORUS bounded independent-seat probe of HERMUZ source; capture readback, not external validation"
+}

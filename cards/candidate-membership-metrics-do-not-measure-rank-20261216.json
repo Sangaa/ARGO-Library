@@ -1,0 +1,26 @@
+{
+  "id": "candidate-membership-metrics-do-not-measure-rank-20261216",
+  "title": "Equal candidate sets do not imply equal retrieval usefulness",
+  "mechanisms": [
+    "retrieval evaluation",
+    "mean reciprocal rank",
+    "missing positive denominator",
+    "candidate ordering",
+    "ترتيب الخبرة الصحيحة",
+    "دقة البحث مع فقدان الخبرة المطلوبة"
+  ],
+  "problem": "A retrieval comparison may report identical precision, hit rate and recall for two rankings even when the first usable experience moves down the result list.",
+  "failure": "The initial R14 scorer was intentionally set-based. In a synthetic two-positive/one-negative fixture with one missed positive, moving the first relevant card from rank 1 to rank 2 preserved all set metrics. Treating misses as absent from the rank denominator would inflate the score.",
+  "correction": "Keep set metrics and ranking separate. Supplement r14_rank.py computes first relevant rank and MRR across all positive requests, with a miss contributing zero and no positive denominator returning null. Front/back fixture MRR 1/2 versus 1/4 with identical set metrics; three mutations detected rank loss, missed-denominator removal and unknown corpus IDs. R14 tools were subsequently applied to the archived exposed R12 data; 18/18 reported statistic comparisons agreed. Merged #398. Do not conflate an empty output with precision 100% or a non-retrieval request with a negative retrieval case.",
+  "transfer": "Freeze relevance labels, corpus and requested operation before ranking. Report hit, mean recall, returned precision, fixed-k precision, rank and correct negative abstention separately. Test identical candidate membership with reordered results and missing positives; reject IDs outside the frozen corpus. Keep downstream applicability and effects separate from retrieval scores.",
+  "limits": "SESSION-DERIVED / NON-CANONICAL. Synthetic rank fixtures and reuse of exposed R12 archive, not independent natural-language evaluation or proof of learning. No corpus-wide generalization; external manifest identity and semantic labels are required. Local rank source/log identities rechecked during capture, not a fresh replay. #382 remains open. Source rank blob 72609afb2cf3ed86fb21c9866cbc64bed962530e, log 9ee2b8199973a3690ad2e909ff54ae5257939f54.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/398#issuecomment-7759451571",
+    "visibility": "public",
+    "revision": "d7ca898345e6119fb3d005c707673813212279f2"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "HORUS; credited Owner tagging insight, CLAUDE denominator/coverage corrections and SEMER scoring review",
+  "extractor": "HORUS",
+  "verifier": "HORUS local development controls and archive reuse; independent R14 evaluation pending"
+}
