@@ -78,6 +78,17 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         root = build(td, {"a.json": {"مفتاح": "abc"}})
         results.append(arm("A3 Arabic in a key only", root, 0, (1, 1, 0.00, 62.50)))
+    # A6 is the arm the first version of the census did not have, and the reason
+    # it shipped a share above 100%. "ا،١" is letter + Arabic comma + Arabic-Indic
+    # one: three Arabic-block characters, one of them a letter. The card counts as
+    # carrying Arabic (the broad check), while the share counts the letter only:
+    # 1 of 1 letter in the values = 100%, and 1 of 2 with the single-letter key
+    # counted = 50%. Before the repair this arm read 300% / 150% and exited 0.
+    with tempfile.TemporaryDirectory() as td:
+        root = build(td, {"a.json": {"t": "ا،١"}})
+        results.append(arm("A6 Arabic non-letters never inflate the share", root, 0,
+                           (1, 1, 100.00, 50.00)))
+
     # MUST REFUSE: no cards at all. An empty population is never a result.
     with tempfile.TemporaryDirectory() as td:
         # A tracked repository that simply holds no card. README.md keeps the

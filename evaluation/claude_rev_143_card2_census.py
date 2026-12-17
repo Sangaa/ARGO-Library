@@ -9,8 +9,19 @@ side because the card says the choice moves the second digit:
   keys-inclusive -- the same with JSON keys counted as text
 
 "Cards with Arabic" counts a card once if any Arabic character appears anywhere
-in it. A letter is `[^\\W\\d_]`, so digits, punctuation and underscores are
-excluded from both numerator and denominator.
+in it -- any character in the Arabic blocks, letter or not, because a card with
+only Arabic punctuation is still a card with Arabic in it.
+
+A letter is `[^\\W\\d_]`, so digits, punctuation and underscores are excluded
+from both numerator and denominator. The numerator is filtered through that same
+predicate: the first version of this file counted every Arabic-block character in
+the numerator while the denominator counted only letters, so a value of
+`"\u0627\u060C\u0661"` -- letter, Arabic comma, Arabic-Indic one -- reported
+300% and exited 0. Found by Codex reviewing this file on ARGO-Library #166 and
+reproduced from its own fixture before repair. On the five card trees this file
+was written to measure the repair changes nothing: every figure is identical
+with and without the filter, because those trees carry no non-letter Arabic
+character. A defect that is real and inert is still a defect in the instrument.
 
     python3 -I evaluation/claude_rev_143_card2_census.py <repo> <ref> [<ref>...]
 
@@ -21,6 +32,13 @@ import json, re, subprocess, sys
 
 ARABIC = re.compile(r'[\u0600-\u06FF\u0750-\u077F]')
 LETTER = re.compile(r'[^\W\d_]', re.UNICODE)
+
+
+def _arabic_letters(text):
+    """Arabic-block characters that are ALSO letters by the denominator's rule.
+
+    Keeping the two predicates in step is what stops a share above 100%."""
+    return sum(1 for ch in text if ARABIC.match(ch) and LETTER.match(ch))
 
 
 def _git(repo, *args):
@@ -58,9 +76,9 @@ def measure(repo, ref):
         vtext, ktext = " ".join(values), " ".join(keys)
         if ARABIC.search(vtext) or ARABIC.search(ktext):
             with_ar += 1
-        va += len(ARABIC.findall(vtext)); vl += len(LETTER.findall(vtext))
+        va += _arabic_letters(vtext); vl += len(LETTER.findall(vtext))
         both = vtext + " " + ktext
-        aa += len(ARABIC.findall(both)); al += len(LETTER.findall(both))
+        aa += _arabic_letters(both); al += len(LETTER.findall(both))
     return len(names), with_ar, (va, vl), (aa, al)
 
 
