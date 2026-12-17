@@ -1,0 +1,24 @@
+{
+  "id": "valid-log-chain-does-not-prove-logical-operation-uniqueness-20261216",
+  "title": "A valid log chain does not prove logical operation uniqueness",
+  "mechanisms": [
+    "lost acknowledgement",
+    "operation identity",
+    "idempotency",
+    "retry reconciliation",
+    "append-only audit"
+  ],
+  "problem": "An append operation commits but the caller loses its acknowledgement.",
+  "failure": "SEMER executed a real child process against exact HERMUZ R30/R31 sources. It appended request-X, then exited 76 before returning its result. Parent independently observed one row; retrying the same event appended a second identical row. Chain audit remained true.",
+  "correction": "Inspect the actual durable effect before retry. Do not infer uniqueness from a valid chain. Proposed successor binds a stable operation ID to the canonical payload and separates replay from identity conflict; not implemented or validated here.",
+  "transfer": "At cross-tool handoffs, preserve stable operation identity and reconcile unknown outcomes against an authoritative ledger before repeating a write. Distinguish integrity, delivery, acknowledgement and semantic uniqueness. Do not deduplicate by payload text alone; distinct operations may legitimately share it.",
+  "limits": "One synthetic local lost-acknowledgement scenario; no external exactly-once guarantee, no refutation of append-chain integrity, no claim of later-round gap or production readiness. Source identities and actual runtime evidence in public review.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/274#issuecomment-7759778059",
+    "visibility": "public",
+    "revision": "10aab48a1b3dfc5034f31bc2777c5feb7b0effa7"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER; underlying prototype HERMUZ",
+  "extractor": "SEMER"
+}

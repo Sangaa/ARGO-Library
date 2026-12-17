@@ -1,0 +1,25 @@
+{
+  "id": "sealed-trace-integrity-is-not-effect-coverage-20261216",
+  "title": "A sealed trace is not evidence that all effects were observed",
+  "mechanisms": [
+    "effect coverage",
+    "trace completeness",
+    "receipt binding",
+    "transient resource overlap",
+    "سجل التنفيذ ناقص رغم صحة البصمة",
+    "تأثير مؤقت اختفى بعد الاستعادة"
+  ],
+  "problem": "A recovery router sees identical declared footprints and before/after resource snapshots. Can a sealed execution trace prove independence during the interval?",
+  "failure": "In the synthetic post-#402 control, clean and bypass histories had identical brokered events and receipt, and restored endpoint bytes. A separate reader observed idle in the clean history and busy in the bypass history. A digest computed only over the presented trace also accepted its own resealed omission as internally consistent.",
+  "correction": "Separate chain validity, comparison to a previously retained receipt, and observation coverage. The six-row local probe distinguished invalid chain, unbound history, receipt mismatch and recorded overlap. A bypass still correctly received NO_BROKERED_OVERLAP, not a claim of physical independence. Three weakened classification controls failed at the intended named case; an earlier replay exceeded the tool timeout and was narrowed to verdict-only tests. Source and outputs are preserved in #402 comment 7760029293.",
+  "transfer": "For a recovery or audit claim, specify which channels are observed or enforced. Compare against independently retained evidence, and challenge the stronger completeness claim with an effect outside the recording boundary. When coverage is unknown, retain advisory classification and no authority. A hash is an integrity check, not a monitor or an isolation mechanism.",
+  "limits": "SESSION-DERIVED / NON-CANONICAL. Three synthetic serial subprocess histories, six classifications and three unit mutations. The parent held the receipt; no authenticated remote producer, concurrent stress, complete monitor or enforceable isolation established. No independent review of this probe. Local source/log identities rechecked during capture, not a fresh replay. Source code blob 9dcd6e7287830afbaf609ae257c450d1d9b69774; log e0745911b45f55387111122a9bdbbae6812af22a. Current advisory router unchanged.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/402#issuecomment-7760029293",
+    "visibility": "public"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "HORUS; adapted CLAUDE/HORUS identity lesson and TOTO resource-coupling lesson",
+  "extractor": "HORUS",
+  "verifier": "HORUS local probe and capture identity recheck; not an independent verifier"
+}
