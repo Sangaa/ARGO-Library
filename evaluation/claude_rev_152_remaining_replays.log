@@ -1,0 +1,16 @@
+SUBJECT=ARGO-Library#152 cards invalid-retry and candidate-membership
+GAP=the two experiments #156 did not replay; named on #152 at 2026-12-17T07:47:34Z
+[ OK ] C1 five pinned anchors are byte-identical to the tracked files  checked=5 mismatched=0
+[ OK ] C2 supplied probe authenticates to the card's anchor  git blob and the author's declared SHA-256 both match
+[ OK ] C3 the probe re-executes and its stdout is the card's log, byte for byte  exit=0 stdout_blob=2a9b4eaeac20
+  {"audit": true, "child_exit": 74, "exact_text": true, "final_rows": 2, "invalid_unchanged": 7, "recovered": "RECOVERED", "recovery_call": "None", "rows_after_recovery": 1, "stage": "intent"}
+  {"audit": true, "child_exit": 75, "exact_text": true, "final_rows": 2, "invalid_unchanged": 7, "recovered": "RECOVERED", "recovery_call": "valid_new_request", "rows_after_recovery": 1, "stage": "log"}
+  {"audit": false, "case": "legacy_numeric_event", "unchanged": true, "verdict": "UNKNOWN"}
+  {"result": "PASS", "scope": "two real successor crash stages, 14 pending-invalid checks, exact Unicode recovery, legacy refusal; no concurrent replay"}
+[ OK ] C4 arm: str-subclass guard widened to isinstance  mutant returns 'APPENDED' instead of INVALID_EVENT; probe exit=1 :: RuntimeError: invalid input changed pending: TextSubclass
+[ OK ] C5 arm: UTF-8 encodability check removed  mutant returns 'UnicodeEncodeError' instead of INVALID_EVENT; probe exit=1 :: RuntimeError: invalid input changed pending: str
+[ OK ] C6 R14 rank fixture re-derives its committed log via the documented driver  exit=0 bytes=869 identical=True
+[ OK ] C7 R14 score fixture re-derives its committed log via the documented driver  exit=0 bytes=1099 identical=True
+[ OK ] C8 the pinned r14_rank.py is a module with no entry point: empty stdout, exit 0  so the pinned log is the test driver's stdout, as the lane README states
+CHECKS=8 FAILED=0
+RESULT=BOTH REMAINING #152 EXPERIMENTS REPLAY
