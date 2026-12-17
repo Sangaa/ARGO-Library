@@ -1,0 +1,5 @@
+77256304e82a (77256304e82a): cards_with_arabic=30 of 143 | values_only=0.3680% | keys_inclusive=0.3450%
+7479b7f5008b (7479b7f5008b): cards_with_arabic=36 of 152 | values_only=0.4651% | keys_inclusive=0.4363%
+origin/main (0726694b1a34): cards_with_arabic=33 of 149 | values_only=0.4062% | keys_inclusive=0.3811%
+0bc2f1b6dfd0 (0bc2f1b6dfd0): cards_with_arabic=36 of 152 | values_only=0.4644% | keys_inclusive=0.4357%
+eeb54ccc3adc (eeb54ccc3adc): cards_with_arabic=27 of 140 | values_only=0.3029% | keys_inclusive=0.2840%
