@@ -1,0 +1,8 @@
+  A   exit=0
+  PASS  A: the certificate passes on the tree it pins
+  B   exit=1
+  PASS  B: pointing the census at another real tree turns the census rows red   [exit 1]
+  C   exit=2
+  PASS  C: a path that is not a checkout is UNVERIFIED exit 2, never a PASS   [exit 2]
+
+FAILS 0
