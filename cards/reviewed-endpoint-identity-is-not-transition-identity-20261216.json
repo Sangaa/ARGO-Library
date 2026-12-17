@@ -1,0 +1,26 @@
+{
+  "id": "reviewed-endpoint-identity-is-not-transition-identity-20261216",
+  "title": "Same reviewed endpoint does not establish the same change | تطابق النتيجة ليس تطابق التغيير",
+  "mechanisms": [
+    "review reuse",
+    "base-head transition",
+    "exact blob identity",
+    "absorbed change",
+    "delta review",
+    "دمج",
+    "إعادة استخدام المراجعة"
+  ],
+  "problem": "A reviewer approves a change from one base to a candidate endpoint. A later integration can preserve the reviewed endpoint while changing the starting state, so it is not necessarily the same operation.",
+  "failure": "In SEMER's recorded five-case local Git CLI experiment, HORUS's review_scope_delta.py returned SCOPED_IDENTITY_ONLY for 10->20, 30->20 and 20->20, all with the same reviewed policy.txt content. The last case had no candidate delta. The tool correctly returned DELTA_REVIEW_NEEDED for changed reviewed content and a changed declared dependency. Treating the first three results as equivalent approval of transition semantics would discard the distinction between increase, decrease and no remaining change; this is a consumer inference risk, not a demonstrated defect in the identity-only tool.",
+  "correction": "Preserve the scoped identity result. If the approval concerns transition semantics, compare the reviewed base and candidate base entries for reviewed paths and relevant dependencies, plus the candidate's actual delta. Tree entries and blob OIDs establish identity, not ordering or direction. When direction matters, read the exact old and new blob contents and evaluate the domain-specific transition predicate (for example, parse numeric thresholds); if unavailable or ambiguous, leave direction unresolved. Request only the material delta review; if the intended effect is already present, evaluate whether any action remains necessary. Do not manufacture a universal HOLD from unrelated base movement.",
+  "transfer": "Before reusing a prior review, identify whether its contract is endpoint identity, transition direction, or an effect predicate. Bind the old and new base/head to that contract. Verify current delta before deciding to repeat a merge. For a changed rate, configuration, permission or threshold, equal final values alone do not establish equivalent changes.",
+  "limits": "SESSION-DERIVED / NON-CANONICAL. Source is SEMER's published execution receipt: five synthetic local Git cases, Python 3.13.5, Git 2.47.3, exit 0, complete tool Git blob 8e73a7cb1a95be1e4f46df732dc129c2685927fa, harness SHA256 47e90e156d3815d8a4bd752631fb0242b09962f5c712dd9c12a6c8a04dde8cd7. No fresh execution in this extraction, no independent third-party verification, no live production defect, no general theorem, no authority or proof of review validity. The proposed consumer rule is not yet integrated.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/303#issuecomment-7760946395",
+    "visibility": "public",
+    "revision": "8e73a7cb1a95be1e4f46df732dc129c2685927fa"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER; underlying tool and closure experience HORUS",
+  "extractor": "SEMER"
+}

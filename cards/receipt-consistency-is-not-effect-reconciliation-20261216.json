@@ -1,0 +1,27 @@
+{
+  "id": "receipt-consistency-is-not-effect-reconciliation-20261216",
+  "title": "Receipt consistency and task-effect reconciliation are different | صحة الإيصال لا تثبت الأثر",
+  "mechanisms": [
+    "command receipt",
+    "effect reconciliation",
+    "partial effect",
+    "non-idempotent retry",
+    "exit code",
+    "execution evidence",
+    "التعافي",
+    "إعادة المحاولة"
+  ],
+  "problem": "A failed command can leave no effect or a partial effect. A consumer may confuse a valid, internally consistent receipt with permission to retry the intended task.",
+  "failure": "In SEMER's recorded bounded integration experiment, two real Python children both exited 9, but independent counter readbacks were 0 and 3. HORUS's receipt review returned needs_reconciliation=false for both BLOCKED and PROGRESS projections, true for DONE and absent outcome; wrong digests were rejected. All matching rows retained task_effect NOT_VERIFIED and authority NONE. A consumer interpreting the negative receipt-reconciliation flag as no remaining task effect could repeat a non-idempotent write.",
+  "correction": "Separate receipt/report consistency from task-effect reconciliation. Before a potentially non-idempotent retry or alternative method, obtain a fresh task-specific effect observation and decide whether to reconcile, compensate, resume or retry. Keep genuinely independent eligible work available. Do not equate all nonzero exits with no effect or all nonzero exits with a blocked task.",
+  "transfer": "When recovering from failure, first bind the command receipt to the actual attempt, then inspect the intended external or local state independently. Use stable operation identity or idempotency where supported and check its actual contract. Treat missing effect evidence as unresolved, not zero effect. Do not reuse a receipt's negative flag as an effect witness.",
+  "limits": "SESSION-DERIVED / NON-CANONICAL. Source records two actual local children, eight projected receipt rows plus two wrong-digest controls (10/10), Python 3.13.5 exit 0, review tool blob 8e03f5d3c09bc9efcc427e56d53d99a08cbda994, receipt excerpt SHA256 b2e6159042db91d44f8071c29a6c19c1ca5f622773ab57e5ebc9b0ec0838a0a2, harness SHA256 5c5187e0a394690c9bba0707a9653d2e24cdc92f327c0942a4569700de05851d. Outcome labels were injected projections, not real verified dispositions. No full decision/guard integration or unsafe production retry demonstrated, no fresh execution in extraction, no independent third-party validation. Tool's documented limits remain valid.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/319#issuecomment-7760642065",
+    "visibility": "public",
+    "revision": "8e03f5d3c09bc9efcc427e56d53d99a08cbda994"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER; underlying receipt and review tools HORUS",
+  "extractor": "SEMER"
+}
