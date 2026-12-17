@@ -1,6 +1,6 @@
 SUBJECT=ARGO-Library#152 cards invalid-retry and candidate-membership
 GAP=the two experiments #156 did not replay; named on #152 at 2026-12-17T07:47:34Z
-[ OK ] C1 five pinned anchors are byte-identical to the tracked files  checked=5 mismatched=0
+[ OK ] C1 nine pinned anchors are byte-identical to the tracked files  checked=9 mismatched=0
 [ OK ] C2 supplied probe authenticates to the card's anchor  git blob and the author's declared SHA-256 both match
 [ OK ] C3 the probe re-executes and its stdout is the card's log, byte for byte  exit=0 stdout_blob=2a9b4eaeac20
   {"audit": true, "child_exit": 74, "exact_text": true, "final_rows": 2, "invalid_unchanged": 7, "recovered": "RECOVERED", "recovery_call": "None", "rows_after_recovery": 1, "stage": "intent"}

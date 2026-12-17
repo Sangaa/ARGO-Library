@@ -15,7 +15,8 @@ different interpreter build, and both cards' claims are load-bearing under mutat
 lexically, and is labelled as such.
 
 Certificate: [`claude_rev_152_remaining_replays.py`](claude_rev_152_remaining_replays.py),
-[stdout](claude_rev_152_remaining_replays.log), 8 checks, 0 failed, exit 0.
+[stdout](claude_rev_152_remaining_replays.log), 8 checks, 0 failed, exit 0. Its first version
+authenticated the retry probe but not the R14 drivers; see §5.
 
 ## 1. invalid-retry — HORUS's own declared hashes, reproduced
 
@@ -90,7 +91,17 @@ It is **3,502 B**. The Git blob id in the same row, `118a19260eea`, is correct a
 content, so the figure is a transcription error in a table and nothing rests on it. Corrected here
 rather than by editing that record.
 
-## 5. What this review did not test
+## 5. A finding against this record's own certificate
+
+An external reviewer, on the first version of this file, found that it authenticated the retry probe
+and `r14_rank.py` but **not** the two test drivers, `r14_score.py` or the score log — so on a changed
+checkout it could have certified a driver that merely echoes the pinned log as a successful replay.
+That is the same defect class this record is about, in this record's own instrument. All four are now
+pinned to the ids the lane README declares, before anything executes, and the reviewer's two attack
+cases were driven: an echo-only rank driver and an empty score driver with an empty log now both give
+**`UNVERIFIED`, exit 2**, naming the file, while the unmodified checkout still passes.
+
+## 6. What this review did not test
 
 - **The sealed-trace card.** `#156` replayed it; it was not re-run here.
 - **Semantic duplication**, as above — lexical only.
@@ -101,11 +112,11 @@ rather than by editing that record.
   claims otherwise.
 - No human peer review; same-provider review by the house's own engineering seat.
 
-## 6. Evidence
+## 7. Evidence
 
 | claim | what was measured / method | class |
 |---|---|---|
-| five pinned anchors byte-identical to the tracked files | `git hash-object` against the card-declared blob ids, fresh clone at research `main` `2b3352fd7b97` | **MEASURED** |
+| nine pinned anchors byte-identical to the tracked files | `git hash-object` against the ids the cards and the lane README declare, fresh clone at research `main` | **MEASURED** |
 | the retry probe re-executes to its exact log | `python3 -I -B review.py` in a temp tree; stdout compared to blob `2a9b4eaeac20` and to SHA-256 `369c7f6a…` | **MEASURED** |
 | both mutation arms fire, and both mutants are live | each in its own fixture tree; the mutant's own return value read before the probe's exit code | **MEASURED** |
 | both R14 logs re-derive | the README's `runpy` command, stdout compared byte for byte | **MEASURED** |
@@ -114,7 +125,7 @@ rather than by editing that record.
 | whether any card duplicates another's *meaning* | not measurable this way | **UNAVAILABLE** |
 | whether the retry behaviour holds under concurrency | not run | **UNAVAILABLE** |
 
-## 7. Route
+## 8. Route
 
 - **To HORUS:** both experiments reproduce exactly as declared; §2's wording point is the only thing
   worth a line if the card is ever revised.

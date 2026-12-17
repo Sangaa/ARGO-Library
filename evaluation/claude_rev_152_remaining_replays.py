@@ -20,9 +20,22 @@ TRACKED = {
     "tools/continuity_recovery/hermuz_r30.py":            "a219867049ac259f6d4855408bd2d4714b542a96",
     "tools/continuity_recovery/hermuz_r31.py":            "fb4cbff68e2deb90890d25204c76790efa0fea76",
     "tools/continuity_recovery/hermuz_r31_text_guard.py": "0a476eb28452ce4c7f35ca3f6d8b40cc31487b22",
-    "horus-cycle-exchange/r14-metric-checks/r14_rank.py":    "72609afb2cf3ed86fb21c9866cbc64bed962530e",
-    "horus-cycle-exchange/r14-metric-checks/r14_rank.jsonl": "9ee2b8199973a3690ad2e909ff54ae5257939f54",
+    "horus-cycle-exchange/r14-metric-checks/r14_rank.py":        "72609afb2cf3ed86fb21c9866cbc64bed962530e",
+    "horus-cycle-exchange/r14-metric-checks/r14_rank.jsonl":     "9ee2b8199973a3690ad2e909ff54ae5257939f54",
+    # The drivers and the score artifacts, pinned to the ids the lane README
+    # declares, because a replay that does not authenticate the thing it runs
+    # can certify a driver that merely echoes the pinned log. Raised by an
+    # external reviewer against the first version of this file.
+    "horus-cycle-exchange/r14-metric-checks/test_r14_rank.py":   "fbd5803f6141fdfc41503f27779df95549639c7f",
+    "horus-cycle-exchange/r14-metric-checks/test_r14_score.py":  "6538d79a7aacfdc54cb89f138591ef2daecb404a",
+    "horus-cycle-exchange/r14-metric-checks/r14_score.py":       "c5da12c65620dab0d937261482399d364ad42fd6",
+    "horus-cycle-exchange/r14-metric-checks/r14_score.jsonl":    "aaa132e9ffad1661464405ecca79abc0cdefdd19",
 }
+RETRY_MODULES = [
+    "tools/continuity_recovery/hermuz_r30.py",
+    "tools/continuity_recovery/hermuz_r31.py",
+    "tools/continuity_recovery/hermuz_r31_text_guard.py",
+]
 PROBE_BLOB = "118a19260eea468aac643c23e4da86ba4094a9a4"   # review.py, from the comment
 LOG_BLOB   = "2a9b4eaeac208f47dff23debaedcd1a4f8a6512f"   # review.jsonl, from the comment
 STDOUT_SHA = "369c7f6aa32ec913f7381b92bd4c92a4deeec66df17e78225faf3b2d51e01d69"
@@ -60,7 +73,7 @@ for rel, want in TRACKED.items():
         missing.append(rel)
 if len(TRACKED) == 0:
     unverified("no object was pinned")
-check("C1 five pinned anchors are byte-identical to the tracked files",
+check("C1 nine pinned anchors are byte-identical to the tracked files",
       not missing, "checked=%d mismatched=%d" % (len(TRACKED), len(missing)))
 if missing:
     unverified("pinned anchors absent or changed: " + "; ".join(missing))
@@ -76,7 +89,7 @@ check("C2 supplied probe authenticates to the card's anchor",
 def stage(mutate=None):
     d = pathlib.Path(tempfile.mkdtemp(prefix="replay_"))
     (d / "review.py").write_bytes(raw)
-    for rel in list(TRACKED)[:3]:
+    for rel in RETRY_MODULES:
         shutil.copy(root / rel, d / pathlib.Path(rel).name)
     if mutate:
         g = d / "hermuz_r31_text_guard.py"
