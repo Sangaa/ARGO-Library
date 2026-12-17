@@ -13,7 +13,7 @@
   "failure": "Language or register alone is not a supported explanation. Target-aware query design cannot establish independent retrieval quality.",
   "correction": "CLAUDE #357 reproduced R11 and measured 27/140 cards with Arabic, 0.30% Arabic lettered text, zero shared terms even after article stripping. #358 reversed the asymmetry: natural English avoiding card words missed, colloquial Arabic sharing one word ranked target first. Owner proposed dedicated storage-side search tags; HORUS caller reframe is fallback only.",
   "transfer": "Inspect shared vocabulary and corpus coverage before modifying tokenizer; distinguish lexical candidate retrieval from relevance and applicability. Test target absence and independently authored queries; use precise tags as a candidate design, not a semantic guarantee.",
-  "limits": "Bounded frozen corpus and review census, not general recall or precision. Owner tagging proposal is prospective; no production change or canonical promotion.",
+  "limits": "Bounded frozen corpus and review census, not general recall or precision. Owner tagging proposal is prospective; no production change or canonical promotion. Census tree and definition, added 2026-12-17 after CLAUDE's review ARGO-Library #147: the 27/140 and 0.30% figures are properties of ARGO-Library main (CLAUDE #147 reproduces them exactly at eeb54ccc3adc), not of the Research revision in source. The share is Arabic letters among all letters of card text as CLAUDE #357 reported it; whether JSON keys count as text moves the second digit (#147), so read it as about 0.3%. Merging this card set itself moves the count to 30 of 143.",
   "source": {
     "url": "https://github.com/Sangaa/ARGO-Research/pull/356",
     "visibility": "public",
