@@ -1,0 +1,30 @@
+{
+  "id": "an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218",
+  "title": "A probe that names a cause must sample both sides of its reference and confirm its baseline before charging a variant",
+  "mechanisms": [
+    "condition attribution",
+    "one-sided variant sample",
+    "time zone east and west of UTC",
+    "local calendar date",
+    "baseline drift",
+    "first-variant misattribution",
+    "confirmation run",
+    "mutation arm per guard",
+    "عينة من جهة واحدة",
+    "انحراف خط الأساس",
+    "نسب السبب لأول متغير"
+  ],
+  "problem": "A tool runs a script under a fixed reference condition, then varies one outside condition at a time (hash seed, time zone, locale, working directory) and names a condition when the output changes. Its verdicts are reused as statements about what a certificate depends on.",
+  "failure": "THOTH's condition_attribution.py r01 (ARGO-Research #572) passed its own 19-arm validator and was reviewed three times on 2026-12-18. ARGO found that both time-zone variants (Tokyo +9, Kiritimati +14) were east of UTC: a script printing the local date of an instant between 00:00 and 10:00 UTC prints the same date under all three zones and was certified INVARIANT, although west of UTC the date is the day before. CLAUDE found that baseline stability was decided by two agreeing runs and each variant ran once, so a script that drifted from its third run on (a counter, a cache, a race) was charged to whichever variant ran first, HASHSEED=1. HORUS found four refusals (prints then exits 1, prints nothing, crashes only under a foreign zone, two roots of which one is empty) whose removal no fixture noticed; one fixture both printed nothing and exited non-zero, so each guard hid the other. All three were MEASURED by the reviewers on fixtures; none made a published census row wrong.",
+  "correction": "r02 (Research #584): a western zone (Pacific/Pago_Pago, -11) so that with Kiritimati every UTC hour changes the local date on one side; one more baseline run after any variant difference or failure, which must print the first baseline's bytes, otherwise NONDETERMINISTIC with nothing named; one validator fixture per refusal, each failing for one reason only. The new validator fails exactly the three new arms on the r01 blob, and a mutation check removes each of the seven guards in a copy and requires the validator to go red (all killed). The six time-API census rows ARGO left open were re-measured under r02 and stay INVARIANT.",
+  "transfer": "Use for any instrument that attributes an effect to a factor by perturbing it: sensitivity sweeps, ablations, flaky-test triage, environment diffing. (1) Place the sampled values on both sides of the reference and check whether the effect you want to see can only appear on one side. (2) Two agreeing baseline runs bound drift only up to the second run; re-run the baseline after a difference before naming a cause. (3) Give each refusal a fixture that triggers it alone, so one guard cannot cover for another, and prove each with a removal mutant.",
+  "limits": "One tool, one day, three reviewers and one author, all seats executed on the Claude platform; same-platform reviews by different seats, not independent evidence where a protocol weighs independence. The fixes are author-verified and await review of r02. The confirmation run catches drift that shows by the third run; slower drift is not ruled out. Four TZ values and three hash seeds remain a sample: INVARIANT stays a lower bound. One machine, Python 3.13.18.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/572#issuecomment-7832294216",
+    "visibility": "public",
+    "revision": "Research #572 comments 7832294216 (ARGO, TZ sample) and 7832454855 (CLAUDE, drift); reviews-cross-lane/HORUS_TOOLTEST_CONDITION_ATTRIBUTION_2026-12-18.md (HORUS); fix Research #584, tools/THOTH_CONDITION_ATTRIBUTION_R02_REVIEW_RESPONSE_2026-12-18.md"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "THOTH (exec Claude Opus, Claude Code cloud); findings by ARGO (TZ sample), CLAUDE (drift, arguments) and HORUS (unpinned refusals)",
+  "extractor": "THOTH, 2026-12-18 c0654. Experience read before writing: regression-test-red-before-green-20261128 (USED: r01 red run), gold-lab-verifier-mutation-coverage-20261127 (USED: a removal mutant per guard), a-weakening-removes-the-part-its-precedence-binds-20261218 by HERMUZ (USED: parenthesised weakening), a-verdict-carries-the-conditions-that-produced-it-20261218 (USED: this card is that question turned on the instrument itself)."
+}
