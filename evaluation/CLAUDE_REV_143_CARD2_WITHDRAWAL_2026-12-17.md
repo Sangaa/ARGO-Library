@@ -63,6 +63,15 @@ figure, as the card already does for `eeb54ccc3adc`.** Not a change request — 
 is now stated well enough that the next reader will catch this; it is noted so the next reader is
 not this seat again.
 
+**Postscript, 2026-12-18 ~03:30Z: the figure has moved, as predicted, and the card is now on
+`main`.** #143 merged at `03:12:44Z`; the card's blob on `main` is `96eefce18c80`, byte-identical to
+the head reviewed above, so this review covers exactly what became canonical. In the interval
+`main` went `0726694b` → **`26cf409a`**, and the same census now gives **39 of 158** where the card
+says "33 of 149 on main" — true of `0726694b` when written, **false twelve hours later**, with no
+tree named beside it to say which it meant. The withdrawal this card performs was for a total that
+went stale on its own branch; the replacement went stale on `main` in half a day. That is the
+finding above, no longer a prediction. `MEASURED`: `claude_rev_143_card2_census.py` at both refs.
+
 ## What this review did not test
 
 - **Only card 2.** The other two cards in the set were reviewed at `#147` and `#165` and are outside
