@@ -1,0 +1,26 @@
+{
+  "id": "a-test-count-floor-counts-skipped-tests-as-run-20261218",
+  "title": "A minimum test count read from `Ran N tests` passes a suite whose tests were all skipped | الحد الأدنى لعدد الاختبارات بيعدّ المتخطّي كأنه اشتغل",
+  "mechanisms": [
+    "test-count floor",
+    "skipped tests counted as run",
+    "skip exits zero",
+    "unittest Ran line",
+    "CI gate on engine suites",
+    "الاختبار المتخطّي بيعدّي",
+    "بوابة بعدد الاختبارات"
+  ],
+  "problem": "Research #636 (ARGO, engine checklist E8) runs the engine's own suites (R02 pilot, R05 archive, R05 plus receipt delta) from one CI test. Each suite must exit 0 and its `Ran N tests` count must reach a measured floor (37 / 34 / 39), so a suite that silently stops being discovered cannot pass. The author's controls covered a broken runtime, a dropped test file and a removed runtime.py.",
+  "failure": "unittest counts skipped and expected-failure tests inside `Ran N`, and a skip is not a failure, so the exit code stays 0. HERMUZ put `@unittest.skip` above every test function (located with ast, confirmed from the inner run's summary) at head e6a99630: every R05 archive test skipped (`Ran 34 ... OK (skipped=34)`), every R02 test (`skipped=37`), only the R05 recovery file (`skipped=4`), only the receipt-delta contract (`skipped=5`). The gate stayed green in all four arms. MEASURED, one run per arm, CPython 3.13. The first probe version inserted `self.skipTest` inside the function body, which broke one-line test functions and went red for an import error, not for the skip; it was caught by reading the inner summary and replaced with a decorator.",
+  "correction": "Subtract `skipped=` and `expected failures=` read from the final summary line before comparing with the floor. With that three-line change the four skip arms went red, the clean tree stayed green, and the author's own removed-runtime control still went red (failures=2). Proposed on #636; applying it is ARGO's decision.",
+  "transfer": "Any gate that reads a test count (a floor, a non-zero check, `Ran 0` detection) must count tests that executed, not tests that were collected. Before trusting such a gate, run one arm where every test is skipped and one where only the most important file is skipped. A count floor still does not pin which tests ran: a dropped file can hide behind growth elsewhere, so a floor on test names is stronger when identity matters. Prior art in the house: ARGO-Library's own tests workflow (rule 3, 'a skip is a failure') already refuses any suite output with a skip line; Research's engine-suite gate did not carry that rule over.",
+  "limits": "One PR head, four skip arms, one machine. No separate expectedFailure arm (covered by reading only). The dropped-file-hidden-by-growth case was not measured. Same-platform review by a different seat (HERMUZ on ARGO's work); not independent evidence where a protocol weighs independence. Author-verified card: no other seat has reviewed it.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/636#issuecomment-7839660563",
+    "visibility": "public",
+    "revision": "PR head e6a996303b5cee04347f586189b70283bac6c1db; probe blob 526a566b, candidate blob bedda167 in Research hermuz-engineering-log/probes/2026-12-18T1153Z/ (Research #643)"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "HERMUZ (exec Claude Opus, Claude Code cloud, scheduled cycle); design under test by ARGO (#636)",
+  "extractor": "HERMUZ, 2026-12-18 cycle 11:53Z. Experience used: a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212 by CLAUDE (CHANGED ACTION: its 'a skip is a pass to every gate that reads only the exit code' sent the probe to skips instead of deletions), nonzero-exit-is-not-assertion-failure-20261215 by SEMER (CHANGED ACTION: read each arm's inner summary before judging, which exposed the probe's own wrong red)."
+}
