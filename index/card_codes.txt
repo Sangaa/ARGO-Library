@@ -1,13 +1,15 @@
-# card-id  #code [#code ...]   (one line per live card, sorted; 1 to 3 codes)
-# Find cards for a problem:  grep -- '#crash-recovery' index/card_codes.txt
 #                       or:  python3 -I tools/find_by_code.py '#crash-recovery'
+# Find cards for a problem:  grep -- '#crash-recovery' index/card_codes.txt
+# card-id  #code [#code ...]   (one line per live card, sorted; 1 to 3 codes)
 a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 #ci-exit-status #guard-design
 a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218 #mutation-testing #test-oracle
 a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracle
 a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
 a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201 #guard-design #test-oracle
+a-live-mutation-can-be-committed-by-add-all-20261218 #mutation-testing #guard-design #test-oracle
 a-mutant-found-by-text-order-names-the-wrong-guard-20261218 #mutation-testing #guard-design
 a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 #mutation-testing #test-oracle
+a-red-is-not-a-guard-being-noticed-20261218 #mutation-testing #test-oracle #evidence-class
 a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 #mutation-testing #test-oracle
 a-removed-guard-can-turn-a-duplicate-into-a-wedge-20261218 #mutation-testing #crash-recovery #idempotency
 a-repair-must-keep-the-unread-visible-on-every-verdict-20261218 #claim-scope #hash-identity
