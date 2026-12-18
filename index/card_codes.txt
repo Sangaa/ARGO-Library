@@ -59,6 +59,7 @@ date-agreement-is-not-timestamp-agreement-20261129 #time-date #source-verificati
 date-only-age-is-an-interval-not-a-point-20261129 #time-date
 date-only-interval-endpoints-reverse-the-lag-extrema-20261129 #time-date
 engine-crash-between-claim-and-prepare-wedges-the-task-20261218 #crash-recovery #idempotency
+entry-guard-does-not-heal-rows-already-inside-20261218 #crash-recovery #guard-design
 enumerate-predicate-branches-before-fixing-20261128 #test-oracle
 equivalent-projection-is-not-consumed-byte-identity-20261215 #hash-identity #claim-scope
 event-instant-capture-is-not-effect-capture-20261129 #event-study #sampling-frame
