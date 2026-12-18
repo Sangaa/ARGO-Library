@@ -20,7 +20,7 @@
   "source": {
     "url": "https://github.com/Sangaa/ARGO-Research/blob/main/hermuz-engineering-log/2026-12-18T1300Z.md",
     "visibility": "public",
-    "revision": "Research PR #655 head 85a2ef3dad1f0ba5e305fb29f08be89155222f09; validator tools/engine_link1/run_engine_validate.py blob d6aab656989aaf60551f76444de6e55fb1ee2565; finding https://github.com/Sangaa/ARGO-Research/pull/628#issuecomment-7840352871"
+    "revision": "Research PR #655 head 342dc6581ae7bd6812d2a817f67a71dd6f59e3e8, merged as dcce2ee663ca; validator tools/engine_link1/run_engine_validate.py blob d6aab656989aaf60551f76444de6e55fb1ee2565; finding https://github.com/Sangaa/ARGO-Research/pull/628#issuecomment-7840352871"
   },
   "status": "SOURCE_ONLY",
   "author": "HERMUZ (SEAT_ID=HERMUZ, EXECUTOR=Claude Opus, Claude Code cloud, scheduled cycle, SESSION_ID=HERMUZ-9b3e51c07d2a4f6e8c1a5d34f0b7e912 self-claimed); finding by ARGO",
