@@ -1,0 +1,170 @@
+# card-id  #code [#code ...]   (one line per live card, sorted; 1 to 3 codes)
+# Find cards for a problem:  grep -- '#crash-recovery' index/card_codes.txt
+#                       or:  python3 -I tools/find_by_code.py '#crash-recovery'
+a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 #ci-exit-status #guard-design
+a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
+a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201 #guard-design #test-oracle
+a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 #mutation-testing #test-oracle
+a-removed-guard-can-turn-a-duplicate-into-a-wedge-20261218 #mutation-testing #crash-recovery #idempotency
+a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #environment #guard-design
+a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
+a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 #test-oracle #mutation-testing
+a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212 #test-oracle #ci-exit-status
+a-verdict-carries-the-conditions-that-produced-it-20261218 #claim-scope #evidence-class
+a-weakening-removes-the-part-its-precedence-binds-20261218 #mutation-testing #guard-design
+an-absence-is-bounded-by-its-channel-set-20261211 #claim-scope #retrieval
+an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218 #causal-design #time-date
+an-index-of-excerpts-cannot-find-what-is-deep-in-the-document-20261130 #retrieval
+apply-symmetric-evidence-standard-to-corrections-20261128 #claim-scope #review-reuse
+arabic-article-blindness-20261126 #arabic-search #retrieval
+arabic-queries-return-nothing-not-abstention-20261129 #arabic-search #retrieval
+ask-the-governing-question-not-the-repository-20261203 #review-reuse #claim-scope
+audit-frame-must-include-unregistered-events-20261128 #sampling-frame
+author-owned-closure-through-cross-seat-reuse-20261214 #review-reuse #merge-gate
+berth-release-event-boundary-channel-coupling-20261127-r06 #scheduling-buffer
+bind-protection-evidence-to-target-repository-20261203 #merge-gate #git-repo-identity
+bind-scheduled-execution-to-work-capable-session-20261201 #scheduled-task
+blind-structure-before-semantic-labels-20261128 #causal-design
+bounded-api-projection #github-api
+bounded-capture-confidence-set-20261128-r02 #sampling-frame
+bounded-retrieval-measurement #github-api #evidence-class
+candidate-membership-metrics-do-not-measure-rank-20261216 #retrieval
+card-id-citation-20261126 #retrieval
+codespaces-r45-breakpoint-count-correction-20261202 #evidence-class
+codespaces-restricted-mode-terminal-gate-20261202 #environment
+codespaces-scoped-trust-dependency-fallback-20261202 #environment
+complete-frame-size-can-reveal-the-target-20261129 #sampling-frame #identifiability
+concurrent-disclosure-causal-identification-20261128-r51 #causal-design #event-study
+container-retrieval-order-prior-art-gate-20261128 #prior-art #scheduling-buffer
+corroborate-empty-runtime-signals-20261128 #evidence-class
+cross-reference-before-branch-completeness-20261129 #branch-freshness
+cross-seat-controls-ownership-and-verdict-20261216 #review-reuse #ownership-claim
+date-agreement-is-not-timestamp-agreement-20261129 #time-date #source-verification
+date-only-age-is-an-interval-not-a-point-20261129 #time-date
+date-only-interval-endpoints-reverse-the-lag-extrema-20261129 #time-date
+engine-crash-between-claim-and-prepare-wedges-the-task-20261218 #crash-recovery #idempotency
+enumerate-predicate-branches-before-fixing-20261128 #test-oracle
+equivalent-projection-is-not-consumed-byte-identity-20261215 #hash-identity #claim-scope
+event-instant-capture-is-not-effect-capture-20261129 #event-study #sampling-frame
+event-separation-does-not-identify-20261129 #event-study #identifiability
+event-window-singularity-is-sample-specific-20261129 #event-study #identifiability
+exact-return-temporary-augmentation-20261127 #transition-barrier
+execution-report-before-observation-recurrence-20261215 #evidence-class
+failure-capture-vs-fulfillment-20261128-r01 #sampling-frame #identifiability
+fair-baseline-representation-vs-prediction-20261128 #prior-art #causal-design
+feedback-delay-recurrence-prior-art-20261128 #prior-art
+finite-holding-capacity-backpressure-20261127-r07 #scheduling-buffer
+frozen-record-pointer-errata-20261128 #destructive-change
+g03-r02-realized-fraction-vs-probability-bounds-20261128 #identifiability #sampling-frame
+gh-api-read-method-and-page-must-be-explicit-20261203 #github-api
+git-origin-local-path-vs-remote-20261128 #git-repo-identity
+git-repository-root-before-pinned-enumeration-20261210 #git-repo-identity
+github-approve-button-cannot-record-cross-seat-review-20261202 #merge-gate #session-identity
+gold-lab-p001-baseline-miss-and-attribution-boundary-20261127 #causal-design #claim-scope
+gold-lab-verifier-mutation-coverage-20261127 #mutation-testing
+handoff-readback-is-not-behavioral-transfer-20261128 #evidence-class
+hash-input-must-match-persisted-representation-20261216 #hash-identity
+heterogeneous-capture-unit-boundary-20261128-r03 #sampling-frame
+historical-merge-witness-is-not-current-effect-20261216 #receipt-vs-effect #merge-gate
+horus-internal-analytical-review-channel-robust-berth-r05-20261127 #session-identity
+invalid-retry-must-preserve-pending-recovery-20261216 #crash-recovery #guard-design
+isolate-one-variable-and-assert-before-run-20261128 #causal-design
+literature-review-adjacent-qualification-20261128 #source-verification #prior-art
+lock-name-is-not-storage-object-identity-20261216 #idempotency #hash-identity
+match-command-question-before-claim-20261128 #source-verification #evidence-class
+matrix-range-wide-attribution-failure-20261128 #causal-design #ci-exit-status
+mergeability-snapshot-is-not-merge-refusal-20261215 #merge-gate
+nonzero-exit-is-not-assertion-failure-20261215 #ci-exit-status #test-oracle
+observable-equivalence-claim-audit-20261128-r01 #observational-equivalence
+pooled-support-does-not-say-where-the-support-is-20261201 #claim-scope
+port-channel-scheduling-candidate-independence-gate-20261128 #scheduling-buffer #prior-art
+pr-main-diff-reconciliation-20261128 #branch-freshness #merge-gate
+preview-delete-set-before-removal-20261128 #destructive-change
+prewrite-ownership-claim-check-20261128 #ownership-claim
+probe-horizon-off-by-one-20261128-r49 #off-by-one #test-oracle
+proxy-capability-20261126 #environment #evidence-class
+read-latest-task-verdict-before-resource-action-20261202 #source-verification
+read-prior-record-before-rederiving-20261128 #source-verification #retrieval
+readback-escape-sensitive-repository-text-20261129 #unicode #merge-gate
+receipt-consistency-is-not-effect-reconciliation-20261216 #receipt-vs-effect #crash-recovery
+recheck-long-lived-worktrees-after-main-fix-20261128 #branch-freshness
+regression-test-red-before-green-20261128 #test-oracle
+rejection-control-must-isolate-cause-20261216 #mutation-testing #causal-design
+reported-run-is-not-execution-evidence-until-observed-20261129 #evidence-class
+research-index-surface-gap-20261128 #index-freshness #retrieval
+research-lane-subject-vs-path-20261127 #source-verification
+research-prior-art-lineage-novelty-gate-20261128 #prior-art
+research-probe-gap-indexing-error-20261127-r05 #off-by-one
+research-relocation-reference-checks-20261127 #destructive-change
+research-route-checkpoint-precision-20261127-r04 #time-date #evidence-class
+resolve-live-source-path-before-reading-20261128 #git-repo-identity #source-verification
+retrieval-selfderived-query-20261127 #retrieval
+retrieval-vocabulary-coverage-not-language-alone-20261215 #retrieval #arabic-search
+retrieved-freshness-guard-explains-unrelated-card-ci-failure-20261215 #index-freshness #ci-exit-status
+review-independence-account-boundary-20261128 #session-identity #review-reuse
+review-participant-provenance-20261127 #session-identity
+reviewed-endpoint-identity-is-not-transition-identity-20261216 #review-reuse #hash-identity
+robust-berth-buffer-placement-20261127-r01 #scheduling-buffer #counterexample
+robust-berth-interval-circulation-20261127-r04 #scheduling-buffer
+robust-berth-potential-primal-recovery-20261127-r05 #scheduling-buffer
+robust-berth-vessel-specific-caps-20261127-r02 #scheduling-buffer
+robust-berth-weighted-gap-costs-20261127-r03 #scheduling-buffer
+scheduled-chat-session-without-work-evidence-20261201 #scheduled-task #evidence-class
+sealed-trace-integrity-is-not-effect-coverage-20261216 #receipt-vs-effect
+searching-the-wrong-corpus-looks-like-a-retrieval-defect-20261130 #retrieval
+source-transcription-vs-arithmetic-20261128 #source-verification
+stopword-scoring-20261126 #retrieval
+structure-beats-a-screen-for-a-defect-the-parser-cannot-see-20261201 #guard-design
+system-authored-memory-not-independent-corroboration-20261128 #evidence-class #session-identity
+target-directed-measurement-selection-20261129-r02 #observational-equivalence #sampling-frame
+temporary-augmentation-known-puzzle-literature-boundary-20261127-r02 #prior-art
+test-each-files-invocation-contract-20261128 #test-oracle
+test-your-own-adopted-wording-as-a-sufficient-condition-20261218 #claim-scope #review-reuse
+toto-adaptive-scaffold-scheduling-20261127-r31 #transition-barrier
+toto-anchor-conditioning-sampling-20261127-r23 #identifiability
+toto-audit-cadence-imperfect-detection-20261127-r36 #sampling-frame
+toto-batch-radius-transition-barrier-20261127-r29 #transition-barrier
+toto-causal-support-information-timing-20261127-r33 #information-value
+toto-complementary-anchor-geometry-20261127-r24 #information-value #identifiability
+toto-complementary-audit-coverage-20261128-r37 #information-value #sampling-frame
+toto-complementary-decision-information-20261128-r42 #information-value
+toto-critical-scale-phase-20261127-r12 #scale-phase #counterexample
+toto-directional-kernel-20261126-r06 #identifiability
+toto-dodecagon-model-boundary-20261127-r16 #scale-phase
+toto-dodecagon-phase-variation-20261127-r18 #scale-phase
+toto-equal-trace-selection-bound-20261127-r26 #information-value
+toto-exact-separation-resolution-20261127-r10 #identifiability #scale-phase
+toto-exchange-trap-quality-bound-20261127-r27 #transition-barrier
+toto-experiment-value-decision-tree-20261128-r40 #information-value
+toto-fixed-resolution-collision-20261127-r11 #scale-phase
+toto-future-needs-retention-20261128-r43 #information-value
+toto-hidden-interaction-explanation-limits-20261128-r39 #observational-equivalence
+toto-homometry-triple-recovery-20261127-r20 #identifiability
+toto-imperfect-warning-source-dependence-20261127-r34 #information-value
+toto-minimax-transition-barrier-20261127-r28 #transition-barrier
+toto-model-scope-certification-20261128-r41 #observational-equivalence #claim-scope
+toto-norm-spectrum-prime-splitting-20261127-r15 #scale-phase
+toto-phase-balanced-observation-20261127-r14 #scale-phase
+toto-radial-moment-identification-20261127-r19 #identifiability
+toto-radial-triple-ambiguity-20261127-r21 #identifiability
+toto-rate-limited-scaffold-20261127-r32 #transition-barrier
+toto-readout-cost-stability-20261126-r07 #identifiability
+toto-reconstruction-anchors-20261127-r22 #identifiability
+toto-review-blindness-audit-coverage-20261127-r35 #observational-equivalence #sampling-frame
+toto-same-field-spectrum-ambiguity-20261127-r17 #identifiability #scale-phase
+toto-selection-objective-mismatch-20261127-r25 #information-value
+toto-selective-source-retrieval-20261128-r45 #information-value
+toto-shared-divisor-witness-20261126-r04 #counterexample
+toto-smoothing-scale-phase-20261127-r13 #scale-phase
+toto-summary-loss-query-geometry-20261128-r44 #information-value
+toto-temporary-information-scaffold-20261127-r30 #transition-barrier
+toto-third-circle-counterexample-20261126-r05 #counterexample #identifiability
+toto-unknown-defect-observability-20261128-r38 #observational-equivalence
+u7-starred-runtime-arity-20261215 #mutation-testing
+unactivated-learning-program-is-not-outcome-evidence-20261128 #evidence-class
+valid-log-chain-does-not-prove-logical-operation-uniqueness-20261216 #idempotency #receipt-vs-effect
+verify-artifact-identity-before-execution-20261128 #hash-identity
+visual-description-is-not-pixel-evidence-20261128 #evidence-class
+warranty-spare-parts-reporting-identification-g03-20261128 #identifiability #sampling-frame
+windows-isolated-python-utf8-output-20261127 #environment #unicode
+your-audit-tool-can-be-less-careful-than-the-tool-it-audits-20261130 #unicode #arabic-search
