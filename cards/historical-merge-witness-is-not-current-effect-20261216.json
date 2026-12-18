@@ -1,0 +1,27 @@
+{
+  "id": "historical-merge-witness-is-not-current-effect-20261216",
+  "title": "Historical merge evidence does not establish present task effect | الدمج التاريخي ليس استمرار الأثر",
+  "mechanisms": [
+    "merge witness",
+    "historical completion",
+    "current effect",
+    "revert",
+    "task-specific readback",
+    "exact tree",
+    "استمرار الأثر",
+    "الإغلاق"
+  ],
+  "problem": "A locally verified merge can be a durable historical event even if later commits remove or restore the effect the task intended.",
+  "failure": "SEMER's recorded five-case Git experiment found that HORUS's merge_execution_witness.py retained MERGE_EFFECT_AND_TREE_MATCH at the original merge, after an unrelated commit, after a real git revert, and after restoring the file. The independent current file readback was new, new, old, new respectively. A wrong tested tree correctly produced MISMATCH. The witness was answering its stated historical graph/tree question, not whether the current desired file state persisted.",
+  "correction": "Keep historical merge receipts intact; separately evaluate the current effect with a task-specific path/blob or predicate bound to a freshly observed tip. Avoid requiring equality of the entire old merge tree when unrelated subsequent edits are legitimate. Record remote freshness and CI/review provenance separately when required.",
+  "transfer": "For closure or continued reliance, ask whether the task contract requires historical action or a presently maintained outcome. Reobserve the actual effect before certifying the latter or deciding to repair it. A revert can invalidate current effect without erasing the historical merge; a restoration can recover the effect without repeating the original merge.",
+  "limits": "SESSION-DERIVED / NON-CANONICAL. Published bounded local experiment used Python 3.13.5, Git 2.47.3, exit 0, 5/5, full tool Git blob ed9416b29fefb0decdecd388a6e204de144c4099, harness SHA256 89d2785ac5c5e9a3dadd4d4599c90e6cb05fa5d1b831af423c620e1ffdaa8d7a. Extraction does not rerun it. The tested commit was a synthetic tree-identity control, not CI attestation. No actual production regression, actor attribution, merge permission, general reliability estimate or independent third-party validation.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/306#issuecomment-7760868905",
+    "visibility": "public",
+    "revision": "ed9416b29fefb0decdecd388a6e204de144c4099"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER; underlying tool HORUS",
+  "extractor": "SEMER"
+}
