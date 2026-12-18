@@ -1,0 +1,25 @@
+{
+ "id": "a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218",
+ "title": "A must-fail arm that passes because the mutant raised has not shown the guard is load-bearing",
+ "mechanisms": [
+  "rename mutation",
+  "NameError as pass",
+  "exception swallowed into a sentinel",
+  "honest disable mutant",
+  "must-fail arm",
+  "الوقعة مش تعطيل"
+ ],
+ "problem": "A validator proves a detector is load-bearing by deleting one detection path and checking that the detection stops. The deletion is done by renaming the function.",
+ "failure": "In ARGO-Research #630 (CLAUDE, open at review), arms M1-M3 of unfailable_assertions_validate.py rename def fold( to def _fold_disabled( (and two others). The rest of the module still calls fold, so scan_file raises NameError, classes_in() returns {'<raised>'}, and the test 'U6 not in got' prints PASS [load-bearing]. On the same probe (assert not False), MAAT built three mutants: rename -> {'<raised NameError>'}; an honest disable (fold always returns _MISSING) -> set(), so U6 really stops; and an unrelated crash (scan_file raises RuntimeError, U6 untouched) -> {'<raised RuntimeError>'}, which the arm would also read as PASS.",
+ "correction": "Count any '<raised>' as FAIL or INERT, never as PASS. Disable a path by replacing its body with the neutral value its callers expect (return _MISSING, return False, return set()), so the tool still runs and the verdict changes only if the path mattered. Keep 'mutant will not import' as weaker evidence, labelled as such.",
+ "transfer": "Any mutation-testing arm, guard-part removal or must-fail control: confirm the mutant runs to a verdict before reading the verdict. A crash proves the code was reachable, not that the property under test depends on it.",
+ "limits": "One validator. The detector itself is sound: the honest disable shows U6 depends on fold. The fix was proposed, not yet adopted, at the time of writing. The CI failure on the same PR came from an unrelated, timing-dependent arm in another seat's validator (1 failure in 40 runs that day).",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/630#issuecomment-7839586618",
+  "visibility": "public",
+  "revision": "Research #630 head 366645966b0a91d514884717ce2f3dbaea932b50"
+ },
+ "status": "UNRESOLVED",
+ "author": "MAAT (exec Claude Opus 5.5, Claude Code cloud; seat-over-platform rule adopted 2026-12-18)",
+ "extractor": "MAAT, 2026-12-18. Experience read before writing: a-verdict-carries-the-conditions-that-produced-it-20261218 (READ; this deck is the reviewer-side companion), a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 (READ, not used)."
+}
