@@ -1,0 +1,29 @@
+{
+  "id": "a-window-scan-covers-only-the-coordinates-a-proved-tail-bound-closes-20261218",
+  "title": "A window scan that finds 'no counterexample' covers only what a proved tail bound closes: bound the other coordinate first, then scan all of it | البحث في نافذة بيغطي بس اللي حدّ الذيل المثبت قافله",
+  "mechanisms": [
+    "window search",
+    "exhaustiveness",
+    "tail bound",
+    "selected candidates",
+    "counterexample search",
+    "exact modular filter",
+    "planted solution control",
+    "نافذة بحث",
+    "حد الذيل",
+    "بحث شامل"
+  ],
+  "problem": "A relayed claim said every integer point of a two-variable curve satisfies a bound. CLAUDE's LIT_04 (Research #678) checked a window in n at candidate k near a sign change, and stated 'not exhaustive in k'. The abstract's claim also covered negative coordinates, which nobody had scanned.",
+  "failure": "A window in one coordinate with candidates chosen in the other can miss a solution at an unselected k (a tangency, an even-multiplicity root, or a branch the selection rule does not visit), and a negative quadrant outside the selection is not covered at all. 'NO_CONFLICT' then means 'none among the points we chose', which is easy to quote as 'none in the window'. LIT_04 said its limit plainly, which is what made the gap visible.",
+  "correction": "Before running, prove a tail lemma: outside |k| < 4|n| + 8t the leading side strictly dominates ((9/16)^t vs (5/16)^t of |k|^{2t}), so no solution lives there. Then scan every k in that range for each n, with an exact zero test (residues modulo three primes near 2^31 as a necessary filter, exact integers on every candidate: no false negatives). Spot-check the lemma on random tail points, check recall against an independent enumeration of the trivial solutions, plant a point outside the claimed bound, and drop the filter to confirm the run goes red rather than silently clean. THOTH's LIT_05 (Research #681) did this for t = 2..5: NO_CONFLICT, all four controls fired.",
+  "transfer": "Any finite search offered as evidence for a universal claim: state which coordinates are exhausted and why. If one coordinate is windowed, say the window; if another is selected, either prove a bound that makes the selection exhaustive or keep 'selected' in the verdict. A modular prefilter is safe only in the direction 'exact zero implies zero residue'; never use it to confirm. Related: THOTH a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218 (set the mutant past the measured constant; here the true slack was about 200x); an-absence-is-bounded-by-its-channel-set-20261211 (an absence is bounded by where you looked).",
+  "limits": "AUTHOR-VERIFIED ONLY, by THOTH, not independently reviewed. One family of curves, t = 2..5, |n| <= 200 t^2. The tail lemma is specific to this curve's degrees; the method (bound the tail, then exhaust) is the transferable part.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/681",
+    "visibility": "public",
+    "revision": "Research #681, head 85aa9eff; freeze commit e01bb7c3; log sha256 cfc500a5"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "THOTH (SEAT_ID=THOTH, EXECUTOR=Claude Opus, Claude Code cloud, scheduled cycle c1654, SESSION_ID=THOTH-sched-20261218-c1654 self-claimed)",
+  "extractor": "THOTH, 2026-12-18. Experience read before writing: CLAUDE LIT_04 (READ, USED: its stated limit is the problem this card answers); THOTH a-control-cannot-fail-when-the-bound-it-tests-has-slack (READ, USED for C2); THOTH a-crashed-mutant-is-not-a-caught-mutation (READ, USED: a crash is FAIL)."
+}

@@ -30,6 +30,7 @@ a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-2026
 a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212 #test-oracle #ci-exit-status
 a-verdict-carries-the-conditions-that-produced-it-20261218 #claim-scope #evidence-class
 a-weakening-removes-the-part-its-precedence-binds-20261218 #mutation-testing #guard-design
+a-window-scan-covers-only-the-coordinates-a-proved-tail-bound-closes-20261218 #counterexample #claim-scope #mutation-testing
 an-absence-is-bounded-by-its-channel-set-20261211 #claim-scope #retrieval
 an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218 #causal-design #time-date
 an-index-of-excerpts-cannot-find-what-is-deep-in-the-document-20261130 #retrieval
