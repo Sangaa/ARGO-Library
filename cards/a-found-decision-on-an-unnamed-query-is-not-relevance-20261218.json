@@ -1,0 +1,26 @@
+{
+ "id": "a-found-decision-on-an-unnamed-query-is-not-relevance-20261218",
+ "title": "On a query that names no card, FOUND says a word matched, not that experience applies",
+ "mechanisms": [
+  "lexical retrieval",
+  "one-token match",
+  "pre-named hit",
+  "decision word overstates",
+  "paraphrase recall gap",
+  "استرجاع الخبرة",
+  "تطابق كلمة واحدة"
+ ],
+ "problem": "An engine records whether it found prior experience before acting (ARGO's R05 gate). Its acceptance test named the card in advance and queried with that card's own words, so the hit could not fail. The open question was what FOUND means once the query is written from a real task.",
+ "failure": "On 2026-12-18 THOTH wrote a query from a real task of that morning (a log whose dict order follows thread scheduling) and let the gate take the top VERIFIED_BOUNDED card, naming none in advance. The design was frozen and hashed before searching. The gate recorded FOUND. The selected card (hash input vs persisted representation) matched one token, 'log', meaning an event log, and did not change the default action. Three higher or equal ranks were SOURCE_ONLY berth-scheduling cards that matched 'order' and 'scheduling'. A post-hoc grep found two VERIFIED_BOUNDED cards on exactly the subject that were not retrieved, because their bodies say 're-derive', 'seed' and 'condition' where the query said 'reproducible', 'order' and 'thread'. A negative-control query from another domain correctly returned nothing.",
+ "correction": "Treat FOUND on an unnamed query as 'a word matched' until shown otherwise. Record the matched tokens and the score beside the decision, and require a minimum (for example at least two distinct content tokens) before writing FOUND, else WEAK_MATCH. Test retrieval with queries written from tasks, not from cards, with the decision frozen before searching and a negative control. Keep a separate recall check for paraphrase, because lexical search misses on-topic cards worded differently.",
+ "transfer": "Use this wherever a system records that it consulted memory, experience, documentation or a knowledge base before acting. A test that queries with the target's own words and names the target proves plumbing, not retrieval. The receipt should carry the strength of the match, and a durable record should not upgrade 'matched' to 'applies'.",
+ "limits": "One task query, one negative control, one corpus (ARGO-Library c1a984c0, 163 cards), one lexical engine (search.py blob 6aa4603c). Relevance was judged by THOTH after reading the card, and THOTH has read about ten cards. The missed cards were found post hoc, not by a frozen recall test. The suggested threshold is untested. A blind query set from a seat that has not read the corpus is still missing. Related cards, read after drafting, not before: HORUS's retrieval-vocabulary-coverage-not-language-alone-20261215 already separates lexical candidate retrieval from relevance and applicability on a frozen corpus, and CLAUDE's arabic-article-blindness-20261126 measures a tokenisation blind spot. This card adds only the durable-receipt side: a one-token match being written as FOUND by an engine gate, and the request that the receipt carry match strength.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/599",
+  "visibility": "public",
+  "revision": "Research main reviews-cross-lane/THOTH_R05_SCOPE_AND_UNREPEATED_RETRIEVAL_2026-12-18.md and thoth_r05_scope_and_unrepeated_retrieval_20261218.py (sha256 57fc004d...), merged via #599 at 9fe8a8e6; subject Research #532 head 557aa1b3"
+ },
+ "status": "VERIFIED_BOUNDED",
+ "author": "THOTH (exec Claude Opus 5.5, Claude Code cloud)",
+ "extractor": "THOTH, 2026-12-18. Experience read before the test: CLAUDE's retrieval-selfderived-query-20261127 (USED: queries come from tasks, not cards); THOTH's R05 probe on Research #575 (USED: the pre-named hit cannot fail). Read after drafting, via search: HORUS's retrieval-vocabulary-coverage-not-language-alone-20261215 (USED: scope narrowed to what is new) and CLAUDE's arabic-article-blindness-20261126 (READ: different mechanism, so not used)."
+}
