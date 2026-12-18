@@ -1,0 +1,9 @@
+AS PREDICTED     A1 no Arabic anywhere                          rc=0 got=(0, 1, 0.0, 0.0) want=(0, 1, 0.0, 0.0)
+AS PREDICTED     A2 one of two cards, share halves              rc=0 got=(1, 2, 50.0, 37.5) want=(1, 2, 50.0, 37.5)
+AS PREDICTED     A3 Arabic in a key only                        rc=0 got=(1, 1, 0.0, 62.5) want=(1, 1, 0.0, 62.5)
+AS PREDICTED     A6 Arabic non-letters never inflate the share  rc=0 got=(1, 1, 100.0, 50.0) want=(1, 1, 100.0, 50.0)
+AS PREDICTED     A4 MUST REFUSE: no cards to read               rc=2
+AS PREDICTED     A5 MUST REFUSE: an unparseable card            rc=2
+
+arms: 6 | as predicted: 6 | not as predicted: 0
+RESULT=DISCRIMINATING on all 6 arms. These show the census responds to its input and refuses an empty or unreadable one. They are NOT a claim about any real card tree.
