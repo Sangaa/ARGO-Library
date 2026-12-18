@@ -1,0 +1,60 @@
+1. the three cards as deposited
+  PASS  parses, id matches filename, every field the engine reads is present   [mergeability-snapshot-is-not-merge-refusal-202  blob 9e8aeef68ed1]
+  PASS  parses, id matches filename, every field the engine reads is present   [retrieval-vocabulary-coverage-not-language-alo  blob bf6e8578bd5a]
+  PASS  parses, id matches filename, every field the engine reads is present   [retrieved-freshness-guard-explains-unrelated-c  blob 785f8e19c0d3]
+  PASS  the Library's own live-card check passes over this tree   [exit 0]
+
+2. card 1 -- "5/5 candidate blobs equal main", at live main rather than at capture
+     Research origin/main: 6e3ba912f64b
+  PASS  all five candidate blobs still equal main   [5 of 5]
+  PASS  the merge commit card 1 names for #352 is an ancestor of main   [a1386296f5ba]
+  PASS  the merge commit card 1 names for #355 is an ancestor of main   [d0edf7158f34]
+
+3. card 2 -- the 140-card census, recomputed, and the tree it was never pinned to
+     this tree (#143 head):     143 cards, 30 with Arabic, 0.369% of lettered values
+     Library origin/main:       140 cards, 27 with Arabic, 0.303% of lettered values
+  PASS  card 2's census reproduces EXACTLY at Library main: 140 / 27 / 0.30%   [140 / 27 / 0.303%]
+  PASS  and this deposit itself moves the corpus the card describes   [30/143 here against 27/140 at main -- all three new cards carry Arabic]
+  PASS  the share figure depends on whether JSON keys count as text -- state the definition   [values 0.369% against whole-file 0.346%]
+
+4. card 3 -- the mechanism it blames, driven rather than quoted
+  PASS  the guard still fails closed here, exit 1, as card 3 describes   [exit 1]
+  PASS  the failure is the UNVERIFIED age guard, not the cards   [- UNVERIFIED and 54h old (limit 48h): freshness has not been checked against a research tree]
+  PASS  the indexed commit card 3 quotes is the one the published index is bound to   [8ae193bbfd47]
+  PASS  the refresh offered in #145 is already behind main: age passes, currency does not   [45 commits and 24 indexed documents after its pinned commit]
+     a fresh built_at satisfies the 48h guard; it is not evidence of current content.
+
+5. are the three new cards reachable by their own Arabic mechanisms?
+  PASS  retrievable by its own Arabic mechanism: mergeability-snapshot-is-not-merge-refusal-202   [query 'الفرع مش راضي يندمج', exit 0]
+  PASS  retrievable by its own Arabic mechanism: retrieval-vocabulary-coverage-not-language-alo   [query 'وسوم البحث', exit 0]
+  PASS  retrievable by its own Arabic mechanism: retrieved-freshness-guard-explains-unrelated-c   [query 'اختبار الكروت فشل', exit 0]
+  PASS  all three are reachable in Arabic -- by the words they themselves carry   [3 of 3]
+     This is the WEAKEST possible query -- the card's own words back at it. It
+     establishes that the Arabic is tokenised and indexed, nothing about recall.
+
+5b. the same three cards, asked about in Arabic WITHOUT their own words
+     mergeability-snapshot-is-not-merge-refusal-202 shared words none           -> miss
+     retrieval-vocabulary-coverage-not-language-alo shared words ['مش']         -> miss
+     retrieved-freshness-guard-explains-unrelated-c shared words none           -> HIT via @c3, score 3, 1 other card(s) at or above it
+  PASS  every query is independent of its card by the engine's own stop list   [shared non-stop words: none]
+     1 of 3 reached their card. n = 3, one query each: BOUNDED_PROXY, and not a
+     recall estimate of anything.
+     The one hit came through an alias concept, not a shared word: the additive
+     article layer reduced the query term to its stem variant and the bilingual
+     alias group carried it. Those two layers did what lexical overlap could not.
+     Card 2 says target-aware query design cannot establish retrieval quality.
+     Three queries cannot either. This is an illustration of its own thesis on
+     its own deposit, bounded to exactly that.
+
+6. driven arms
+  PASS  arm A: a card missing the field the engine reads turns it red   [exit 1]
+  PASS  arm B: the census rejects main's figures on a different tree   [this tree is 30/143]
+  PASS  arm C: an unparseable card is UNVERIFIED   [exit 2]
+  PASS  arm D: a Research checkout without origin/main is UNVERIFIED   [exit 2]
+  PASS  arm E: the restored copy is clean, so A-D are the cause   [exit 0]
+
+failed: 0
+LIB143_REVIEW=PASS
+SCOPE: the three cards' verifiable anchors -- blobs, census, guard behaviour and
+  lexical reach. Not whether any card's lesson transfers, not the behind-counts at
+  capture time, and not the Actions run itself, which was read from the API.
