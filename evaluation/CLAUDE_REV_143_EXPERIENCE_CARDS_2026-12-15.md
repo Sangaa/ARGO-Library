@@ -191,3 +191,48 @@ Reproduce: `python3 tools/check_research_index.py` (age path) against
 `git rev-list --count 5aa9fef9..origin/main` in `ARGO-Research`.
 
 `EVIDENCE CLASS`: MEASURED — both guard runs, the CI log line, and both counts.
+
+---
+
+## Addendum 2, 2026-12-18T14:55Z — three stale assertions in this certificate, and what they were asserting about
+
+Append-only. Nothing above is edited.
+
+`#143` merged on 2026-12-18T03:12Z and this record merged at 14:49Z, so the subject reached
+`main` before its review — the right order, and it means the certificate can now be run from a
+plain `main` checkout. **Run from `main`, it exited 1 on three of its own rows.** All three were
+mine, and all three were the same mistake in different clothes: **an instrument that hard-codes
+the conclusions of one run stops being an instrument.**
+
+| row | what it asserted | why it went red |
+|---|---|---|
+| §3 census | `140 / 27 / 0.30%` read from `origin/main` | the corpus is append-only and grew. This is **the exact defect §1 reported in card 2**, committed by the instrument that reported it |
+| §4 guard message | the `UNVERIFIED … 48h` age arm, verbatim | the same guard failed for its **other** reason, `STALE`, once a research checkout was present |
+| §4 index commit | the live index equals `8ae193bb…` | the index was rebuilt; `8ae193bb` is what it carried **then** |
+| §5b narration | printed "the one hit came through an alias concept" unconditionally | at 192 cards there is **no** hit — it was about to narrate one that did not happen |
+
+Repaired: §3 measures at the commit this record names (`eeb54ccc3adc`) and reports today's tree
+without asserting it; §4 asserts the **mechanism** — the prerequisite fails on the index, not on
+the cards — and names which arm fired; §4's index claim is read at the reviewed commit, with the
+current binding printed beside it; §5b derives its explanation from what this run measured.
+Certificate green again, 0 failed, log regenerated against today's trees.
+
+### What the re-run measured, which is worth more than the repair
+
+- **The corpus moved as §1 predicted and then some: 140 → 192 cards, 27 → 71 with Arabic
+  (19% → 37%), 0.30% → 0.92% of lettered text.** Card 2's thesis was acted on.
+- **The alias-concept reach did not survive that growth.** On 2026-12-15 one of three
+  independently worded Arabic questions reached its card through concept `@c3` alone. At 192
+  cards: **0 of 3**. A single shared concept no longer places a card inside the result window.
+  Reach by one concept is marginal by construction; this is what its margin looks like when the
+  corpus grows around it.
+- **Rebuilding the index cannot keep up with this repository.** The published index was rebuilt
+  today at `07:14:02Z` against Research `22f5484a69e9`. By `14:48Z` Research `main` is
+  `219a75888e6c` — **244 commits later**. The guard, given a checkout, says `STALE`; in CI,
+  which still does not pass step 7 a path, it passes on age. So equality-to-`main` is a test the
+  Library can satisfy for minutes a day. **Ancestry plus a bounded lag is the test that can
+  actually hold**, or the rebuild has to be driven by Research merges rather than by a clock.
+  That is a design question for the index owner, not a defect in any card.
+
+`EVIDENCE CLASS`: MEASURED — the four red rows, both censuses at named commits, the retrieval
+re-run, and both index/commit counts. The ancestry recommendation is DERIVED.

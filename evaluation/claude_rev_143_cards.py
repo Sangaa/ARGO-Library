@@ -169,37 +169,67 @@ def section2(res):
 
 # ------------------------------------------------------------------------------- section 3
 
-def section3(lib):
-    print('\n3. card 2 -- the 140-card census, recomputed, and the tree it was never pinned to')
-    here = sorted((lib / 'cards').glob('*.json'))
-    n_here, ar_here, pct_here = census([p.read_text() for p in here])
-    print('     this tree (#143 head):     %d cards, %d with Arabic, %.3f%% of lettered values'
-          % (n_here, ar_here, pct_here))
+REVIEWED_AT = 'eeb54ccc3adc8c091bcd693d0053c9afd50c18ac'   # Library main on 2026-12-15
+REVIEWED_CENSUS = (140, 27, 0.30)                            # cards, with-Arabic, share %
+THREE = 3                                                    # the cards #143 deposited
 
-    files = (git(lib, 'ls-tree', '-r', '--name-only', 'origin/main', 'cards/') or '')
+
+def census_at(lib, ref):
+    """The census over cards/*.json at an exact commit, or None if the commit is absent."""
+    files = git(lib, 'ls-tree', '-r', '--name-only', ref, 'cards/')
+    if files is None:
+        return None
     names = [f for f in files.splitlines() if f.endswith('.json')]
     if not names:
-        unverified('no cards found at origin/main in %s' % lib)
-    texts = [git(lib, 'show', 'origin/main:%s' % f) for f in names]
+        return None
+    texts = [git(lib, 'show', '%s:%s' % (ref, f)) for f in names]
     if any(t is None for t in texts):
-        unverified('a card at origin/main could not be read')
-    n_main, ar_main, pct_main = census(texts)
-    print('     Library origin/main:       %d cards, %d with Arabic, %.3f%% of lettered values'
-          % (n_main, ar_main, pct_main))
+        return None
+    return census(texts)
 
-    say((n_main, ar_main) == (140, 27) and round(pct_main, 2) == 0.30,
-        'card 2\'s census reproduces EXACTLY at Library main: 140 / 27 / 0.30%',
-        '%d / %d / %.3f%%' % (n_main, ar_main, pct_main))
 
-    say(n_here == n_main + 3 and ar_here == ar_main + 3,
-        'and this deposit itself moves the corpus the card describes',
-        '%d/%d here against %d/%d at main -- all three new cards carry Arabic'
-        % (ar_here, n_here, ar_main, n_main))
+def section3(lib):
+    print('\n3. card 2 -- the census, at the commit this review names rather than at a moving ref')
+
+    # THE REPAIR, 2026-12-18. This section first read `origin/main` while asserting figures
+    # measured on 2026-12-15, so it went red the moment the corpus grew -- which is the exact
+    # defect this review reported in card 2, committed by the instrument that reported it.
+    # The claim is about ONE TREE, so it is measured at that tree's commit, by id.
+    pinned = census_at(lib, REVIEWED_AT)
+    if pinned is None:
+        unverified('the reviewed commit %s is not in this checkout; fetch it before scoring a '
+                   'claim that is about that tree' % REVIEWED_AT[:12])
+    n_p, ar_p, pct_p = pinned
+    want_n, want_ar, want_pct = REVIEWED_CENSUS
+    say((n_p, ar_p) == (want_n, want_ar) and round(pct_p, 2) == want_pct,
+        'card 2\'s census reproduces EXACTLY at the reviewed commit %s: %d / %d / %.2f%%'
+        % (REVIEWED_AT[:12], want_n, want_ar, want_pct),
+        '%d / %d / %.3f%%' % (n_p, ar_p, pct_p))
+
+    # The deposit's own effect, also measured against that tree rather than against "now".
+    here = sorted((lib / 'cards').glob('*.json'))
+    n_here, ar_here, pct_here = census([q.read_text() for q in here])
+    present = [c for c in CARDS if (lib / 'cards' / ('%s.json' % c)).exists()]
+    say(len(present) == THREE and n_here >= n_p + THREE and ar_here >= ar_p + THREE,
+        'the deposit moved the corpus the card describes: all three cards carry Arabic',
+        '%d/%d at the reviewed commit, %d/%d in this tree' % (ar_p, n_p, ar_here, n_here))
+
+    # The point of the finding, now measurable rather than predicted: the corpus is
+    # append-only, so any figure quoted without a commit decays. Reported, not asserted
+    # against a fixed number -- that would repeat the mistake one level up.
+    print('     this tree: %d cards, %d with Arabic (%.0f%%), %.3f%% of lettered values'
+          % (n_here, ar_here, 100.0 * ar_here / n_here, pct_here))
+    print('     reviewed:  %d cards, %d with Arabic (%.0f%%), %.3f%% -- the same figure quoted'
+          % (n_p, ar_p, 100.0 * ar_p / n_p, pct_p))
+    print('     without a commit id decays by %+d cards and %+d Arabic cards since.'
+          % (n_here - n_p, ar_here - ar_p))
+    say(n_here >= n_p, 'the corpus only grows, which is why a bare "at main" cannot be rechecked',
+        '%d cards then, %d now' % (n_p, n_here))
 
     # the share figure is definition-sensitive at the second digit: keys and URLs vs values.
     whole = []
-    for p in here:
-        t = p.read_text()
+    for q in here:
+        t = q.read_text()
         a = sum(1 for c in t if is_arabic(c))
         l = sum(1 for c in t if c.isalpha() and c.isascii())
         whole.append((a, l))
@@ -218,15 +248,30 @@ def section4(lib, res):
     out = r.stdout
     say(r.returncode == 1 and 'RESEARCH_INDEX=FAIL' in out,
         'the guard still fails closed here, exit 1, as card 3 describes', 'exit %d' % r.returncode)
-    say('UNVERIFIED and' in out and 'old (limit 48h)' in out,
-        'the failure is the UNVERIFIED age guard, not the cards',
-        [l.strip() for l in out.splitlines() if 'limit 48h' in l][:1][0][:92]
-        if 'limit 48h' in out else 'no age line')
+    # REPAIRED 2026-12-18. This asserted the exact 2026-12-15 message -- the UNVERIFIED age
+    # arm -- and so went red when the same guard failed for the OTHER reason it has. The
+    # claim card 3 makes is about the MECHANISM: the prerequisite fails on the index, not on
+    # the cards. Both arms satisfy that, and which one fired is reported rather than fixed.
+    age_arm = 'UNVERIFIED and' in out and 'old (limit 48h)' in out
+    stale_arm = 'STALE indexed' in out
+    say(age_arm or stale_arm,
+        'the failure is the index prerequisite, not the cards',
+        ('age arm: ' if age_arm else 'commit arm: ') +
+        ([l.strip() for l in out.splitlines()
+          if 'limit 48h' in l or 'STALE indexed' in l] + ['none'])[0][:84])
 
-    idx = json.loads((lib / 'index' / 'research_index.json').read_text())
-    say(idx['source_commit'] == CARD_INDEX_COMMIT,
-        'the indexed commit card 3 quotes is the one the published index is bound to',
+    # The commit card 3 quotes is a fact about the index AS PUBLISHED THEN, so it is read at
+    # the reviewed commit. What the index is bound to NOW is reported next to it, not asserted.
+    then = git(lib, 'show', '%s:index/research_index.json' % REVIEWED_AT)
+    if then is None:
+        unverified('the reviewed commit %s is not in this checkout' % REVIEWED_AT[:12])
+    say(json.loads(then)['source_commit'] == CARD_INDEX_COMMIT,
+        'the indexed commit card 3 quotes is the one the index carried at the reviewed commit',
         CARD_INDEX_COMMIT[:12])
+    now_idx = json.loads((lib / 'index' / 'research_index.json').read_text())
+    if now_idx['source_commit'] != CARD_INDEX_COMMIT:
+        print('     the published index has since been rebuilt: now bound to %s, built %s'
+              % (now_idx['source_commit'][:12], now_idx.get('built_at')))
 
     # follow-through: card 3 says "index repair and final merge not observed at capture time".
     behind = git(res, 'rev-list', '--count', '%s..origin/main' % REFRESH_COMMIT)
@@ -279,6 +324,7 @@ def section5(lib):
         CARDS[2]: 'الفحص الاوتوماتيكي بقى احمر بسبب خطوة تانية مش بتاعتي',
     }
     hits = 0
+    concept_hits = set()
     shared_by_card = {}
     for cid, q in asked.items():
         d = json.loads((lib / 'cards' / ('%s.json' % cid)).read_text())
@@ -304,6 +350,7 @@ def section5(lib):
             others = [x for x in rows if x['id'] != cid and x['score'] >= mine[0]['score']]
             why = ' via %s, score %d, %d other card(s) at or above it' % (
                 ','.join(mine[0]['matched']), mine[0]['score'], len(others))
+            concept_hits.update(m for m in mine[0]['matched'] if m.startswith('@'))
         print('     %-46s shared words %-14s -> %s%s'
               % (cid[:46], shared if shared else 'none', 'HIT' if hit else 'miss', why))
     # The count itself is a measurement with no pass/fail -- printing it through say() would
@@ -322,9 +369,23 @@ def section5(lib):
     print('     %d of 3 reached their card. n = 3, one query each: BOUNDED_PROXY, and not a'
           % hits)
     print('     recall estimate of anything.')
-    print('     The one hit came through an alias concept, not a shared word: the additive')
-    print('     article layer reduced the query term to its stem variant and the bilingual')
-    print('     alias group carried it. Those two layers did what lexical overlap could not.')
+    # REPAIRED 2026-12-18. These three lines asserted, in prose, that "the one hit came
+    # through an alias concept" -- true of the 2026-12-15 corpus and printed unconditionally.
+    # At 192 cards the hit is gone: the card now falls outside the limit-5 window, so the
+    # instrument was about to narrate a hit that did not happen. The explanation is now
+    # derived from what was measured in this run.
+    if concept_hits:
+        print('     Reached through an alias concept rather than a shared word (%s): the'
+              % ', '.join(sorted(concept_hits)))
+        print('     additive article layer reduced the query term to its stem variant and the')
+        print('     bilingual alias group carried it -- what lexical overlap could not do.')
+    else:
+        total = len(list((lib / 'cards').glob('*.json')))
+        print('     No query reached its card. The alias-concept reach measured at 140 cards on')
+        print('     2026-12-15 did not survive the corpus reaching %d: one concept match no' % total)
+        print('     longer places a card inside the limit. Reach by a single shared concept is')
+        print('     marginal by construction, and this is what its margin looks like once the')
+        print('     corpus grows around it.')
     print('     Card 2 says target-aware query design cannot establish retrieval quality.')
     print('     Three queries cannot either. This is an illustration of its own thesis on')
     print('     its own deposit, bounded to exactly that.')
