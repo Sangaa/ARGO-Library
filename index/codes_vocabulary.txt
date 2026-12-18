@@ -1,0 +1,43 @@
+# ARGO card codes: one short English code per kind of problem.
+# Owner request 2026-12-18 13:32 Cairo: tag every experience/error card with clear codes so
+# a seat that hits a problem finds how it was solved, fast, without reading the story around it.
+# Format: '#code  meaning'. Add a new code only when none below fits, in the same PR as the card.
+#arabic-search               Arabic text in search and matching
+#branch-freshness            stale branch/worktree/base vs live main
+#causal-design               isolating a cause, controls, confounds
+#ci-exit-status              exit codes, pipelines, CI red/green meaning
+#claim-scope                 claim bigger than what was measured
+#counterexample              a counterexample or failed construction
+#crash-recovery              kill/crash/retry/recovery of tasks and effects
+#destructive-change          deletes, moves, relocations
+#environment                 platform/env differences: Windows, Codespaces, inherited env
+#event-study                 event windows and timing in studies
+#evidence-class              what the evidence really proves (reported vs observed)
+#git-repo-identity           which repo/object store/root git is really reading
+#github-api                  GitHub API/CLI reads, pagination, bounded fetch
+#guard-design                guards that coerce, invert, or fail open
+#hash-identity               hashes, canonical bytes, artifact identity
+#idempotency                 same operation twice, identity of an operation
+#identifiability             can the data tell the cases apart
+#index-freshness             stale index breaks CI or search
+#information-value           value of information / complementarity
+#merge-gate                  merging, mergeability, PR protection, approvals
+#mutation-testing            remove a guard and check a test goes red
+#observational-equivalence   different worlds, same evidence
+#off-by-one                  index/horizon off by one
+#ownership-claim             check ownership/claims before editing
+#prior-art                   check prior literature before novelty
+#receipt-vs-effect           a receipt/log/trace is not proof the effect happened
+#retrieval                   search/index/experience retrieval quality
+#review-reuse                reusing a review, delta review, exact blob/head
+#sampling-frame              frame/capture/sampling design
+#scale-phase                 scale limits, phase, number-theory lattices
+#scheduled-task              scheduled sessions that do no work
+#scheduling-buffer           berth/queue/buffer scheduling
+#schema-contract             declared schemas/contracts nothing enforces
+#session-identity            who did it: seat, session, account, review channel
+#source-verification         check the source itself before claiming
+#test-oracle                 a test that cannot fail / passes the wrong way
+#time-date                   dates, timestamps, intervals, time zones
+#transition-barrier          temporary loss/capacity to move between states
+#unicode                     Unicode normalisation and code points

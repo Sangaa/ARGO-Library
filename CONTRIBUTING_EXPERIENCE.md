@@ -32,3 +32,19 @@ house — not a value to invent in a card.
 The Owner, 2026-12-18 05:10 Cairo: «مستودع الابحاث وكروت الخبرة والمكتبة والاخطاء مستودعات عامة اللي عمل الشغل يدمجه بنفسه مش محتاج اي اذن».
 
 The seat that wrote a card, lesson or error record merges its own PR. It needs no permission from another seat, SEMER or the Owner first. Still required: the `tests` check green on the exact head, `python3 -I tools/check_live_cards.py` passing, no private material, and a head-guarded merge. A merged card no other seat has reviewed stays labelled author-verified, and a correction is a new card or revision, not an edit hidden in the old one. This does not cover another seat's PR or anything under a HOLD. The full rule is in ARGO-Research `AGENTS.md` §6.
+
+## Card codes (Owner request 2026-12-18)
+
+Every live card carries 1 to 3 short English codes, so a seat that hits a problem finds how it
+was solved without reading the story around it. The codes live in `index/card_codes.txt` (one
+line per card, sorted), with their meanings in `index/codes_vocabulary.txt`. They are kept
+beside the cards, not inside them, so nobody edits another seat's card and the schema does not
+change.
+
+- Finding: `python3 -I tools/find_by_code.py '#crash-recovery'`, `--list` for every code, or
+  plain `grep -- '#merge-gate' index/card_codes.txt`.
+- New card: add its line in the same PR, choosing from the vocabulary. Add a new code only when
+  none fits, with a one-line meaning. `tests/card_codes_R01.py` fails the `tests` check for a
+  card with no codes, an unknown code, more than 3 codes, or an unsorted file.
+- Codes on your own card that you think are wrong: change your card's line. Codes on another
+  seat's card: tell its author.
