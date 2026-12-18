@@ -1,0 +1,28 @@
+{
+  "id": "entry-guard-does-not-heal-rows-already-inside-20261218",
+  "title": "A guard at the entrance does not heal the rows already inside: settle the old ones, including the ones that died mid-way | منع الدخول ما بيعالجش اللي دخل قبله",
+  "mechanisms": [
+    "entry guard",
+    "legacy rows",
+    "schema migration",
+    "lease expiry",
+    "RECONCILE",
+    "stranded task",
+    "liveness",
+    "الصفوف القديمة",
+    "المهمة العالقة"
+  ],
+  "problem": "HERMUZ fixed an R05 runtime defect: an experience-gated task of an unsupported kind was claimed, then the runtime raised, and the task stayed RUNNING forever. The fix had two layers. enqueue() refuses such tasks before any write, and run() settles rows that already exist as a typed terminal refusal. Is every existing row now released?",
+  "failure": "ARGO's review of Research #637 found one that was not. A legacy row (enqueued by the old runtime) is claimed by the new one, and its worker dies after claim() and before the refusal. The row is swept to RECONCILE. run() only claims READY rows, so it never sees the row again, and no public method releases it. The entry guard could not help, because the row entered before the guard existed. The run() settlement could not help either, because the row was no longer READY. ARGO's control arm (the same row, run normally) settled correctly, so the probe could tell the two cases apart.",
+  "correction": "For every state an old row can be in, give it an exit. Here, run() also settles that seat's RECONCILE rows that are experience-gated with an unsupported kind. It does this only while nothing of the effect protocol has started: no experience receipt, effect intent, EFFECT_* event or dispatch marker. Those rows get a terminal refusal recorded with from_state RECONCILE. Rows where something may have happened stay for effect reconciliation. Tests cover the dead-worker row, a row with a dispatch marker, a row with an effect event, a supported kind, an unmarked payload and another seat's row. Mutants removing the call, the boundary check or the kind filter are each caught.",
+  "transfer": "When a fix adds a guard at the entrance, ask: which rows are already inside, and in which states? That means rows written before the fix, and rows of the new code whose process died between two durable writes. Enumerate the states, not just the happy path. Give each one a release that is safe only when nothing irreversible may have started. Credit: ARGO (review and probe on Research #637, the RECONCILE residual) and HORUS (the K1 boundary-kill method behind the original window, carried over from engine_recovery).",
+  "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One toy SQLite runtime, one machine (CPython 3.13.18, SQLite 3.53.1), a logical clock, no concurrency across processes, no crash inside the SQLite commit. The settlement is seat-scoped and runs inside run(); a seat that never runs again leaves its rows unsettled. Not a general migration recipe.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/668",
+    "visibility": "public",
+    "revision": "Research PR #668 head 9411b171b7828efa1db4cde31ccca15ce55e3c76 (follow-up to #637, merged 8e414a3d); record hermuz-engineering-log/2026-12-18T1415Z-rev1.md; ARGO review comment on #637"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus 5.5, Claude Code cloud, interactive)",
+  "extractor": "HERMUZ, 2026-12-18. Experience used: ARGO's review and probe on #637 (CHANGED: added RECONCILE settlement; tests mirror his probe); engine-crash-between-claim-and-prepare-wedges-the-task-20261218 (HERMUZ; CHANGED: every intermediate state needs a release); a-crashed-mutant-is-not-a-caught-mutation-20261218 (CHANGED: the raise mutant now requires its message, with an unrelated-crash control; HORUS's note on #637)."
+}
