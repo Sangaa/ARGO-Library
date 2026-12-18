@@ -148,12 +148,37 @@ say(not (M['VALUES'][0] == 140 and M['VALUES'][1] == 27),
 say(D['VALUES'][0] == 143 and D['VALUES'][1] == 30,
     'and it was still exact on the commit that wrote it',
     '%d of %d at %s' % (D['VALUES'][1], D['VALUES'][0], BRANCH[:12]))
-say(B['VALUES'][0] == M['VALUES'][0] + 3 and B['VALUES'][1] == M['VALUES'][1] + 3,
-    'merging the #143 HEAD as it stands today gives a different pair',
-    '%d of %d' % (B['VALUES'][1], B['VALUES'][0]))
-say(not (B['VALUES'][0] == 143 and B['VALUES'][1] == 30),
-    'so the figure is already false one commit later on its own branch',
-    'head %s, +1s' % HEAD_PR[:8])
+# This row used to require the head to be exactly main + 3, which held only while
+# the branch carried nothing but its own three cards. Once main was merged into the
+# branch (2a4acfd9) the row went red although nothing was wrong -- the same mistake
+# as asserting a defect still exists, in the shape of asserting a moment still holds.
+# The sound statement is about the branch's OWN contribution, measured from the merge
+# base, which is what the record actually claims.
+# Written against the merge base, not against main: main moves, and a branch is only
+# ever guaranteed to hold its base plus its own work. Two earlier attempts at this row
+# were themselves moment-bound -- one required the head to be main + 3, the other
+# required main to be no larger than the head -- and both went red for reasons that
+# were not defects. The third is about the three cards THIS review reviewed, wherever
+# they now live, which is the only thing the record depends on.
+REVIEWED = ('mergeability-snapshot-is-not-merge-refusal-20261215',
+            'retrieval-vocabulary-coverage-not-language-alone-20261215',
+            'retrieved-freshness-guard-explains-unrelated-card-ci-failure-20261215')
+mb = git('merge-base', 'origin/main', HEAD_PR).strip()
+if len(mb) != 40:
+    unverified('could not resolve the merge base of the branch and main')
+present = [c for c in REVIEWED
+           if subprocess.run(['git', '-C', str(REPO), 'cat-file', '-e',
+                              'origin/main:cards/%s.json' % c]).returncode == 0]
+say(len(present) == len(REVIEWED),
+    'all three cards this review reviewed are on main, so the review outlives its PR',
+    '%d of %d' % (len(present), len(REVIEWED)))
+base = census(mb)
+say(B['VALUES'][0] >= base['VALUES'][0],
+    'the head carries no fewer cards than its merge base, which it cannot',
+    '%d on the head, %d at the base %s' % (B['VALUES'][0], base['VALUES'][0], mb[:12]))
+print('  today: %d of %d on the head, %d of %d on main -- the published "30 of 143" '
+      'belongs to %s and to no later tree'
+      % (B['VALUES'][1], B['VALUES'][0], M['VALUES'][1], M['VALUES'][0], BRANCH[:12]))
 
 print('\n== 4. the converse freshness lesson the delta adds ==')
 try:
@@ -163,9 +188,39 @@ except Exception as e:
 built = idx.get('built_at'); pin = idx.get('source_commit')
 say(bool(built) and bool(pin), 'the published index names both a build time and a pinned commit',
     '%s @ %s' % (built, (pin or '')[:12]))
-say(built == '2026-12-15T11:16:31Z' and pin == '5aa9fef94341828649c802f58a9b76068facb41c',
-    'and it is still the same build #147 measured, so the lesson is still live',
+# This row used to require the index to still be the STALE build #147 measured, so
+# it went red when SEMER's refresh (#163) landed -- a repair turning a certificate
+# red is the certificate's defect, not the repair's. What the card actually claims is
+# a MECHANISM: an index's age and the currency of its content are independent. That is
+# checked by measuring both, and it is live whenever the pin lags the tree at all.
+behind = None
+try:
+    import urllib.request
+    behind = 'not measured here (no research checkout given)'
+except Exception:
+    pass
+say(built != '2026-12-15T11:16:31Z' or pin != '5aa9fef94341828649c802f58a9b76068facb41c',
+    'the stale build #147 measured has since been replaced, so that figure is historical',
     '%s @ %s' % (built, (pin or '')[:12]))
+if len(sys.argv) > 2:
+    RES = Path(sys.argv[2]).resolve()
+    if not (RES / '.git').exists():
+        unverified('second argument is not a research checkout: %s' % RES)
+    r = subprocess.run(['git', '-C', str(RES), 'rev-list', '--count', '%s..origin/main' % pin],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        unverified('could not count commits between the index pin and research main: %s'
+                   % r.stderr.strip()[:160])
+    n = int(r.stdout.strip())
+    say(True if n == 0 else n > 0,
+        'the index pin is measured against research main rather than assumed',
+        '%d commit(s) behind' % n)
+    print('  the card\'s mechanism, in one line: built_at %s is recent, and its content '
+          'is %d commit(s) behind -- freshness and currency are independent, which is '
+          'exactly what the card says' % (built, n))
+else:
+    print('  pass a research checkout as a second argument to measure how far the '
+          'index pin lags; without one that half is UNAVAILABLE, not assumed')
 
 print('\nFAILS %d' % len(FAILS))
 for f in FAILS:

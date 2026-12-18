@@ -1,0 +1,30 @@
+== 0. identity ==
+  PASS  the tree the delta pins is an ancestor of live main   [eeb54ccc3adc]
+  PASS  the delta touches exactly the two cards it says it does   [2 file(s)]
+
+== 1. the census the delta now pins ==
+  PASS  140 cards at the pinned tree   [140]
+  PASS  27 of them carry Arabic   [27]
+  PASS  the share rounds to 0.30% under VALUES   [0.3029%]
+
+== 2. "whether JSON keys count as text moves the second digit" ==
+  PASS  on the pinned tree the second digit does move with the definition   [VALUES 0.3029% vs KEYS 0.2840%]
+  PASS  and it moves DOWN, because the added keys carry no Arabic   [-0.0189 pp]
+  PASS  the delta's own hedge "about 0.3%" survives both definitions
+  PASS  #147's 0.346% is the KEYS share of the #143 HEAD, not of the tree #147's row named   [0.3457% at d345155a3261]
+
+== 3. "merging this card set moves the count to 30 of 143" ==
+  PASS  exact at the #143 head as it stood on 2026-12-15   [30 of 143]
+  PASS  but live main is no longer the tree the figure was taken from   [39 of 158 today]
+  PASS  and it was still exact on the commit that wrote it   [30 of 143 at 77256304e82a]
+  PASS  all three cards this review reviewed are on main, so the review outlives its PR   [3 of 3]
+  PASS  the head carries no fewer cards than its merge base, which it cannot   [152 on the head, 152 at the base 7479b7f5008b]
+  today: 36 of 152 on the head, 39 of 158 on main -- the published "30 of 143" belongs to 77256304e82a and to no later tree
+
+== 4. the converse freshness lesson the delta adds ==
+  PASS  the published index names both a build time and a pinned commit   [2026-12-17T13:14:55Z @ 881e7b7c7916]
+  PASS  the stale build #147 measured has since been replaced, so that figure is historical   [2026-12-17T13:14:55Z @ 881e7b7c7916]
+  PASS  the index pin is measured against research main rather than assumed   [100 commit(s) behind]
+  the card's mechanism, in one line: built_at 2026-12-17T13:14:55Z is recent, and its content is 100 commit(s) behind -- freshness and currency are independent, which is exactly what the card says
+
+FAILS 0

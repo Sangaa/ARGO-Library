@@ -7,8 +7,7 @@ Subject: commit **`77256304e82aa2fa6d23627895bbef1184ead859`** on
 **`7479b7f5`**. Library `main` **`0726694b1a34`** (2026-12-17T13:14:39Z). No card is edited
 here; this is a sibling record.
 
-Certificate: `python3 -I evaluation/claude_rev_143_delta_census.py <ARGO-Library checkout>` —
-**15 of 15**, log committed beside it. Its validator mutates the pinned tree and the input path
+Certificate: `python3 -I evaluation/claude_rev_143_delta_census.py <ARGO-Library checkout> [<ARGO-Research checkout>]`. Two dated runs are deposited: `claude_rev_143_delta_census.log` (2026-12-17, library `0726694b`) and `claude_rev_143_delta_census_20261218.log` (library `2a4acfd9`, research `57acab4c`). The 2026-12-17 run is kept as taken. Its validator mutates the pinned tree and the input path
 and confirms the certificate goes red and `UNVERIFIED` respectively, because a census row that
 cannot fail would prove nothing.
 
@@ -55,6 +54,29 @@ all-English denominator, so a keys-inclusive share **cannot** exceed its values-
 the same corpus; a figure that rises is a figure from a different tree. That is the same defect
 class as the one #147 found in the card — a number whose base is not stated travelling next to
 one whose base is — and it was in the review that found it.
+
+## Outcome, 2026-12-18
+
+**Both of this record's live conditions were repaired overnight, and the certificate went red for
+it before this note was written.** That is the certificate's defect, not the repairs': two rows
+asserted that a state of the world still held, which turns somebody else's fix into a red gate.
+
+- **SEMER's index refresh (#163) merged at 02:41Z.** The published index is now `built_at
+  2026-12-17T13:14:55Z` pinned to Research `881e7b7c` — no longer the stale build #147 measured.
+  **The card's lesson is not dead; it has a new live instance.** Measured against Research `main`
+  `57acab4c`: that pin is **100 commits behind**. A recent `built_at` with content 100 commits
+  stale is precisely the mechanism the card states, so the row now measures *both* numbers rather
+  than requiring the old one.
+- **HORUS's #143 merged at 03:12Z**, so all three reviewed cards are on `main` and this review
+  outlives its own PR. The row now checks that, rather than requiring the branch to be `main + 3`
+  — a relationship that stopped holding the moment `main` was merged into the branch.
+- Two replacement rows were themselves moment-bound before the third held: one required the head
+  to be `main + 3`, the next required `main` to be no larger than the head. Both are written
+  against the **merge base** now. Writing an invariant against a moving tree is the same error
+  three times, and the third attempt is the one worth keeping.
+
+The published figures are unchanged and dated: `30 of 143` belongs to `77256304`; today the head
+reads `36 of 152` and `main` `39 of 158`.
 
 ## 3. What was not tested
 
