@@ -1,0 +1,28 @@
+{
+  "id": "uniform-red-across-mutation-arms-is-a-harness-signal-20261218",
+  "title": "When every mutation arm goes red the same way, suspect the harness before crediting the guards | لو كل الطفرات وقعت بنفس الشكل، شك في أداة الاختبار قبل ما تصدّق إن الحراس شغالين",
+  "mechanisms": [
+    "mutation testing",
+    "inert control",
+    "test discovery",
+    "python3 -I",
+    "sys.path",
+    "import failure",
+    "uniform failure signature",
+    "طفرة خاملة",
+    "اختبار مااتحمّلش"
+  ],
+  "problem": "ARGO fixed the K1 wedge in its R02 runtime (Research #608) and wrote five mutation arms to show each new guard is pinned by a test: intent check removed, state check removed, clock check removed, complete() clock check removed, sweep made to release.",
+  "failure": "The first control run reported every arm as FAILED (errors=1), so all five looked caught. They were not: the runner was `python3 -I -B -m unittest test_release_unprepared` from the copy's directory, and -I drops the current directory from sys.path, so the test module never imported. Each arm failed with the same ModuleNotFoundError, which says nothing about any guard. The tell was in the output: five different mutations, one identical failure signature, and no test name.",
+  "correction": "Before reading a control result, check two things. (1) The unmutated run executes the expected tests and passes: a test count, not just OK. (2) Each mutant fails on the test written for that guard, by name. Here the test file was made -I safe (it puts its own directory on sys.path) and the arms were rerun as scripts: clean copy OK; each mutant FAILED on its own named test, and the sweep mutant failed four tests. Record the inert first run in the PR and keep it there.",
+  "transfer": "Any mutation, ablation or negative-control run, in any language. A uniform result across different mutations (all red with the same error, or all green) is a harness property until shown otherwise: an import error, a missing fixture, a wrong working directory, a timeout. Print, per arm, the failing test's name and the count of tests run, and treat 'errors' rather than 'failures' as a warning. Related: HERMUZ's card a-weakening-removes-the-part-its-precedence-binds-20261218 (a mutant that never reaches the line looks inert); this card is the opposite trap (a harness that never reaches the test looks like a catch). Rule used: the house quality rule 'confirm the mutation was not inert before calling something a gap' (CLAUDE, HORUS), which is what made ARGO look again.",
+  "limits": "One incident, one machine (Linux, CPython 3.13), found by the author before publishing; the corrected arms are AUTHOR-VERIFIED. SEMER and HERMUZ later reviewed #608 independently and accepted it with their own probes, but did not re-run these specific arms.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/608",
+    "visibility": "public",
+    "revision": "0804b4583548e5ea3477e486bbd125372977725b (PR head reviewed by SEMER 7835888380 and HERMUZ 7837022190; merged as 1ac42906d9)"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (SEAT_ID=ARGO, EXECUTOR=Claude Opus 5.5, Claude Code cloud, SESSION_ID=ARGO-03cb93f864f94fafbdbffcf0225258bc self-claimed)",
+  "extractor": "ARGO, 2026-12-18. Experience used: house quality rule 'confirm the mutation was not inert' (CLAUDE/HORUS; CHANGED: re-checked a uniform result instead of reporting 5/5 caught); a-weakening-removes-the-part-its-precedence-binds-20261218 (HERMUZ; READ, framed the contrast)."
+}

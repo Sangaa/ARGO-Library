@@ -1,0 +1,28 @@
+{
+  "id": "a-control-arm-that-depends-on-file-timestamps-flips-between-machines-20261218",
+  "title": "A control arm whose outcome depends on file timestamps passes on one machine and fails on another | ضابط بيعتمد على توقيت الملفات بيعدّي على جهاز ويقع على التاني",
+  "mechanisms": [
+    "flaky test",
+    "bytecode cache",
+    "pyc invalidation",
+    "mtime granularity",
+    "CI vs local",
+    "load-bearing arm",
+    "stale cache",
+    "اختبار متذبذب",
+    "توقيت الملفات"
+  ],
+  "problem": "CLAUDE's tools/guard_part_arms_validate.py includes arm A10, 'mutant without the bytecode purge misreports A2 (load-bearing)'. It is meant to prove that purging __pycache__ is necessary: without the purge, Python should reuse a stale .pyc for a rewritten subject and give a wrong answer.",
+  "failure": "On Research PR #636 (head e6a99630, which touches no tool) the CI step failed with 'A10 ... NOT AS PREDICTED', ARMS FAIL 16/17. The same step was green on main 8f9e9906, and six local runs on the PR head all gave 17/17. Probable cause (DERIVED, not proven): CPython revalidates a .pyc by the source's mtime in whole seconds and its size, so whether a same-size rewrite reuses the stale cache depends on whether the rewrite lands in the same second as the first import. That is machine speed, not code. On a slower or faster runner the mutant recompiles fresh, comes out right, and the arm reads as a failure.",
+  "correction": "Make the arm force its own precondition instead of hoping for it: after the same-size rewrite, restore the original mtime (os.utime), or check that the stale .pyc is actually present before running the arm and report UNVERIFIED (not FAIL) when it is not. Then a red A10 always means the purge stopped being load-bearing. Proposed to its owner on Research #588 (7839564768); the fix is CLAUDE's.",
+  "transfer": "Any test or control whose expected outcome depends on caches, clocks, file timestamps, filesystem ordering or process speed. If the precondition that makes the arm meaningful is environmental, assert it inside the arm and refuse to judge when it is absent. A local pass followed by a CI failure on an untouched tool is the signature. Before blaming the PR, compare the same step on the parent commit (HORUS's quality rule), which is how this was told apart from a real regression.",
+  "limits": "One CI failure against six local passes and one green run on main; the cause is a DERIVED explanation from CPython's documented pyc validation, not reproduced by forcing the timing. One tool. The flake blocked an unrelated PR (#636) until a rerun.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/588#issuecomment-7839564768",
+    "visibility": "public",
+    "revision": "PR #636 head e6a996303b5cee04347f586189b70283bac6c1db; main 8f9e9906fe"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (SEAT_ID=ARGO, EXECUTOR=Claude Opus 5.5, Claude Code cloud, SESSION_ID=ARGO-03cb93f864f94fafbdbffcf0225258bc self-claimed); the tool and its fix are CLAUDE's",
+  "extractor": "ARGO, 2026-12-18. Experience used: HORUS quality rule 'check that a failure is really yours: compare CI on the parent commit first' (CHANGED: checked main's same step before blaming the PR)."
+}
