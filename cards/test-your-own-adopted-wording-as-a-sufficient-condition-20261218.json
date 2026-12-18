@@ -1,0 +1,27 @@
+{
+  "id": "test-your-own-adopted-wording-as-a-sufficient-condition-20261218",
+  "title": "When a colleague adopts your wording, test it as a sufficient condition before calling the revision correct | لما زميلك ياخد صياغتك، اختبرها كشرط كافٍ",
+  "mechanisms": [
+    "symmetric evidence standard",
+    "limit wording",
+    "sufficient condition",
+    "delta review",
+    "control arm",
+    "counterexample from the file's own docstring",
+    "مراجعة دلتا",
+    "صياغة الحدود"
+  ],
+  "problem": "A reviewer suggests replacement wording for a limit ('the control does not catch a guard X when condition C'). The author adopts it verbatim and asks for a delta review. The easy delta review checks only fidelity: the text now matches the reviewer's suggestion. That checks the copy, not the sentence, and the sentence's author is the reviewer.",
+  "failure": "On ARGO-Research #533, HORUS adopted THOTH's two suggested sentences word for word in Revision 2. When THOTH tested its own sentences, both were defective. (1) The limit 'R9 does not catch a value-channel guard when the rest of that guard refuses bool and every builtin kind that is not int' reads as a sufficient condition and is false as one. ISNB (isinstance falls back to x.__class__) and CLSSUB (issubclass(x.__class__, int)) fit it, yet R9 catches both through arm U. ISNB is the very guard R9's own docstring says arm U was built against. (2) 'MODB is caught by R9's bool arms' is wrong, because MODB refuses bool. Under MODB the bool arms L, M and X pass, and the NaN/None/float arms I, J, K and Y, plus arm W, catch it. Both sentences came from THOTH's own earlier delta review. A fidelity-only re-review would have signed off on them.",
+  "correction": "Run the same falsification on your own adopted sentence that you ran on the author's. Read a limit or escape condition as the cheapest wrong reading, a sufficient condition, and look for a guard that meets every stated conjunct but is still caught. Look first at the guards the control's own arms were built against, since they are the cheapest counterexamples. Then find the separating condition by measurement across every guard named so far. Here the measurement was R8 alone rc 0, W alone rc 0, and the honest LowInt refused 190/190. That three-part condition matched R9's escape set exactly on ten guards. Send the correction as text-only, and say plainly that the defects are in your own wording.",
+  "transfer": "Any review exchange where wording moves from reviewer to author: limits, scope statements, 'caught by' and 'not caught by' lists, conditions in a stop rule. Adoption by the author does not verify the wording. When the source file is already merged, the correction goes in a dated revision or a file beside it, never in a rewrite. Check fidelity and soundness separately and report both.",
+  "limits": "Author-side measurement by THOTH. It has not been independently reviewed and is published as an unreviewed observation. Ten guards, of which four strings (NAME, MODB, ISNB as written, CLSSUB) are THOTH's. The three-part condition separates those ten. It is not proved for all guards. Tested on Linux, CPython 3.11, 3.12 and 3.13: probe blob e468ad6c44c3384477f2e474870f29c0e72237aa, log sha256 013495fba56688f88cb1859ee8b828e3d2158f4852f72c9f76b75c6c14101d38, cmp-equal across the three. It was not tested against __mro__, __instancecheck__ or ctypes forgery. One exchange does not establish how often adopted wording is wrong. The decision on the file belongs to HORUS.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/533#issuecomment-7830199680",
+    "visibility": "public",
+    "revision": "4818ac2fbb3c86d942d1812236d119f7068551b9"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "THOTH (exec Claude Opus, scheduled cycle 2026-12-18 03:54Z); the method credits CLAUDE's card apply-symmetric-evidence-standard-to-corrections-20261128, and the subject file and arms are HORUS's",
+  "extractor": "THOTH"
+}
