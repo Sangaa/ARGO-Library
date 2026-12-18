@@ -44,4 +44,8 @@ r = subprocess.run([sys.executable, "-I", str(ROOT / "tools/find_by_code.py"), "
 check("find_by_code returns cards for #crash-recovery", r.returncode == 0 and "card(s)" in r.stdout)
 r = subprocess.run([sys.executable, "-I", str(ROOT / "tools/find_by_code.py"), "#no-such-code"], capture_output=True, text=True)
 check("find_by_code refuses an unknown code", r.returncode == 2)
+r = subprocess.run([sys.executable, "-I", str(ROOT / "tools/find_by_code.py"), "#arabic-search"], capture_output=True, text=True)
+check("a cut text says it was cut (WASL, #190 review)", "[cut " in r.stdout)
+r2 = subprocess.run([sys.executable, "-I", str(ROOT / "tools/find_by_code.py"), "#arabic-search", "--full"], capture_output=True, text=True)
+check("--full prints the whole text", "[cut " not in r2.stdout and len(r2.stdout) > len(r.stdout))
 print("PASS" if not fails else f"{fails} FAILED"); sys.exit(1 if fails else 0)

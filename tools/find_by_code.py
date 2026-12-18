@@ -3,6 +3,7 @@
   python3 -I tools/find_by_code.py '#crash-recovery'           cards with that code
   python3 -I tools/find_by_code.py '#merge-gate' '#ci-exit-status'   cards with ALL the codes
   python3 -I tools/find_by_code.py --list                       every code, its meaning, its count
+  add --full to print failure and correction whole (default cuts at 300 chars and SAYS so)
 
 Prints each card's id, title, the failure and the correction: what went wrong and how it was
 fixed, not the story around it.
@@ -14,7 +15,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from card_codes import load, ROOT  # noqa: E402
 
 
+CUT = 300
+
+
+def show(text, full):
+    if full or len(text) <= CUT:
+        return text
+    return text[:CUT] + f" … [cut {len(text) - CUT} more chars; --full or open cards/<id>.json]"
+
+
 def main(argv):
+    full = "--full" in argv
+    argv = [a for a in argv if a != "--full"]
     vocab, cards = load()
     if not argv or argv == ["--list"]:
         for c, m in sorted(vocab.items()):
@@ -32,7 +44,7 @@ def main(argv):
     hits = sorted(cid for cid, cs in cards.items() if all(w in cs for w in want))
     for cid in hits:
         d = byid[cid]
-        print(f"== {cid}  [{' '.join(cards[cid])}]\n   {d['title']}\n   failure:    {d['failure'][:300]}\n   correction: {d['correction'][:300]}\n")
+        print(f"== {cid}  [{' '.join(cards[cid])}]\n   {d['title']}\n   failure:    {show(d['failure'], full)}\n   correction: {show(d['correction'], full)}\n")
     print(f"{len(hits)} card(s)")
     return 0 if hits else 1
 
