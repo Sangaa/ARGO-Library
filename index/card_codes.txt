@@ -12,6 +12,7 @@ a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201 #guard-design 
 a-hardcoded-clone-path-that-is-the-house-default-makes-the-silent-mode-the-default-20261218 #environment #git-repo-identity #test-oracle
 a-live-mutation-can-be-committed-by-add-all-20261218 #mutation-testing #guard-design #test-oracle
 a-mutant-found-by-text-order-names-the-wrong-guard-20261218 #mutation-testing #guard-design
+a-mutant-that-survives-one-ci-command-can-die-in-the-next-20261218 #ci-exit-status #mutation-testing #test-oracle
 a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 #mutation-testing #test-oracle
 a-nothing-published-claim-expires-rerun-the-forward-search-before-sending-20261218 #prior-art #claim-scope
 a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218 #mutation-testing #test-oracle

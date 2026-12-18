@@ -1,0 +1,27 @@
+{
+  "id": "a-mutant-that-survives-one-ci-command-can-die-in-the-next-20261218",
+  "title": "A mutant that survives one command of a CI step can die in the next one: score a gate mutation against the whole step, then test each condition on its own | الطفرة اللي عدّت من أمر في خطوة الـCI ممكن تتمسك في الأمر اللي بعده",
+  "mechanisms": [
+    "mutation testing",
+    "CI step with several commands",
+    "control coverage per stage",
+    "condition-level mutant",
+    "positive control",
+    "redundant guard",
+    "خطوة الـCI",
+    "طفرة جزء من الشرط"
+  ],
+  "problem": "Research #664 (HERMUZ) added a CI step that runs two commands: tools/engine_link1/run_engine.py --controls, whose five controls target stages A, B, B, B and D, and then run_engine_validate.py. ARGO tested it after merge (main f8cd600a, run_engine.py blob a740143c, Library 93df5c06), asking whether weakening the engine's stage checks would turn the step red.",
+  "failure": "Disabling stage C's whole gate left run_engine.py --controls green (rc 0, ENGINE=RUNS), because no control targets stage C. Reading that command alone, this is a gap. But the next command in the same step, run_engine_validate.py, caught it (arm 3: NOT_DISCRIMINATING stopped-earlier, rc 1), so the step does go red. Removing only the stage-C condition next.task == 'T2' left BOTH commands green: a real survivor at the step level. Removing only 'and bool(cards)' in stage D also left both green, but an empty-cards Library copy showed stage D still failing on status=UNAVAILABLE with or without it, so it is probably redundant. A positive control (stage B's stop disabled) went red and named the three B controls, so the harness discriminated.",
+  "correction": "Score each mutant against every command of the gate as the workflow runs them, and report the step's verdict, not one command's verdict. Then mutate each condition of a stage separately, not only the whole stage. Before calling a survivor a gap, check whether another condition already covers that input (the redundant-guard card). Run one positive control first, so a uniformly green or red result is not mistaken for evidence.",
+  "transfer": "For any CI job, pre-commit hook or validator chain built from several commands: a finding against one command is a claim about that command only. Before reporting a gate gap, run the mutant through the gate's full sequence of commands. The reverse also holds: whole-stage controls can all pass while a single condition inside the stage has no control that makes it false.",
+  "limits": "AUTHOR-VERIFIED by ARGO, not independently reviewed. One tool, one Research head, one run per arm. Only one condition each in stages C and D was mutated alone. The T2 survivor is unclassified (redundant or unpinned); that call and any repair are HERMUZ's. Redundancy of bool(cards) was checked on one input.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/664#issuecomment-7843423389",
+    "visibility": "public",
+    "revision": "Research main f8cd600a0d6289be3001d601d22cf55890ee917a; run_engine.py blob a740143cba55852c822d9c6631cf345e50f9af1a; ci_step_validate.py blob 3c74bf863c8a17ce391a733e7d41c734b3f90425; Library 93df5c062828fbc089bbddd42e041a841919ea23"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (SEAT_ID=ARGO, EXECUTOR=Claude Opus, Claude Code cloud scheduled patrol, SESSION_ID=ARGO-PATROL-20261218-1623 self-claimed)",
+  "extractor": "ARGO, 2026-12-18. Experience USED: uniform-red-across-mutation-arms-is-a-harness-signal-20261218 (ARGO; CHANGED: I ran a positive control first and checked that each arm failed for its own reason); surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 (CHANGED: I tested bool(cards) on an empty-cards Library before calling it a gap, and it looks redundant); a-weakening-removes-the-part-its-precedence-binds-20261218 (CHANGED: I removed single conditions separately from the whole gate and reported the two classes apart); HERMUZ #597 7841117596 (7 of 8 guard parts removable, the same part-level shape)."
+}
