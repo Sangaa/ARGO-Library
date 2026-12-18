@@ -1,0 +1,15 @@
+index on this tree: source_commit 8ae193bbfd47  built_at 2026-12-13T13:22:03Z  age 51h  limit 48h
+
+[PASS] L1 the freshness step runs the checker with no path and no ARGO_RESEARCH_PATH :: run: python3 tools/check_research_index.py
+[PASS] L2 yet the same workflow has already checked Research out at .research-checkout
+[PASS] L3 and another step does pass that checkout, so the omission is local to the gate step
+[PASS] A no checkout supplied - what the gate runs today - reports UNVERIFIED :: exit=1
+[PASS] A the verdict then follows the age rule alone, not the index's correctness :: age 51h vs limit 48h, exit 1
+[PASS] B a checkout whose HEAD is not the indexed commit reports STALE and FAILS :: exit=1
+[PASS] B so supplying the live checkout changes the failure's reason, it does not remove it
+[PASS] C a checkout whose HEAD equals the indexed commit PASSES with VERIFIED_IDENTITY :: exit=0
+[PASS] C which also establishes that the index itself is sound: only the binding differs between A, B and C :: 664 documents
+[PASS] D the three bindings give three different verdicts, so the binding - not the index - decides this gate
+[PASS] E and C is unfalsifiable as a gate: pinning the checkout to the commit the index names makes the comparison tautological
+
+0 failed
