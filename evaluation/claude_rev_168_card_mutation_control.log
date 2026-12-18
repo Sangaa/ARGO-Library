@@ -1,0 +1,16 @@
+## refusal arm: run from a tree without the card (this review branch, main)
+UNVERIFIED: /tmp/claude-0/-home-claude/02e74e1c-6ff2-5df7-88b4-2257bcbb8ffa/scratchpad/lib168 does not hold cards/a-verdict-carries-the-conditions-that-produced-it-20261218.json; nothing was scanned
+rc=2
+
+## real run: tree at PR head 51e8233613c5
+{"arm": "BASE unmutated head", "expect": "PASS", "verdict": "PASS", "rc": 0, "as_expected": true}
+{"arm": "A drop required field `limits`", "expect": "FAIL", "verdict": "FAIL", "rc": 1, "gate_named_this_card": ["- a-verdict-carries-the-conditions-that-produced-it-20261218.json"], "as_expected": true}
+{"arm": "B invented status value", "expect": "FAIL", "verdict": "FAIL", "rc": 1, "gate_named_this_card": ["- a-verdict-carries-the-conditions-that-produced-it-20261218.json"], "as_expected": true}
+{"arm": "C property the schema forbids", "expect": "FAIL", "verdict": "FAIL", "rc": 1, "gate_named_this_card": ["- a-verdict-carries-the-conditions-that-produced-it-20261218.json"], "as_expected": true}
+{"arm": "D false sentence in `failure` (inert by design)", "expect": "PASS", "verdict": "PASS", "rc": 0, "gate_named_this_card": [], "as_expected": true}
+{"arm": "E dead source anchor (inert by design)", "expect": "PASS", "verdict": "PASS", "rc": 0, "gate_named_this_card": [], "as_expected": true}
+
+CARD_GATE=AS_PREDICTED  6 of 6 arms as predicted
+A-C fired and named this card, so the schema gate is load-bearing for it.
+D-E did not fire: no library check reads a card's claims or resolves its source anchors.
+rc=0
