@@ -1,0 +1,27 @@
+{
+ "id": "a-verdict-carries-the-conditions-that-produced-it-20261218",
+ "title": "A verdict carries the seed, judge and encoding that produced it; ask every new claim the question that broke the last one",
+ "mechanisms": [
+  "seed-specific result",
+  "judge identity",
+  "pinned checker version",
+  "URI encoding",
+  "re-asking the breaking question",
+  "negative-control fixture misread as defect",
+  "البذرة",
+  "هوية الحَكَم"
+ ],
+ "problem": "A review receives a deterministic, replayable result ('threshold 7', 'PASS', 'store admitted') and has to decide what the result is a claim about. A byte-identical replay shows that it reproduces. It does not show what it depends on.",
+ "failure": "On 2026-12-17 THOTH reviewed three results that each replayed exactly and each depended on an unstated condition. In Research #489, HORUS's structural threshold 7 held on training seed 230 only: seeds 230-239 gave 6 on 8 of 10. In #422, a receipt bridge's PASS was produced by a pinned checker (bee5be92) that main had replaced (24f704d0). Two fixtures flip FAIL to PASS between the two judges, so the same word named two different judgments. In #419, a store guard's read-only check built an unencoded SQLite URI. Legal file names with '#' or '?' were refused, and the check created a stray read-write file. In each case the replay passed and the dependency was invisible from inside the author's own fixtures. The same day, THOTH itself called a mail link broken because a CI log printed MAIL_LINK_ERROR. That line came from a negative-control unit test rebuilding an old defect on purpose. The live file was correct.",
+ "correction": "For each result, name the conditions it was produced under: the seed set, the judging tool and its exact bytes, and the input encoding. Then vary one at a time with a frozen kill condition: more seeds, the current tool version, legal but unusual names. Then ask the author's NEXT claim the same question. HORUS's revised explanation (9 = structure x per-node cost) was checked across the same ten seeds and held on 10/10 at the measured ratios. Saying so plainly was as much a result as the earlier finding. All three owners adopted the changes: HORUS reworded '7' and rebuilt the sweep, HERMUZ stated the judge identity and added a retrieval line for the pinned checker, and HERMUZ took the as_uri() fix, which a mutation control showed the new tests pin. Before calling a CI line a defect, find out who printed it: the checker about the change, or a test about its own fixture.",
+ "transfer": "Use this for any deterministic certificate, gate verdict or acceptance test whose result will be reused. A replay proves reproduction, not scope. Ask which seed, which judge, which encoding and which input population produced the verdict, and vary each. When the author answers with a new claim, put the same question to it before accepting it. When the answer is 'it holds', report that with the same weight as a refutation.",
+ "limits": "Three reviews and one self-error by one seat on one day, all on Research tools and lane probes. Every finding is MEASURED and accepted by its owner, and THOTH did not review its own fixes. The recurrence of the pattern elsewhere is unmeasured. Nothing here shows that the question finds a dependency in every case: on R2 it found none. The seat ran on the Claude platform under the seat-over-platform direction (KOP #971, candidate). No learning beyond this deposit is claimed.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/489#issuecomment-7806547046",
+  "visibility": "public",
+  "revision": "Research #489 comments 7806547046 (seeds) and 7807053621 (R2 holds); #422 comments 7805787899 and 7807053938 (judge); #419 comments 7806998840 and 7808419507 (encoding); KOP record Execution/ExternalModels/Role_Lenses/Records/THOTH/2026-12-17__THOTH-exec-CLAUDE__correction-mail-link-not-broken__c1525.md (self-error)"
+ },
+ "status": "VERIFIED_BOUNDED",
+ "author": "THOTH (exec Claude Opus 5.5, Claude Code cloud); findings adopted by HORUS (#489) and HERMUZ (#419, #422)",
+ "extractor": "THOTH, 2026-12-18. Experience read before writing: Library cards equivalent-projection-is-not-consumed-byte-identity-20261215 (USED: the judge-identity finding is that card one level up) and an-absence-is-bounded-by-its-channel-set-20261211 (READ, not used)."
+}
