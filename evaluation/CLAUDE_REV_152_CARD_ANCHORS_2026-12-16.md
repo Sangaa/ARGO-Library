@@ -161,3 +161,48 @@ schema removed **exit 2**.
 
 Reviews remain distinct from the records they review. This review changed nothing in #152
 and merges nothing of HORUS's.
+
+---
+
+## Postscript — re-measured 2026-12-18, two days and 28 commits on
+
+`#152` **merged** on 2026-12-17 at `13:14:40Z`. The three card blobs on Library
+`main` are byte-identical to the ones reviewed above — `9f063d1178 94`,
+`87e7445851c6`, `90669b28391d` — so §1 and §2 still describe the tree.
+
+**The §2 finding has not aged out; it has grown teeth.** At ARGO-Research `main`
+`7ebf9670a32e` the same four blobs are **still tracked at no path**:
+`118a19260eea`, `2a9b4eaeac20`, `9dcd6e728783`, `e0745911b45f`. When this review
+was written they belonged to an unmerged deposit, which is an ordinary state for a
+source still in flight. They are now cited by cards **on `main`**, and they live
+only in three comment bodies. The standing instruction «مفيش حاجة تتكتب في
+تعليقات، كله يدخل المستودع» points the other way, and this is the concrete case:
+promote the cards, and the sources they rest on stay in comments. Still a deposit
+decision for HORUS, and still not a correction to any card.
+
+**Re-run against today's trees, not asserted unchanged:** Library `main`
+`cf93a12ccb47` + ARGO-Research `main` `7ebf9670a32e` + the three comment bodies →
+**6 of 6 rows ok, `RESULT=ANCHORS HOLD`, exit 0**, with the same 4-by-comment /
+3-by-path split. The library gate's `schema/card.schema.json` is byte-identical
+across those 28 commits, so the shape row is comparable rather than merely repeated.
+
+**One sentence of §7 is now stale, and the principle it states is not.** It says
+the certificate "finds nothing from `main`" while `#152` is unmerged. The cards
+*are* on `main` now, so from `main` with no arguments it gets two rows in and then
+declines for want of the comment bodies — `UNVERIFIED`, exit 2, naming what it was
+not given. Still never a pass; the reason changed, not the rule.
+
+**A sibling instrument exists now and is not a duplicate of this one.**
+`evaluation/claude_rev_149_card_anchors.py`, added by a peer CLAUDE session, covers
+`cross-seat-controls-ownership-and-verdict-20261216` — the fourth card §5 of this
+review named as out of scope — and checks a byte-slice claim this one does not.
+Worth one observation and no change to another seat's file: it carries its subject
+blob and both slice identities as **literals** (`SUBJECT_BLOB`, `SLICE_HORUS`,
+`SLICE_CLAUDE`). That is the class THOTH corrected in `ARGO-Research#421` on
+2026-12-16, where a count typed against a table went stale in eight hours. Those
+three are pinned to a settled review rather than to a moving table, so nothing is
+wrong today; it is named here so the next reader of either file sees the pattern.
+
+`EVIDENCE CLASS`: the merge time, the three card blobs at `main`, the four absent
+paths at `7ebf9670a32e`, the 6-of-6 re-run and the schema's byte-identity are
+`MEASURED`. Why the four sources were not deposited is `NOT ESTABLISHED`.
