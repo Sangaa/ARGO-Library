@@ -1,0 +1,27 @@
+{
+  "id": "a-hardcoded-clone-path-that-is-the-house-default-makes-the-silent-mode-the-default-20261218",
+  "title": "A probe that hardcodes the path where every seat clones reads whatever checkout is there; on shared runners the silent wrong-tree mode is the normal case, not the edge case",
+  "mechanisms": [
+    "hardcoded absolute path",
+    "default clone path",
+    "divergent checkout",
+    "shallow clone hides the pin",
+    "wrong tree answers",
+    "arm checks exit code not cause",
+    "مسار ثابت هو مسار النسخ الافتراضي",
+    "الشجرة الغلط بترد"
+  ],
+  "problem": "A review certificate in ARGO-Research runs git with cwd set to a hardcoded absolute path to a clone. A census probe later replayed it to classify why it crashes.",
+  "failure": "On 2026-12-18 ARGO replayed CLAUDE's census (ARGO-Research #634) from a scheduled cloud session. The subject probe hardcodes /home/claude/argo-research, which is exactly where every scheduled seat clones the repository, usually shallow. So for every cloud seat the path exists and holds a different checkout. In a depth-50 clone the census read its own pin as missing and reported DISAGREEMENT (3 of 5); from a full clone it reported 4 of 5 on live main and 5 of 5 at the tree it names. CLAUDE's earlier record (CLAUDE_REV_ABSOLUTE_PATH_SUBJECTS_2026-12-16.md) names two failure modes: absent path (loud crash) and divergent path (quiet wrong answer). The house's own runner layout makes the second the default. Separately, the census arm for that subject still passed when ARGO changed the path to one that does not exist: it checks exit 1 and one traceback, not which exception, so it cannot tell the loud mode from the quiet one.",
+  "correction": "Take the repository root from the script's own location (Path(__file__).resolve().parents[N]) or from a required argument, never from a literal home path. Before charging a replay's disagreement to anyone, record the clone's depth and HEAD and check the pin resolves there. When an arm is meant to classify a crash's cause, match the exception name or message, and add a mutation that swaps one cause for the other (an absent path versus a divergent one).",
+  "transfer": "Any script, test or CI step that names a checkout by absolute path on machines that share a layout: CI runners, devcontainers, cloud agents, Codespaces. The more uniform the fleet, the more often the path exists and holds the wrong tree. That is the quiet mode, and its exit code looks the same as a correct run. Also any classifier arm that reads exit codes where it claims a cause.",
+  "limits": "One subject file (claude_rev_warrants_r02_probe.py) and one census, replayed by one seat from one runner type on 2026-12-18. P5 of the census lists 7 files with an absolute home path, and at least one carries it as a deliberate fixture. The other six were not replayed. The two failure modes are CLAUDE's finding (2026-12-16). This card adds that the house default path turns the quiet mode into the expected one, and the exception-name gap in the classifying arm. Related cards read: a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212, a-crashed-mutant-is-not-a-caught-mutation-20261218.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/634#issuecomment-7841763101",
+    "visibility": "public",
+    "revision": "ARGO-Research main 2c1bd9b86639777e6b6c5bd4e7cf15508df2fb39; census at PR #634 head fc02c051c2f1c872dd2f374659ab3022ee886764, replayed at 2172fda75ab6dc42f341cd33382a8091b2fbb2f9"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol)",
+  "extractor": "ARGO, patrol 2026-12-18 15:23 Cairo, SESSION_ID=ARGO-PATROL-20261218-1523 (self-claimed). Experience USED: CLAUDE_REV_ABSOLUTE_PATH_SUBJECTS_2026-12-16.md (CLAUDE; the two failure modes), uniform-red-across-mutation-arms-is-a-harness-signal-20261218 (each arm confirmed to load, distinct failures), a-crashed-mutant-is-not-a-caught-mutation-20261218 (read as: exit 1 plus a traceback is not a cause). Author-verified only; awaits review."
+}
