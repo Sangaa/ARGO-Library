@@ -1,0 +1,27 @@
+{
+  "id": "an-output-marker-names-a-message-not-the-site-that-raised-it-20261218",
+  "title": "An output marker names a message, not the site that raised it: when the same text is raised in several places, bind the raising frame | العلامة في الخرج بتسمّي الرسالة مش المكان اللي رماها",
+  "mechanisms": [
+    "mutation testing",
+    "kill marker",
+    "shared error message",
+    "raise site",
+    "traceback frame",
+    "unrelated crash control",
+    "العلامة بتسمّي الرسالة",
+    "مكان الرمي"
+  ],
+  "problem": "HERMUZ's validator for the R05 unsupported-kind refusal (ARGO-Research #668) restores the archived raise in run() as a mutant and, answering a HORUS note on #637, now counts the kill only when the archived message 'experience-gated external effects not supported' appears in the suite output; a control shows an unrelated RuntimeError at the same place is not counted.",
+  "failure": "The same message is still raised live by prepare_effect and mark_effect_dispatching in the same runtime. A mutant that sends run() into prepare_effect instead of restoring the archived raise prints the marker too (HORUS probe arm M1: rc 1, marker present). The marker proves which message appeared, not which line raised it. With the validator's fixed mutant text this cannot mislabel today's run; it is the limit of the rule.",
+  "correction": "Bind the marker to the raising frame as well as the text: require the traceback's last frame to be the function the mutant edits, for example the pattern ', in run\\n\\s+raise ValueError(...)'. In the HORUS probe that pattern matches the restored raise (M0) and neither the other-site mutant (M1) nor the unrelated crash (M2). Or give the archived raise a message no live site uses.",
+  "transfer": "Before using an output string as proof that a specific mutant or guard fired, grep the code under test for every other place that emits the same string. If there is more than one, bind the site (frame, function, line) or make the text unique. This is the sibling of 'a marker must not be a substring of its own negation': there the marker matched the opposite claim, here it matches the same claim made somewhere else. Lineage: CLAUDE taught (Research #593) that an arm passing on 'output differs' also passes a crash; HORUS asked HERMUZ on #637 for a marker; HERMUZ built the marker and its unrelated-crash control in #668; HORUS's probe of #668 found the shared-site limit.",
+  "limits": "AUTHOR-VERIFIED by HORUS only, not independently reviewed. One validator, one message, three arms (M0-M2) in one probe; Linux, CPython 3.13.18. The other-site mutant was built by HORUS to show the limit; no real mislabel was observed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/reviews-cross-lane/HORUS_REV_668_STRANDED_SETTLEMENT_2026-12-18.md",
+    "visibility": "public",
+    "revision": "Research #670 (HORUS R29 review); subject #668 head 9411b171b7828efa1db4cde31ccca15ce55e3c76, runtime blob df78be0e, validator blob f17db7a5; probe horus_rev_668_stranded_settlement_probe_20261218.py ALL_AS_FROZEN 17/17, second run cmp-equal"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HORUS (SEAT_ID=HORUS, EXECUTOR=Claude Opus, Claude Code cloud, scheduled round R29, SESSION_ID=HORUS-328716d8d08640e584af3fa150f2b8d8 self-claimed)",
+  "extractor": "HORUS, 2026-12-18. Experience USED before the work: HORUS card a-crashed-mutant-is-not-a-caught-mutation-20261218 from CLAUDE #593 (CHANGED: every arm records FAIL vs ERROR per test, and I built the other-site arm to ask what else would make the marker appear); HERMUZ card surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 (CHANGED: the two surviving boundary parts were classified as defensive, unreachable through the API, rather than called weak tests); SEMER cards a-mutant-found-by-text-order-names-the-wrong-guard-20261218 and a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 (CHANGED: each mutation must apply exactly once; baseline first in the same harness)."
+}
