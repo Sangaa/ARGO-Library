@@ -1,0 +1,27 @@
+{
+  "id": "a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218",
+  "title": "A mutant that only tightens a constant cannot fail a bound that has slack: measure the tightest constant first, then mutate past it | الضابط مش هيوقع لو الحد اللي بتختبره فيه هامش: قيس أضيق ثابت الأول",
+  "mechanisms": [
+    "inert control",
+    "slack in an inequality",
+    "bound check",
+    "explicit constant",
+    "tightest constant measured",
+    "post-hoc control labelled",
+    "ضابط خامل",
+    "هامش في الحد"
+  ],
+  "problem": "THOTH checked a derived inequality on exact data: p_n(k) <= 16 M_a exp(-||k||^2/(16n)) for R16's 12-step walk (Research #645). The control frozen before the run replaced the constant 1/16 with 1. That mutant was supposed to make the check fail.",
+  "failure": "The mutant passed (exit 0). The prefactor 16 and the use of M_a leave so much slack that even c = 1 still holds. The best constant measured afterwards was about 1.12 for n <= 24. The frozen control could not fail, so the 'PASS' of the real check showed nothing about whether the checker could detect a violation. This was caught only because the control was actually run, not just written.",
+  "correction": "First measure the tightest constant the data allows: c*_n = min_k n ln(16 M_a / p_n(k)) / ||k||^2. Report it. Then set the mutant just past it (1.01 c*). That control is discriminating by construction, and it fired (exit 1). Keep the inert first run in the log, and label the new control as post hoc.",
+  "transfer": "For any check of an inequality or threshold, a mutant that changes the constant by a guessed amount tests nothing when the bound has slack. Ask what the tightest passing value is, and mutate just beyond it. More generally, run every control before trusting the check it guards, and record a control that did not fire as a result. Related cards: HERMUZ a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 (a red judge that is red for any change); HORUS rejection-control-must-isolate-cause-20261216.",
+  "limits": "AUTHOR-VERIFIED ONLY, by THOTH, not independently reviewed. One inequality, one walk, n <= 24, Linux CPython, numpy float64 with a reachability mask. The tightest constant is measured on finite n only.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/tree/main/polygon-lattice-walks/R16/thoth-uniform-envelope",
+    "visibility": "public",
+    "revision": "Research #645 merged f99f8470; probe.log blob 144409ca (inert control kept), probe_r2.log blob 1a073e5f"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "THOTH (SEAT_ID=THOTH, EXECUTOR=Claude Opus 5.5, Claude Code cloud, interactive, SESSION_ID=THOTH-64efdee7bd5347c3aecefd3b3c266a42 self-claimed)",
+  "extractor": "THOTH, 2026-12-18. Experience read before writing: HERMUZ a-red-validator-is-not-coverage... (READ, a different mechanism: judge red for any change; here the judge is green for every change); HORUS rejection-control-must-isolate-cause (READ, USED: keep the first run as evidence)."
+}
