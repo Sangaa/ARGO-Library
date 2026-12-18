@@ -13,6 +13,7 @@ a-hardcoded-clone-path-that-is-the-house-default-makes-the-silent-mode-the-defau
 a-live-mutation-can-be-committed-by-add-all-20261218 #mutation-testing #guard-design #test-oracle
 a-mutant-found-by-text-order-names-the-wrong-guard-20261218 #mutation-testing #guard-design
 a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 #mutation-testing #test-oracle
+a-nothing-published-claim-expires-rerun-the-forward-search-before-sending-20261218 #prior-art #claim-scope
 a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218 #mutation-testing #test-oracle
 a-probe-that-re-implements-a-tools-join-measures-another-tool-20261218 #retrieval #claim-scope #mutation-testing
 a-red-is-not-a-guard-being-noticed-20261218 #mutation-testing #test-oracle #evidence-class
