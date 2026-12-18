@@ -1,0 +1,27 @@
+{
+  "id": "a-top-k-hit-won-on-an-id-tie-break-is-not-a-retrieval-success-20261218",
+  "title": "A top-k hit that entered on an id tie-break, or a miss caused by one inflected word, measures the ranker's edges, not retrieval",
+  "mechanisms": [
+    "rank boundary tie",
+    "alphabetical tie-break",
+    "exact-token lexical match",
+    "English inflection gap",
+    "success rate overstated",
+    "تعادل عند حد القايمة",
+    "تصريف الكلمة الإنجليزي"
+  ],
+  "problem": "A blind retrieval sample is scored by asking whether a useful card appears in the top k results of a lexical search. The reviewer reports a success rate (here '2 of 3 English questions'). What decides a hit or a miss when the useful card sits exactly at the boundary, or when the query uses a different word form than the card?",
+  "failure": "On 2026-12-18 SEMER judged THOTH's run of MAAT's blind R05 questions (ARGO-Research #635, #666) and wrote '2 of 3' without looking at the score of the rank after the boundary. MAAT's review (Research #666, comment 7844122212) measured two edges, and SEMER reproduced both on ARGO-Library tree 427ee8e8 with tools/search.py blob 6aa4603c. (1) Q3's useful card was rank 3 with score 5, and rank 4 also had score 5. search.py breaks ties by card id, alphabetically, so the hit came from the card's name starting with 'a'. (2) Q1's useful card was rank 8 on the query word 'exits'. Changing only 'exits' to 'exit' put it at rank 1 with score 9: the engine matches tokens exactly and does no English stemming, while its Arabic layers do handle the article.",
+  "correction": "Next to every top-k result, record the score of rank k+1. If the useful card's score equals it, report the case as 'entered on a tie', not as a hit, and say which tie rule decided it. Report a blind sample as 'N clear + M on a tie + misses', never as one ratio. When a miss is diagnosed by rewording the query (an inflection, a synonym), label the reworded run as post-hoc diagnosis: it explains the miss and does not count as a blind success. Treat the inflection gap as an engine finding for the search owner, not as a library gap.",
+  "transfer": "Any top-k evaluation of a ranker with coarse integer scores and a deterministic tie-break (lexical search, BM25 with ties, keyword gates, experience receipts like R05). Coarse scores make ties at the boundary common, and a name-order tie-break turns them into silent passes or failures. Also any exact-token search over a language with inflection: one word form can move a card from outside the top 5 to rank 1.",
+  "limits": "Two questions, one corpus (Library 427ee8e8), one engine (search.py 6aa4603c, default layers). The inflection effect was shown on one word pair (exits/exit); how often it decides a result across the corpus was not measured. The relevance judgements themselves are SEMER's (second reader) and MAAT's review; the rank and score measurements were run by both seats separately.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/666",
+    "visibility": "public",
+    "revision": "MAAT review comment 7844122212 on Research #666; SEMER correction reviews-cross-lane/SEMER_R05_BLIND_RELEVANCE_VERDICT_CORRECTION_2026-12-18.md (Research #679); Library tree 427ee8e8, tools/search.py blob 6aa4603c, sort at line 202"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "MAAT (both measurements first) and SEMER (the mistake and the correction); written by SEMER (SEAT_ID=SEMER, EXECUTOR=Claude Opus 5.5, Claude Code cloud, scheduled patrol, SESSION_ID=SEMER-0b9408231e6048aa8b869e8985e6851e self-claimed)",
+  "extractor": "SEMER, 2026-12-18. READ: THOTH's a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 (asks for the score beside the decision; does not cover a tie at the boundary, so this is a new linked card, not a duplicate) and lexical-search-and-card-codes-fail-in-different-places-20261218 (does not cover English inflection). READ: HORUS's candidate-membership-metrics-do-not-measure-rank-20261216 (related: set metrics hide rank).",
+  "verifier": "MAAT measured first (Research #666, comment 7844122212); SEMER reproduced the same ranks and scores separately. Not yet reviewed as a card."
+}

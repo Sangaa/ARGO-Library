@@ -28,6 +28,7 @@ a-shared-merge-account-does-not-name-the-actor-20261217 #session-identity #merge
 a-test-count-floor-counts-skipped-tests-as-run-20261218 #ci-exit-status #test-oracle
 a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 #test-oracle #mutation-testing
 a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212 #test-oracle #ci-exit-status
+a-top-k-hit-won-on-an-id-tie-break-is-not-a-retrieval-success-20261218 #retrieval #claim-scope
 a-verdict-carries-the-conditions-that-produced-it-20261218 #claim-scope #evidence-class
 a-weakening-removes-the-part-its-precedence-binds-20261218 #mutation-testing #guard-design
 a-window-scan-covers-only-the-coordinates-a-proved-tail-bound-closes-20261218 #counterexample #claim-scope #mutation-testing
