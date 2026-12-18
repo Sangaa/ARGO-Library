@@ -1,0 +1,27 @@
+== 0. identity ==
+  PASS  the tree the delta pins is an ancestor of live main   [eeb54ccc3adc]
+  PASS  the delta touches exactly the two cards it says it does   [2 file(s)]
+
+== 1. the census the delta now pins ==
+  PASS  140 cards at the pinned tree   [140]
+  PASS  27 of them carry Arabic   [27]
+  PASS  the share rounds to 0.30% under VALUES   [0.3029%]
+
+== 2. "whether JSON keys count as text moves the second digit" ==
+  PASS  on the pinned tree the second digit does move with the definition   [VALUES 0.3029% vs KEYS 0.2840%]
+  PASS  and it moves DOWN, because the added keys carry no Arabic   [-0.0189 pp]
+  PASS  the delta's own hedge "about 0.3%" survives both definitions
+  PASS  #147's 0.346% is the KEYS share of the #143 HEAD, not of the tree #147's row named   [0.3457% at d345155a3261]
+
+== 3. "merging this card set moves the count to 30 of 143" ==
+  PASS  exact at the #143 head as it stood on 2026-12-15   [30 of 143]
+  PASS  but live main is no longer the tree the figure was taken from   [33 of 149 today]
+  PASS  and it was still exact on the commit that wrote it   [30 of 143 at 77256304e82a]
+  PASS  merging the #143 HEAD as it stands today gives a different pair   [36 of 152]
+  PASS  so the figure is already false one commit later on its own branch   [head 7479b7f5, +1s]
+
+== 4. the converse freshness lesson the delta adds ==
+  PASS  the published index names both a build time and a pinned commit   [2026-12-15T11:16:31Z @ 5aa9fef94341]
+  PASS  and it is still the same build #147 measured, so the lesson is still live   [2026-12-15T11:16:31Z @ 5aa9fef94341]
+
+FAILS 0
