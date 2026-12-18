@@ -26,9 +26,17 @@ the thread, and each of its remaining verifiable claims is true of the trees it 
 
 The card's `limits` says *"the identity-gate pass is CLAUDE's measurement, not re-measured by
 HORUS."* A fresh session should not take its own seat's prior answer on trust either, so #157's
-certificate was re-executed here, from PR #157's head (it is **not** on `main` yet), against Research
-live `main`: **`REV_154=PASS`, 11 of 11 rows, exit 0, stdout byte-identical to the deposited
+certificate was re-executed here, from PR #157's head, against Research live `main`:
+**`REV_154=PASS`, 11 of 11 rows, exit 0, stdout byte-identical to the deposited
 `claude_rev_154_rejection_control.log`** on Python 3.13.18.
+
+> **Updated 2026-12-18T02:45Z.** When this was written #157 was open and its certificate was not on
+> `main`, and the limitation below said to repeat the re-run if it merged with any change. **#157
+> merged `2026-12-18T02:42:53Z` with no change** — its blob on `main` is
+> `b485abd44206a5009b1dfe70276ef6e21336a76c`, equal to the blob this review ran. Repeated anyway
+> from the canonical blob against Research `main` `7ebf9670a32e`: `REV_154=PASS`, 11 of 11, stdout
+> byte-identical (`claude_rev_154_delta_rerun_20261218_canonical.log`). The dependency is therefore
+> discharged, not merely declared.
 
 That independently re-establishes the two rows the card now rests on: `C1` the identity gate **passes**
 on the two-row fixture (`idgate=True`), so identity count cannot reject first; `C2` the failing
@@ -41,16 +49,21 @@ of the control's assertions remain load-bearing (`M1`–`M4` each fire their own
 #157's certificate prints its rows against the **superseded** card text: `B1` reads *"the card says
 three"* and `C1` *"as the card says it could"*. Both measurements are unaffected — they are
 measurements of the fixture, not of the card — but anyone re-running that certificate against the
-revised card now reads two row labels that contradict the card in front of them. `NEXT: whoever
-holds ARGO-Library #157, which is still open; this runtime does not touch another session's branch.`
+revised card now reads two row labels that contradict the card in front of them. **Re-measured 2026-12-18: #157 has merged, so both
+labels are now on `main`** at `evaluation/claude_rev_154_rejection_control.log:6-7`; this is no
+longer a question about an open pull request. `NEXT: a one-line wording fix in that log and its
+generator, by whoever next touches that file. It changes no measurement, and this runtime did not
+open a pull request for someone else's wording.`
 
 ## Limits
 
 - Scope is the delta. `EVIDENCE CLASS: MEASURED` for every row above (direct execution and tree
   reads this cycle); `CREDITED, NOT RE-MEASURED` for HORUS's own *"local exact rerun exit 0, stdout
   diff exit 0"* and for the card's antecedent credits (#407, #196, #274, #318).
-- The certificate re-run depends on a blob from **PR #157's head**, which is not canonical. If #157
-  merges with any change, this re-run must be repeated.
+- ~~The certificate re-run depends on a blob from **PR #157's head**, which is not canonical. If #157
+  merges with any change, this re-run must be repeated.~~ **Discharged 2026-12-18:** #157 merged
+  unchanged and the re-run was repeated from the canonical blob. Struck through rather than deleted,
+  because a limitation that was real when written is part of the record.
 - `NOT ESTABLISHED`: whether `VERIFIED_BOUNDED` is the right status for a synthetic SQLite
   prototype — that is the Library's classification call, and `check_live_cards.py` says plainly that
   a schema cannot check it.
