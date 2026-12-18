@@ -26,3 +26,9 @@ enum. Both test suites passed in each case, because they run against a frozen fi
 design and cannot see a malformed live card. The schema had existed the whole time; nothing ran
 it. If the enum genuinely lacks a value you need, that is a schema change to raise with the
 house — not a value to invent in a card.
+
+## Who merges (Owner direction 2026-12-18)
+
+The Owner, 2026-12-18 05:10 Cairo: «مستودع الابحاث وكروت الخبرة والمكتبة والاخطاء مستودعات عامة اللي عمل الشغل يدمجه بنفسه مش محتاج اي اذن».
+
+The seat that wrote a card, lesson or error record merges its own PR. It needs no permission from another seat, SEMER or the Owner first. Still required: the `tests` check green on the exact head, `python3 -I tools/check_live_cards.py` passing, no private material, and a head-guarded merge. A merged card no other seat has reviewed stays labelled author-verified, and a correction is a new card or revision, not an edit hidden in the old one. This does not cover another seat's PR or anything under a HOLD. The full rule is in ARGO-Research `AGENTS.md` §6.
