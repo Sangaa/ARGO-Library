@@ -23,8 +23,12 @@ so it is an index and not a copy: the document cannot be reconstructed from it.
 WHAT IT DELIBERATELY DOES NOT DO.
   - It does not store document text beyond a short display excerpt. The token
     set is unordered and deduplicated.
-  - It does not read anything the research repo does not publish. It indexes a
-    working tree the caller already has; it has no network and no credentials.
+  - It does not read the working tree. Since R16 (HERMUZ, Library #107/#108,
+    rebuilt onto the multi-source builder 2026-12-18) it reads regular blobs out
+    of each source's pinned HEAD commit, so staged, unstaged, untracked and
+    ignored bytes, symlink targets and nested checkouts cannot enter the index.
+    A local HEAD may still be unpublished: publish only an index built from a
+    verified public commit. It has no network and no credentials.
   - It does not rank. Ranking stays in search.py, so there is one scorer.
 
 Usage:
@@ -83,11 +87,73 @@ def git(root: pathlib.Path, *args: str) -> str:
         return ""
 
 
-def title_of(text: str, path: pathlib.Path) -> str:
+def title_of(text: str, path: pathlib.PurePath) -> str:
     m = HEADING.search(text)
     if m and len(m.group(1)) == 1:
         return m.group(2).strip()
     return path.stem.replace("_", " ")
+
+
+class SourceUnverified(ValueError):
+    """A source cannot be read as the committed tree it claims to be."""
+
+
+def repository_root_commit(root: pathlib.Path) -> str:
+    """The commit at `root`'s HEAD, after proving `root` IS the repository root.
+
+    `git -C <dir>` walks up to the nearest enclosing repository, so a nested
+    directory resolves its ANCESTOR's HEAD and `ls-tree --full-tree` then lists
+    the ancestor's whole tree. SEMER measured exactly that (Library #107,
+    7299888860; card git-repository-root-before-pinned-enumeration-20261210):
+    a valid commit does not establish the intended source scope. So the root is
+    checked separately from the commit, before anything is enumerated.
+    """
+    top = git(root, "rev-parse", "--show-toplevel")
+    if not top or pathlib.Path(top).resolve() != root.resolve():
+        raise SourceUnverified(
+            f"SOURCE_UNVERIFIED: {root} is not the root of a Git repository "
+            f"(show-toplevel={top or 'none'})")
+    commit = git(root, "rev-parse", "HEAD^{commit}")
+    if not commit:
+        raise SourceUnverified(f"SOURCE_UNVERIFIED: {root} has no resolvable HEAD commit")
+    return commit
+
+
+def committed_documents(root: pathlib.Path, commit: str):
+    """(path, text) for every indexed regular blob in `commit`, in path order.
+
+    Only modes 100644/100755 are read: a symlink (120000) is skipped rather than
+    followed, and a nested checkout is either untracked or a gitlink (160000),
+    so neither can bring outside bytes in. `-z` keeps non-ASCII paths (the
+    Arabic lane) unquoted. Line endings are normalised to LF so a CRLF commit
+    tokenises the same as an LF one. A blob that is not UTF-8 fails the whole
+    build: an index that silently drops a document reports a corpus it does
+    not hold (the rule #108 added, carried here unchanged).
+    """
+    g = ["git", "--no-replace-objects", "-C", str(root)]
+    listing = subprocess.check_output([*g, "ls-tree", "-r", "-z", "--full-tree", commit],
+                                      timeout=60)
+    entries = listing.split(b"\0")[:-1]
+    # The order the working-tree walk produced (sorted Path parts), so the
+    # switch does not reorder an index whose content is otherwise unchanged.
+    entries.sort(key=lambda e: pathlib.PurePosixPath(e.split(b"\t", 1)[1].decode("utf-8")).parts)
+    for entry in entries:
+        meta, name = entry.split(b"\t", 1)
+        mode, _kind, oid = meta.split()
+        if mode not in (b"100644", b"100755"):
+            continue
+        rel = name.decode("utf-8")
+        p = pathlib.PurePosixPath(rel)
+        if p.suffix.lower() not in INDEXED_SUFFIX or SKIP_PARTS.intersection(p.parts):
+            continue
+        raw = subprocess.check_output([*g, "cat-file", "blob", oid.decode("ascii")],
+                                      timeout=60)
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise SourceUnverified(
+                f"SOURCE_UNVERIFIED: {rel!r} at {commit} is not valid UTF-8") from exc
+        yield rel, text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def dirty_paths(root: pathlib.Path):
@@ -161,7 +227,7 @@ def build(roots) -> dict:
             sys.exit(f"source tree not found: {r}\n"
                      f"pass it as an argument or set ARGO_RESEARCH_PATH")
     research = roots[0]
-    commit = git(research, "rev-parse", "HEAD")
+    commit = repository_root_commit(research)
     remote = git(research, "config", "--get", "remote.origin.url")
     # Every document url used to be hardcoded to Sangaa/ARGO-Research while this
     # remote decided source_repository, so an index built against any other
@@ -169,39 +235,27 @@ def build(roots) -> dict:
     # from the same string, and emit no url at all when it cannot be derived --
     # a missing link is recoverable, a confidently wrong one is not.
     blob_base = github_blob_base(remote)
-    dirty = dirty_paths(research)
-    docs, skipped = [], 0
+    docs, skipped = [], 0   # skipped stays 0: an unreadable blob fails the build
     sources = []
     for root in roots:
-        r_commit = git(root, "rev-parse", "HEAD")
+        r_commit = repository_root_commit(root)
         r_remote = git(root, "config", "--get", "remote.origin.url")
         r_blob = github_blob_base(r_remote)
-        r_dirty = dirty_paths(root)
         # Name the source after the REPOSITORY, never the local directory. A
         # published index that says `arres` or `lib` names the reviewer's
         # scratch folder, not the thing a reader can go and open.
         sources.append({
             "name": repo_name(r_remote) or root.name,
             "repository": r_remote or "UNKNOWN",
-            "commit": r_commit or "UNKNOWN",
-            "tree_clean": not r_dirty,
-            "dirty_paths": r_dirty,
+            "commit": r_commit,
         })
         docs_before = len(docs)
-        nested = nested_repo_dirs(root)
-        for p in sorted(root.rglob("*")):
-            if not p.is_file() or p.suffix.lower() not in INDEXED_SUFFIX:
-                continue
-            if any(part in SKIP_PARTS for part in p.parts):
-                continue
-            if any(n in p.parents for n in nested):
-                continue
-            try:
-                text = p.read_text(encoding="utf-8")
-            except (OSError, UnicodeDecodeError):
-                skipped += 1
-                continue
-            rel = p.relative_to(root).as_posix()
+        # Committed blobs, not files on disk (R16). The working-tree walk this
+        # replaces needed nested_repo_dirs() to stop at CI's .research-checkout;
+        # an untracked clone is simply not in the commit, so that guard is moot
+        # here and kept only for callers that import it.
+        for rel, text in committed_documents(root, r_commit):
+            p = pathlib.PurePosixPath(rel)
             heads = [m.group(2).strip() for m in HEADING.finditer(text)][:40]
             body = re.sub(r"\s+", " ", text).strip()
             toks = sorted(_engine.content(_engine.tokens(text)))
@@ -220,7 +274,7 @@ def build(roots) -> dict:
     return {
         "schema": "ARGO-LIBRARY-RESEARCH-INDEX/V1",
         "source_repository": remote or "Sangaa/ARGO-Research",
-        "source_commit": commit or "UNKNOWN",
+        "source_commit": commit,
         "built_at": datetime.datetime.now(datetime.timezone.utc)
                       .replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "excerpt_chars": EXCERPT_CHARS,
@@ -229,9 +283,7 @@ def build(roots) -> dict:
         "sources": sources,
         "document_count": len(docs),
         "unreadable_skipped": skipped,
-        "input_source": "working_tree",
-        "source_tree_clean": not dirty,
-        "source_tree_dirty_paths": dirty,
+        "input_source": "committed_blobs",
         "scope_note": ("An index, not a copy. Matching uses the UNORDERED SET of "
                        "content tokens of the whole document, so a term is found "
                        "wherever it appears; the document cannot be reconstructed "
@@ -262,7 +314,11 @@ def main() -> int:
     roots = [research, *extra]
     out = pathlib.Path(a.out) if a.out else (
         pathlib.Path(__file__).resolve().parent.parent / "index" / "research_index.json")
-    idx = build(roots)
+    try:
+        idx = build(roots)
+    except SourceUnverified as exc:
+        # Refuse before the output is opened, so the previous index survives.
+        ap.error(str(exc))
     out.parent.mkdir(parents=True, exist_ok=True)
     # Atomic. A direct write interrupted part-way leaves a truncated JSON file
     # where a valid index used to be, and every search then fails on a file that
@@ -281,17 +337,13 @@ def main() -> int:
     ntok = sum(len(d["tokens"]) for d in idx["documents"])
     print(f"indexed {idx['document_count']} documents from {len(idx['sources'])} source(s)")
     for s in idx["sources"]:
-        print(f"    {s['name']:<20} {s['document_count']:>5} docs  @ {s['commit'][:12]}"
-              + ("" if s["tree_clean"] else "   TREE DIRTY"))
+        print(f"    {s['name']:<20} {s['document_count']:>5} docs  @ {s['commit'][:12]}")
     print(f"  commit      {idx['source_commit']}")
     print(f"  tokens      {ntok} across the corpus, "
           f"{ntok//max(1,idx['document_count'])} per document on average")
     print(f"  basis       whole document, not an excerpt")
     print(f"  unreadable  {idx['unreadable_skipped']}")
-    if idx.get("source_tree_clean") is False:
-        print(f"  SOURCE TREE DIRTY: {len(idx['source_tree_dirty_paths'])} path(s). The index")
-        print(f"    names commit {idx['source_commit'][:12]} but holds working-tree bytes that")
-        print(f"    commit does not contain. check_research_index.py will refuse it.")
+    print(f"  input       committed blobs of each HEAD; the working tree is not read")
     print(f"  written     {out}")
     return 0
 

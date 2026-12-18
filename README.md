@@ -57,7 +57,11 @@ Three things to know before trusting a research hit:
 - **Roughly half of it is noise.** Measured on the Owner's thirteen questions: 49% of returned
   research documents contain the question's own distinctive term. There is no labelled
   relevance set, so that number is reported, not optimised.
-- **It is a snapshot.** Every hit's url pins the research commit the index was built from, and
+- **It is a snapshot of committed regular files.** The builder reads blobs out of each source's
+  HEAD commit, never the working tree: uncommitted edits, untracked files, symlink targets and
+  nested checkouts cannot enter it (R16, `tests/research_index_snapshot_R01.py`). A local HEAD may
+  still be unpublished, so publish only an index built from a public commit. Every hit's url pins
+  the research commit the index was built from, and
   `check_research_index.py` fails when that commit is not the local checkout's HEAD. A tree it
   cannot see is reported `UNVERIFIED`, never fresh.
 
