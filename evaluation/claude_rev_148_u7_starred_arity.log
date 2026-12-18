@@ -1,0 +1,61 @@
+== runtime truth, by execution ==
+  C1_plain_unequal_tuple                     raises_AssertionError=False
+  C2_plain_unequal_constant                  raises_AssertionError=False
+  C3_forfeited_unequal_starred               raises_AssertionError=False
+  C4_true_membership_no_proof                raises_AssertionError=True
+  C5_dict_plain_unequal                      raises_AssertionError=False
+  C6_nested_plain_unequal                    raises_AssertionError=False
+  S1_unpacked_subject_arity                  raises_AssertionError=True
+  S2_unpacked_element_arity                  raises_AssertionError=True
+  S3_expanded_arity_plain_element            raises_AssertionError=True
+  S3b_shifted_positions_equal_ast_arity      raises_AssertionError=True
+  S4_nested_tuple                            raises_AssertionError=True
+
+== PRE-REPAIR: the real scan_file over 11 cases ==
+  C1_plain_unequal_tuple                     U7=True  raises=False PROOF_KEPT
+  C2_plain_unequal_constant                  U7=True  raises=False PROOF_KEPT
+  C3_forfeited_unequal_starred               U7=True  raises=False PROOF_KEPT
+  C4_true_membership_no_proof                U7=False raises=True  CORRECT_ABSTAIN
+  C5_dict_plain_unequal                      U7=True  raises=False PROOF_KEPT
+  C6_nested_plain_unequal                    U7=True  raises=False PROOF_KEPT
+  S1_unpacked_subject_arity                  U7=True  raises=True  FALSE_PROOF
+  S2_unpacked_element_arity                  U7=True  raises=True  FALSE_PROOF
+  S3_expanded_arity_plain_element            U7=True  raises=True  FALSE_PROOF
+  S3b_shifted_positions_equal_ast_arity      U7=True  raises=True  FALSE_PROOF
+  S4_nested_tuple                            U7=True  raises=True  FALSE_PROOF
+  FALSE_PROOFS 5 OF 11: ['S1_unpacked_subject_arity', 'S2_unpacked_element_arity', 'S3_expanded_arity_plain_element', 'S3b_shifted_positions_equal_ast_arity', 'S4_nested_tuple']
+
+== POST-REPAIR: the real scan_file over 11 cases ==
+  C1_plain_unequal_tuple                     U7=True  raises=False PROOF_KEPT
+  C2_plain_unequal_constant                  U7=True  raises=False PROOF_KEPT
+  C3_forfeited_unequal_starred               U7=False raises=False NO_PROOF
+  C4_true_membership_no_proof                U7=False raises=True  CORRECT_ABSTAIN
+  C5_dict_plain_unequal                      U7=True  raises=False PROOF_KEPT
+  C6_nested_plain_unequal                    U7=True  raises=False PROOF_KEPT
+  S1_unpacked_subject_arity                  U7=False raises=True  CORRECT_ABSTAIN
+  S2_unpacked_element_arity                  U7=False raises=True  CORRECT_ABSTAIN
+  S3_expanded_arity_plain_element            U7=False raises=True  CORRECT_ABSTAIN
+  S3b_shifted_positions_equal_ast_arity      U7=False raises=True  CORRECT_ABSTAIN
+  S4_nested_tuple                            U7=False raises=True  CORRECT_ABSTAIN
+  FALSE_PROOFS 0 OF 11: []
+
+== the suite's own starred controls: does each pin the repair? ==
+  (*(1, 2),) vs (1, 2)                 pre=True  post=False runtime_equal=True  DISCRIMINATING
+  (1, 2) vs (*(1, 2),)                 pre=True  post=False runtime_equal=True  DISCRIMINATING
+  ((*(1, 2),),) vs ((1, 2),)           pre=True  post=False runtime_equal=True  DISCRIMINATING
+  (*(1,), 2) vs (1, 2)                 pre=False post=False runtime_equal=True  INERT
+  (*(1, 2), 3, 4) vs (1, 2, *(3, 4))   pre=True  post=False runtime_equal=True  DISCRIMINATING
+
+== arms: each switches off a named half of the guard ==
+  M0_inert_rename                FALSE_PROOFS 0: []                                                             gates: validator=0 tests=0
+  M1_left_operand_only           FALSE_PROOFS 1: ['S2_unpacked_element_arity']                                  gates: validator=1 tests=1
+  M2_right_operand_only          FALSE_PROOFS 3: ['S1_unpacked_subject_arity', 'S3_expanded_arity_plain_element', 'S4_nested_tuple'] gates: validator=1 tests=1
+  M3_guard_removed               FALSE_PROOFS 5: ['S1_unpacked_subject_arity', 'S2_unpacked_element_arity', 'S3_expanded_arity_plain_element', 'S3b_shifted_positions_equal_ast_arity', 'S4_nested_tuple'] gates: validator=1 tests=1
+  M4_guard_after_length_test     FALSE_PROOFS 4: ['S1_unpacked_subject_arity', 'S2_unpacked_element_arity', 'S3_expanded_arity_plain_element', 'S4_nested_tuple'] gates: validator=1 tests=1
+  M5_guard_on_length_path_only   FALSE_PROOFS 1: ['S3b_shifted_positions_equal_ast_arity']                      gates: validator=0 tests=0
+
+  (unmutated #363 head)          gates: validator=0 tests=0
+
+  FINDING: the positional half of the guard is UNPINNED by the repository's controls (M5 gates: validator=0 tests=0, false proofs ['S3b_shifted_positions_equal_ast_arity'])
+
+CLAUDE_REV_148=PASS  the card's four classes reproduce against the whole detector, the repair removes all of them, four plain proofs survive and exactly one starred proof is forfeited
