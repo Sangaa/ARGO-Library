@@ -136,16 +136,26 @@ def committed_documents(root: pathlib.Path, commit: str):
     entries = listing.split(b"\0")[:-1]
     # The order the working-tree walk produced (sorted Path parts), so the
     # switch does not reorder an index whose content is otherwise unchanged.
-    entries.sort(key=lambda e: pathlib.PurePosixPath(e.split(b"\t", 1)[1].decode("utf-8")).parts)
+    # Paths decode with surrogateescape here: a non-UTF-8 name the index would
+    # skip anyway (a .bin) must not crash the build. HORUS measured exactly
+    # that on this PR (#172 7830050565): the strict decode ran before the
+    # suffix filter and raised a raw UnicodeDecodeError, a regression on main.
+    entries.sort(key=lambda e: pathlib.PurePosixPath(
+        e.split(b"\t", 1)[1].decode("utf-8", "surrogateescape")).parts)
     for entry in entries:
         meta, name = entry.split(b"\t", 1)
         mode, _kind, oid = meta.split()
         if mode not in (b"100644", b"100755"):
             continue
-        rel = name.decode("utf-8")
+        rel = name.decode("utf-8", "surrogateescape")
         p = pathlib.PurePosixPath(rel)
         if p.suffix.lower() not in INDEXED_SUFFIX or SKIP_PARTS.intersection(p.parts):
             continue
+        try:
+            name.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise SourceUnverified(
+                f"SOURCE_UNVERIFIED: path {name!r} at {commit} is not valid UTF-8") from exc
         raw = subprocess.check_output([*g, "cat-file", "blob", oid.decode("ascii")],
                                       timeout=60)
         try:

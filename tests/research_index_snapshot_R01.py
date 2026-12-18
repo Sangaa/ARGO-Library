@@ -16,6 +16,7 @@ a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212).
 Named *_R01.py so tests.yml's glob runs it: an unreferenced test is no test.
 """
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -151,6 +152,22 @@ class ResearchIndexSnapshot(unittest.TestCase):
             self.assertIn("SOURCE_UNVERIFIED", result.stderr)
             self.assertIn("invalid.md", result.stderr)
             self.assertEqual(output.read_bytes(), b"previous output")
+
+    def test_a_non_utf8_path_is_skipped_if_unindexed_and_refused_if_indexed(self):
+        # HORUS, #172 7830050565: a non-UTF-8 NAME crashed the build with a raw
+        # traceback even when the file was not an indexed suffix.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp) / "repo"
+            head = repo(root, {"a.md": b"# A\nbody\n"})
+            (root / os.fsdecode(b"notes_\xe9.bin")).write_bytes(b"x")
+            git(root, "add", "-A")
+            git(root, "commit", "-qm", "unindexed non-UTF-8 name")
+            self.assertEqual([d["path"] for d in bri.build(root)["documents"]], ["a.md"])
+            (root / os.fsdecode(b"bad_\xe9.md")).write_bytes(b"# Bad\nbody\n")
+            git(root, "add", "-A")
+            git(root, "commit", "-qm", "indexed non-UTF-8 name")
+            with self.assertRaises(bri.SourceUnverified):
+                bri.build(root)
 
     def test_the_cli_index_passes_the_checker_shape_rule(self):
         # The checker accepts input_source=committed_blobs with no tree state
