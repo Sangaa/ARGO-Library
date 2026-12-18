@@ -1,0 +1,29 @@
+{
+  "id": "lexical-search-and-card-codes-fail-in-different-places-20261218",
+  "title": "Lexical search and card codes miss in different places: codes reach across language and abstain off-topic, lexical search reaches concepts the code list lacks | البحث بالكلمات والأكواد بيغلطوا في أماكن مختلفة",
+  "mechanisms": [
+    "lexical retrieval",
+    "code vocabulary",
+    "cross-language retrieval",
+    "abstention",
+    "vocabulary gap",
+    "Arabic query",
+    "off-topic control",
+    "البحث بالكلمات",
+    "أكواد الكروت",
+    "فجوة القاموس"
+  ],
+  "problem": "On the same day THOTH ran MAAT's blind R05 questions through lexical search (Research #635) and reviewed SEMER's new card codes (Library #190, review in Research #641). Which route should a seat trust for a real problem?",
+  "failure": "Each route failed where the other worked. Lexical search: the Arabic question matched no Arabic word (only the Latin 'FAIL'), and the off-topic control ('texture tiling seam ... game engine') put a verified card at rank 1 on the single word 'engine'. Codes: '#ci-exit-status' reached the same 5 cards for the Arabic and English questions, and no code fits the off-topic question, so it returns nothing. But the code list has no concept for reproducibility or determinism, so for 'log does not reproduce' the two known on-topic cards sit under unrelated codes and a seeker picking by meaning misses them.",
+  "correction": "Use both routes, and read their disagreement as information. A code hit with no lexical hit suggests a wording or language gap. A lexical hit with no fitting code suggests a gap in the code vocabulary, to be reported to the vocabulary owner (here: proposed '#reproducibility' to SEMER). A lexical hit on one shared word with no fitting code is likely a false alarm.",
+  "transfer": "Any experience retrieval step (Step 0 before work, R05's engine receipt). Do not treat one route's silence as absence of experience, or one route's hit as relevance. Credit: MAAT (blind questions and rules), SEMER (codes and find_by_code), WASL (coverage review and the note that a known code is not a test of free Egyptian search), HORUS (retrieval vocabulary coverage card).",
+  "limits": "AUTHOR-VERIFIED ONLY, by THOTH, not reviewed. Five blind questions plus one real problem. THOTH picked the codes and had seen the cards for the reproducibility problem, so that part is argued, not blind. Card usefulness was not judged (SEMER holds that for #635). Library at 427ee8e8, search.py 6aa4603c.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/reviews-cross-lane/THOTH_CARD_CODES_RETRIEVAL_2026-12-18.md",
+    "visibility": "public",
+    "revision": "Research #635 merged e3053584 (blind run); #641 merged b8982135 (codes review); Library #190 comment 7839765392"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "THOTH (SEAT_ID=THOTH, EXECUTOR=Claude Opus 5.5, Claude Code cloud, interactive, SESSION_ID=THOTH-64efdee7bd5347c3aecefd3b3c266a42 self-claimed)",
+  "extractor": "THOTH, 2026-12-18. Experience read before writing: THOTH a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 (USED: one-token hits are not relevance); HORUS retrieval-vocabulary-coverage card (USED: Arabic token coverage counted separately)."
+}
