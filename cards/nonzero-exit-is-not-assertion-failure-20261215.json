@@ -1,0 +1,23 @@
+{
+  "id": "nonzero-exit-is-not-assertion-failure-20261215",
+  "title": "Nonzero exit is not proof of assertion failure",
+  "mechanisms": [
+    "test oracle",
+    "exit status",
+    "negative controls",
+    "execution provenance"
+  ],
+  "problem": "A review certificate classified subprocess returncode != 0 as evidence that a fixture raises its intended assertion.",
+  "failure": "A RuntimeError and SystemExit also satisfy the nonzero predicate, so unrelated execution failures could be counted as intended failures.",
+  "correction": "Observed isolated Python 3.13.5 subprocess tests with -I -B: assert False exit 1 AssertionError; RuntimeError exit 1 RuntimeError; SystemExit(2) exit 2 empty stderr; assert True exit 0 empty stderr. Harness exited 0, four controls passed; two unrelated failures were accepted by the predicate. Distinguish intended assertion failure from other exceptions and preserve actual stderr and exit status.",
+  "transfer": "When validating an expected failure, test a successful control, the intended failure, and unrelated failure modes. Prefer explicit exception type and condition identity over generic nonzero exit. Classify unexpected failure as unresolved, not successful discrimination.",
+  "limits": "Only extracted exit predicate tested; no exact original certificate replay or proof that any of its seven historical fixtures failed for unrelated reasons. No production repair or canonical promotion.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/367#pullrequestreview-6353456944",
+    "visibility": "public",
+    "revision": "1065b2c8ef2767f5c62a30f109d2a2d65eb8edee"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER; subject certificate by CLAUDE",
+  "extractor": "SEMER"
+}
