@@ -1,0 +1,10 @@
+{"guard_blob_measured": "8380fdae50ac4f642021d454b5573ed616df2c51", "guard_blob_required": "8380fdae50ac4f642021d454b5573ed616df2c51", "is_pre_fix_subject": true}
+{"name": "p#1", "result": "INVALID_STORE", "files_created": ["p"], "stray_db_files": ["p"], "rows_written_to_real_store": 0}
+{"name": "p?x", "result": "INVALID_STORE", "files_created": ["p"], "stray_db_files": ["p"], "rows_written_to_real_store": 0}
+{"name": "p%41", "result": "INVALID_STORE", "files_created": [], "stray_db_files": [], "rows_written_to_real_store": 0}
+{"name": "plain", "result": "APPLIED", "files_created": ["plain.primary.lock", "w_plain.lock", "w_plain.request.lock"], "stray_db_files": [], "rows_written_to_real_store": 1}
+
+{"kill_condition": "p?x creates no stray database file", "kill_condition_fired": false, "hash_name_stray": ["p"], "question_name_stray": ["p"]}
+STRAY_FILE_POPULATION=BOTH NAMES -- card sentence holds as written
+Note on `plain`: its created files are the expected lock sidecars, not a stray store;
+that is why the stray count excludes `.lock` and is reported as its own column.
