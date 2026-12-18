@@ -11,6 +11,7 @@ a-live-mutation-can-be-committed-by-add-all-20261218 #mutation-testing #guard-de
 a-mutant-found-by-text-order-names-the-wrong-guard-20261218 #mutation-testing #guard-design
 a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 #mutation-testing #test-oracle
 a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218 #mutation-testing #test-oracle
+a-probe-that-re-implements-a-tools-join-measures-another-tool-20261218 #retrieval #claim-scope #mutation-testing
 a-red-is-not-a-guard-being-noticed-20261218 #mutation-testing #test-oracle #evidence-class
 a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 #mutation-testing #test-oracle
 a-removed-guard-can-turn-a-duplicate-into-a-wedge-20261218 #mutation-testing #crash-recovery #idempotency
