@@ -19,7 +19,9 @@ CARD = "author-owned-closure-through-cross-seat-reuse-20261214"
 class CrossRepository(unittest.TestCase):
     def test_real_engine_with_decision_interface(self):
         tool = RESEARCH / "tools" / "session_decision.py"
-        self.assertTrue(tool.is_file(), "actual Research decision interface required")
+        self.assertTrue(tool.is_file(), "actual Research decision interface required: "
+                        f"{tool} is missing; set ARGO_RESEARCH_PATH to an ARGO-Research "
+                        "checkout (default: .research-checkout beside this Library)")
         head = subprocess.check_output(["git", "-C", str(RESEARCH), "rev-parse", "HEAD"],
                                        text=True).strip()
         print("Research checkout:", head, "Library corpus:", REV, flush=True)

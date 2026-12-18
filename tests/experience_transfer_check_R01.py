@@ -41,7 +41,7 @@ class Transfer(unittest.TestCase):
         self.git(repo, "commit", "-qm", "fixture")
         return self.git(repo, "rev-parse", "HEAD"), self.git(repo, "rev-parse", "HEAD:" + path)
 
-    def applied(self, stage="APPLIED_REPORTED", outcome="UNKNOWN"):
+    def applied(self, stage="APPLIED_REPORTED", outcome="UNKNOWN", payload_edit=None):
         r = copy.deepcopy(self.record)
         r.update(status=stage, outcome=outcome, changed_action="use alternate method")
         if stage in ("OUTCOME_EVIDENCED", "INDEPENDENTLY_VALIDATED"):
@@ -50,6 +50,8 @@ class Transfer(unittest.TestCase):
         payload = copy.deepcopy(r)
         if stage == "INDEPENDENTLY_VALIDATED":
             payload["independent_review_ref"] = "reported-review"
+        if payload_edit:
+            payload_edit(payload)
         rev, blob = self.write(self.work, "reuse.json", payload)
         r.update(artifact=dict(revision=rev, blob=blob, path="reuse.json"), artifact_record=payload)
         return r
@@ -99,6 +101,59 @@ class Transfer(unittest.TestCase):
         self.record["source_card"]["revision"] = self.record["source_card"]["blob"]
         code, out = self.run_check(self.record)
         self.assertEqual((code, out["status"]), (2, "UNVERIFIED"))
+
+    # CLAUDE tool test I (Research #565): ten guards the tool enforces and this
+    # suite did not pin. Each test changes one field of an otherwise valid record
+    # and asserts the exact refusal, so a deleted guard turns this file red.
+    def refused(self, r, message):
+        code, out = self.run_check(r)
+        self.assertEqual((code, out["status"], out.get("error")), (2, "UNVERIFIED", message))
+
+    def test_e01_source_blob_not_the_cards(self):
+        self.record["source_card"]["blob"] = "a" * 40
+        self.refused(self.record, "source binding mismatch")
+
+    def test_e02_artifact_blob_not_the_artifacts(self):
+        r = self.applied()
+        r["artifact"]["blob"] = "a" * 40
+        self.refused(r, "artifact blob mismatch")
+
+    def test_e04_stage_outside_the_ladder(self):
+        self.refused(self.applied(stage="PEER_BLESSED"), "unknown reuse stage")
+
+    def test_e05_outcome_outside_the_set(self):
+        self.refused(self.applied(outcome="GREAT"), "unknown outcome")
+
+    def test_e07_record_disagrees_with_committed_artifact(self):
+        r = self.applied()
+        r["artifact_record"] = dict(r["artifact_record"], consumer="someone else")
+        self.refused(r, "consuming artifact record mismatch")
+
+    def test_e10_independent_stage_without_review_reference(self):
+        r = self.applied("INDEPENDENTLY_VALIDATED", "SUCCESS",
+                         payload_edit=lambda p: p.pop("independent_review_ref", None))
+        self.refused(r, "missing reported review reference")
+
+    def test_e12_result_evidence_absent_from_artifact(self):
+        r = self.applied("OUTCOME_EVIDENCED", "SUCCESS",
+                         payload_edit=lambda p: p.pop("result_evidence", None))
+        self.refused(r, "unbound result evidence")
+
+    def test_e13_no_stated_limitations(self):
+        self.record.pop("limitations")
+        self.refused(self.record, "missing reuse context")
+
+    def test_e14_result_blob_not_the_files(self):
+        # the artifact carries the same wrong blob, so only the blob guard decides
+        fake = "a" * 40
+        r = self.applied("OUTCOME_EVIDENCED", "SUCCESS",
+                         payload_edit=lambda p: p["result_evidence"].update(blob=fake))
+        r["result_evidence"]["blob"] = fake
+        self.refused(r, "result evidence blob mismatch")
+
+    def test_e19_source_revision_is_a_mutable_ref(self):
+        self.record["source_card"]["revision"] = "HEAD"
+        self.refused(self.record, "full commit OID required")
 
 if __name__ == "__main__":
     unittest.main()
