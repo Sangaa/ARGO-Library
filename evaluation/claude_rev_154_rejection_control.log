@@ -1,0 +1,21 @@
+subject    : tools/horus_receipt_integration/  (read by relative path; no absolute path recorded)
+python     : 3.13.18
+
+[ok  ] A1 tamper_control.py blob == card: measured c21d7f10917c, card cites c21d7f10917c
+[ok  ] A2 tamper_control.log blob == card: measured 6837062eeb86, card cites 6837062eeb86
+[ok  ] B1 tamper fixture row count: the shipped fixture carries 2 row(s); the card says three
+[ok  ] C1 identity gate passes on the fixture: idgate=True -- so identity count cannot reject first, as the card says it could
+[ok  ] C2 HMAC is the only refusing predicate: failing predicates = ['hmac']
+[ok  ] C3 POSITIVE CONTROL: probe can see a confound: three-row batch -> idgate=False; C1-C2 are therefore not blind
+[ok  ] D0 baseline: all four arms green: exit=0 BASELINE_GREEN
+[ok  ] D M1_drop_hmac_verification: exit=1 fired=ARM1_REJECTION, expected ARM1_REJECTION
+[ok  ] D M2_insert_before_validation: exit=1 fired=ARM2_NO_SIDE_EFFECT, expected ARM2_NO_SIDE_EFFECT
+[ok  ] D M3_break_identity_gate: exit=1 fired=ARM3_RECOVERY, expected ARM3_RECOVERY
+[ok  ] D M4_close_forgery_hole: exit=1 fired=ARM4_FORGERY_ACCEPTED, expected ARM4_FORGERY_ACCEPTED
+
+11/11 rows ok
+SCOPE: blob identity, the fixture's row count and refusing predicate, and whether
+  each of the control's four assertions is load-bearing. It says NOTHING about the
+  HMAC construction, the other probes in the lane, the card's antecedent credits,
+  or any Python other than the one printed above.
+REV_154=PASS

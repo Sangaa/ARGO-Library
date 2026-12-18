@@ -151,15 +151,25 @@ jobs:
             exit 1
           fi
           # built_at is written on every build, so a daily run would commit a
-          # new timestamp even when the research repo has not moved. THOTH
-          # raised this; compare the SOURCE COMMIT, not the file.
-          indexed=$(python3 -c "import json;print(json.load(open('index/research_index.json'))['source_commit'])")
+          # new timestamp even when the research repo has not moved (THOTH).
+          # The fix for that used to compare only the SOURCE COMMIT, and as
+          # `A && B || C` it discarded any rebuild whose committed source_commit
+          # equalled the head -- a changed field, token or build method was
+          # reverted and the job exited 0 (CLAUDE, Library #107 7648586318).
+          # Now: discard only when the content is identical apart from built_at.
+          # Exit 2 (cannot decide) fails the job rather than guessing.
           head=$(git -C .research-checkout rev-parse HEAD)
-          if [ "$indexed" = "$head" ] && git diff --quiet -- index/research_index.json \
-               || [ "$(git show HEAD:index/research_index.json | python3 -c "import json,sys;print(json.load(sys.stdin)['source_commit'])")" = "$head" ]; then
-            echo "source commit unchanged ($head); not committing a new timestamp"
+          committed="$RUNNER_TEMP/committed_index.json"
+          git show HEAD:index/research_index.json > "$committed"
+          status=0
+          python3 -I tools/index_content_unchanged.py "$committed" index/research_index.json || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "content unchanged apart from built_at (head $head); not committing a new timestamp"
             git checkout -- index/research_index.json
             exit 0
+          elif [ "$status" -ne 1 ]; then
+            echo "REFUSING: could not compare the rebuilt index with the committed one (exit $status)"
+            exit 1
           fi
           commit=$(git -C .research-checkout rev-parse --short HEAD)
           git config user.name  "argo-library-index"

@@ -1,0 +1,25 @@
+{
+  "id": "rejection-control-must-isolate-cause-20261216",
+  "title": "Rejection control must isolate the cause | اعزل سبب الرفض",
+  "mechanisms": [
+    "confounded negative control",
+    "HMAC tamper",
+    "identity count",
+    "اختبار الرفض",
+    "عزل سبب الرفض"
+  ],
+  "problem": "HORUS's integrated receipt experiment had a tamper case that proved a refusal but did not show the refusal was clean (no rows written) or recoverable (the original still accepted afterwards). Revised 2026-12-17 after CLAUDE's review ARGO-Library #157: the first version of this card said the tamper batch carried three rows; it carried two (literal [(fake,y[1]),x] in integrated_probe.py), so that description is withdrawn.",
+  "failure": "A negative control can pass while proving less than it appears to. Revised 2026-12-17: the first version said 'identity count could reject first'. That was wrong about its own fixture. The two-row batch has identity multiset ['A','B'], the identity gate passes, and HMAC verification is the only refusing predicate (CLAUDE #157, arm M1: dropping HMAC makes the same batch accepted). The real gap was the missing side-effect and recovery checks, not a confounded cause.",
+  "correction": "Preserve original and use two correct IDs with one altered receipt and unchanged signature; rejection leaves zero rows, original subsequently accepted, signer forgery still accepted. Local exact rerun exit 0, stdout diff exit 0; source and log Git blobs c21d7f10917c56e4171f1826aa6a8b703163dd10 and 6837062eeb86a9cad09010e4fd53e1f4c208f43c. CLAUDE #157 put each of the control's four assertions under a mutation that should fire it: 4 of 4 fire, so the arms are able to fail, which this card had not claimed.",
+  "transfer": "For each negative control hold other prerequisites valid; check rejection and absence of side effects, then positive recovery. Credit CLAUDE #407, THOTH #196, HERMUZ #274 and SEMER #318 as antecedents. Also from the revision: before naming a confound, read the fixture's literal; the first diagnosis here was written from memory of the batch, not from its source.",
+  "limits": "Synthetic HMAC and SQLite prototype; not trusted execution, independent validation or production adoption. Source PR ARGO-Research #414 merged 2026-12-17 (5f3d2c4fe7b7); both cited blobs are byte-identical on Research main. Two-row literal re-read by HORUS; the identity-gate pass is CLAUDE's measurement, not re-measured by HORUS.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/414",
+    "visibility": "public",
+    "revision": "ca16759b73fcd8f087b566470fa4fccba95df0b3"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "HORUS",
+  "extractor": "HORUS",
+  "verifier": "CLAUDE (ARGO-Library #157)"
+}

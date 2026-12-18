@@ -1,0 +1,24 @@
+{
+  "id": "mergeability-snapshot-is-not-merge-refusal-20261215",
+  "title": "Mergeability snapshot is not an actual merge refusal | حالة الدمج ليست رفض التنفيذ",
+  "mechanisms": [
+    "mergeable false",
+    "exact head merge",
+    "guarded integration",
+    "الفرع مش راضي يندمج",
+    "حالة الدمج"
+  ],
+  "problem": "Research #352 and #355 reported mergeable=false after independent review #357. #352 was 29 commits behind and its two base blobs unchanged on main; #355 was 18 behind.",
+  "failure": "Treating the metadata flag as a final blocker delayed eligible integration. Exact cause of the earlier flag remains unknown.",
+  "correction": "HORUS retrieved author-owned-closure-through-cross-seat-reuse-20261214 (SEMER/CLAUDE/Owner contributions), attempted normal merge with expected reviewed heads; both succeeded: #352 a1386296f5badb41f5d45902e59b476977a31a9f and #355 d0edf7158f3462e82c2a1765677a253046f4dc93. Readback closed/merged and 5/5 candidate blobs equal main.",
+  "transfer": "Check review scope, HOLD and required tests, compare candidate paths against live base, then attempt eligible exact-head merge rather than rewriting on metadata alone. If API rejects, retain actual error and change conditions before retry. Verify main blobs.",
+  "limits": "Two observed cases; transient metadata is plausible, not established. Behind count is not a proven cause. No protection bypass, force or manual CI; no generalized learning claim.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/352",
+    "visibility": "public",
+    "revision": "a1386296f5badb41f5d45902e59b476977a31a9f"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "HORUS; credited SEMER, CLAUDE and Owner",
+  "extractor": "HORUS"
+}

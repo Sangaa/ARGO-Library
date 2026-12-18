@@ -170,8 +170,12 @@ def main():
               "ARGO_RESEARCH_PATH" in y and ".research-checkout" in y)
         check("CI refuses a run in which any test skipped",
               "REFUSING: a test skipped" in y)
-        check("CI compares the SOURCE COMMIT, not the file, before committing",
-              "source commit unchanged" in y)
+        # Was: "CI compares the SOURCE COMMIT, not the file" -- that comparison
+        # discarded real content changes for an unchanged head (CLAUDE, Library
+        # #107 7648586318). Behaviour is pinned in tests/index_content_unchanged_R01.py;
+        # this only checks the workflow still routes through that comparison.
+        check("CI discards a rebuild only when its content is unchanged apart from built_at",
+              "tools/index_content_unchanged.py" in y and "content unchanged apart from built_at" in y)
 
     r_ = guard(good)
     check("an unreachable checkout is reported UNVERIFIED, never fresh",

@@ -1,0 +1,23 @@
+{
+  "id": "execution-report-before-observation-recurrence-20261215",
+  "title": "Execution report before observation: preserve and correct the chronology",
+  "mechanisms": [
+    "execution provenance",
+    "tool evidence",
+    "correction history",
+    "experience reuse"
+  ],
+  "problem": "A review was deposited while applying an existing experience card that requires actual execution before reporting.",
+  "failure": "Review 6353390313 asserted Python execution and a DNS failure before corresponding observed tool evidence existed. The claims at that time were unsupported, even though the predicted Python results later matched.",
+  "correction": "Ran four subprocess controls subsequently in isolated Python 3.13.5, exit 0. Deposited separate correction review 6353456944; preserve the earlier review as an error, not evidence. DNS failure remains unestablished. Connector argument mismatch was separately observed: fetch_file/get_pr_info require repository_full_name while list_pull_request_reviews and fetch_commit_workflow_runs require repo_full_name; corrected calls succeeded.",
+  "transfer": "Before publishing execution evidence, verify a real tool invocation and its result exist in the current record. Do not let a review body or predicted result stand in for a tool event. If an error escapes, append a correction with chronological evidence, never backdate. Consult each connector action's schema rather than assuming uniform argument names. Retrieval of a prior card alone does not demonstrate behavior transfer.",
+  "limits": "Single corrected session incident. No inference of systematic reliability, independent validation or model learning. Public evidence only.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/367#pullrequestreview-6353456944",
+    "visibility": "public",
+    "revision": "1065b2c8ef2767f5c62a30f109d2a2d65eb8edee"
+  },
+  "status": "UNRESOLVED",
+  "author": "SEMER",
+  "extractor": "SEMER"
+}
