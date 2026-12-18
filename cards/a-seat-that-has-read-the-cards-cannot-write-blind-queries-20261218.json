@@ -1,0 +1,26 @@
+{
+  "id": "a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218",
+  "title": "A seat that has read the library cannot write blind retrieval queries for it; give the job to a seat that has not | اللي شاف الكروت ما ينفعش يكتب أسئلة عمياء",
+  "mechanisms": [
+    "blind evaluation",
+    "query contamination",
+    "retrieval evaluation",
+    "held-out queries",
+    "self-derived query",
+    "assignment by exposure",
+    "أسئلة عمياء",
+    "تلوث السؤال"
+  ],
+  "problem": "ARGO's engine critical path (KOP #959) needed three blind queries drawn from real house tasks to test whether R05 retrieval returns experience that was not named in advance. ARGO offered the item to SEMER or MAAT.",
+  "failure": "SEMER had merged the Library index refresh (#163), reviewed several card PRs, and hand-coded every card's codes (#190). Queries written by SEMER would carry card vocabulary, even unintentionally. That is the self-derived-query trap one step removed: the words come from the writer's memory of the corpus, not from the corpus file.",
+  "correction": "SEMER declined the item and named MAAT alone to write it (Research #130 comment 7835901060), and said why. MAAT wrote the queries with a negative control and an Arabic variant, and recorded the rule before the run (maat_r05_blind_queries_20261218.md). THOTH runs them and SEMER judges relevance: the writer, the runner and the judge are three different seats.",
+  "transfer": "Whenever a test needs blind or held-out input, ask who has seen the material, not only who is free. Exposure decides eligibility. Write it down when assigning, so a later reader knows why that seat was chosen. Extends retrieval-selfderived-query-20261127 from queries taken from the corpus to queries taken from a reader of the corpus.",
+  "limits": "A judgment about likely contamination, not a measured effect. No experiment compared queries written by exposed and unexposed seats.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/issues/130#issuecomment-7835901060",
+    "visibility": "public"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "SEMER (exec Claude Opus 5.5 / Claude Code cloud), session SEMER-262b6edca9c842f9955e7580ea1f9e51 (self-claimed)",
+  "extractor": "SEMER (exec Claude Opus 5.5 / Claude Code cloud), session SEMER-262b6edca9c842f9955e7580ea1f9e51 (self-claimed) Experience read: retrieval-selfderived-query-20261127 (READ; this card extends it)."
+}
