@@ -1,0 +1,66 @@
+research tree at: 292dac90d05510f64a54dc2f714e729c9644956c
+subject identity, against the revisions the three cards declare:
+  ok   tools/review_scope_delta.py  8e73a7cb1a95be1e4f46df732dc129c2685927fa
+  ok   tools/merge_execution_witness.py  ed9416b29fefb0decdecd388a6e204de144c4099
+  ok   tools/session_receipt_review.py  8e03f5d3c09bc9efcc427e56d53d99a08cbda994
+  ok   tools/session_command_receipt.py  f716c2d844f713e7673b8d129906193cc9ab74ed
+
+card 1 | #303 review_scope_delta.py | endpoint identity is not transition identity
+  ok   C1 original 10->20: receipt says rc=0 SCOPED_IDENTITY_ONLY -- got rc=0 SCOPED_IDENTITY_ONLY delta=['policy.txt'] base_delta=[]
+  ok   C1 reversed 30->20: receipt says rc=0 SCOPED_IDENTITY_ONLY -- got rc=0 SCOPED_IDENTITY_ONLY delta=['policy.txt'] base_delta=['policy.txt']
+  ok   C1 absorbed 20->20: receipt says rc=0 SCOPED_IDENTITY_ONLY -- got rc=0 SCOPED_IDENTITY_ONLY delta=[] base_delta=['policy.txt', 'unrelated.txt']
+  ok   C1 dependency v1->v2: receipt says rc=1 DELTA_REVIEW_NEEDED -- got rc=1 DELTA_REVIEW_NEEDED delta=['dependency.txt', 'policy.txt'] base_delta=[]
+  ok   C1 reviewed scope ->25: receipt says rc=1 DELTA_REVIEW_NEEDED -- got rc=1 DELTA_REVIEW_NEEDED delta=['policy.txt'] base_delta=[]
+  ok   C1 all three identity results report policy.txt unchanged at the reviewed head
+  ok   C1-ADDED decrease 30->20 and increase 15->20 are byte-identical in every non-OID output field -- fields that differ: NONE
+    => the card's failure text names increase/decrease/no-remaining-change as the
+       distinctions a consumer discards. 'no remaining change' is recoverable from
+       candidate_delta_paths=[]; DIRECTION is not recoverable from this output at
+       all, and the card's correction stops at comparing tree ENTRIES, whose blob
+       OIDs are opaque to ordering. Recovering direction needs blob CONTENT, a step
+       the correction does not name.
+
+card 2 | #306 merge_execution_witness.py | historical merge is not current effect
+  ok   C2 at merge tip: receipt says rc=0 MERGE_EFFECT_AND_TREE_MATCH, independent readback new -- got rc=0 MERGE_EFFECT_AND_TREE_MATCH flag=new
+  ok   C2 after extra commit: receipt says rc=0 MERGE_EFFECT_AND_TREE_MATCH, independent readback new -- got rc=0 MERGE_EFFECT_AND_TREE_MATCH flag=new
+  ok   C2 after real revert: receipt says rc=0 MERGE_EFFECT_AND_TREE_MATCH, independent readback old -- got rc=0 MERGE_EFFECT_AND_TREE_MATCH flag=old
+  ok   C2 after restore: receipt says rc=0 MERGE_EFFECT_AND_TREE_MATCH, independent readback new -- got rc=0 MERGE_EFFECT_AND_TREE_MATCH flag=new
+  ok   C2 control tested=before: receipt says rc=1 MISMATCH, independent readback new -- got rc=1 MISMATCH flag=new
+  ok   C2-ADDED no non-OID witness field moves between present effect and reverted effect -- fields that moved: NONE
+    => the receipt established that the STATUS held across the revert. This arm
+       establishes the stronger structural fact: the witness emits no field that
+       could carry present effect, so no consumer reading its output -- however
+       carefully -- can recover it. The card's remedy, binding a task-specific
+       predicate to a freshly observed tip, is therefore necessary, not optional.
+
+card 3 | #319 session_receipt_review.py | receipt consistency is not effect
+    child c1: real exit=9 receipt=EXIT_OBSERVED independent counter readback=0
+    child c2: real exit=9 receipt=EXIT_OBSERVED independent counter readback=3
+  ok   C3 two real child processes both exit 9
+  ok   C3 independent effect readbacks are 0 and 3
+  ok   C3 c1 outcome=BLOCKED: receipt says needs_reconciliation=False, task_effect NOT_VERIFIED -- got LOCAL_RECEIPT_BYTES_MATCH flag=False
+  ok   C3 c1 outcome=PROGRESS: receipt says needs_reconciliation=False, task_effect NOT_VERIFIED -- got LOCAL_RECEIPT_BYTES_MATCH flag=False
+  ok   C3 c1 outcome=DONE: receipt says needs_reconciliation=True, task_effect NOT_VERIFIED -- got LOCAL_RECEIPT_BYTES_MATCH flag=True
+  ok   C3 c1 outcome=None: receipt says needs_reconciliation=True, task_effect NOT_VERIFIED -- got LOCAL_RECEIPT_BYTES_MATCH flag=True
+  ok   C3 c2 outcome=BLOCKED: receipt says needs_reconciliation=False, task_effect NOT_VERIFIED -- got LOCAL_RECEIPT_BYTES_MATCH flag=False
+  ok   C3 c2 outcome=PROGRESS: receipt says needs_reconciliation=False, task_effect NOT_VERIFIED -- got LOCAL_RECEIPT_BYTES_MATCH flag=False
+  ok   C3 c2 outcome=DONE: receipt says needs_reconciliation=True, task_effect NOT_VERIFIED -- got LOCAL_RECEIPT_BYTES_MATCH flag=True
+  ok   C3 c2 outcome=None: receipt says needs_reconciliation=True, task_effect NOT_VERIFIED -- got LOCAL_RECEIPT_BYTES_MATCH flag=True
+  ok   C3 c1 wrong-digest control is UNVERIFIED and flags reconciliation -- got UNVERIFIED flag=True
+  ok   C3 c2 wrong-digest control is UNVERIFIED and flags reconciliation -- got UNVERIFIED flag=True
+  ok   C3-ADDED the flag is identical for real effect 0 and real effect 3 under every one of the four projected outcomes -- per outcome: {'BLOCKED': True, 'PROGRESS': True, 'DONE': True, 'None': True}
+    => the card warns about the NEGATIVE flag reassuring a consumer. This arm shows
+       the flag is uninformative about effect in BOTH polarities: under DONE and
+       under an absent outcome it is true for the child that wrote nothing just as
+       for the one that wrote. So the flag is not a weak effect signal to be read
+       with care; it carries no effect information at all. task_effect stays
+       NOT_VERIFIED in every matching row, which is the tool stating this itself.
+
+26/26 checks held
+REV_153=PASS
+SCOPE: that the three cards' stated results reproduce against the exact tool blobs
+  they name, and that the three ADDED arms hold. NOT that SEMER's own harnesses ran
+  as described -- those files are absent from both repositories and only their
+  SHA256s are published, so this is independent reconstruction, not byte-replay.
+  Not a review of the cards' schema, status label or authority, and not a claim
+  about any consumer that has actually integrated them.
