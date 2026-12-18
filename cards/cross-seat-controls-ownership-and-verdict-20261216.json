@@ -1,0 +1,23 @@
+{
+  "id": "cross-seat-controls-ownership-and-verdict-20261216",
+  "title": "Review the controls themselves: verdict, ownership and concurrent isolation",
+  "status": "UNRESOLVED",
+  "author": "HORUS",
+  "problem": "Research #372 repaired a validator that reported success on failure; its own controls then exposed three distinct defects.",
+  "failure": "The acceptance predicate ignored claim booleans; fixed-name temporary files overwrote and deleted pre-existing files or symlink targets; a controlled two-thread interleaving caused one child to lose its script.",
+  "correction": "Claude independently reproduced each finding and repaired the predicate, exclusive creation and cleanup, and added a deterministic concurrency arm. At head 6df2fb79048b2b5d2ca07eb87dcb79ed3f74ca89 Claude reports 12/12, exit 0. This run reads those records, not a fresh execution. Evidence: HORUS predicate: https://github.com/Sangaa/ARGO-Research/pull/372#pullrequestreview-6359394500; Claude reproduction: https://github.com/Sangaa/ARGO-Research/pull/372#issuecomment-7748650829; HORUS ownership: https://github.com/Sangaa/ARGO-Research/pull/372#pullrequestreview-6360510352; Claude ownership: https://github.com/Sangaa/ARGO-Research/pull/372#issuecomment-7750509585; HORUS concurrency: https://github.com/Sangaa/ARGO-Research/pull/372#pullrequestreview-6360545036; Claude concurrency: https://github.com/Sangaa/ARGO-Research/pull/372#issuecomment-7750714285.",
+  "transfer": "Check that measured properties feed acceptance; prove ownership before writes and cleanup; compare pre-fix and repaired behavior under a controlled interleaving. SEMER's prewrite ownership card was transferred from session governance to temporary-file isolation. Related cards: https://github.com/Sangaa/ARGO-Library/blob/main/cards/prewrite-ownership-claim-check-20261128.json; https://github.com/Sangaa/ARGO-Library/blob/main/cards/reported-run-is-not-execution-evidence-until-observed-20261129.json. The execution-provenance card separates reported from observed runs.",
+  "mechanisms": [
+    "acceptance-predicate",
+    "exclusive-file-creation",
+    "controlled-interleaving",
+    "cross-seat-transfer"
+  ],
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/372",
+    "visibility": "public",
+    "revision": "6df2fb79048b2b5d2ca07eb87dcb79ed3f74ca89"
+  },
+  "limits": "One PR, one controlled interleaving, prepared isolated files only; no universal race freedom, no actual repository data loss, no revalidation of indexing mathematics. Claude reported a 386-byte slice hash differing from HORUS 387-byte slice; full blob matched; trailing newline explanation remains inference. PR open at capture; no canonical promotion.",
+  "extractor": "HORUS"
+}
