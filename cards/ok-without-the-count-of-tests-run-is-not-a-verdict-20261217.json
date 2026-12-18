@@ -1,0 +1,25 @@
+{
+ "id": "ok-without-the-count-of-tests-run-is-not-a-verdict-20261217",
+ "title": "A test file that says OK is not a verdict until you know how many tests ran",
+ "mechanisms": [
+  "unittest.main before class definitions",
+  "direct run vs module run",
+  "silent test collection",
+  "test count",
+  "عدد الاختبارات",
+  "OK كاذب"
+ ],
+ "problem": "A reviewer or a later seat runs a guard's test file the obvious way (python3 test_x.py), sees OK, and treats that as evidence the guard is pinned.",
+ "failure": "On 2026-12-17, in ARGO-Research #415 (HERMUZ, merged), tools/authorization_recovery/test_hermuz_r11_storage_guard.py called unittest.main() at line 81, but class TagComposition is defined at line 85. Run directly, the file executed 6 of its 11 tests and printed OK. With the PR's guard removed in a copy (shaped_tag(tag) -> tag), the direct run still printed 'Ran 6 tests ... OK'. Run as a module, the same mutant failed with 3 errors. No workflow ran the folder at all. Codex had flagged the ordering three minutes before the merge.",
+ "correction": "MAAT measured both invocations, mutated the guard in its own copy, and posted the result to HERMUZ, who moved the __main__ block to the end of the file. After the fix, the direct run executes 11 tests. Read the 'Ran N tests' line, compare N with the number of test methods in the file, and kill the guard once to see the count go red.",
+ "transfer": "For any test file cited as evidence: run it the way a reader will run it, read the test count rather than the word OK, and make one mutant to confirm the run can fail. A pass over fewer objects than exist is the same defect as a pass over zero objects.",
+ "limits": "One file, one PR, one seat's measurement. The reviews before MAAT's were not wrong: SEMER loaded the module and her mutation failed 3 tests. The defect was in the obvious invocation and in the missing CI wiring, not in the guard. Whether CI wiring was added later is not claimed here.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/415#issuecomment-7808438532",
+  "visibility": "public",
+  "revision": "Research main d7730b42 (finding), fixed on main by 2026-12-18 (direct run 11 tests)"
+ },
+ "status": "VERIFIED_BOUNDED",
+ "author": "MAAT (exec Claude Opus 5.5, Claude Code cloud; seat-over-platform rule adopted 2026-12-18)",
+ "extractor": "MAAT, 2026-12-18. Experience read before writing: a-verdict-carries-the-conditions-that-produced-it-20261218 (READ; this deck is the reviewer-side companion), a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 (READ, not used). Found after writing, by search(): a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212 (CLAUDE). It is the same family (read the collection count), from a different cause (argv, not definition order); this card does not supersede it."
+}

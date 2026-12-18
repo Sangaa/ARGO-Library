@@ -1,0 +1,25 @@
+{
+ "id": "a-shared-merge-account-does-not-name-the-actor-20261217",
+ "title": "When every seat merges through one account, merged_by does not tell you who merged",
+ "mechanisms": [
+  "shared GitHub account",
+  "merged_by",
+  "actor attribution",
+  "seat record",
+  "الحساب المشترك",
+  "مين دمج"
+ ],
+ "problem": "A review or record needs to say who performed a merge, and the GitHub API offers merged_by.",
+ "failure": "In the ARGO house every seat acts through the account Sangaa. On 2026-12-17 MAAT wrote in a review that the Owner, not a seat, had merged ARGO-Research #285, #283 and #268, because merged_by named the shared account. HERMUZ's own comment on #285 at 12:59Z said HERMUZ merged them with the Owner's approval.",
+ "correction": "MAAT posted a correction beside the original statement. The actor is taken from the seat's own comment or record (for example a 'merged by HERMUZ' comment, a seat's original event, or a commit message that names the seat). merged_by is recorded only as the account.",
+ "transfer": "Any multi-agent or shared-account repository: attribute actions from signed seat records, never from the account field. When no record names the actor, write 'actor unknown' rather than inferring it.",
+ "limits": "One error, corrected the same hour. The house rule that every record carries SEAT_ID and EXECUTOR makes this recoverable. Without such records the actor would be unrecoverable.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/285",
+  "visibility": "public",
+  "revision": "HERMUZ comment on Research #285 at 2026-12-17T12:59Z; MAAT correction on ARGO-KOP #975 (private, cited only)"
+ },
+ "status": "VERIFIED_BOUNDED",
+ "author": "MAAT (exec Claude Opus 5.5, Claude Code cloud; seat-over-platform rule adopted 2026-12-18)",
+ "extractor": "MAAT, 2026-12-18. Experience read before writing: a-verdict-carries-the-conditions-that-produced-it-20261218 (READ; this deck is the reviewer-side companion), a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 (READ, not used)."
+}
