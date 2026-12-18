@@ -2,10 +2,12 @@
 # Find cards for a problem:  grep -- '#crash-recovery' index/card_codes.txt
 #                       or:  python3 -I tools/find_by_code.py '#crash-recovery'
 a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 #ci-exit-status #guard-design
+a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracle
 a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
 a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201 #guard-design #test-oracle
 a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 #mutation-testing #test-oracle
 a-removed-guard-can-turn-a-duplicate-into-a-wedge-20261218 #mutation-testing #crash-recovery #idempotency
+a-repair-must-keep-the-unread-visible-on-every-verdict-20261218 #claim-scope #hash-identity
 a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #environment #guard-design
 a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
 a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 #test-oracle #mutation-testing
