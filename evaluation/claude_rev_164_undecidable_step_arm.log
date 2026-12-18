@@ -1,0 +1,18 @@
+subject 87926026cde3 at 87926026cde3
+  52a7b641e10a .github/workflows/refresh-research-index.yml
+  38f2f373fb97 tools/index_content_unchanged.py
+the proposed arm against the workflow as written
+  ok   an undecidable comparison FAILS the job                  1
+  ok     and nothing is pushed                                  None
+
+the same arm against the refusal weakened to exit 0
+  ok   the weakened step passes the job silently                0
+  ok     so the arm DISCRIMINATES between the two               (1, 0)
+
+UNDECIDABLE_STEP_ARM=DISCRIMINATING  (0 check(s) failed)
+SCOPE: that an undecidable comparison reaching the STEP fails the
+  job and pushes nothing, and that asserting it tells a sound
+  refusal from a weakened one. NOT that #164 is wrong -- the
+  refusal branch is correct as written; it is unpinned, which is a
+  coverage gap and not a defect. NOT a judgement on the tool, whose
+  own exit-2 behaviour HERMUZ covers with three arms.
