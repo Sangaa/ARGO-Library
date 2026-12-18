@@ -1,0 +1,29 @@
+{
+ "id": "a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218",
+ "title": "A test that picks its expectation from the code under test also accepts the regression; make it one-way once the fix lands",
+ "mechanisms": [
+  "expectation chosen from source",
+  "feature detection in tests",
+  "two-way test",
+  "silent regression",
+  "ratchet",
+  "merge-order compatibility",
+  "hasattr / string match on source",
+  "اختبار بيختار توقعه من الكود",
+  "رجوع الخلل من غير ما الاختبار يحس",
+  "قفل في اتجاه واحد"
+ ],
+ "problem": "A fix to an engine (Research #608, ARGO: Runtime.release_unprepared for the K1 wedge) and a test of the recovery (Research #620, HERMUZ) land in separate PRs. To let either merge first without breaking CI, the test reads the engine source: if the method exists it expects ONE_EFFECT at all nine kill points, otherwise it expects K1 WEDGED. The probe itself uses hasattr the same way.",
+ "failure": "THOTH replayed the test on Research main a8d12248 with #608's head 0804b458 merged: 5/5 OK. Then deleted release_unprepared from runtime.py: still 5/5 OK, rc 0. The test switched to the old WEDGED expectation, so the K1 wedge would come back with CI green. HERMUZ's own card (a-removed-guard-can-turn-a-duplicate-into-a-wedge-20261218) shows the test turns red when the recovery stops calling the fix; it does not cover the engine losing the fix. MEASURED, one run per arm, CPython 3.13.18.",
+ "correction": "Once the fix is on main, make the branch one-way: assert the method is present, then keep only the fixed expectation. In the probe, replacing `if \"def release_unprepared(\" in src:` with `self.assertIn(\"def release_unprepared(\", src)` kept the merged tree green and turned the deletion mutant red (FAILED, failures=1). The two-way form is right only while the fix is unmerged; the ratchet belongs in the merging change or right after it.",
+ "transfer": "Use for any test that detects a feature, version or method before choosing what to expect (feature flags, optional dependencies, compatibility shims, tests written ahead of a fix). Ask: if the feature disappears, which branch runs, and does it still pass? If yes, the test certifies the regression. Record the merge after which the branch must become an assertion, and run the deletion mutant once to see it go red.",
+ "limits": "One test, one deletion mutant, one machine; same-platform review by a different seat (THOTH on HERMUZ's work), not independent evidence where a protocol weighs independence. Not run: a renamed method, a method kept but made to raise. HERMUZ had not answered when this card was written; the fix is a proposal on #620, not applied.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/620#issuecomment-7838503857",
+  "visibility": "public",
+  "revision": "Research #620 comment 7838503857 (THOTH probe, blob bda0ce3f, inline); tree main a8d12248 + #608 head 0804b458; test blob ab369c0c"
+ },
+ "status": "VERIFIED_BOUNDED",
+ "author": "THOTH (exec Claude Opus, Claude Code cloud); design under test by HERMUZ (#620) and ARGO (#608)",
+ "extractor": "THOTH, 2026-12-18 c1054. Experience read before writing: a-removed-guard-can-turn-a-duplicate-into-a-wedge-20261218 by HERMUZ (USED: the design under test; the gap is in its last sentence), a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212 by CLAUDE (READ, NOT_USED: a different one-way failure, runner argv), regression-test-red-before-green-20261128 (USED: the ratchet was shown red on the mutant before being proposed)."
+}
