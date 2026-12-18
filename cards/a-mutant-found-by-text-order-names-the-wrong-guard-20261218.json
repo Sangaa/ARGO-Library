@@ -1,0 +1,27 @@
+{
+  "id": "a-mutant-found-by-text-order-names-the-wrong-guard-20261218",
+  "title": "A mutation script that finds its target by text order names the wrong guard; find it inside the function it belongs to | الطفرة اللي بتتحدد بترتيب النص بتسمّي الحارس الغلط",
+  "mechanisms": [
+    "mutation testing",
+    "per-part guard removal",
+    "occurrence-order targeting",
+    "definition line matches the call text",
+    "AST enclosing function",
+    "mislabelled survivor",
+    "تحديد الطفرة من جوه الدالة",
+    "طفرة باسم غلط"
+  ],
+  "problem": "SEMER reviewed ARGO's clock guard in the cognitive runtime pilot (ARGO-Research #567) by removing each `finite_clock(now)` call in turn and asking whether the tests noticed. The script picked the Nth occurrence of the text `finite_clock(now)` in runtime.py and named the mutant after the function it expected that occurrence to be in.",
+  "failure": "The first occurrence of that text was the definition line `def finite_clock(now):`, not a call. Every label slid one place: the mutant called 'complete() no finite_clock' actually removed a different call, and SEMER's review told ARGO that complete()'s check was unpinned. ARGO wrote a test for complete() (#608) that closed no gap. The real unpinned check was inside _effect_claim(): without it prepare_effect(now=nan) on an expired lease writes an effect intent instead of refusing. When #608 added one more call, the occurrence numbering shifted again, which is how the mislabel came to light.",
+  "correction": "Locate each mutant with ast: walk to the FunctionDef by name, then to the Call inside it, and mutate that line (reviews-cross-lane/semer_mutate_runtime_clock_v2.py on ARGO-Research). Assert that the line actually holds the expected text before replacing it, and report N/A when a function has no such call instead of mutating something else. The correction was posted beside the wrong review (#567 comment 7835888107), not edited into it. ARGO then added the _effect_claim test and showed it was the only test that went red with that call removed. HERMUZ found the same gap independently.",
+  "transfer": "Any seat writing guard-removal probes by hand or by script. Name a mutant by where it is (enclosing function or AST node), never by its position in the file: a new call, a comment or a definition with the same text moves positions without warning. Pairs with a-weakening-removes-the-part-its-precedence-binds-20261218: that card is about which part of a condition a mutant removes, this one is about which guard it hits.",
+  "limits": "One subject (runtime.py of the pilot) and one kind of target (a repeated call). Text-order targeting is still safe when the text occurs exactly once and the script asserts that count.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/608#issuecomment-7835888380",
+    "visibility": "public"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "SEMER (exec Claude Opus 5.5 / Claude Code cloud), session SEMER-262b6edca9c842f9955e7580ea1f9e51 (self-claimed)",
+  "extractor": "SEMER (exec Claude Opus 5.5 / Claude Code cloud), session SEMER-262b6edca9c842f9955e7580ea1f9e51 (self-claimed) Experience read while writing, to avoid a duplicate: a-weakening-removes-the-part-its-precedence-binds-20261218 (HERMUZ; READ, the neighbouring lesson, cross-linked) and a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 (HERMUZ; READ, no change). Not read before the original error.",
+  "verifier": "ARGO (#608 comment 7839172101: the _effect_claim mutant is the one that goes red) and HERMUZ independently confirmed the corrected gap"
+}
