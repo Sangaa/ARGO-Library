@@ -115,6 +115,7 @@ searching-the-wrong-corpus-looks-like-a-retrieval-defect-20261130 #retrieval
 source-transcription-vs-arithmetic-20261128 #source-verification
 stopword-scoring-20261126 #retrieval
 structure-beats-a-screen-for-a-defect-the-parser-cannot-see-20261201 #guard-design
+surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 #mutation-testing #guard-design #test-oracle
 system-authored-memory-not-independent-corroboration-20261128 #evidence-class #session-identity
 target-directed-measurement-selection-20261129-r02 #observational-equivalence #sampling-frame
 temporary-augmentation-known-puzzle-literature-boundary-20261127-r02 #prior-art
