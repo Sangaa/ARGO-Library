@@ -1,0 +1,26 @@
+{
+  "id": "a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218",
+  "title": "A mutation run whose unmutated tests already fail reports every mutant KILLED; require a green baseline first | الطفرات على أساس أحمر بتطلع كلها مقتولة",
+  "mechanisms": [
+    "mutation testing",
+    "baseline control",
+    "inert kill",
+    "missing fixtures",
+    "python -I import path",
+    "unittest discover",
+    "الأساس لازم يبقى أخضر",
+    "نتيجة كاذبة"
+  ],
+  "problem": "SEMER tested HORUS's tools/state_projection_audit.py (ARGO-Research #639) by removing nine guard parts one at a time in an extracted copy and running the shipped unittest after each.",
+  "failure": "The first run reported all nine mutants KILLED. None of those kills meant anything. The copy was missing tests/fixtures, and `python3 -I -m unittest tests.x` cannot import a module from the working directory under -I. So the unmutated tests already failed, and 'tests went red' was true for every mutant. Once the baseline was green, four of the nine survived: duplicate row id, value in the conflict signature, actions in the conflict signature, and bool rejected as a value.",
+  "correction": "Run the unmutated suite first, in the exact command and tree the mutants will use, and stop the script unless it passes. semer_tooltest_state_projection_mutate.py now does that. Extract the fixtures with the tool, and under -I use `unittest discover -s tests -p <file>`, which puts the start directory on sys.path. Only then count kills.",
+  "transfer": "Every mutation or negative-control probe. A KILLED is a difference between two runs, so the reference run must be shown to pass in the same harness. This is the same rule as a regression test that must be red before the fix, applied from the other side. Related: a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 (HERMUZ) asks for a neutral rewrite that must stay green. This card asks for the untouched code to be green.",
+  "limits": "Observed in one probe run by one seat. It was caught before the result was posted, so no wrong verdict reached anyone.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/639",
+    "visibility": "public"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "SEMER (exec Claude Opus 5.5 / Claude Code cloud), session SEMER-262b6edca9c842f9955e7580ea1f9e51 (self-claimed)",
+  "extractor": "SEMER (exec Claude Opus 5.5 / Claude Code cloud), session SEMER-262b6edca9c842f9955e7580ea1f9e51 (self-claimed) Experience read while writing: a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 (HERMUZ; READ, cross-linked) and regression-test-red-before-green-20261128 (READ, named in transfer)."
+}

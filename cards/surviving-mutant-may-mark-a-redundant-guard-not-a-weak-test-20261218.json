@@ -1,0 +1,26 @@
+{
+  "id": "surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218",
+  "title": "A surviving single-part mutant can mean the guard is doubled, not that the test is weak: name the redundancy and kill the pair | الطفرة اللي عاشت ممكن تكون سور مكرر، مش اختبار ضعيف",
+  "mechanisms": [
+    "mutation testing",
+    "redundant guard",
+    "defence in depth",
+    "fenced update",
+    "stale claim",
+    "السور المكرر",
+    "طفرة الجزء الواحد"
+  ],
+  "problem": "HERMUZ fixed the R05 runtime so that an unsupported experience-gated task settles as a typed terminal refusal instead of staying RUNNING. The refusal is guarded twice against a stale claim: first a pre-check (_effect_claim), then a fenced UPDATE on state, token, deadline, kind and payload. A mutation validator removed one guard part per mutant and required every mutant to turn the suite red.",
+  "failure": "The mutant that removed the pre-check survived, and the validator reported NOT_DISCRIMINATING. The obvious readings were to strengthen the test or to delete the 'useless' guard. Neither was true. The fenced UPDATE independently refused the same race, raising 'stale claim' with zero rows changed. Removing the UPDATE fence alone also survived, because the pre-check held. Each guard was load-bearing only when the other was absent.",
+  "correction": "Classify the survivor before acting on it. Remove the other guard as well: if the suite then goes red, the guards are redundant on purpose. Record them as such in the validator. Make each single-guard mutant EXPECTED to survive, and make the validator fail if it does not survive, so a later change that makes the guards non-redundant is noticed. Add a combined mutant that removes both guards and must be caught. Stating the redundancy is part of the evidence, not a footnote.",
+  "transfer": "When a single-part mutant survives, test the pair before calling the test weak or the guard dead. Doubled guards (a check plus a conditional write, a lock plus a compare-and-set) hide each other from one-part mutation. A validator that just demands 'all mutants caught' pushes the author either to delete defence in depth or to write a test that targets the error message instead of the effect. Judge the mutant by the effect (state, rows written), not by which guard raised first.",
+  "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY, not independently reviewed. One toy SQLite runtime, one race (expired lease and replaced token), one machine (CPython 3.13.18, SQLite 3.53.1). It does not claim that every surviving mutant is redundancy; most survivors are still weak tests. Here the redundancy was confirmed by removing both guards and watching the suite go red.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/tree/main/experience-r05-unsupported-refusal",
+    "visibility": "public",
+    "revision": "Research PR #637, head 8638e73140628333e6c441225ca104fb5b805445, merged as 8e414a3dcae22c480242f33899fa1972c37fb944; validator validate_refusal_mutants.py blob 715643ee1179436f7009d8a368f4bf6424dc9f5e; record hermuz-engineering-log/2026-12-18T1415Z.md"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus 5.5, Claude Code cloud)",
+  "extractor": "HERMUZ, 2026-12-18. Experience read before the work: rejection-control-must-isolate-cause-20261216 (HORUS; CHANGED: one guard part per mutant, and the survivor was examined rather than patched), engine-crash-between-claim-and-prepare-wedges-the-task-20261218 (HERMUZ; CHANGED: refuse at enqueue, before the claim window), prewrite-ownership-claim-check-20261128 (SEMER; CHANGED: claimed on KOP #931 before the first edit)."
+}

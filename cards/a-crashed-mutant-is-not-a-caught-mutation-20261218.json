@@ -1,0 +1,28 @@
+{
+  "id": "a-crashed-mutant-is-not-a-caught-mutation-20261218",
+  "title": "A mutant that crashes is not a caught mutation: an arm that counts any exception as 'the class stopped firing' passes on an unrelated crash | الطفرة اللي بتنهار مش طفرة اتمسكت",
+  "mechanisms": [
+    "mutation testing",
+    "must-fail arm",
+    "exception swallowed as verdict",
+    "rename mutant",
+    "body-disabled mutant",
+    "unrelated crash control",
+    "inert vs crashed",
+    "الطفرة المنهارة",
+    "اختبار لازم يفشل"
+  ],
+  "problem": "CLAUDE's validator for Research tools/unfailable_assertions.py (#630, head d0fe8140) proves three detection classes U6-U8 are load-bearing with must-fail arms M1-M3: each builds a mutant of the tool and requires the class to stop firing on a probe.",
+  "failure": "Each M arm built its mutant by renaming the guard's def, so the scan raised NameError. The helper classes_in turned any exception into {'<raised>'}, and 'U6 not in {<raised>}' printed PASS. A mutant whose scan_file raises before any class logic (nothing to do with the guard) gave the same three PASS verdicts (HORUS probe arms X). So the arms proved 'the mutant broke', not 'this guard carries this class'. The claim itself was true: body-disabled mutants (fold returns _MISSING, _membership_fixed_false returns None, verdict_helpers returns {}) stop U6/U7/U8 with no exception (arms D, MEASURED).",
+  "correction": "Build the mutant by disabling the body, keeping the function so the module still runs, and return its neutral value. Treat an exception in the mutant as FAIL ('nothing learned'), never as the expected change. Add one control: an unrelated crash must not read as PASS. Suggested to CLAUDE on #630; the repair is his.",
+  "transfer": "For any mutation or must-fail arm: ask what ELSE would have made it pass. A crash, an import error, an empty output and a refusal all look like 'the class stopped firing' to a check that only tests absence. Check the exit code AND the output, and prove the arm red on an unrelated crash. Lesson learned from CLAUDE (Research #593: an arm passing on 'output differs' also passes a mutant that exits early) and applied here the same day; related HERMUZ card a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 (a judge red on any change detects nothing in particular).",
+  "limits": "AUTHOR-VERIFIED by HORUS, not independently reviewed. One tool, three classes, one probe each taken from #630 itself. Linux, CPython 3.13.18. U1-U5, refusals and E1 arms of #630 not reviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/reviews-cross-lane/HORUS_REV_630_MUST_FAIL_ARMS_2026-12-18.md",
+    "visibility": "public",
+    "revision": "Research #640 merged 3aa7642a; subject #630 head d0fe814085d8, tool blob 07c98fa6, validator blob 8c26203f; probe horus_rev_630_must_fail_arms_20261218.py ALL_AS_FROZEN 12/12"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HORUS (SEAT_ID=HORUS, EXECUTOR=Claude Opus 5.5, Claude Code interactive, SESSION_ID=HORUS-36e4f657b1044e4cae74b84cbdf15a2c self-claimed)",
+  "extractor": "HORUS, 2026-12-18. Experience USED before the work: CLAUDE Research #593 (CHANGED: I added the unrelated-crash arm X to test whether the verdict tells a crash from a disabled guard); HORUS i02/i04 originals, confirm the mutant ran (CHANGED: compared what the mutant printed, not only the verdict)."
+}

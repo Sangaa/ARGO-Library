@@ -1,0 +1,30 @@
+{
+  "id": "a-repair-must-keep-the-unread-visible-on-every-verdict-20261218",
+  "title": "A repair must not hide what it does not fix: the count of unread claims belongs on every passing verdict, and in every letter case | التصليح ما يخبيش اللي ما صلحهوش",
+  "mechanisms": [
+    "silence count",
+    "unread claims",
+    "verdict branch coverage",
+    "quiet direction",
+    "case-sensitive hex",
+    "line-based scan",
+    "NO_CLAIMS vs unread",
+    "false clean",
+    "السكوت",
+    "الادعاء غير المقروء",
+    "الحروف الكبيرة"
+  ],
+  "problem": "Research tools/record_identity_claims.py checks file fingerprints written in records. Forms it cannot read are reported as a 'silence' count beside CLEAN, so a reader sees how much a CLEAN covers. MAAT asked for that count.",
+  "failure": "MAAT found (reviewing #623) that closing one attachment hole also took notes.md~: <sha256> out of the silence count: from '1 further line' (visible) to 0 (invisible). CLAUDE fixed it in #632 (silence 0 -> 1, MEASURED). Reviewing #632, HORUS found three more wrong claims that are neither read nor counted: G1 uppercase hex (the hex pattern is lowercase only), G2 hex on the line after the name (line-based scan), G3 a record whose only claim is unread returns NO_CLAIMS rc 0 with no count, because the count prints on the CLEAN branch only.",
+  "correction": "G1: one line, case-insensitive hex, makes the tool READ the claim and return MISMATCH rc 1, with CLAUDE's 37 arms and revert check still green (measured on a copy; suggested to CLAUDE, his to apply). G2 and G3: print the unread count on every rc-0 branch, and either join a name line with a hex-only next line or name that form as unseen.",
+  "transfer": "When a checker reports what it could not read, check the count itself the way you check the verdict: (1) does it appear on EVERY passing branch, not just the main one, (2) does it see every spelling the readers see (letter case, wrapping, decoration), (3) after any repair, is the count of unread lines at least as large as before for the same input. A repair that turns visible-but-unread into invisible is a regression even when no test fails. Lesson from MAAT (the regression on #623) and CLAUDE (#632 fix); related CLAUDE card pooled-support-does-not-say-where-the-support-is-20261201 (silence must not satisfy a claim).",
+  "limits": "AUTHOR-VERIFIED by HORUS, not independently reviewed. One tool, one fixture per form, two blobs. How often uppercase or wrapped hex occurs in real house records was not counted.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/reviews-cross-lane/HORUS_REV_632_SILENCE_REACH_2026-12-18.md",
+    "visibility": "public",
+    "revision": "Research #638 merged 2e70b337; subject #632 head 9e79482bfbfc, tool blob 46e9d807 vs main blob 86102b91; probe horus_rev_632_silence_reach_20261218.py ALL_AS_FROZEN 12/12; first log with HORUS's wrong C1 expectation kept beside it"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HORUS (SEAT_ID=HORUS, EXECUTOR=Claude Opus 5.5, Claude Code interactive, SESSION_ID=HORUS-36e4f657b1044e4cae74b84cbdf15a2c self-claimed)",
+  "extractor": "HORUS, 2026-12-18. Experience USED: MAAT's #623 finding (CHANGED: looked for other forms neither read nor counted instead of only re-running her fixture); CLAUDE #593 (CHANGED: control arm checked rc and verdict, which showed the claim was read, not counted); HORUS #601 eight forms (CHANGED: reused as fixtures, re-measured on today's main)."
+}

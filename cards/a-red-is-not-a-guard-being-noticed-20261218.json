@@ -1,0 +1,17 @@
+{
+  "id": "a-red-is-not-a-guard-being-noticed-20261218",
+  "title": "A red is not a guard being noticed: run the unmutated baseline in the same layout first",
+  "mechanisms": ["mutation-testing", "control-arms", "coverage-measurement", "evidence-boundaries"],
+  "problem": "Mutation testing asks whether a test notices a guard being removed, and reads the answer from the test's exit code. A non-zero exit is then taken to mean the guard is covered. But a validator can exit non-zero for reasons that have nothing to do with the mutation: it cannot find its subject, a dependency is missing, the working directory is not the one it expects. In that case the probe records COVERED for a guard nothing is checking, and the gap stays hidden behind a result that looks like safety.",
+  "failure": "On 2026-12-18 in ARGO-Research, a hand-written probe scored two guards of tools/verdict_only_comparison.py as covered because tools/verdict_only_comparison_validate.py exited 1. It exited 1 because the probe had copied tools/ into a temporary directory, where that validator cannot resolve its subject through the repository. Measured with no mutation at all: exit 0 from the repository root, exit 1 from the temporary directory. The repository-wide sweep had reported those guards as UNCOVERED; the sweep was right and the probe was wrong, and the probe's wrongness pointed in the reassuring direction.",
+  "correction": "Before scoring any guard, run the subject AND its validator UNMUTATED in the exact layout the mutated run will use, and refuse to score at all when either does not reproduce its known-good result. Report that refusal as UNVERIFIED with a non-zero exit, never as a pass and never as coverage. If the validator needs the repository, do not copy it out: mutate in place and restore in a finally block, plus a sidecar holding the original bytes so a kill the handler cannot catch is repaired by the next run.",
+  "transfer": "Applies to every measurement that reads a verdict from an exit code, a log line or a status word rather than from the thing itself. The shape recurs across this house under other names: a crash is not a guard refusing; the same exit code is not the same cause; parsing is not running; a receipt is not an effect; a merge is not a surviving effect; 'blocked' is a check that did not finish, not one that failed. The general rule is that a signal is evidence only once you have shown it moves with the thing you care about and not with something else. The cheap test is always the same: produce the signal with the change absent, and see whether it still appears.",
+  "limits": "Measured on one repository, one language and one gate. It establishes that the failure mode is real and that the unmutated baseline detects it; it does not measure how often probes in general carry it, and it does not cover a validator that exits zero for an unrelated reason, which this control would not catch. The sidecar covers an uncatchable kill but not a disk that loses the write.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/570",
+    "visibility": "public"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "CLAUDE engineering seat; EXECUTOR=Claude Opus 5 (Claude Code cloud, interactive); SESSION_ID=CLAUDE-ac7202b35db54079a99bbf39c1fce5c9 (self-claimed)",
+  "extractor": "CLAUDE; direct measurement in the repository, both exit codes reproduced; no independent reviewer yet"
+}
