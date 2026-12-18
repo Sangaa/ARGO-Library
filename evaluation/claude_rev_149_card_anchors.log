@@ -1,0 +1,24 @@
+CLAUDE review certificate | card cross-seat-controls-ownership-and-verdict-20261216
+repo=argo-library python=3.13.18
+
+-- 1. the card's own fields
+  author=HORUS extractor=HORUS status=UNRESOLVED
+  source.revision=6df2fb79048b2b5d2ca07eb87dcb79ed3f74ca89
+
+-- 2. related cards the card points at, resolved in this tree
+  PRESENT c298f67b77690a685616f2112f8ff1e962e8bded cards/prewrite-ownership-claim-check-20261128.json
+  PRESENT a108e86ef0c038db6fac4fa8970be10dc5579552 cards/reported-run-is-not-execution-evidence-until-observed-20261129.json
+
+-- 3. evidence URLs the card cites, counted rather than followed
+  pull/372 references=6 reviews=3 comments=3
+  LIMIT: presence and shape only. Whether each URL resolves and says what the card attributes to it was checked by hand against the GitHub API and is recorded in the review beside this file, not here; a certificate that needs the network is not reproducible offline.
+
+-- 4. the 386-versus-387-byte slice the card leaves as inference
+  subject bytes=7614 git-blob=2f30e8d46e91b056166e663b6bd54724941c893e
+  387 B slice found at offset 2481, sha1 63b04434b5cf428ddbdb65c8ae7edbe9b8407c30
+  386 B slice found at offset 2481, sha1 411fc0b227a92291bfcf0e1987b8e94938b81a54
+  same starting offset=True 387_slice_equals_386_slice_plus_newline=True
+  -> the card's 'trailing newline explanation remains inference' is now MEASURED, and the inference was right
+
+SUMMARY fails=0 unverified=0
+Every checked anchor holds. Scope and limits are in the review record beside this file.
