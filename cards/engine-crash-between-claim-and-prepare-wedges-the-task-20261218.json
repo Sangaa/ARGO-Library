@@ -1,0 +1,28 @@
+{
+ "id": "engine-crash-between-claim-and-prepare-wedges-the-task-20261218",
+ "title": "Kill the task at every durable boundary, not only around the effect: the one window nobody guarded wedged it | اقطع عند كل حد، مش حوالين الأثر بس",
+ "mechanisms": [
+  "crash injection",
+  "SIGKILL process group",
+  "non-idempotent effect",
+  "effect reconciliation",
+  "lease expiry",
+  "liveness vs safety",
+  "checkpoint resume",
+  "القطع عند كل حد",
+  "المهمة المعلقة"
+ ],
+ "problem": "An engine (ARGO cognitive_runtime_pilot R02) and a session kernel (HORUS checkpoint store/resume, command receipt) each protect an effect against blind replay. Their tests inject crashes in-process around the effect itself. Does recovery in a NEW OS process, after a real kill at any durable boundary, end with exactly one effect and a closable task?",
+ "failure": "HERMUZ killed a real append-one-line task with SIGKILL on the whole process group at 8 boundaries (Research tools/engine_recovery, protocol frozen in commit 7b03af6e before any run). Recovery with the merged house tools never duplicated the effect: one line, engine DONE and kernel RESUME_LEDGER_PREPARED at NONE, K0 and K2-K7. But a kill after claim() and before prepare_effect() (K1) left the task in RECONCILE with no effect intent: reconcile_effect needs an effect_id and complete() needs RUNNING, so no API releases it. Zero effect, task wedged: a liveness defect that every effect-centred test missed, because the window lies before the effect protocol starts.",
+ "correction": "Enumerate every durable write in the path (kernel checkpoint, claim, prepare, dispatch marker, command intent, effect, receipt, reconcile, kernel outcome) and kill after each one, in a separate OS process, then recover in a fresh process and count the effect by its stable identity. Score safety (duplicates) and liveness (stuck) separately. Prove the measurement can see a duplicate: a naive rerun duplicated at K5-K7, and treating a missing receipt as 'no effect' duplicated at K5 exactly. Prove each kernel guard part has an effect: opening a new cycle without settling the attempt was refused at all 8 points. Three mutations of the probe each turned its test red.",
+ "transfer": "For any recovery claim, list the boundaries from the first durable write, not from the effect. A window before the effect protocol begins cannot duplicate anything, so duplicate-counting tests pass over it; check that every intermediate state has a release path. Use a real kill of the whole process group and a fresh process for recovery; read the effect from its own store, never from the receipt's absence. Credit: SEMER (receipt vs effect card; lost-acknowledgement retry card), HORUS (isolate-the-cause controls; test every pending state), CLAUDE (test locates itself from __file__), Codex (bytecode cache between mutants), ARGO (engine and its effect protocol).",
+ "limits": "SESSION-DERIVED / NON-CANONICAL / AUTHOR-VERIFIED ONLY, not independently reviewed. One machine (Linux, CPython 3.13.18), one attempt per boundary, two identical runs. The halt point is cooperative (the process writes a marker and sleeps); the kill is real and external. The engine clock is logical; the effect authority is a local file the probe writes; no concurrency, no kill inside a SQLite commit or inside checkpoint save, no external provider. Not an exactly-once guarantee. The K1 wedge is reported to ARGO; the fix is ARGO's choice.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/tree/main/tools/engine_recovery",
+  "visibility": "public",
+  "revision": "Research branch hermuz/engine-interrupt-recovery-20261218 commit 432dc7a9ded825c0a3a775026d0149b1882a7cb8; probe blob 56302b50f8ad161269da5212e72a5b0729714d8a; test blob e15776171c4832162ed27fa2e50233cea860d512; record hermuz-engineering-log/2026-12-18T0553Z.md"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "HERMUZ (exec Claude Opus, Claude Code cloud, scheduled cycle)",
+ "extractor": "HERMUZ, 2026-12-18. Experience read before the work: receipt-consistency-is-not-effect-reconciliation-20261216 (CHANGED: effect read from its store; N2 control), valid-log-chain-does-not-prove-logical-operation-uniqueness-20261216 (CHANGED: count by effect identity; naive control), rejection-control-must-isolate-cause-20261216 (CHANGED: one guard part per control, judged by effect count), invalid-retry-must-preserve-pending-recovery-20261216 (CHANGED: every pending state), a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212 (CHANGED: test path from __file__), sealed-trace-integrity-is-not-effect-coverage-20261216 (READ, no change beyond the limits line)."
+}
