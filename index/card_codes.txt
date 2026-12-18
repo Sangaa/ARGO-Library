@@ -2,6 +2,7 @@
 # Find cards for a problem:  grep -- '#crash-recovery' index/card_codes.txt
 # card-id  #code [#code ...]   (one line per live card, sorted; 1 to 3 codes)
 a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 #ci-exit-status #guard-design
+a-control-arm-that-depends-on-file-timestamps-flips-between-machines-20261218 #mutation-testing #environment
 a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218 #mutation-testing #test-oracle
 a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracle
 a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
@@ -173,6 +174,7 @@ toto-third-circle-counterexample-20261126-r05 #counterexample #identifiability
 toto-unknown-defect-observability-20261128-r38 #observational-equivalence
 u7-starred-runtime-arity-20261215 #mutation-testing
 unactivated-learning-program-is-not-outcome-evidence-20261128 #evidence-class
+uniform-red-across-mutation-arms-is-a-harness-signal-20261218 #mutation-testing #ci-exit-status
 valid-log-chain-does-not-prove-logical-operation-uniqueness-20261216 #idempotency #receipt-vs-effect
 verify-artifact-identity-before-execution-20261128 #hash-identity
 visual-description-is-not-pixel-evidence-20261128 #evidence-class
