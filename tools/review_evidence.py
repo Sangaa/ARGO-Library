@@ -14,7 +14,10 @@ def evidence(root, cid):
     if not source_card.is_relative_to(cards):
         raise ValueError('outside cards')
     card = source_card.read_bytes()
-    lines = ['limits: ' + json.loads(card)['limits']]
+    parsed = json.loads(card)
+    if not isinstance(parsed, dict) or parsed.get('id') != cid or not isinstance(parsed.get('limits'), str):
+        raise ValueError('invalid card identity or limits')
+    lines = ['limits: ' + parsed['limits']]
     directory = (root / 'evaluation').resolve()
     for p in sorted(directory.glob('*REVIEW_LINK*.json')):
         try:
