@@ -28,3 +28,18 @@ class EvidencePaths(unittest.TestCase):
         self.assertTrue(lines[0].startswith('limits: Author-side measurement'))
         self.assertIn('BOUND_REVIEW_SOURCE', lines[1])
         self.assertNotIn('ACCEPT', lines[1])
+
+    def test_wrong_identity_without_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'cards').mkdir()
+            (root / 'cards' / 'x.json').write_text('{"id":"other","limits":"unrelated"}')
+            with self.assertRaises(ValueError):
+                evidence(root, 'x')
+
+    def test_valid_identity_without_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'cards').mkdir()
+            (root / 'cards' / 'x.json').write_text('{"id":"x","limits":"original"}')
+            self.assertEqual(evidence(root, 'x'), ['limits: original'])
