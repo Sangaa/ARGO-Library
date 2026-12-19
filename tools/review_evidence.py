@@ -1,12 +1,19 @@
 """Optional retrieval display; byte binding is not review validation."""
 import json
+import re
 from pathlib import Path
 from review_sidecar import check_sidecar
 
 
 def evidence(root, cid):
     root = Path(root)
-    card = (root / 'cards' / (cid + '.json')).read_bytes()
+    if not isinstance(cid, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]*', cid):
+        raise ValueError('invalid card id')
+    cards = (root / 'cards').resolve()
+    source_card = (cards / (cid + '.json')).resolve()
+    if not source_card.is_relative_to(cards):
+        raise ValueError('outside cards')
+    card = source_card.read_bytes()
     lines = ['limits: ' + json.loads(card)['limits']]
     directory = (root / 'evaluation').resolve()
     for p in sorted(directory.glob('*REVIEW_LINK*.json')):
