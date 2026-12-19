@@ -21,6 +21,8 @@ def evidence(root, cid):
     directory = (root / 'evaluation').resolve()
     for p in sorted(directory.glob('*REVIEW_LINK*.json')):
         try:
+            if not p.resolve().is_relative_to(directory):
+                raise ValueError('sidecar outside evaluation')
             record = json.loads(p.read_bytes())
             if not isinstance(record, dict) or record.get('card_id') != cid:
                 continue
