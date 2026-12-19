@@ -11,7 +11,7 @@ def main():
         return 1
     suite = unittest.defaultTestLoader.discover(str(TOOLS), pattern='test_review*.py')
     result = unittest.TextTestRunner(verbosity=2).run(suite)
-    return int(not result.wasSuccessful() or bool(result.skipped) or result.testsRun < 14)
+    return int(not result.wasSuccessful() or bool(result.skipped) or bool(result.expectedFailures) or result.testsRun < 14)
 
 if __name__ == '__main__':
     sys.exit(main())
