@@ -1,6 +1,6 @@
-SUBJECT 918d65734ec29b4eceeaa93a77ac42b310b9e939, roots built with git archive
+SUBJECT ref 918d65734ec29b4eceeaa93a77ac42b310b9e939, trees built with git archive
 
-== weakened: NONE
+== weakened: none
 card symlinked out         -> ValueError: outside cards
 review_path outside        -> review binding: INVALID_RECORD; no validation inferred
 card with no limits        -> ValueError: invalid card identity or limits
