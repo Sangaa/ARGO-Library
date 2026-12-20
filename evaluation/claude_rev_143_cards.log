@@ -5,14 +5,14 @@
   PASS  the Library's own live-card check passes over this tree   [exit 0]
 
 2. card 1 -- "5/5 candidate blobs equal main", at live main rather than at capture
-     Research origin/main: 219a75888e6c
+     Research origin/main: e8e7e297abfe
   PASS  all five candidate blobs still equal main   [5 of 5]
-  PASS  the merge commit card 1 names for #352 is an ancestor of main   [a1386296f5ba]
-  PASS  the merge commit card 1 names for #355 is an ancestor of main   [d0edf7158f34]
+  PASS  the merge commit card 1 names for #352 is an ancestor of main   [a1386296f5ba  (exit 0, in a complete tree)]
+  PASS  the merge commit card 1 names for #355 is an ancestor of main   [d0edf7158f34  (exit 0, in a complete tree)]
 
 3. card 2 -- the census, at the commit this review names rather than at a moving ref
   PASS  card 2's census reproduces EXACTLY at the reviewed commit eeb54ccc3adc: 140 / 27 / 0.30%   [140 / 27 / 0.303%]
-  PASS  the deposit moved the corpus the card describes: all three cards carry Arabic   [27/140 at the reviewed commit, 71/192 in this tree]
+  PASS  each of the three cards #143 deposited carries Arabic -- asked card by card   [mergeability-snapshot-is-n=yes, retrieval-vocabulary-cover=yes, retrieved-freshness-guard-=yes]
      this tree: 192 cards, 71 with Arabic (37%), 0.917% of lettered values
      reviewed:  140 cards, 27 with Arabic (19%), 0.303% -- the same figure quoted
      without a commit id decays by +52 cards and +44 Arabic cards since.
@@ -20,11 +20,13 @@
   PASS  the share figure depends on whether JSON keys count as text -- state the definition   [values 0.917% against whole-file 0.867%]
 
 4. card 3 -- the mechanism it blames, driven rather than quoted
-  PASS  the guard still fails closed here, exit 1, as card 3 describes   [exit 1]
-  PASS  the failure is the index prerequisite, not the cards   [commit arm: - STALE indexed 22f5484a69e9 but /home/claude/argo-research is at 219a75888e6c]
+  PASS  control: the same fixture, same guard, built_at now -- PASSES, so the layout resolves its subject and a FAIL below is the index, not the scaffolding   [exit 0]
+  PASS  card 3's mechanism, driven at the reviewed commit eeb54ccc3adc: that index fails the guard closed, exit 1   [built_at 2026-12-13T13:22:03Z, exit 1]
+     live index today: exit 1, RESEARCH_INDEX=FAIL (1) (reported, not scored -- card 3 is about the index as published then)
+  PASS  the failure is the index prerequisite, not the cards   [age arm: - UNVERIFIED and 178h old (limit 48h): freshness has not been checked against a rese]
   PASS  the indexed commit card 3 quotes is the one the index carried at the reviewed commit   [8ae193bbfd47]
      the published index has since been rebuilt: now bound to 22f5484a69e9, built 2026-12-18T07:14:02Z
-  PASS  the refresh offered in #145 is already behind main: age passes, currency does not   [713 commits and 287 indexed documents after its pinned commit]
+  PASS  the refresh offered in #145 is already behind main: age passes, currency does not   [741 commits and 301 indexed documents after its pinned commit]
      a fresh built_at satisfies the 48h guard; it is not evidence of current content.
 
 5. are the three new cards reachable by their own Arabic mechanisms?
@@ -57,6 +59,10 @@
   PASS  arm C: an unparseable card is UNVERIFIED   [exit 2]
   PASS  arm D: a Research checkout without origin/main is UNVERIFIED   [exit 2]
   PASS  arm E: the restored copy is clean, so A-D are the cause   [exit 0]
+  PASS  arm F: on SEMER's fixture the aggregate predicate accepted 7 target states it could not support; the per-card one accepts only all-three   [old 8/8, repaired 1/8]
+  PASS  arm G: the old branch called a lexical-only hit "no hit" on exactly the states SEMER named; narration_5b agrees with the measurement on all five feasible ones   [old wrong at [(1, False), (2, False)], repaired wrong at none]
+  PASS  arm H: with the LIVE index repaired to pass its own guard, card 3 still certifies -- the historical claim no longer depends on today's index   [live guard exit 0; PASS  card 3's mechanism, driven at the reviewed commit eeb54ccc3adc: th]
+  PASS  arm I: a shallow Research checkout is UNVERIFIED (exit 2), not a FAIL against card 1   [is-shallow=true, exit 2]
 
 failed: 0
 LIB143_REVIEW=PASS

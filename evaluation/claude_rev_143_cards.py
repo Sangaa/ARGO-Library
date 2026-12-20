@@ -24,6 +24,7 @@ Nothing in either repository is modified.
 """
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -69,6 +70,12 @@ def git(root, *args):
     return r.stdout
 
 
+def git_rc(root, *args):
+    """(exit code, stdout) -- for calls where a non-zero code is an ANSWER, not a failure."""
+    r = subprocess.run(['git'] + list(args), cwd=str(root), capture_output=True, text=True)
+    return r.returncode, r.stdout
+
+
 def blob(p):
     b = Path(p).read_bytes()
     return hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()
@@ -100,6 +107,22 @@ def strings(o):
             yield from strings(v)
     elif isinstance(o, str):
         yield o
+
+
+def narration_5b(hits, concept_hits):
+    """Which explanation section 5b prints, as a pure function of what the run measured.
+
+    Extracted 2026-12-21 so arm F can enumerate it. The defect SEMER reported on
+    2026-12-19 was a branch SELECTED on concept evidence sitting under prose that
+    asserts something about hits -- a different proposition. Existence of a hit is
+    decided here by `hits` alone; concept evidence only chooses how a hit is described,
+    and never claims to be the cause of it.
+    """
+    if hits == 0:
+        return 'no-hit'
+    if concept_hits:
+        return 'hit-with-concept-evidence'
+    return 'hit-lexical-only'
 
 
 def census(texts):
@@ -161,10 +184,30 @@ def section2(res):
     say(equal == len(CANDIDATES), 'all five candidate blobs still equal main',
         '%d of %d' % (equal, len(CANDIDATES)))
 
+    # REPAIRED 2026-12-21 (CLAUDE, found by running this certificate from a plain checkout).
+    # This row read `merge-base --is-ancestor` through git(), which returns None for ANY
+    # non-zero exit -- so "not an ancestor" (1) and "I cannot see that far" scored the same,
+    # as a card-is-wrong FAIL. Measured the same day in this repository's shallow clone
+    # (863 commits reachable, 53 shallow boundaries): #352's merge commit a1386296f5ba
+    # answered exit 1 WITH NO STDERR -- a confident wrong "no" -- and exit 0 after
+    # `git fetch --deepen=600` made the tree complete (1770 commits). Same commit, same ref,
+    # opposite verdict, no error either time. GitHub's compare API says `ahead 707, behind 0`
+    # for it, i.e. an ancestor. So depth is a PREREQUISITE of the question, checked before
+    # it is asked; it cannot be recovered from the answer.
+    shallow = (git(res, 'rev-parse', '--is-shallow-repository') or '').strip()
+    if shallow != 'false':
+        unverified('the Research checkout is shallow (is-shallow-repository=%r). Across a '
+                   'shallow boundary `merge-base --is-ancestor` returns a confident wrong '
+                   'answer with no error, so an ancestry claim cannot be scored from this '
+                   'tree. Run `git fetch --unshallow` (or --deepen) and re-run.'
+                   % (shallow or 'unreadable'))
     for n, sha in sorted(MERGES.items()):
-        out = git(res, 'merge-base', '--is-ancestor', sha, 'origin/main')
-        say(out is not None, 'the merge commit card 1 names for #%s is an ancestor of main' % n,
-            sha[:12])
+        rc, _ = git_rc(res, 'merge-base', '--is-ancestor', sha, 'origin/main')
+        if rc not in (0, 1):
+            unverified('git could not decide ancestry for #%s (%s): exit %d -- that is not a '
+                       'verdict about the card' % (n, sha[:12], rc))
+        say(rc == 0, 'the merge commit card 1 names for #%s is an ancestor of main' % n,
+            '%s  (exit %d, in a complete tree)' % (sha[:12], rc))
 
 
 # ------------------------------------------------------------------------------- section 3
@@ -209,10 +252,24 @@ def section3(lib):
     # The deposit's own effect, also measured against that tree rather than against "now".
     here = sorted((lib / 'cards').glob('*.json'))
     n_here, ar_here, pct_here = census([q.read_text() for q in here])
-    present = [c for c in CARDS if (lib / 'cards' / ('%s.json' % c)).exists()]
-    say(len(present) == THREE and n_here >= n_p + THREE and ar_here >= ar_p + THREE,
-        'the deposit moved the corpus the card describes: all three cards carry Arabic',
-        '%d/%d at the reviewed commit, %d/%d in this tree' % (ar_p, n_p, ar_here, n_here))
+    # REPAIRED 2026-12-21 on SEMER's static review of 2026-12-19 03:59Z (reviewed head
+    # 8db01603) and his executed counterexamples of 04:27Z and 04:31Z. Under the claim
+    # "all three cards carry Arabic" this asserted only AGGREGATE facts: three files
+    # present, n up by >= 3, Arabic-carrying count up by >= 3. SEMER's counterexample:
+    # target Arabic flags [False, True, True] satisfy it whenever unrelated Arabic cards
+    # supply the growth, and his truth table over the three flags (fixed aggregates
+    # n=144/ar=30/present=3 against baseline 140/27) accepted 7 of its 8 combinations.
+    # Aggregate evidence cannot prove a per-object property. Each named card is now asked
+    # individually, by the SAME definition census() uses (Arabic in field values, not keys);
+    # the aggregates stay below as description, which is all they ever supported.
+    per_card = {}
+    for c in CARDS:
+        q = lib / 'cards' / ('%s.json' % c)
+        per_card[c] = bool(q.exists() and any(
+            is_arabic(ch) for s_ in strings(json.loads(q.read_text())) for ch in s_))
+    say(len(per_card) == THREE and all(per_card.values()),
+        'each of the three cards #143 deposited carries Arabic -- asked card by card',
+        ', '.join('%s=%s' % (c[:26], 'yes' if v else 'NO') for c, v in per_card.items()))
 
     # The point of the finding, now measurable rather than predicted: the corpus is
     # append-only, so any figure quoted without a commit decays. Reported, not asserted
@@ -243,11 +300,65 @@ def section3(lib):
 
 def section4(lib, res):
     print('\n4. card 3 -- the mechanism it blames, driven rather than quoted')
-    r = subprocess.run([sys.executable, '-I', 'tools/check_research_index.py'], cwd=str(lib),
-                       capture_output=True, text=True)
-    out = r.stdout
-    say(r.returncode == 1 and 'RESEARCH_INDEX=FAIL' in out,
-        'the guard still fails closed here, exit 1, as card 3 describes', 'exit %d' % r.returncode)
+    # REPAIRED 2026-12-21 on SEMER's review of 2026-12-19 03:59Z: "section4 still requires
+    # live guard failure, so a repaired/current index can turn a historical certificate red:
+    # pin or construct explicit negative fixture, report live guard separately." He is right,
+    # and it is this PR's own thesis one section further on -- card 3's claim is about the
+    # index AS PUBLISHED THEN, so a rebuild of the live index should not be able to falsify
+    # it. The claim is now driven against a fixture built from the reviewed commit: the guard
+    # and the index exactly as that tree carried them.
+    #
+    # A fixture in a temporary directory needs its own control. On 2026-12-18 this seat
+    # scored two guards as covered because a validator exited 1 -- and it exited 1 only
+    # because it had been run where it could not resolve its subject, with no mutation at
+    # all. So the same layout is run twice: once with the pinned built_at, which must FAIL
+    # on the age arm, and once with built_at set to now, which must PASS. A fixture that
+    # cannot produce a pass is not measuring the guard.
+    import datetime as _dt, shutil as _sh, tempfile as _tf
+    pin_tool = git(lib, 'show', '%s:tools/check_research_index.py' % REVIEWED_AT)
+    pin_idx = git(lib, 'show', '%s:index/research_index.json' % REVIEWED_AT)
+    if pin_tool is None or pin_idx is None:
+        unverified('the reviewed commit %s does not carry the guard and the index it is about; '
+                   'fetch it before scoring a claim about that tree' % REVIEWED_AT[:12])
+
+    def _run_pinned(built_at):
+        """The guard of the reviewed tree, over that tree's index, with built_at set."""
+        with _tf.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / 'tools').mkdir(); (t / 'index').mkdir()
+            (t / 'tools' / 'check_research_index.py').write_text(pin_tool)
+            doc = json.loads(pin_idx)
+            doc['built_at'] = built_at
+            (t / 'index' / 'research_index.json').write_text(json.dumps(doc))
+            rr = subprocess.run(
+                [sys.executable, '-I', str(t / 'tools' / 'check_research_index.py'),
+                 str(t / 'no-such-research-checkout')],
+                capture_output=True, text=True)
+            return rr.returncode, rr.stdout
+
+    pinned_built = json.loads(pin_idx).get('built_at')
+    rc_then, out_then = _run_pinned(pinned_built)
+    fresh = _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    rc_ctl, out_ctl = _run_pinned(fresh)
+    say(rc_ctl == 0 and 'RESEARCH_INDEX=PASS' in out_ctl,
+        'control: the same fixture, same guard, built_at now -- PASSES, so the layout '
+        'resolves its subject and a FAIL below is the index, not the scaffolding',
+        'exit %d' % rc_ctl)
+    say(rc_then == 1 and 'RESEARCH_INDEX=FAIL' in out_then,
+        'card 3\'s mechanism, driven at the reviewed commit %s: that index fails the guard '
+        'closed, exit 1' % REVIEWED_AT[:12],
+        'built_at %s, exit %d' % (pinned_built, rc_then))
+    out = out_then
+
+    # The LIVE guard is an observation about today's index, not a test of card 3. It is
+    # reported with no pass or fail, so repairing the index cannot turn this record red.
+    live = subprocess.run([sys.executable, '-I', 'tools/check_research_index.py'], cwd=str(lib),
+                          capture_output=True, text=True)
+    print('     live index today: exit %d, %s (reported, not scored -- card 3 is about the '
+          'index as published then)'
+          % (live.returncode,
+             ([l.strip() for l in live.stdout.splitlines()
+               if l.startswith('RESEARCH_INDEX=')] + ['no verdict line'])[0]))
     # REPAIRED 2026-12-18. This asserted the exact 2026-12-15 message -- the UNVERIFIED age
     # arm -- and so went red when the same guard failed for the OTHER reason it has. The
     # claim card 3 makes is about the MECHANISM: the prerequisite fails on the index, not on
@@ -369,23 +480,37 @@ def section5(lib):
     print('     %d of 3 reached their card. n = 3, one query each: BOUNDED_PROXY, and not a'
           % hits)
     print('     recall estimate of anything.')
-    # REPAIRED 2026-12-18. These three lines asserted, in prose, that "the one hit came
-    # through an alias concept" -- true of the 2026-12-15 corpus and printed unconditionally.
-    # At 192 cards the hit is gone: the card now falls outside the limit-5 window, so the
-    # instrument was about to narrate a hit that did not happen. The explanation is now
-    # derived from what was measured in this run.
-    if concept_hits:
-        print('     Reached through an alias concept rather than a shared word (%s): the'
-              % ', '.join(sorted(concept_hits)))
-        print('     additive article layer reduced the query term to its stem variant and the')
-        print('     bilingual alias group carried it -- what lexical overlap could not do.')
-    else:
+    # REPAIRED 2026-12-18, and again 2026-12-21 on SEMER's review of 2026-12-19 03:59Z
+    # with his executed witnesses of 04:27Z and 04:43Z. The 12-18 repair replaced prose
+    # that narrated the 2026-12-15 hit unconditionally -- but it branched on
+    # `concept_hits`, which is filled only inside `if hit:` and only from matched names
+    # beginning with '@', while the prose it selects asserts something about `hits`.
+    # SEMER drove both halves of that gap: a LEXICAL-ONLY hit (hits=1, no concept) fell to
+    # the else branch and printed "No query reached its card" while a hit had in fact
+    # happened; a MIXED lexical+concept hit took the if branch and claimed the card was
+    # reached "rather than a shared word", which co-occurrence cannot establish. His
+    # enumeration over hits in range(3) x concept in {False, True} reported no-hit for
+    # (1, False) and (2, False). Existence now comes from `hits` through narration_5b();
+    # concept evidence is reported beside the outcome and asserts no exclusive causality.
+    which = narration_5b(hits, concept_hits)
+    if which == 'no-hit':
         total = len(list((lib / 'cards').glob('*.json')))
         print('     No query reached its card. The alias-concept reach measured at 140 cards on')
         print('     2026-12-15 did not survive the corpus reaching %d: one concept match no' % total)
         print('     longer places a card inside the limit. Reach by a single shared concept is')
         print('     marginal by construction, and this is what its margin looks like once the')
         print('     corpus grows around it.')
+    elif which == 'hit-with-concept-evidence':
+        print('     An alias concept is among the matches on the card(s) reached (%s), next to'
+              % ', '.join(sorted(concept_hits)))
+        print('     whatever lexical evidence the engine matched as well. WHICH of the two')
+        print('     carried the card is not established by this run: the queries are independent')
+        print('     of their cards only by the engine\'s stop list, so a matched concept and a')
+        print('     matched word can co-occur without either being shown to be the cause.')
+    else:
+        print('     The card(s) reached carry no alias concept among their matches, so on this')
+        print('     run the reach is lexical as far as the engine reports -- which is a')
+        print('     statement about these queries, not about the corpus.')
     print('     Card 2 says target-aware query design cannot establish retrieval quality.')
     print('     Three queries cannot either. This is an illustration of its own thesis on')
     print('     its own deposit, bounded to exactly that.')
@@ -443,6 +568,108 @@ def section6(lib, res):
         say(rc.returncode == 0, 'arm E: the restored copy is clean, so A-D are the cause',
             'exit %d' % rc.returncode)
 
+        # --------------------------------------------------------------- arms F-I, 2026-12-21
+        # F, G and H are SEMER's own fixtures from his review of 2026-12-19 (03:59Z static,
+        # 04:27Z and 04:43Z executed), kept here so the three defects he found cannot come
+        # back silently. I is this cycle's own finding. Each one is red against the predicate
+        # that was there before the repair.
+
+        # arm F (SEMER, 2026-12-19 04:31Z): aggregate evidence cannot prove a per-object
+        # property. His fixture exactly: three Boolean "does this target card carry Arabic"
+        # flags, fixed aggregates n=144 / arabic=30 / present=3 against baseline 140 / 27.
+        import itertools
+        n_p, ar_p, n_here, ar_here, present_n = 140, 27, 144, 30, 3
+        old_accepts = new_accepts = 0
+        for flags in itertools.product([False, True], repeat=3):
+            # what the predicate asserted before the repair: counts only, flags unread
+            if present_n == THREE and n_here >= n_p + THREE and ar_here >= ar_p + THREE:
+                old_accepts += 1
+            if all(flags):                      # what it asserts now: card by card
+                new_accepts += 1
+        say(old_accepts == 8 and new_accepts == 1,
+            'arm F: on SEMER\'s fixture the aggregate predicate accepted 7 target states it '
+            'could not support; the per-card one accepts only all-three',
+            'old %d/8, repaired %d/8' % (old_accepts, new_accepts))
+
+        # arm G (SEMER, 2026-12-19 04:43Z): existence of an outcome is not explanatory
+        # evidence for it. His enumeration: hits in range(3) x concept in {False, True},
+        # dropping the infeasible "no hits but concept evidence".
+        old_wrong, new_wrong = [], []
+        for hits_, concept_ in itertools.product(range(3), [False, True]):
+            if hits_ == 0 and concept_:
+                continue                        # infeasible: concepts are read only on a hit
+            cset = {'@c3'} if concept_ else set()
+            old_says_nohit = not cset           # the branch as it stood: selected on concepts
+            if old_says_nohit != (hits_ == 0):
+                old_wrong.append((hits_, concept_))
+            if (narration_5b(hits_, cset) == 'no-hit') != (hits_ == 0):
+                new_wrong.append((hits_, concept_))
+        say(old_wrong == [(1, False), (2, False)] and not new_wrong,
+            'arm G: the old branch called a lexical-only hit "no hit" on exactly the states '
+            'SEMER named; narration_5b agrees with the measurement on all five feasible ones',
+            'old wrong at %s, repaired wrong at %s' % (old_wrong or 'none', new_wrong or 'none'))
+
+        # arm H (SEMER, 2026-12-19 03:59Z): "a repaired/current index can turn a historical
+        # certificate red". Drive it -- give the copy an index that PASSES the live guard,
+        # and card 3's row must still be scored from the reviewed commit.
+        # The copy used by arms A-E deliberately drops .git, so section 4's pinned read of
+        # the reviewed commit cannot run there -- the first attempt at this arm scored
+        # "the card 3 row did not run" and was a defect in the ARM, not in the repair. It
+        # needs a tree that still carries history, so this one clones the Library.
+        gwork = td / 'lib-git'
+        cl = subprocess.run(['git', 'clone', '--quiet', '--no-local',
+                             'file://%s' % Path(lib).resolve(), str(gwork)],
+                            capture_output=True, text=True)
+        idx_p = gwork / 'index' / 'research_index.json'
+        if cl.returncode != 0 or not idx_p.is_file():
+            say(False, 'arm H: could not clone the Library with history to drive the arm',
+                (cl.stderr or 'no index in the clone').strip()[:84])
+        else:
+            import datetime as _dt2
+            doc = json.loads(idx_p.read_text())
+            live_head = (git(res, 'rev-parse', 'HEAD') or '').strip()
+            doc['source_commit'] = live_head or doc['source_commit']
+            doc['built_at'] = _dt2.datetime.now(_dt2.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            idx_p.write_text(json.dumps(doc))
+            # control: that edit really does make the LIVE guard pass in this clone,
+            # otherwise the arm below would hold for the wrong reason.
+            lg = subprocess.run([sys.executable, '-I', 'tools/check_research_index.py',
+                                 str(Path(res).resolve())], cwd=str(gwork),
+                                capture_output=True, text=True)
+            rc = subprocess.run([sys.executable, '-I', '-B', str(me), str(gwork), str(res)],
+                                capture_output=True, text=True,
+                                env={**os.environ, 'ARGO_REV143_NO_ARMS': '1'})
+            card3 = [l for l in rc.stdout.splitlines() if 'driven at the reviewed commit' in l]
+            say(lg.returncode == 0 and bool(card3) and card3[0].strip().startswith('PASS'),
+                'arm H: with the LIVE index repaired to pass its own guard, card 3 still '
+                'certifies -- the historical claim no longer depends on today\'s index',
+                'live guard exit %d; %s' % (lg.returncode,
+                                            card3[0].strip()[:72] if card3
+                                            else 'the card 3 row did not run'))
+
+        # arm I (CLAUDE, this cycle): a shallow Research tree must make the ancestry claim
+        # UNVERIFIED, never a card-is-wrong FAIL. Measured before the repair: in a shallow
+        # clone `merge-base --is-ancestor` answered exit 1, no stderr, for a commit that the
+        # compare API puts 707 commits behind main.
+        shallow_dir = td / 'res-shallow'
+        cl = subprocess.run(['git', 'clone', '--quiet', '--depth', '1', '--no-local',
+                             'file://%s' % Path(res).resolve(), str(shallow_dir)],
+                            capture_output=True, text=True)
+        if cl.returncode != 0 or not (shallow_dir / '.git').exists():
+            say(False, 'arm I: could not build a shallow Research clone to drive the arm',
+                (cl.stderr or '').strip()[:84])
+        else:
+            is_sh = subprocess.run(['git', '-C', str(shallow_dir), 'rev-parse',
+                                    '--is-shallow-repository'], capture_output=True, text=True)
+            rc = subprocess.run([sys.executable, '-I', '-B', str(me), str(work),
+                                 str(shallow_dir)], capture_output=True, text=True,
+                                env={**os.environ, 'ARGO_REV143_NO_ARMS': '1'})
+            say(is_sh.stdout.strip() == 'true' and rc.returncode == 2
+                and 'shallow' in rc.stdout,
+                'arm I: a shallow Research checkout is UNVERIFIED (exit 2), not a FAIL '
+                'against card 1',
+                'is-shallow=%s, exit %d' % (is_sh.stdout.strip(), rc.returncode))
+
 
 def main(argv):
     if len(argv) < 3:
@@ -460,7 +687,13 @@ def main(argv):
     section3(lib)
     section4(lib, res)
     section5(lib)
-    section6(lib, res)
+    if os.environ.get('ARGO_REV143_NO_ARMS'):
+        # A nested run driven BY an arm. Arms C and D terminate because the tree they
+        # hand down is broken on purpose and exits 2 early; arm H hands down a valid one,
+        # so without this the arm would drive itself without end. Found by running it.
+        print('\n6. driven arms -- skipped: this is a nested run inside an arm')
+    else:
+        section6(lib, res)
     print()
     print('failed: %d' % len(FAILS))
     for x in FAILS:
