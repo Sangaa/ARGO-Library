@@ -24,7 +24,7 @@ a-probe-that-re-implements-a-tools-join-measures-another-tool-20261218 #retrieva
 a-red-is-not-a-guard-being-noticed-20261218 #mutation-testing #test-oracle #evidence-class
 a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 #mutation-testing #test-oracle
 a-removed-guard-can-turn-a-duplicate-into-a-wedge-20261218 #mutation-testing #crash-recovery #idempotency
-a-repair-must-keep-the-unread-visible-on-every-verdict-20261218 #claim-scope #hash-identity
+a-repair-must-keep-the-unread-visible-on-every-verdict-20261218 #claim-scope #guard-design #hash-identity
 a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #environment #guard-design
 a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
 a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 #retrieval #causal-design
