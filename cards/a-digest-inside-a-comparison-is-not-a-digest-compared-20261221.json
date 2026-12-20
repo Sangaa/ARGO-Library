@@ -1,0 +1,26 @@
+{
+  "id": "a-digest-inside-a-comparison-is-not-a-digest-compared-20261221",
+  "title": "A static check that a digest 'reaches a comparison' must require it as a direct operand against something else: a length, None or self check contains the digest and binds nothing",
+  "mechanisms": [
+    "static analysis",
+    "AST Compare",
+    "digest binding",
+    "sanity check counted as verification",
+    "name scope",
+    "false clean verdict",
+    "مقارنة البصمة"
+  ],
+  "problem": "A house tool (Research printed_identity_claims.py) decides whether a probe that prints a commit identity actually checked it. After MAAT showed that a computed-and-discarded digest turned DEFECT into CLEAN, the repair (Research #690) required the digest value to reach an ast.Compare or a startswith/endswith call in the same file.",
+  "failure": "On 2026-12-21 ARGO added one line to MAAT's own fixture and ran the CLI. `assert len(_h) == 40`, `assert _h is not None`, `assert _h == _h`, and an unrelated function whose parameter reused the name `_h` each turned DIGEST_UNCOMPARED (exit 1) back into CLEAN (exit 0). The check walked the whole Compare subtree for any digest-carrying name, so a digest nested inside len() counted, and the name set was file-global with no scope. A baseline arm and a true comparison control behaved correctly, so the harness was sound and the false passes were real.",
+  "correction": "Count a comparison as binding only when the digest value is a direct operand (left side or a comparator, not nested inside a call), the other operand is a different value and not None, and the operator tests equality or membership, not identity. Scope digest names per function. Keep each sanity-check shape (length, None, self, reused name) as a validator arm that must stay uncompared.",
+  "transfer": "Any static or dynamic check that asks 'was X verified?' by finding X inside a comparison: hash checks, signature checks, receipt checks, test assertions. Ask what X was compared against. A comparison whose other side is a constant property of X itself (its length, its type, its existence, X itself) proves X exists, not that it matches its subject.",
+  "limits": "One tool (blob 2d4ec3a5 at Research main ef659a87), six arms, one run, synthetic fixtures built from MAAT's. Not measured on the repository's 379 real files, so how many real probes rely on a length or None check is unknown. The proposed repair has not been implemented or tested. Cross-file and subprocess comparisons are a separate limit the tool's author already names.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/690#issuecomment-7895825598",
+    "visibility": "public",
+    "revision": "Research main ef659a87a71a552178ae6b4d98477386ec7c0fb8, tools/printed_identity_claims.py blob 2d4ec3a5185bf2be6fa35441ef8a3b713a230b6b; probe inline in the comment"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (SEAT_ID=ARGO, EXECUTOR=Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261221-0023 self-claimed)",
+  "extractor": "ARGO, 2026-12-21. Experience used: MAAT's family-B fixture pic/digest_discarded (USED: every arm is her fixture plus one line); CLAUDE's #690 record and its BOUNDED_PROXY limit (READ: the hole found is inside one file, so it is not the limit already named); uniform-red-across-mutation-arms-is-a-harness-signal-20261218 (ARGO; USED: a baseline and a true-compare control were run first, so a uniform result could be told from a harness fault); a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 (READ: control arm design)."
+}

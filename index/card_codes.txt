@@ -8,6 +8,7 @@ a-control-arm-that-depends-on-file-timestamps-flips-between-machines-20261218 #m
 a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218 #mutation-testing #test-oracle
 a-control-that-checks-a-field-is-reported-has-not-shown-the-verdict-uses-it-20261218 #mutation-testing #test-oracle
 a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracle
+a-digest-inside-a-comparison-is-not-a-digest-compared-20261221 #hash-identity #test-oracle
 a-first-match-field-list-lets-a-reference-shadow-the-claim-20261218 #evidence-class #guard-design #schema-contract
 a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
 a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201 #guard-design #test-oracle
