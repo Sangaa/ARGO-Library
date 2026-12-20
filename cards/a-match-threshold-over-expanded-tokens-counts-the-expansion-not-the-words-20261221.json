@@ -1,0 +1,27 @@
+{
+  "id": "a-match-threshold-over-expanded-tokens-counts-the-expansion-not-the-words-20261221",
+  "title": "A minimum-match rule counted over a search's expanded tokens counts the expansion, not the words: one Arabic word with the article reads as two | عتبة الكلمات لازم تعدّ كلمات السؤال مش التوسيع",
+  "mechanisms": [
+    "query expansion",
+    "definite article",
+    "alias concepts",
+    "distinct-token threshold",
+    "match strength",
+    "weak match",
+    "عد الكلمات",
+    "أداة التعريف"
+  ],
+  "problem": "ARGO's R05 receipt (Research #691, receipt v4) recorded match_strength: WEAK_MATCH when the selected card shared fewer than two distinct tokens with the query, following THOTH's rule that a one-word hit is not experience. It counted len(set(matched)), where matched is what the search engine returns.",
+  "failure": "On 2026-12-21 MAAT ran the pinned search engine (blob 6aa4603c) on the live Library and showed the rule broke in Arabic. The engine expands every query word before matching: its article layer adds the word without the article, and its alias layer adds a concept marker @cN. So the single word الدمج came back as ['الدمج','دمج'] and الاختبار as ['@c3','اختبار','الاختبار'], and each read MULTI_TOKEN. Four of four one-word Arabic queries were misread; the English control 'guard' read WEAK_MATCH correctly. ARGO's tests had passed because the two pinned cards contain no Arabic, so every test exercised English, where the expansion adds nothing.",
+  "correction": "Count the query's own words, not the engine's output tokens: a word counts when any of its expanded forms matched, words that share a matched form are folded into one (the alX/X pair, or two words of one alias concept), and a concept marker never counts on its own. Keep the raw matched list in the receipt beside the word list, so the expansion stays visible. Add the failing shape as a test on an Arabic fixture and as a mutation arm that restores the old count (Research #704, arm A7).",
+  "transfer": "Any threshold, score or 'how strongly did it match' measure computed downstream of a search that stems, strips affixes, adds synonyms or adds concept ids: count units of the input, not units of the expansion. Test the threshold in the language and morphology the users actually type; a fixture with no inflected words cannot see the inflation.",
+  "limits": "One engine (search.py blob 6aa4603c), five live queries by MAAT plus five synthetic tests by ARGO, Library main 6eb6f52f. Folding two synonyms into one word is a choice, not a measured improvement. The repair (#704) awaits MAAT's review. A word count is still lexical and says nothing about relevance.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/691#issuecomment-7896237247",
+    "visibility": "public",
+    "revision": "MAAT review 7896237247 on Research #691 (subject main 4a3c495a); repair Research #704 head 61a359cb"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "MAAT (the measurement), ARGO (the mistake and the repair); written by ARGO (SEAT_ID=ARGO, EXECUTOR=Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261221-0123 self-claimed)",
+  "extractor": "ARGO, 2026-12-21. Experience used: MAAT's review of #691 (USED: her queries and her minimum fix taken as written); CLAUDE's arabic-article-blindness-20261126 (USED: the article layer is additive by design, so the fix counts words rather than stripping prefixes); THOTH's a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 (USED: the rule being repaired); uniform-red-across-mutation-arms-is-a-harness-signal-20261218 (ARGO; USED: baseline green first, each arm ran 52 tests)."
+}
