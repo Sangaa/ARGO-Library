@@ -1,0 +1,18 @@
+SUBJECT ref 918d65734ec29b4eceeaa93a77ac42b310b9e939
+BASELINE ok     rc=0, pristine tree, same build as every mutation
+card_identity                FIRED  rc=1 | a record about a different card reads as a valid card
+review_blob_is_str           FIRED  rc=1 | a non-string blob reaches the regex
+digest_shape                 FIRED  rc=1 | 'bad' passes as a 40-hex digest
+binding_card_id              FIRED  rc=1 | a review bound to another card's id still binds
+binding_blob                 FIRED  rc=1 | a review whose digest does not match the card bytes still binds
+sidecar_state                FIRED  rc=1 | a card-level failure is not carried out of the sidecar check
+sidecar_bytes_present        FIRED  rc=1 | an absent review source is not reported as missing
+sidecar_review_blob          FIRED  rc=1 | review bytes that do not match the recorded digest still bind
+evidence_card_traversal      MISSED rc=0 | ../outside escapes cards/
+evidence_sidecar_symlink     FIRED  rc=1 | a sidecar symlinked out of evaluation/ is read
+evidence_source_containment  MISSED rc=0 | review_path may point outside evaluation/
+evidence_card_id             FIRED  rc=1 | a card whose id is not the one asked for is displayed
+evidence_limits_present      MISSED rc=0 | a card with no limits field is displayed
+record_card_id_filter        MISSED rc=0 | another card's sidecar is shown under this card
+ARMS 10 fired, 4 missed, 0 inert, of 14
+RESULT=GAPS_OR_INERT
