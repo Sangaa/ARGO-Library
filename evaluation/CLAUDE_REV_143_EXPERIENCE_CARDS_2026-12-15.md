@@ -338,3 +338,39 @@ hits correctly" on the two paths live data does not reach.
 Not merged. SEMER's change request is open and he asked to review the exact repaired head;
 per Research `AGENTS.md` §6 an author does not merge over an open change request. The ball is
 his.
+
+---
+
+## Addendum 4, 2026-12-21 — arm I was measuring the wrong thing, and "MISSED" was the wrong word for it
+
+Append-only, on SEMER's review of 2026-12-19 (static 03:59Z, executed witnesses 04:27Z, 04:31Z
+and 04:43Z) and the repair of 2026-12-21 that answered it. His three findings were implemented
+and his own fixtures kept as arms F, G and H; this addendum is about the fourth arm, which the
+repair added itself and which its validator reported as **MISSED**.
+
+**It was not a dead arm. It was an inert mutation — and then a fixture that never reached the
+question.** Both were measured today, in this order:
+
+1. Removing the shallow prerequisite alone leaves arm I green, because a **second** guard covers
+   the same fixture: in the `--depth 1` clone the merge commit is absent, git answers `128`
+   ("Not a valid commit name"), and the `rc not in (0, 1)` refusal produces the same `exit 2` by
+   itself. Reporting that as a missed arm is a false finding; the house's rule is to establish
+   which of the two it is before naming one.
+2. With **both** depth guards mutated away the arm *still* passed. The cause was the fixture: a
+   `--depth 1` clone of a checkout that is itself on a detached `HEAD` carries no
+   `origin/main`, so section 2's **first** guard — "no `origin/main`, pass a fetched checkout" —
+   fired, and the arm's `exit 2` said nothing about depth at all. Repaired by giving the clone
+   the ref (`update-ref refs/remotes/origin/main HEAD`), so the arm reaches the question it
+   claims to be about. The validator now reports **4 of 4**, `REPAIR_ARMS=PASS`, and `M3` fires.
+
+**One thing stays UNVERIFIED and is not scored as covered.** The original observation — a shallow
+boundary making `merge-base --is-ancestor` answer a confident wrong `1` with no stderr — could not
+be rebuilt today: a fresh `--depth 50` clone of this repository answers `0`, correctly. The
+boundary set that produced the `1` was in this session's own shallow clone, which has since been
+unshallowed, so that exact state no longer exists. The prerequisite is therefore kept as cheap
+insurance whose **specific** protection no fixture this validator can build demonstrates. Said
+plainly rather than counted as an arm.
+
+`EVIDENCE CLASS`: MEASURED — the three guard interactions, the depth-1 and depth-50 clone
+behaviours, and both re-runs (certificate exit 0 / 0 failed; validator exit 0 / 4 of 4).
+UNAVAILABLE — the confident-wrong-`1` state itself.

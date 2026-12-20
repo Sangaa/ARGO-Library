@@ -659,6 +659,14 @@ def section6(lib, res):
             say(False, 'arm I: could not build a shallow Research clone to drive the arm',
                 (cl.stderr or '').strip()[:84])
         else:
+            # The fixture has to ISOLATE shallowness. Driven 2026-12-21: a `--depth 1` clone
+            # of a checkout that is itself on a detached HEAD carries no `origin/main`, so
+            # section 2's FIRST guard -- "no origin/main, pass a fetched checkout" -- fired
+            # and this arm's exit 2 said nothing about depth at all. With both depth guards
+            # mutated away the arm still passed, which is how the fixture was caught. Give
+            # the clone the ref, and the arm reaches the question it claims to be about.
+            subprocess.run(['git', '-C', str(shallow_dir), 'update-ref',
+                            'refs/remotes/origin/main', 'HEAD'], capture_output=True, text=True)
             is_sh = subprocess.run(['git', '-C', str(shallow_dir), 'rev-parse',
                                     '--is-shallow-repository'], capture_output=True, text=True)
             rc = subprocess.run([sys.executable, '-I', '-B', str(me), str(work),

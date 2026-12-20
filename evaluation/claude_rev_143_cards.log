@@ -5,7 +5,7 @@
   PASS  the Library's own live-card check passes over this tree   [exit 0]
 
 2. card 1 -- "5/5 candidate blobs equal main", at live main rather than at capture
-     Research origin/main: e8e7e297abfe
+     Research origin/main: 18f4cf3c078f
   PASS  all five candidate blobs still equal main   [5 of 5]
   PASS  the merge commit card 1 names for #352 is an ancestor of main   [a1386296f5ba  (exit 0, in a complete tree)]
   PASS  the merge commit card 1 names for #355 is an ancestor of main   [d0edf7158f34  (exit 0, in a complete tree)]
@@ -26,7 +26,7 @@
   PASS  the failure is the index prerequisite, not the cards   [age arm: - UNVERIFIED and 178h old (limit 48h): freshness has not been checked against a rese]
   PASS  the indexed commit card 3 quotes is the one the index carried at the reviewed commit   [8ae193bbfd47]
      the published index has since been rebuilt: now bound to 22f5484a69e9, built 2026-12-18T07:14:02Z
-  PASS  the refresh offered in #145 is already behind main: age passes, currency does not   [741 commits and 301 indexed documents after its pinned commit]
+  PASS  the refresh offered in #145 is already behind main: age passes, currency does not   [749 commits and 305 indexed documents after its pinned commit]
      a fresh built_at satisfies the 48h guard; it is not evidence of current content.
 
 5. are the three new cards reachable by their own Arabic mechanisms?

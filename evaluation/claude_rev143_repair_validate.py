@@ -52,6 +52,24 @@ def mutate_text(src, dst, old, new, tag):
     pathlib.Path(dst).write_text(s.replace(old, new))
 
 
+def mutate_text_many(src, dst, pairs, tag):
+    """Copy src to dst with several single-occurrence replacements, or abort.
+
+    Added 2026-12-21. M3 needed it: removing the shallow prerequisite ALONE is inert on
+    the fixture arm I builds, because a second, independent guard covers the same case,
+    and an inert mutation reported as a missed arm is a false finding.
+    """
+    s = pathlib.Path(src).read_text()
+    for old, _new in pairs:
+        if s.count(old) != 1:
+            print('  ABORT %s: anchor occurs %d times -- the mutation would be inert, which '
+                  'is NOT evidence about the guard' % (tag, s.count(old)))
+            sys.exit(2)
+    for old, new in pairs:
+        s = s.replace(old, new)
+    pathlib.Path(dst).write_text(s)
+
+
 def main(argv):
     if len(argv) < 3:
         print('UNVERIFIED: usage: %s LIBRARY_ROOT RESEARCH_CHECKOUT' % pathlib.Path(argv[0]).name)
@@ -130,13 +148,30 @@ def main(argv):
         record('M2 arm G notices the old concept-selected branch', r == 'FAIL',
                'row=%s, exit %d' % (r, rc))
 
-        print('\nM3 (CLAUDE, section 2): remove the shallow prerequisite. Arm I must go red --')
-        print('    a shallow tree would score card 1 as WRONG instead of unverified.')
+        print('\nM3 (CLAUDE, section 2): take away section 2\'s protection against an')
+        print('    incomplete tree. Arm I must go red -- without it a tree that cannot answer')
+        print('    the ancestry question scores card 1 as WRONG instead of unverified.')
+        print('    TWO sites, because one is not enough, and that is a measurement:')
+        print('      * removing the shallow prerequisite ALONE leaves exit 2 intact on this')
+        print('        fixture. Driven 2026-12-21: in the depth-1 clone arm I builds, the')
+        print('        merge commit is ABSENT, so git answers 128 ("Not a valid commit name")')
+        print('        and the `rc not in (0, 1)` refusal produces the same exit 2 by itself.')
+        print('        Reported on 2026-12-19 as "arm I MISSED"; it was an INERT MUTATION, not')
+        print('        a dead arm, and the two are different findings.')
+        print('      * a fixture where git answers a confident wrong 1 could not be rebuilt')
+        print('        today: a fresh depth-50 clone of this repository answers 0, correctly.')
+        print('        The boundary set that produced the original 1 was in this session\'s own')
+        print('        shallow clone, which has since been unshallowed. So the prerequisite is')
+        print('        kept as cheap insurance and its SPECIFIC protection is UNVERIFIED by any')
+        print('        fixture this validator can build -- stated, not scored as covered.')
         m3 = td / 'cert_m3.py'
-        mutate_text(cert, m3, """    if shallow != 'false':""", """    if False:""", 'M3')
+        mutate_text_many(cert, m3, [
+            ("""    if shallow != 'false':""", """    if False:"""),
+            ("""        if rc not in (0, 1):""", """        if False:"""),
+        ], 'M3')
         rc, out = run_cert(lib, res, m3)
         r = row(out, 'arm I:')
-        record('M3 arm I notices the missing shallow prerequisite', r == 'FAIL',
+        record('M3 arm I notices section 2 losing its incomplete-tree guards', r == 'FAIL',
                'row=%s, exit %d' % (r, rc))
 
         print('\nM4 (SEMER, section 4): bind card 3 back to the LIVE guard. Arm H must go red')

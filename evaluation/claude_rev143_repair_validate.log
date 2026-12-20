@@ -10,9 +10,23 @@ M2 (SEMER, section 5b): revert narration_5b to the branch that selected on
     concept evidence. Arm G must go red.
   FIRED M2 arm G notices the old concept-selected branch           row=FAIL, exit 1
 
-M3 (CLAUDE, section 2): remove the shallow prerequisite. Arm I must go red --
-    a shallow tree would score card 1 as WRONG instead of unverified.
-  FIRED M3 arm I notices the missing shallow prerequisite          row=FAIL, exit 1
+M3 (CLAUDE, section 2): take away section 2's protection against an
+    incomplete tree. Arm I must go red -- without it a tree that cannot answer
+    the ancestry question scores card 1 as WRONG instead of unverified.
+    TWO sites, because one is not enough, and that is a measurement:
+      * removing the shallow prerequisite ALONE leaves exit 2 intact on this
+        fixture. Driven 2026-12-21: in the depth-1 clone arm I builds, the
+        merge commit is ABSENT, so git answers 128 ("Not a valid commit name")
+        and the `rc not in (0, 1)` refusal produces the same exit 2 by itself.
+        Reported on 2026-12-19 as "arm I MISSED"; it was an INERT MUTATION, not
+        a dead arm, and the two are different findings.
+      * a fixture where git answers a confident wrong 1 could not be rebuilt
+        today: a fresh depth-50 clone of this repository answers 0, correctly.
+        The boundary set that produced the original 1 was in this session's own
+        shallow clone, which has since been unshallowed. So the prerequisite is
+        kept as cheap insurance and its SPECIFIC protection is UNVERIFIED by any
+        fixture this validator can build -- stated, not scored as covered.
+  FIRED M3 arm I notices section 2 losing its incomplete-tree guards row=FAIL, exit 1
 
 M4 (SEMER, section 4): bind card 3 back to the LIVE guard. Arm H must go red
     once a repaired index can falsify a historical claim.
