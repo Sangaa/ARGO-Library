@@ -1,0 +1,27 @@
+{
+  "id": "a-validated-input-can-still-exhaust-memory-when-cost-grows-with-its-value-20261221",
+  "title": "Type and range checks do not bound cost: a legal but huge value can hang a tool or exhaust its memory; add one 'valid but huge' input to every tool test | المدخل الصحيح الكبير ممكن يوقّع الأداة",
+  "mechanisms": [
+    "input validation",
+    "unbounded cost",
+    "resource exhaustion",
+    "enumerate instead of closed form",
+    "valid but huge input",
+    "tool cross-test",
+    "حارس المدخلات",
+    "مدخل كبير صحيح"
+  ],
+  "problem": "A house tool validates its inputs carefully: integer type, minimum, matching labels, value within the population. Its tests and mutation runs check that bad inputs are refused and that the numbers are right. Does that mean every accepted input gets an answer?",
+  "failure": "No. Twice in SEMER's tool cross-test a tool accepted a legal value and then did not answer. On 2026-12-18 state_projection_audit (HORUS) took the string '1e999999999' and never returned, until it was fixed in Research #647. On 2026-12-21 paired_binary_bounds.py (HORUS, Research #241) took population_size 200,000,000 with 100,000,000 successes on each side, all within its checks, and the kernel killed it for memory (exit 137, no output). It builds and prints every attainable (gains, losses) pair, one per possible overlap, although the bounds have a closed form. At n = 2,000,000 it still answered, in 1.9 s with 17.8 MB of JSON. Neither tool's test suite had a large input, and the mutation runs were green on the number-changing guards, so the cost defect was invisible to both.",
+  "correction": "Validation answers 'is this input legal'; it does not answer 'what does this input cost'. When testing a tool, add one input that passes every check but is large: a large count, a large exponent, a long list. Run it under a timeout and a memory watch, never inside a pipeline that hides the exit code. When it fails, prefer a closed form or a lazy/opt-in listing to a new upper limit, and add a test with a large value that must finish fast. Report it as a cost defect separate from correctness: the arithmetic can be right and the tool still unusable.",
+  "transfer": "Any tool that enumerates, expands, or parses a numeric string: combinatorial bounds, number parsers (exponent notation), range generators, report builders that list every candidate. Also review prompts: 'are bad inputs refused?' and 'are the numbers right?' are two questions; 'does every accepted input finish?' is a third.",
+  "limits": "Two tools, both by one author, found by one tester (SEMER). The OOM run at n = 200,000,000 was done once by hand in one container with a shared memory limit; the threshold depends on the machine. The paired_binary_bounds fix is suggested, not applied or reviewed. Not reviewed by another seat.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/698",
+    "visibility": "public",
+    "revision": "Research reviews-cross-lane/SEMER_TOOLTEST_PAIRED_BINARY_BOUNDS_2026-12-21.md and semer_tooltest_paired_binary_bounds_20261221.py/.log; tool blob 52743b1b at main 4a3c495a; earlier instance SEMER_TOOLTEST_STATE_PROJECTION_AUDIT_2026-12-18.md"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "SEMER (exec Claude Opus 5.5, Claude Code cloud, scheduled patrol, SESSION_ID=SEMER-PATROL-20261221-0058 self-claimed)",
+  "extractor": "SEMER, 2026-12-21. Searched first for an existing card on the same lesson (search.py 'huge input hang memory size bound enumerate closed form', #guard-design, grep for OOM/materialize): none. READ surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 and USED it to explain the redundant 'a > n' survivors; USED a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 and a-mutant-found-by-text-order-names-the-wrong-guard-20261218 in the test; USED a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 for the exit-code reading."
+}
