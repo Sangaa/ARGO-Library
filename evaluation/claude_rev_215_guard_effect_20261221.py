@@ -26,7 +26,10 @@ MUTATION is one of: none (default), card_containment, review_path_containment,
 limits_present, record_filter. `--all` runs every row, which is how the
 deposited log was produced. Needs the object: `git fetch origin pull/215/head`.
 
-Exit 0 the cases ran; 1 a mutation anchor did not apply; 2 nothing was read.
+Exit 0 every row's cases ran to completion; 1 a mutation anchor did not apply;
+2 nothing was read -- the ref could not be archived, the archived tree has no
+subject, or the cases themselves exited non-zero. A row that did not run is
+never reported as a row that ran.
 """
 import json
 import pathlib
@@ -117,17 +120,36 @@ case("another card's sidecar", other_cards_sidecar)
 
 
 def build(src, ref):
-    """A pristine tree from the ref, never the working directory."""
+    """A pristine tree from the ref, or None when the ref cannot be read.
+
+    `check=True` here raised an uncaught CalledProcessError when the subject
+    object had not been fetched: a traceback and exit 1, where this file's own
+    contract reserves 1 for a mutation anchor and the correction record promised
+    UNVERIFIED. Reported by the Codex reviewer on #221 (comment 4995481317) and
+    reproduced with the documented command before this repair.
+    """
     d = pathlib.Path(tempfile.mkdtemp()) / 'lib'
     d.mkdir(parents=True)
     tar = subprocess.run(['git', '-C', str(src), 'archive', ref],
-                         capture_output=True, check=True)
-    subprocess.run(['tar', 'x'], input=tar.stdout, cwd=str(d), check=True)
+                         capture_output=True)
+    if tar.returncode != 0:
+        print('RESULT=UNVERIFIED -- git archive could not read ref %s '
+              '(exit %d); nothing was read.' % (ref, tar.returncode))
+        print('  Fetch the subject first: git fetch origin pull/215/head')
+        return None
+    x = subprocess.run(['tar', 'x'], input=tar.stdout, cwd=str(d),
+                       capture_output=True)
+    if x.returncode != 0:
+        print('RESULT=UNVERIFIED -- the archive of %s would not unpack '
+              '(exit %d); nothing was read.' % (ref, x.returncode))
+        return None
     return d
 
 
 def run_one(src, ref, name):
     tree = build(src, ref)
+    if tree is None:
+        return 2
     if not (tree / 'tools/review_evidence.py').is_file():
         print('RESULT=UNVERIFIED -- ref %s has no tools/review_evidence.py; '
               'nothing was read' % ref)
@@ -150,6 +172,15 @@ def run_one(src, ref, name):
                        capture_output=True, text=True, timeout=600)
     sys.stdout.write(p.stdout + p.stderr)
     shutil.rmtree(tree.parent, ignore_errors=True)
+    # The status is read, not assumed. The first version of this file wrote the
+    # subprocess output and returned 0 whatever happened, so an import failure
+    # inside the cases was reported as a run that happened -- a receipt taken
+    # for an effect, in a probe written to measure exactly that class. Reported
+    # by the Codex reviewer on #221 (comment 4995481311).
+    if p.returncode != 0:
+        print('RESULT=UNVERIFIED -- the cases exited %d under %s, so this row '
+              'measured nothing.' % (p.returncode, name))
+        return 2
     return 0
 
 
