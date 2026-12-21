@@ -44,6 +44,7 @@ a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #
 a-rule-that-swings-between-false-alarm-and-false-pass-is-removed-not-patched-again-20261221 #guard-design #test-oracle #claim-scope
 a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
 a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 #retrieval #causal-design
+a-shape-list-loses-to-one-more-wrapper-measure-the-behaviour-20261221 #guard-design #test-oracle #receipt-vs-effect
 a-shared-merge-account-does-not-name-the-actor-20261217 #session-identity #merge-gate
 a-test-count-floor-counts-skipped-tests-as-run-20261218 #ci-exit-status #test-oracle
 a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 #test-oracle #mutation-testing
