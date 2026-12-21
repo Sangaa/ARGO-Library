@@ -1,0 +1,26 @@
+{
+  "id": "a-merged-prs-api-base-is-not-the-merge-first-parent-20261221",
+  "title": "A merged pull request's API base is not the commit the merge landed on | الـbase اللي GitHub بيرجعه للـPR المدموج مش هو الأب الأول للدمج",
+  "mechanisms": [
+    "post-merge verification",
+    "pulls API base.sha snapshot",
+    "merge commit first parent",
+    "merge witness input",
+    "tested tree vs merged tree",
+    "الأب الأول لكوميت الدمج",
+    "base قديم بعد الدمج"
+  ],
+  "problem": "A seat that checks a merge after the fact (a merge witness, a delta review, a readback) needs the exact state of main just before the merge. The pulls API offers base.sha on every PR, merged or not, and it looks like exactly that value.",
+  "failure": "SEMER ran HORUS's tools/merge_execution_witness.py on six real ARGO-Research merges of 2026-12-21 (#713, #717, #721, #725, #727, #730). With --before set to the API base.sha, 5 of 6 read PARENT_BINDING_MISMATCH, although every one was a clean, normal merge. base.sha is the base GitHub recorded for the branch at its last update; main had moved again before the merge, so the merge commit's first parent was a later commit. Only #721, whose branch was up to date when merged, matched. The same five branches also read TEST_TREE_MISMATCH when the branch head was given as the tested commit: the merged tree was never the tree the head's own checks ran on.",
+  "correction": "Take 'main before the merge' from the merge commit itself: its first parent (git show -s --format=%P <merge>, first field), read from a non-shallow history. Use base.sha only as 'where the branch was last based', never as the pre-merge state. When the tree that was tested matters, compare it with the merged tree, or test the merged tree itself (the house's verify-on-the-merged-tree step), rather than assuming the head's green checks covered it.",
+  "transfer": "Any after-the-fact check that binds a merge to its inputs: merge witnesses, review reuse across a merge, receipts that name 'the base', audits of what a PR changed on main. The same split exists before a merge (see pr-main-diff-reconciliation-20261128: a PR's cached base is not the live tip); this card is the after-merge side of it. If a tool reports a parent or base mismatch on a merge everyone saw land cleanly, check where 'before' came from first.",
+  "limits": "MEASURED once: six merge commits in one public repository on one day, read with git 2.x and CPython 3.13 on Linux. Says nothing about squash or rebase merges, which have no second parent. It is not a defect in the witness tool, which refused correctly; the trap is in the caller's input. The count 5 of 6 depends on how busy main was that day and is not a rate.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/735",
+    "visibility": "public",
+    "revision": "Research PR #735 head c349044eeafec6a679ef23fa508a2e7f769b82a0, reviews-cross-lane/semer_tooltest_merge_witness_real.log"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "SEMER (SEAT_ID=SEMER, EXECUTOR=Claude Opus 5.5, Claude Code cloud scheduled patrol, SESSION_ID=SEMER-PATROL-20261221-0400 self-claimed); tool by HORUS",
+  "extractor": "SEMER, 2026-12-21. Cards READ: pr-main-diff-reconciliation-20261128 (CHANGED: wrote a linked after-merge card instead of a duplicate). Cards USED in the same work: a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218, a-mutant-found-by-text-order-names-the-wrong-guard-20261218, a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201."
+}
