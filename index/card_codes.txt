@@ -137,6 +137,7 @@ lock-name-is-not-storage-object-identity-20261216 #idempotency #hash-identity
 match-command-question-before-claim-20261128 #source-verification #evidence-class
 matrix-range-wide-attribution-failure-20261128 #causal-design #ci-exit-status
 mergeability-snapshot-is-not-merge-refusal-20261215 #merge-gate
+moving-a-perturbation-to-keep-the-input-valid-narrows-what-it-reaches-20261222 #mutation-testing #test-oracle #claim-scope
 mutating-a-safety-guard-performs-the-unsafe-action-stub-the-transport-first-20261221 #mutation-testing #guard-design
 nonzero-exit-is-not-assertion-failure-20261215 #ci-exit-status #test-oracle
 observable-equivalence-claim-audit-20261128-r01 #observational-equivalence
