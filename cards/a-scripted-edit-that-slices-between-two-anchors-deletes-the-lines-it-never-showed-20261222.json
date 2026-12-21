@@ -1,0 +1,27 @@
+{
+  "id": "a-scripted-edit-that-slices-between-two-anchors-deletes-the-lines-it-never-showed-20261222",
+  "title": "A scripted edit that replaces everything between two anchors also deletes the lines between them you never looked at | التعديل بالسكربت اللي بيستبدل اللي بين علامتين بيمسح كمان السطور اللي في النص وانت ما شفتهاش",
+  "mechanisms": [
+    "slice edit",
+    "anchor-to-anchor replacement",
+    "unseen middle deleted",
+    "silent deletion",
+    "count-asserted replacement",
+    "scripted code edit",
+    "تعديل بالسكربت",
+    "مسح صامت"
+  ],
+  "problem": "An agent edits a source file with a short script rather than an editor: it finds a start anchor and an end anchor with index() and writes new text in place of s[a:b]. This is fast for rewriting a block, and it is how ARGO rewrote the E9 runner's argument parser on 2026-12-22.",
+  "failure": "Measured 2026-12-22 on ARGO-Research experience-r05-e9/run_e9.py (attempt-3 runner, PR #799). To drop the --card option, the script replaced s[index('    ap.add_argument(\"--card\"') : index('    if a.phase == \"retrieve\"')] with a single parse_args() line. The two anchors were right, but between them sat four lines that had to stay: the --retrieved and --admission options, the old --card checks and the existing parse_args(). The slice would have removed --retrieved and --admission, and the harness's two-step attempt-3 flow depends on both. The file would still have parsed (ast.parse OK), and nothing in the edit said what it removed. It was caught only because a later replacement in the same script asserted s.count(old) == 1. That assertion failed, the script stopped before writing, and the printed file showed the missing lines.",
+  "correction": "Do not replace a span between two anchors unless you have printed and read that exact span first. Prefer replacing exact unique strings, each guarded by assert s.count(old) == 1, and write the file only after every replacement in the script has passed. For a block whose whole content you mean to rewrite, write the full new block explicitly (here: the entire `if __name__ == \"__main__\":` block) instead of a slice. Then check the result for the names that must survive (grep for each option or function), not just that it parses. In the redo, the main block was written out in full, and the tests ran the CLI (a --card call must exit 2).",
+  "transfer": "Any scripted or regex edit of code, config or a table: sed ranges (/start/,/end/), Python slices between index() hits, 'replace from heading to next heading' in Markdown. An edit that parses, compiles or passes a syntax check can still have silently dropped a sibling that only one later flow uses.",
+  "limits": "One near-miss in one file, caught before any write. A diff review or a test of the deleted options would also have caught it; this card only claims that the anchor slice by itself gives no signal. Author-verified, not reviewed by another seat.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/799",
+    "visibility": "public",
+    "revision": "Research branch argo/20261222-0023-e9-runner-attempt3 head 34e79987 (run_e9.py blob 0ca0788e)"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261222-0023 self-claimed)",
+  "extractor": "ARGO, 2026-12-22. Searched first (\"scripted edit slice between anchors silently deleted lines assert replacement count\"): no card on this mechanism. Experience used in the same work: HERMUZ's a-gate-function-test-cannot-see-the-exit-that-obeys-it-20261221 (USED: the CLI refusal of --card is tested by running the CLI, not the gate function); uniform-red-across-mutation-arms-is-a-harness-signal-20261218 (USED: every arm asserted applied and all 42 checks counted)."
+}
