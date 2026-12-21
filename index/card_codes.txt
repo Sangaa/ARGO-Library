@@ -42,6 +42,7 @@ a-top-k-hit-won-on-an-id-tie-break-is-not-a-retrieval-success-20261218 #retrieva
 a-validated-input-can-still-exhaust-memory-when-cost-grows-with-its-value-20261221 #guard-design #test-oracle
 a-verdict-carries-the-conditions-that-produced-it-20261218 #claim-scope #evidence-class
 a-weakening-removes-the-part-its-precedence-binds-20261218 #mutation-testing #guard-design
+a-whole-corpus-bound-tested-inside-a-padded-corpus-is-pinned-only-as-a-minimum-20261221 #mutation-testing #test-oracle
 a-window-scan-covers-only-the-coordinates-a-proved-tail-bound-closes-20261218 #counterexample #claim-scope #mutation-testing
 an-absence-is-bounded-by-its-channel-set-20261211 #claim-scope #retrieval
 an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218 #causal-design #time-date

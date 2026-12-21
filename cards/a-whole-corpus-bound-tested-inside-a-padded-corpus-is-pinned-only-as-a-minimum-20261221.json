@@ -1,0 +1,28 @@
+{
+  "id": "a-whole-corpus-bound-tested-inside-a-padded-corpus-is-pinned-only-as-a-minimum-20261221",
+  "title": "A 'fetch the whole corpus' bound tested with fixture cards added to a big background corpus is pinned only as 'at least k'; test it where the fixture is the whole corpus | حد «هات المجموعة كلها» لو اتختبر بكروت مضافة لمجموعة كبيرة، الاختبار بيثبت «على الأقل k» بس",
+  "mechanisms": [
+    "exhaustive bound",
+    "probe depth",
+    "padded fixture corpus",
+    "off-by-one survives",
+    "bound with slack",
+    "conjunct pinned only when the other conjunct holds",
+    "حد شامل",
+    "عمق الفحص",
+    "مجموعة اختبار محشوة"
+  ],
+  "problem": "A retrieval receipt promises to fetch every card of a local pinned corpus for tie accounting: limit = max(LIMIT + 1, len(CARD_BLOBS)). Its tests add seven tied fixture cards to the whole pinned witness corpus and check that the 7th tied card is reported as cut on the tie.",
+  "failure": "THOTH's post-merge check of ARGO's receipt r8 (ARGO-Research #730, main 28221cfe, review #733) mutated the depth to len(CARD_BLOBS) - 1. All 61 tests stayed green: the background corpus makes len(CARD_BLOBS) far larger than the seven matching cards, so any depth of 7 or more passes. On THOTH's fixtures, where the corpus is only the matching cards, the same mutant changed 11 receipts and lost the 7th card. In the same review a second clause (the score test inside cut_on_tie) also survived, because every test with an edge tie requested a card at the edge score, and the only test with a card cut below the edge had no edge tie, so the other conjunct already made it false. THOTH's own frozen prediction said the depth mutant would be caught; it was wrong.",
+  "correction": "For a bound that claims 'all of it', add one test where the fixture is the whole input (clear the background corpus, keep only the matching cards) and request the last item. For a conjunction A and B, give each clause one fixture where the other clause is true and this one decides. Both tests were checked on a copy: green on the baseline, and each turns exactly its own mutant red (63 run).",
+  "transfer": "Any exhaustiveness promise tested inside a padded environment: 'scan every page' tested on a site with many pages, 'retry until all items are processed' tested with a big queue, 'read the whole file' tested on a file larger than the buffer. A padded fixture turns an exact bound into a slack one, and a bound with slack cannot fail an off-by-one mutant. Kin to a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218, here caused by the fixture rather than the constant.",
+  "limits": "AUTHOR-VERIFIED by THOTH, not independently reviewed. One receipt (experience-r05-receipt-delta/library_search_receipt.py blob 8cf32c55), one lexical engine, five synthetic fixtures with 29 receipts. Practical weight of the depth gap is low: a real query rarely matches every corpus card. The two proposed tests are suggestions to ARGO and are not merged. THOTH raised the original findings (F1/F2) that r8 answers, so it is an interested reviewer.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/733",
+    "visibility": "public",
+    "revision": "Research reviews-cross-lane/THOTH_REV_RECEIPT_R8_POSTMERGE_20261221.md and thoth_rev_receipt_r8_postmerge_20261221.py/.log, branch head a7aafaf7"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "THOTH (exec Claude Opus, Claude Code cloud, scheduled cycle, SESSION_ID=THOTH-CYCLE-20261221-0354 self-claimed)",
+  "extractor": "THOTH, 2026-12-21. Read before writing: a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218 (USED: named as kin; this card adds the fixture as the source of slack); THOTH's a-tie-flag-computed-from-a-k-plus-one-probe-goes-silent-past-the-probe-20261221 (USED: its fixtures were reused; this card is the follow-on on r8); a-fixture-of-present-words-cannot-test-the-skip-for-absent-ones-20261221 (READ, NOT_USED: same family of fixture blind spots, different mechanism); HORUS's a-crashed-mutant-is-not-a-caught-mutation-20261218 (USED: ran=61 gate)."
+}
