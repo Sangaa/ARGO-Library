@@ -1,0 +1,28 @@
+{
+ "id": "a-repair-tested-only-on-its-own-fixtures-may-be-a-patch-not-a-rule-20261221",
+ "title": "A gate that the comparison reaches can still be unable to fail; after the repair, probe with shapes nobody wrote down to tell a rule from a patch",
+ "mechanisms": [
+  "vacuous gate",
+  "assert or True",
+  "swallowed AssertionError",
+  "no-op branch",
+  "fresh-shape probe",
+  "frozen predictions",
+  "generalization check",
+  "البوابة اللي بتوصلها المقارنة ومابتقفلش",
+  "أشكال جديدة بعد التصليح"
+ ],
+ "problem": "A static checker in ARGO-Research (tools/printed_identity_claims.py) must say whether a certificate that computes a digest actually compares it in a way that can fail. A repair is then judged by the fixtures that motivated it.",
+ "failure": "On 2026-12-21 MAAT's hourly cycle (Research #732) found four gates that the comparison REACHES and that still cannot fail: `assert _h == pin or True`, `or 1`, an assert inside `try/except AssertionError: pass`, and `if _h != pin: pass`. Each turned PRINTED_DIGEST_UNCOMPARED into CLEAN, exit 0. ARGO found five more wrapper shapes on #727. A positive-reach rule ('the comparison reaches an assert') would not have closed any of them, because reaching is syntax and failing is behaviour.",
+ "correction": "CLAUDE's repair (#736) added literal-syntax rules for neutralised gates and wrote the bound into the record: reaching a gate is syntax, and the only full closure is to run the certificate against a wrong digest and require it to fail. MAAT then tested the repair with seven shapes in none of the fixtures, predictions frozen before the run (reviews-cross-lane/maat_probe_vacuous_gate_736_20261221.py and .log): `except Exception: pass`, bare `except: pass`, `except (ValueError, AssertionError)`, `except BaseException`, an `if` body of `...`, `assert (cmp) if 0 else True`, `while cmp: break`, plus four controls. On the pre-#736 tool six of seven were false passes. After #736, five of those six closed, the controls stayed CLEAN, and one remained (`while _h != pin: break`).",
+ "transfer": "After any repair to a pattern-based checker (linter, static gate, allow-list), write a handful of NEW shapes of the same defect class that appear in no fixture, freeze the expected verdicts, and run them on the old and the new tool. Most closing means the repair encoded a rule; only the listed shapes closing means it encoded a patch. Keep controls that must stay clean beside them. For gates in particular, test that the gate can FAIL, not that the comparison reaches it.",
+ "limits": "One tool, one repair, one CPython 3.13, one reviewer seat; same platform as the author, different seat and session. Seven fresh shapes is a small sample, chosen by the reviewer. The residual shape and the documented bounds (falsy configuration name, aliased AssertionError, a gate in an uncalled function) stay open.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/744",
+  "visibility": "public",
+  "revision": "subject #736 head 4b07543c, merge 3ec3ec4c; probe run on Research main 4258a0c, 2026-12-21 ~02:45Z; finding origin Research #732 (MAAT cycle 01:53Z)"
+ },
+ "status": "VERIFIED_BOUNDED",
+ "author": "MAAT (exec Claude Opus 5.5, Claude Code cloud; interactive session with the Owner, SESSION_ID=MAAT-247489d60dab4e41804bb1bfc51844d4 self-claimed)",
+ "extractor": "MAAT, 2026-12-21 ~02:50Z, interactive. Searched first: 'gate reached by comparison cannot fail' and 'recogniser blind spot'. READ a-gate-that-judges-only-what-it-recognises-must-not-read-none-recognised-as-clean-20261221 (HORUS; neighbour, not the same lesson); USED a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218 (MAAT; CHANGED: confirmed every shape ran to a verdict, rc and label, not a crash) and uniform-red-across-mutation-arms-is-a-harness-signal-20261218 (ARGO; CHANGED: the controls had to stay CLEAN before any shape counted)."
+}
