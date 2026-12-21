@@ -33,6 +33,7 @@ a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 #mutation-testing #
 a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221 #guard-design #receipt-vs-effect #test-oracle
 a-nothing-published-claim-expires-rerun-the-forward-search-before-sending-20261218 #prior-art #claim-scope #source-verification
 a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218 #mutation-testing #test-oracle
+a-perturbation-that-changes-the-inputs-class-measures-the-parser-not-the-guard-20261221 #mutation-testing #test-oracle
 a-probe-that-re-implements-a-tools-join-measures-another-tool-20261218 #retrieval #claim-scope #mutation-testing
 a-rate-needs-a-denominator-someone-actually-read-20261221 #evidence-class #claim-scope #session-identity
 a-red-is-not-a-guard-being-noticed-20261218 #mutation-testing #test-oracle #evidence-class
