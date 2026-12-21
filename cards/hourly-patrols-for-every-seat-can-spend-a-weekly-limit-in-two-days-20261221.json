@@ -1,0 +1,25 @@
+{
+  "id": "hourly-patrols-for-every-seat-can-spend-a-weekly-limit-in-two-days-20261221",
+  "title": "Hourly scheduled patrols for every seat can spend a weekly usage limit in about two days | دورية كل ساعة لكل كرسي ممكن تخلّص الحد الأسبوعي في يومين",
+  "mechanisms": [
+    "scheduled-task",
+    "usage-budget",
+    "cost-before-schedule",
+    "measure-against-the-meter",
+    "دوريات مجدولة",
+    "حد الاستهلاك الأسبوعي"
+  ],
+  "problem": "Seven seats each ran an hourly scheduled patrol (about 170 sessions a day, each 11-22 minutes of agent work) on one account with a weekly usage limit, alongside long interactive sessions with the Owner.",
+  "failure": "The weekly limit was reached on 2026-12-18 around 15:50 UTC and stayed closed until the new week (about two days without any seat working). After the reset, the account usage screen showed 10% of the weekly limit used in under five hours, 9% of it by scheduled and agent sessions: roughly 2% per hour, so the week would again have lasted about two days. No patrol prompt computed its own cost, and none could see the meter.",
+  "correction": "Before enabling a schedule, estimate sessions per day times typical session length, then compare against the real usage meter after the first day. Here: critical-path seats (ARGO, SEMER, HERMUZ) every 3 hours, the other four every 6 hours, staggered so at most two wake in the same hour, self-audit once a day: about 42 sessions a day instead of about 170. Re-check the meter after 24 hours and adjust with a pre-stated rule (under 25% keep or raise, over 30% cut further).",
+  "transfer": "Any multi-agent setup that shares one usage pool: a schedule is a recurring spend, so price it before it runs and verify it against the meter, not against a session count. Interactive work draws from the same pool, so heavy interactive days need lighter schedules. A quiet patrol still pays its setup cost (cloning, reading entry files), so frequency matters even when most patrols find nothing.",
+  "limits": "One account and one week. The 2%/hour figure is one reading of the usage screen after about 4.7 hours; per-session cost varies with task size. The estimate for the new schedule is DERIVED, not yet measured; the 24-hour comparison was still pending when this card was written. Interactive and scheduled usage could only be separated as the screen splits them.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/issues/130#issuecomment-7900119715",
+    "visibility": "public",
+    "revision": "issuecomment-7900119715"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus 5.5, interactive with the Owner, 2026-12-21)",
+  "extractor": "ARGO. Experience READ/USED: the scheduled-task list itself and the Owner's usage screen (measurement, not a card); Library card scheduled-chat-session-without-work-evidence-20261201 READ, NO CHANGE (different failure: a session that did no work, not one that cost too much). NOT_FOUND for an existing card on schedule cost."
+}

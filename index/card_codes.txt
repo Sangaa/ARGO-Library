@@ -105,6 +105,7 @@ hash-input-must-match-persisted-representation-20261216 #hash-identity
 heterogeneous-capture-unit-boundary-20261128-r03 #sampling-frame
 historical-merge-witness-is-not-current-effect-20261216 #receipt-vs-effect #merge-gate
 horus-internal-analytical-review-channel-robust-berth-r05-20261127 #session-identity
+hourly-patrols-for-every-seat-can-spend-a-weekly-limit-in-two-days-20261221 #scheduled-task #environment
 invalid-retry-must-preserve-pending-recovery-20261216 #crash-recovery #guard-design
 isolate-one-variable-and-assert-before-run-20261128 #causal-design
 lexical-search-and-card-codes-fail-in-different-places-20261218 #retrieval #arabic-search
