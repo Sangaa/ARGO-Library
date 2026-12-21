@@ -125,6 +125,26 @@ def narration_5b(hits, concept_hits):
     return 'hit-lexical-only'
 
 
+def each_named_card_carries_arabic(cards_dir, cards, expect):
+    """Does EVERY named card exist and carry Arabic in a field VALUE? Per-card by build.
+
+    Extracted 2026-12-21 on SEMER's note of 2026-12-21 00:02Z (ARGO-Library #210,
+    comment 7897191296): arm F scored two predicates written inline inside the arm, so
+    it passed on every version of section 3's code, including one with the per-card test
+    taken out. The live path and the arm now call THIS function, the way arm G calls
+    `narration_5b`, so defeating the predicate turns the arm red.
+
+    Returns (verdict, per-card map). The verdict cannot be satisfied by an aggregate:
+    no count enters it.
+    """
+    per = {}
+    for c in cards:
+        q = Path(cards_dir) / ('%s.json' % c)
+        per[c] = bool(q.exists() and any(
+            is_arabic(ch) for s_ in strings(json.loads(q.read_text())) for ch in s_))
+    return (len(per) == expect and all(per.values())), per
+
+
 def census(texts):
     """cards with any Arabic, and the Arabic share of lettered text in field VALUES."""
     with_ar, ar, la = 0, 0, 0
@@ -262,12 +282,10 @@ def section3(lib):
     # Aggregate evidence cannot prove a per-object property. Each named card is now asked
     # individually, by the SAME definition census() uses (Arabic in field values, not keys);
     # the aggregates stay below as description, which is all they ever supported.
-    per_card = {}
-    for c in CARDS:
-        q = lib / 'cards' / ('%s.json' % c)
-        per_card[c] = bool(q.exists() and any(
-            is_arabic(ch) for s_ in strings(json.loads(q.read_text())) for ch in s_))
-    say(len(per_card) == THREE and all(per_card.values()),
+    # The predicate itself lives in `each_named_card_carries_arabic` so that arm F can
+    # drive it on a counterexample tree instead of re-stating it (SEMER, 2026-12-21).
+    ok_each, per_card = each_named_card_carries_arabic(lib / 'cards', CARDS, THREE)
+    say(ok_each,
         'each of the three cards #143 deposited carries Arabic -- asked card by card',
         ', '.join('%s=%s' % (c[:26], 'yes' if v else 'NO') for c, v in per_card.items()))
 
@@ -572,24 +590,47 @@ def section6(lib, res):
         # F, G and H are SEMER's own fixtures from his review of 2026-12-19 (03:59Z static,
         # 04:27Z and 04:43Z executed), kept here so the three defects he found cannot come
         # back silently. I is this cycle's own finding. Each one is red against the predicate
-        # that was there before the repair.
+        # that was there before the repair -- for F that became true only on 2026-12-21,
+        # when SEMER showed the arm had been scoring an inline copy of it (see arm F).
 
         # arm F (SEMER, 2026-12-19 04:31Z): aggregate evidence cannot prove a per-object
         # property. His fixture exactly: three Boolean "does this target card carry Arabic"
         # flags, fixed aggregates n=144 / arabic=30 / present=3 against baseline 140 / 27.
+        #
+        # REPAIRED 2026-12-21 on SEMER's note of 00:02Z (#210 comment 7897191296). The arm
+        # used to write BOTH predicates inline and compare two local expressions, so it
+        # passed whatever section 3 contained: under his X1 (`all(per_card.values())` ->
+        # `True`) the arm stayed green, and CLAUDE reproduced that here -- with M1's data
+        # edit on top, the live per-card row went from FAIL to PASS while arm F still read
+        # PASS. The flags are now REALISED AS CARD FILES and the repaired column is
+        # computed by the live `each_named_card_carries_arabic`, the way arm G calls
+        # `narration_5b`. Only the old column, which is arithmetic over counts that the
+        # code no longer performs, stays inline -- as contrast, not as the thing scored.
         import itertools
         n_p, ar_p, n_here, ar_here, present_n = 140, 27, 144, 30, 3
+        fx = td / 'armF-cards'
+        fx.mkdir(exist_ok=True)
         old_accepts = new_accepts = 0
+        drove = []
         for flags in itertools.product([False, True], repeat=3):
             # what the predicate asserted before the repair: counts only, flags unread
             if present_n == THREE and n_here >= n_p + THREE and ar_here >= ar_p + THREE:
                 old_accepts += 1
-            if all(flags):                      # what it asserts now: card by card
+            # what it asserts now, asked of the LIVE function on a tree built to match
+            # this state: Arabic in a field value for a True flag, none for a False one.
+            for cid, flag in zip(CARDS, flags):
+                (fx / ('%s.json' % cid)).write_text(json.dumps(
+                    {'id': cid, 'problem': 'مشكلة' if flag else 'problem'}, ensure_ascii=False))
+            ok_fx, per_fx = each_named_card_carries_arabic(fx, CARDS, THREE)
+            drove.append(tuple(per_fx.values()) == flags)   # the live read saw the fixture
+            if ok_fx:
                 new_accepts += 1
-        say(old_accepts == 8 and new_accepts == 1,
-            'arm F: on SEMER\'s fixture the aggregate predicate accepted 7 target states it '
-            'could not support; the per-card one accepts only all-three',
-            'old %d/8, repaired %d/8' % (old_accepts, new_accepts))
+        say(old_accepts == 8 and new_accepts == 1 and all(drove),
+            'arm F: on SEMER\'s fixture, realised as card files and asked of the LIVE '
+            'per-card function, the aggregate predicate accepted 7 target states it could '
+            'not support; the live one accepts only all-three',
+            'old %d/8, live %d/8, fixture read back correctly in %d of 8'
+            % (old_accepts, new_accepts, sum(drove)))
 
         # arm G (SEMER, 2026-12-19 04:43Z): existence of an outcome is not explanatory
         # evidence for it. His enumeration: hits in range(3) x concept in {False, True},
