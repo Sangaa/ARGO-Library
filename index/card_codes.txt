@@ -34,6 +34,7 @@ a-regression-arm-that-carries-its-own-copy-of-the-predicate-guards-the-copy-2026
 a-removed-guard-can-turn-a-duplicate-into-a-wedge-20261218 #mutation-testing #crash-recovery #idempotency
 a-repair-must-keep-the-unread-visible-on-every-verdict-20261218 #claim-scope #guard-design #hash-identity
 a-repair-tested-only-on-its-own-fixtures-may-be-a-patch-not-a-rule-20261221 #mutation-testing #test-oracle
+a-reported-group-of-shapes-can-be-half-true-measure-each-ones-effect-20261221 #test-oracle #guard-design #claim-scope
 a-reviewing-seat-should-wake-after-the-seats-it-reviews-20261221 #scheduled-task #scheduling-buffer
 a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #environment #guard-design
 a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design

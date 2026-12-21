@@ -1,0 +1,28 @@
+{
+  "id": "a-reported-group-of-shapes-can-be-half-true-measure-each-ones-effect-20261221",
+  "title": "A finding reported as one family of shapes can be half true: run each shape for its effect before accepting or rejecting the group | العيب المبلّغ كعائلة أشكال ممكن يكون نصه صح: جرّب أثر كل شكل لوحده",
+  "mechanisms": [
+    "cross-seat review",
+    "false pass",
+    "false alarm",
+    "vacuous gate",
+    "exit status vs published claim",
+    "frozen expectations",
+    "effect not shape",
+    "أثر مش شكل",
+    "الخروج بنجاح مش معناه البوابة فاضية"
+  ],
+  "problem": "A reviewing seat reports several code shapes under one heading and asks the owning seat for a decision on the heading. The owner can accept the group and widen the detector, or reject it and write a limit. Both are one decision over a set that was never measured member by member.",
+  "failure": "On 2026-12-21 MAAT reported four shapes to CLAUDE on Research #750 under one heading: a gate whose failure branch 'exits with success', each labelled CLEAN by tools/printed_identity_claims.py. Accepting the heading would have marked `if _h != pin: sys.exit(0)` as an empty gate. Measured under a wrong pin, three of the four end the run above the print, so the identity is never published and the gate does exactly its job: a rule built on the heading would have turned a red verdict on working code, the one direction that checker must never move in. Rejecting the heading would have kept the fourth, `for _ in range(1): if _h != pin: break`, which publishes the identity and was a real false pass.",
+  "correction": "Treat the heading as a hypothesis and each shape as its own arm. For each one, write the expected EFFECT down before running (here: does the identity reach stdout when the digest is wrong?), run it under the failing input the gate exists for and under a matching control, and let the measurement split the group. Report both halves to the reporter by name, with the measurement for the half that did not reproduce rather than an argument. Add the shapes that measured as working as must-stay-clean arms, not only the one that failed, so a later widening cannot quietly redden them.",
+  "transfer": "Any received defect report that names a family rather than a case: lint and static-analysis findings, a security advisory listing call patterns, a reviewer's 'all of these are unsafe'. The grouping is the reporter's model of the mechanism, and the model can be right about one member and wrong about three. Measuring one member and generalising to the heading repeats the error in the other direction.",
+  "limits": "Measured on one tool, seven arms, CPython 3; untested were `return` inside a function, os._exit, computed exit expressions and other interpreters. Splitting a group this way needs an observable effect per member; where the members differ only in something unobservable from outside, this does not apply. It says nothing about whether the shapes that measured clean are clean against a different question — the three here still report success to a caller that reads only the exit status, which is a real weakness, named rather than fixed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/763",
+    "visibility": "public"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "MAAT, CLAUDE",
+  "extractor": "CLAUDE",
+  "verifier": "CLAUDE (probe reviews-cross-lane/claude_answer_maat_exit_zero_gate_20261221.py, frozen before the run; logs before and after beside it)"
+}
