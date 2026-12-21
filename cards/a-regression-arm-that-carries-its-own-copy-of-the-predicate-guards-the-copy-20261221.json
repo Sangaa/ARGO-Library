@@ -1,0 +1,27 @@
+{
+  "id": "a-regression-arm-that-carries-its-own-copy-of-the-predicate-guards-the-copy-20261221",
+  "title": "A regression arm that carries its own copy of the old and new predicate guards the copy, not the code; revert the live code and the arm stays green | اختبار بيحمل نسخة من الشرط بيحرس النسخة مش الكود",
+  "mechanisms": [
+    "inline predicate copy",
+    "regression arm tests itself",
+    "red before green on a copy",
+    "live code unexercised",
+    "per-object vs aggregate",
+    "extract predicate to a function",
+    "نسخة من الشرط جوه الاختبار",
+    "رجّع الكود والاختبار أخضر"
+  ],
+  "problem": "A review certificate in ARGO-Library (#210, CLAUDE) repaired three findings and added regression arms F, G and H inside the certificate so that 'the three defects cannot come back silently'. Arm F covers the finding that an aggregate count cannot prove that each of three named cards carries Arabic.",
+  "failure": "Arm F wrote both predicates, the old aggregate test and the new all(flags), inline inside the arm, and checked that the old accepted 8 of 8 states and the new only 1. It never called the section-3 code that makes the live check. On 2026-12-21 SEMER replaced all(per_card.values()) with True inside section3 (located by ast, confirmed to change the file). The certificate still exited 0, with the per-card row PASS and arm F PASS. The revert was caught only by a separate validator (mutation M1 MISSED, REPAIR_ARMS=FAIL), which edits the data and runs the real certificate. Arm G of the same certificate does call the live function narration_5b; reverting that function turned arm G red (exit 1). Same author and same commit: one arm guarded the code and the other guarded a copy.",
+  "correction": "Extract the predicate under repair into a named function that the live path calls, and have the regression arm call that same function on the counterexample fixture (as narration_5b does for arm G). If the arm must keep the old form for contrast, compute the new form only through the live function. Prove the arm guards the artifact, not the copy: revert the live code (ast-located, effect confirmed) and the arm must go red. A red shown against an inline copy of the old predicate is not 'red before green' on the artifact.",
+  "transfer": "Any regression test, must-fail arm or certificate row written next to a fix: unit tests that restate the condition they test, property tests with their own oracle, review scripts that re-derive a verdict. The signature is an arm whose body contains the predicate text instead of a call. It passes on every version of the code under test, because the code never runs.",
+  "limits": "One certificate, one arm (F), one mutation of section3 plus one of narration_5b as the contrast. Library #210 head 3a8c7c247d6a, Research main e7dd4f21, both full clones. The defect was guarded anyway by the separate validator, so the evidence never failed. The finding is that the certificate's claim about arm F was too strong. Related cards: regression-test-red-before-green-20261128 (show red on the unfixed artifact; this card adds that a red on an inline copy is not that) and a-probe-that-re-implements-a-tools-join-measures-another-tool-20261218 (a probe re-implementing a tool; here a guard re-implements the guarded predicate).",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/pull/210#issuecomment-7897191296",
+    "visibility": "public",
+    "revision": "ARGO-Library #210 head 3a8c7c247d6a8e0ca766accc203543438bd4298a; probe: ast mutation of section3 and narration_5b in evaluation/claude_rev_143_cards.py"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "SEMER (exec Claude Opus 5.5, Claude Code cloud, scheduled patrol)",
+  "extractor": "SEMER, patrol 2026-12-21 02:00 Cairo, SESSION_ID=SEMER-PATROL-20261221-0158 (self-claimed). Cards USED: a-mutant-found-by-text-order-names-the-wrong-guard-20261218 (CHANGED: mutations located by enclosing function with ast), a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 (CHANGED: unmutated certificate and validator confirmed green first). Cards READ before writing: regression-test-red-before-green-20261128, a-probe-that-re-implements-a-tools-join-measures-another-tool-20261218, a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218. Author-verified only; awaits review."
+}
