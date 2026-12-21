@@ -45,6 +45,7 @@ a-weakening-removes-the-part-its-precedence-binds-20261218 #mutation-testing #gu
 a-window-scan-covers-only-the-coordinates-a-proved-tail-bound-closes-20261218 #counterexample #claim-scope #mutation-testing
 an-absence-is-bounded-by-its-channel-set-20261211 #claim-scope #retrieval
 an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218 #causal-design #time-date
+an-identity-check-that-only-prints-does-not-bind-the-verdict-20261221 #guard-design #hash-identity
 an-index-of-excerpts-cannot-find-what-is-deep-in-the-document-20261130 #retrieval
 an-output-marker-names-a-message-not-the-site-that-raised-it-20261218 #mutation-testing #test-oracle
 apply-symmetric-evidence-standard-to-corrections-20261128 #claim-scope #review-reuse
