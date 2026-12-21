@@ -27,6 +27,7 @@
 #off-by-one                  index/horizon off by one
 #ownership-claim             check ownership/claims before editing
 #prior-art                   check prior literature before novelty
+#publication-rights         what may be published where: private source, public tree
 #receipt-vs-effect           a receipt/log/trace is not proof the effect happened
 #retrieval                   search/index/experience retrieval quality
 #review-reuse                reusing a review, delta review, exact blob/head
