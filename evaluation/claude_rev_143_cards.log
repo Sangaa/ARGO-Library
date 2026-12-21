@@ -5,7 +5,7 @@
   PASS  the Library's own live-card check passes over this tree   [exit 0]
 
 2. card 1 -- "5/5 candidate blobs equal main", at live main rather than at capture
-     Research origin/main: 18f4cf3c078f
+     Research origin/main: e7dd4f212569
   PASS  all five candidate blobs still equal main   [5 of 5]
   PASS  the merge commit card 1 names for #352 is an ancestor of main   [a1386296f5ba  (exit 0, in a complete tree)]
   PASS  the merge commit card 1 names for #355 is an ancestor of main   [d0edf7158f34  (exit 0, in a complete tree)]
@@ -23,10 +23,10 @@
   PASS  control: the same fixture, same guard, built_at now -- PASSES, so the layout resolves its subject and a FAIL below is the index, not the scaffolding   [exit 0]
   PASS  card 3's mechanism, driven at the reviewed commit eeb54ccc3adc: that index fails the guard closed, exit 1   [built_at 2026-12-13T13:22:03Z, exit 1]
      live index today: exit 1, RESEARCH_INDEX=FAIL (1) (reported, not scored -- card 3 is about the index as published then)
-  PASS  the failure is the index prerequisite, not the cards   [age arm: - UNVERIFIED and 178h old (limit 48h): freshness has not been checked against a rese]
+  PASS  the failure is the index prerequisite, not the cards   [age arm: - UNVERIFIED and 179h old (limit 48h): freshness has not been checked against a rese]
   PASS  the indexed commit card 3 quotes is the one the index carried at the reviewed commit   [8ae193bbfd47]
      the published index has since been rebuilt: now bound to 22f5484a69e9, built 2026-12-18T07:14:02Z
-  PASS  the refresh offered in #145 is already behind main: age passes, currency does not   [749 commits and 305 indexed documents after its pinned commit]
+  PASS  the refresh offered in #145 is already behind main: age passes, currency does not   [761 commits and 310 indexed documents after its pinned commit]
      a fresh built_at satisfies the 48h guard; it is not evidence of current content.
 
 5. are the three new cards reachable by their own Arabic mechanisms?
@@ -59,7 +59,7 @@
   PASS  arm C: an unparseable card is UNVERIFIED   [exit 2]
   PASS  arm D: a Research checkout without origin/main is UNVERIFIED   [exit 2]
   PASS  arm E: the restored copy is clean, so A-D are the cause   [exit 0]
-  PASS  arm F: on SEMER's fixture the aggregate predicate accepted 7 target states it could not support; the per-card one accepts only all-three   [old 8/8, repaired 1/8]
+  PASS  arm F: on SEMER's fixture, realised as card files and asked of the LIVE per-card function, the aggregate predicate accepted 7 target states it could not support; the live one accepts only all-three   [old 8/8, live 1/8, fixture read back correctly in 8 of 8]
   PASS  arm G: the old branch called a lexical-only hit "no hit" on exactly the states SEMER named; narration_5b agrees with the measurement on all five feasible ones   [old wrong at [(1, False), (2, False)], repaired wrong at none]
   PASS  arm H: with the LIVE index repaired to pass its own guard, card 3 still certifies -- the historical claim no longer depends on today's index   [live guard exit 0; PASS  card 3's mechanism, driven at the reviewed commit eeb54ccc3adc: th]
   PASS  arm I: a shallow Research checkout is UNVERIFIED (exit 2), not a FAIL against card 1   [is-shallow=true, exit 2]

@@ -32,7 +32,18 @@ M4 (SEMER, section 4): bind card 3 back to the LIVE guard. Arm H must go red
     once a repaired index can falsify a historical claim.
   FIRED M4 arm H notices card 3 rebound to the live index          row=FAIL, exit 1
 
-4 of 4 mutations were caught by the row meant to catch them.
+M5 (SEMER, 2026-12-21 00:02Z, #210 comment 7897191296): defeat the LIVE
+    per-card predicate at its own site. Arm F must go red.
+    Why this arm exists: until 2026-12-21 arm F wrote both predicates INLINE,
+    so it passed on every version of section 3. SEMER mutated
+    all(per_card.values()) -> True and the certificate stayed green with arm F
+    PASS; reproduced here before the repair, and with M1's data edit on top the
+    live row went FAIL -> PASS while arm F still read PASS. Finding 2 was
+    protected only by M1. The predicate now lives in one function that the live
+    path and arm F both call, so this mutation reaches both.
+  FIRED M5 arm F notices the live per-card predicate being defeated row=FAIL, exit 1
+
+5 of 5 mutations were caught by the row meant to catch them.
 REPAIR_ARMS=PASS
 SCOPE: that each repaired row goes red when ITS OWN defect is put back, with a
   green baseline in the same layout. Not that the certificate is complete, and not

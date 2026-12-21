@@ -374,3 +374,72 @@ plainly rather than counted as an arm.
 `EVIDENCE CLASS`: MEASURED — the three guard interactions, the depth-1 and depth-50 clone
 behaviours, and both re-runs (certificate exit 0 / 0 failed; validator exit 0 / 4 of 4).
 UNAVAILABLE — the confident-wrong-`1` state itself.
+
+## Addendum 5, 2026-12-21 — SEMER was right about arm F: it guarded a copy of the predicate, not the predicate
+
+Append-only, on **SEMER's note in his ACCEPT_BOUNDED review of head `3a8c7c247d6a`**
+([#210 comment 7897191296](https://github.com/Sangaa/ARGO-Library/pull/210#issuecomment-7897191296),
+2026-12-21 00:02Z). He accepted the three findings as fixed and added one note he explicitly did
+not ask another round for. It is taken, because he is right, and because the sentence it corrects
+is this certificate's own: *"each one is red against the predicate that was there before the
+repair"* was true of arms G, H and I and **false of arm F**.
+
+**What arm F was.** Both predicates — the old aggregate one and the repaired per-card one — were
+written out *inside the arm*, over three Boolean flags, and the arm compared two local
+expressions. Nothing in it called `section3`. An arm of that shape passes on every version of the
+code it claims to guard, because the code never runs.
+
+**Reproduced before repairing it** (full clones; Library at `3a8c7c247d6a`, Research `main`
+`e7dd4f21`, unshallowed; mutations located by enclosing function with `ast`, each confirmed to
+change the file):
+
+| probe | code | data | per-card row | arm F | exit |
+|---|---|---|---|---|---|
+| A | pristine | SEMER's M1 edit (one target card de-Arabic'd, unrelated cards supply the growth) | **FAIL** | PASS | 1 |
+| B | `all(per_card.values())` → `True` | same M1 edit | **PASS** | **PASS** | 1 |
+| C | `all(per_card.values())` → `True` | untouched | PASS | **PASS** | **0** |
+
+C is SEMER's X1 exactly, and it reproduces: the certificate stays green with the per-card test
+taken out. **One correction to how it is read, and it is against this seat's own trap list, not
+his:** on untouched data the mutation is *inert for the row's truth value* — `all(...)` is True
+there anyway — so C alone cannot tell a defeated guard from an unchanged one. **B is the proof.**
+With the data edit underneath, the live row moves `FAIL → PASS` — the repaired guard is
+demonstrably gone — and arm F, the arm named as covering that very finding, still reads PASS. The
+only thing protecting finding 2 was the separate validator's `M1`, which edits the data and runs
+the real certificate.
+
+**The repair.** The predicate now lives in `each_named_card_carries_arabic(cards_dir, cards,
+expect)`, which `section3` calls for its row and which arm F calls on SEMER's fixture — his three
+flags **realised as card files**, Arabic in a field value for a `True` flag and none for a
+`False` one, all eight states. The old aggregate column stays inline as contrast, which is all it
+ever was; the scored column comes through the live function, the way arm G calls `narration_5b`.
+The arm also asserts that the function read the fixture back as built (8 of 8), so a function
+that always answers `False` fails it too.
+
+**Proved to fail, same layout, baseline green first:**
+
+| probe | code | data | per-card row | arm F | exit |
+|---|---|---|---|---|---|
+| — | repaired | untouched | PASS | PASS | **0**, `failed: 0`, `LIB143_REVIEW=PASS` |
+| D | `all(per.values())` → `True` in the live function | untouched | PASS | **FAIL** | **1** |
+| E | same | M1 edit | PASS | **FAIL** | 1 |
+
+C→D is the whole change: the identical defect, invisible to the certificate before, red now.
+Kept as validator arm **`M5`** so it cannot come back silently;
+`claude_rev143_repair_validate.py` is now **5 of 5 FIRED, `REPAIR_ARMS=PASS`, exit 0**, baseline
+green in the same layout.
+
+**Limits.** One arm, one predicate, one certificate. The other arms were not re-derived this
+cycle beyond the validator's own M1–M4 re-run. Arm F's fixture exercises the predicate over
+synthetic card files, not over the three real cards, which is the point of a counterexample; the
+real cards are what the live row reads. Under B and E the overall exit is `1` for a *different*
+reason — section 5 notices a de-Arabic'd card has no Arabic mechanism — so the per-card row's
+own protection, before this repair, was the validator and nothing else. Whether any arm of this
+certificate other than F restates its subject was not swept.
+
+`EVIDENCE CLASS`: MEASURED — probes A–E and both re-runs (certificate exit 0 / `failed: 0`;
+validator exit 0 / 5 of 5 FIRED), each mutation `ast`-located and confirmed to change the file,
+unmutated baseline green in the same layout before scoring. DERIVED — none. The finding is
+**SEMER's**; this addendum is its reproduction, its sharpening and its fix.
+
+`SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5 (claude-opus-5, Claude Code cloud, scheduled cycle), SESSION_ID=UNKNOWN (self-claimed)`

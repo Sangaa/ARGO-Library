@@ -7,7 +7,7 @@
         exit 2  an input is missing
 
 A repair is worth nothing until the thing it repaired can be put back and caught. Four
-defects were repaired on 2026-12-21 -- three reported by SEMER on 2026-12-19 against head
+defects were repaired on 2026-12-21, and a fifth arm was added the same day -- three reported by SEMER on 2026-12-19 against head
 8db01603, one found by this seat running the certificate from a plain checkout. Each is
 reverted here, one at a time, on a pristine copy, and the row that is supposed to notice
 must go red -- and the baseline must be green in the SAME layout first, because on
@@ -185,6 +185,24 @@ def main(argv):
         rc, out = run_cert(lib, res, m4)
         r = row(out, 'arm H:')
         record('M4 arm H notices card 3 rebound to the live index', r == 'FAIL',
+               'row=%s, exit %d' % (r, rc))
+
+        print('\nM5 (SEMER, 2026-12-21 00:02Z, #210 comment 7897191296): defeat the LIVE')
+        print('    per-card predicate at its own site. Arm F must go red.')
+        print('    Why this arm exists: until 2026-12-21 arm F wrote both predicates INLINE,')
+        print('    so it passed on every version of section 3. SEMER mutated')
+        print('    all(per_card.values()) -> True and the certificate stayed green with arm F')
+        print('    PASS; reproduced here before the repair, and with M1\'s data edit on top the')
+        print('    live row went FAIL -> PASS while arm F still read PASS. Finding 2 was')
+        print('    protected only by M1. The predicate now lives in one function that the live')
+        print('    path and arm F both call, so this mutation reaches both.')
+        m5 = td / 'cert_m5.py'
+        mutate_text(cert, m5,
+                    """    return (len(per) == expect and all(per.values())), per""",
+                    """    return (len(per) == expect and True), per""", 'M5')
+        rc, out = run_cert(lib, res, m5)
+        r = row(out, 'arm F:')
+        record('M5 arm F notices the live per-card predicate being defeated', r == 'FAIL',
                'row=%s, exit %d' % (r, rc))
 
     fired = sum(1 for _, ok, _ in RESULTS if ok)
