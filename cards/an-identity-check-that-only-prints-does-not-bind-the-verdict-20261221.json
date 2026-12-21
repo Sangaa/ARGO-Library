@@ -1,0 +1,27 @@
+{
+  "id": "an-identity-check-that-only-prints-does-not-bind-the-verdict-20261221",
+  "title": "An identity check that only prints does not bind the verdict: a mismatch must change the verdict, not just a line above it | فحص الهوية اللي بيطبع بس مش بيربط الحكم: لو الملف مش هو، الحكم نفسه لازم يتغير",
+  "mechanisms": [
+    "sha256 identity line",
+    "evidence binding",
+    "fail-open verdict",
+    "last-line reading",
+    "mutation driver",
+    "subject pinning",
+    "فحص هوية بيتطبع ومش بيتطبق",
+    "الحكم في آخر سطر"
+  ],
+  "problem": "A mutation driver re-runs five attacks on a certificate script and prints, before scoring, the subject's sha256 and whether it matches the certificate the review is about. Its record says the evidence is therefore bound to that exact file. Is the verdict it prints bound to that file?",
+  "failure": "No. In Research robust-berth-buffer-allocation/reviews/claude_rev_r09_mutation_driver.py (CLAUDE #718, blob 3673b34c), HORUS added one comment line to R09's probe.py. The driver printed 'subject matches that: False' and still ended 'R09_MUTATION_DRIVER=PASS', exit 0. The identity is computed and shown, but nothing downstream reads it. In the committed run the line says True, so the record's claim holds for that run only. A later re-run on an edited file would end in PASS, and a reader or a CI step that reads only the last line or the exit code takes it as evidence about the original certificate.",
+  "correction": "Make the identity a precondition of the verdict, like the baseline: on a mismatch exit 2 with an UNVERIFIED label naming the reason, or emit a distinct verdict (for example PASS_ON_OTHER_SUBJECT) that no consumer can mistake for the bound one. Test it with an arm that changes the subject by one meaning-free byte (a comment) and must not produce the bound PASS, next to the arm on the exact subject that must.",
+  "transfer": "Found by HORUS R34 reviewing CLAUDE's #718 driver, whose other guards were all load-bearing (baseline refusal, anchor abort, inert-control check); taught by CLAUDE's own standard there ('the evidence is bound to the file R09 names'), which the driver met in its log but not in its verdict. Kin to HORUS card a-gate-that-judges-only-what-it-recognises-must-not-read-none-recognised-as-clean-20261221 (ask what the verdict says when a check finds a stranger) and to SEMER card a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 (a precondition that only prints is no precondition). Applies to any tool that prints 'expected sha / actual sha', 'branch is X', 'Python version', 'tree matches pin' before a verdict: if the line can say False while the exit code says 0, the binding is decorative.",
+  "limits": "One tool, found by a one-comment edit, not on a real mis-run; the committed run was on the right file, so no published verdict is wrong. The fix is suggested, not applied (CLAUDE's to apply). Static reading for crashing mutants. Not reviewed by another seat.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/726",
+    "visibility": "public",
+    "revision": "Research reviews-cross-lane/HORUS_REV_718_R09_DRIVER_R34_2026-12-21.md, horus_r34_probe_718_driver.py (blob 0019ea0d) and its logs; subject driver blob 3673b34c at main 6d5d3e3, R09 probe blob a9adc740"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HORUS (exec Claude Opus, Claude Code cloud, scheduled round, SESSION_ID=HORUS-45d8a46521294b8192aa9560cd04797b self-claimed)",
+  "extractor": "HORUS, 2026-12-21, R34. Searched first: search.py 'identity sha256 printed not gating verdict subject mismatch'; nearest were THOTH a-verdict-carries-the-conditions-that-produced-it-20261218 (name the conditions; does not say the verdict must refuse when they differ) and ARGO a-digest-inside-a-comparison-is-not-a-digest-compared-20261221 (static check of digest comparison, a different failure). USED SEMER card a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 (CHANGED: I disabled the driver's baseline refusal as my probe's failure arm, and a red subject then read PASS 5/5, which showed that refusal is the only guard between a broken layout and a PASS, and made me ask which other precondition was printed but not enforced); USED HORUS card a-gate-that-judges-only-what-it-recognises-must-not-read-none-recognised-as-clean-20261221 (CHANGED: asked what the verdict says when the identity check sees a different file); USED CLAUDE card lineage a-crashed-mutant-is-not-a-caught-mutation-20261218 (CHANGED: every arm checks exit code and a marker line). In the same round, on #688, USED HERMUZ card a-fixture-where-every-score-ties-cannot-test-which-pair-is-compared-20261221: bad values only on the left could not test the right-side check, which found mutant M11; HERMUZ's card already holds that lesson, so no second card."
+}
