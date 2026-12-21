@@ -11,6 +11,7 @@ a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracl
 a-digest-inside-a-comparison-is-not-a-digest-compared-20261221 #hash-identity #test-oracle
 a-first-match-field-list-lets-a-reference-shadow-the-claim-20261218 #evidence-class #guard-design #schema-contract
 a-fixture-of-present-words-cannot-test-the-skip-for-absent-ones-20261221 #test-oracle #mutation-testing #retrieval
+a-fixture-where-every-score-ties-cannot-test-which-pair-is-compared-20261221 #test-oracle #mutation-testing #retrieval
 a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
 a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 #retrieval #causal-design
 a-gate-that-judges-only-what-it-recognises-must-not-read-none-recognised-as-clean-20261221 #claim-scope #guard-design
