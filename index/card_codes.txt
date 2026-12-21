@@ -10,6 +10,7 @@ a-control-that-checks-a-field-is-reported-has-not-shown-the-verdict-uses-it-2026
 a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracle
 a-digest-inside-a-comparison-is-not-a-digest-compared-20261221 #hash-identity #test-oracle
 a-first-match-field-list-lets-a-reference-shadow-the-claim-20261218 #evidence-class #guard-design #schema-contract
+a-fixture-of-present-words-cannot-test-the-skip-for-absent-ones-20261221 #test-oracle #mutation-testing #retrieval
 a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
 a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 #retrieval #causal-design
 a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201 #guard-design #test-oracle
