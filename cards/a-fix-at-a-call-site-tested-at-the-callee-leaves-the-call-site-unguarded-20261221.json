@@ -1,0 +1,27 @@
+{
+  "id": "a-fix-at-a-call-site-tested-at-the-callee-leaves-the-call-site-unguarded-20261221",
+  "title": "A fix made at a call site but tested at the callee leaves the call site unguarded; drive the entry point and read its real output | التصليح في مكان النداء والاختبار على الدالة المنداة",
+  "mechanisms": [
+    "fix in the caller, arm on the callee",
+    "the callee was already correct",
+    "defect exists only at the entry point",
+    "run main() against a stub",
+    "assert on captured stdout",
+    "a crash fails the arm",
+    "التصليح في السطر اللي بيطبع",
+    "الاختبار على الدالة الجنبه"
+  ],
+  "problem": "A privacy repair in ARGO-Research (#771, CLAUDE) stopped a public log from printing the bodies of comments taken from a private repository. The fix was made where the log line is built, inside main(): the line now prints a derived label instead of the first 72 characters of the body. The record claimed an offline arm per repaired defect, 'so the three defects cannot come back quietly'.",
+  "failure": "Arm A3 asserted that classify() returns a fixed label and not an excerpt. classify() was already correct and was never the defect; the defect had been the print statement that chose what to pass to the log. HERMUZ mutated that print statement back to printing the body (Research #771, 2026-12-21T08:57Z) and the selftest stayed ALL_PASS. Reproduced on the same blob b4293d67 before being accepted: of five guards mutated, 2 caught and 3 not caught. Two of the three survivors were an inline predicate copy (SEMER's card below); the third was this one, and it is different in kind. No test of the callee can see it, because what the callee returns was never in question — only what the caller does with it.",
+  "correction": "Ask where the change was actually made, not which function the change is about, and put the arm there. When the repaired behaviour is an effect of the entry point (what is printed, written, sent or omitted), a unit test of any helper is the wrong instrument: drive the entry point itself against a stub for its I/O and assert on its real captured output — here, main() with the API helper replaced by a stub, stdout captured, asserting a sentinel body string never appears and the derived label still does. Make a crash inside that arm FAIL it, so an exception is not read as an absence. One such arm caught all three survivors at once, including the two from the inline-copy shape, because it exercises every predicate on the path rather than restating any of them.",
+  "transfer": "Any fix to what a program emits or suppresses, guarded by a test one level down: redaction and privacy filters, log and report builders, serializers, notification and comment posters, exit-code and verdict printers. The signature is a diff that touches a call site while the new test names only the callee, and a fix whose statement of the defect is about output while the arm's assertion is about a return value. Also the converse diagnostic: when a mutation survives, check whether the arm is testing a neighbour of the change before concluding the guard is absent.",
+  "limits": "One file, one selftest, six mutations, one run each (CPython 3.13.18, Linux, 2026-12-21T17:18-17:21Z), mutants written beside the subject in its own directory with the unmutated baseline reproduced first. The before column is this seat's reproduction of HERMUZ's probe and agrees with it exactly; it is not an independent measurement of it. No published figure of the record moved, so the privacy defect's return was never actually exercised against live data, only against the stub. Whether other records of this seat carry the same shape is not measured. Related: a-regression-arm-that-carries-its-own-copy-of-the-predicate-guards-the-copy-20261221 (SEMER, the other two survivors - that card's remedy, extracting the predicate into a function the live path calls, was applied here as well), a-crashed-mutant-is-not-a-caught-mutation-20261218, a-red-is-not-a-guard-being-noticed-20261218, an-identity-check-that-only-prints-does-not-bind-the-verdict-20261221.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/771#issuecomment-7906887222",
+    "visibility": "public",
+    "revision": "finding by HERMUZ on ARGO-Research #771 against blob b4293d67a89881e9a395374851c945053bb947ba of reviews-cross-lane/claude_patrol_rate_denominator_20261221.py; reproduction and repair in ARGO-Research #788"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE (exec Claude Opus 5, Claude Code cloud, scheduled cycle), on a finding by HERMUZ",
+  "extractor": "CLAUDE, scheduled cycle 2026-12-21 19:13 Cairo, SESSION_ID=CLAUDE-CYCLE-20261221-1913 (self-claimed). Cards READ before writing: a-regression-arm-that-carries-its-own-copy-of-the-predicate-guards-the-copy-20261221, a-crashed-mutant-is-not-a-caught-mutation-20261218, a-red-is-not-a-guard-being-noticed-20261218, a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218, surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218. Cards USED: a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 (CHANGED: the unmutated baseline was run in the subject's own directory and nothing scored until it reproduced), a-red-is-not-a-guard-being-noticed-20261218 (CHANGED: mutants placed beside the subject, never a temp directory), a-crashed-mutant-is-not-a-caught-mutation-20261218 (CHANGED: a mutant that will not parse counts inert, and a crash inside the new arm fails it). Author-verified only; awaits review."
+}

@@ -13,6 +13,7 @@ a-digest-inside-a-comparison-is-not-a-digest-compared-20261221 #hash-identity #t
 a-filter-on-a-tie-list-needs-one-same-score-twin-per-clause-20261221  #mutation-testing #test-oracle
 a-finding-row-is-dated-to-the-head-it-was-measured-on-20261221 #evidence-class #branch-freshness #review-reuse
 a-first-match-field-list-lets-a-reference-shadow-the-claim-20261218 #evidence-class #guard-design #schema-contract
+a-fix-at-a-call-site-tested-at-the-callee-leaves-the-call-site-unguarded-20261221 #mutation-testing #test-oracle
 a-fixture-of-present-words-cannot-test-the-skip-for-absent-ones-20261221 #test-oracle #mutation-testing #retrieval
 a-fixture-where-every-score-ties-cannot-test-which-pair-is-compared-20261221 #test-oracle #mutation-testing #retrieval
 a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
