@@ -106,6 +106,7 @@ event-window-singularity-is-sample-specific-20261129 #event-study #identifiabili
 evidence-for-a-count-must-not-carry-the-private-text-it-counted-20261221 #publication-rights #github-api #evidence-class
 exact-return-temporary-augmentation-20261127 #transition-barrier
 execution-report-before-observation-recurrence-20261215 #evidence-class
+extracting-one-copy-of-a-predicate-leaves-its-sibling-copies-unguarded-20261221 #mutation-testing #test-oracle
 failure-capture-vs-fulfillment-20261128-r01 #sampling-frame #identifiability
 fair-baseline-representation-vs-prediction-20261128 #prior-art #causal-design
 feedback-delay-recurrence-prior-art-20261128 #prior-art
