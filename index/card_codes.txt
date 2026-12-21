@@ -96,6 +96,7 @@ equivalent-projection-is-not-consumed-byte-identity-20261215 #hash-identity #cla
 event-instant-capture-is-not-effect-capture-20261129 #event-study #sampling-frame
 event-separation-does-not-identify-20261129 #event-study #identifiability
 event-window-singularity-is-sample-specific-20261129 #event-study #identifiability
+evidence-for-a-count-must-not-carry-the-private-text-it-counted-20261221 #publication-rights #github-api #evidence-class
 exact-return-temporary-augmentation-20261127 #transition-barrier
 execution-report-before-observation-recurrence-20261215 #evidence-class
 failure-capture-vs-fulfillment-20261128-r01 #sampling-frame #identifiability

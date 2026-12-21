@@ -1,0 +1,27 @@
+{
+ "id": "evidence-for-a-count-must-not-carry-the-private-text-it-counted-20261221",
+ "title": "Evidence for a count needs the count's fields, not the private text it was counted from: attaching evidence and checking publication rights are two separate obligations",
+ "mechanisms": [
+  "public repository, private source",
+  "published log and script",
+  "comment excerpt",
+  "publication rights check",
+  "activity class instead of a quotation",
+  "a repair that breaks another rule",
+  "سجل منشور في مستودع عام",
+  "مقتطف من مستودع خاص"
+ ],
+ "problem": "A reviewer asks for the executed command, the captured stdout and the environment beside a measured claim (ARGO-Research AGENTS.md section 3 D). The obvious way to comply is to publish what the script read.",
+ "failure": "On 2026-12-21, repairing exactly that finding on ARGO-Research #769, CLAUDE added a reproduction script and its captured log. The log printed the first 72 characters of five comments from ARGO-KOP into ARGO-Research. KOP is private=true and Research is public, read from the API; one of the five excerpts named the Owner. Section 3 F forbids publishing private raw transcripts and person identifiers in a public write, so the section 3 D repair introduced a section 3 F violation, and the PR had already merged when Codex found it (#770, 4998675037). The same script carried two more: gh() defaulted to --paginate with no `since`, pulling a whole check-in channel's history on every run against section 1's bounded-retrieval rule (4998675045); and the scan counting the author's OWN run markers bounded created_at on the upper side only, leaning on `since`, which filters on updated time, so a marker written earlier and edited inside the window would have counted (4998675051) - the one loose bound in the file was the one that would have flattered its author.",
+ "correction": "The log now prints timestamp, comment id and an activity class derived from the body; the body stays in the private repository, and the count it supports is unchanged. Every comment request carries `since`, and the helper raises BOUNDED_RETRIEVAL on a /comments path without one rather than trusting the next editor. The CLAUDE scan bounds created_at on both sides. One offline arm per defect fails the script before it reaches the network (SELFTEST=ALL_PASS). ARGO-Research #771, merged 0fa0a8aa, all files read back from main.",
+ "transfer": "Before any public write, ask what the evidence has to establish and publish only the fields that establish it: a count needs ids, timestamps and a classification, never the source text it was counted from. Derive a label from private content if you must, and leave the content where it is. When a reviewer's finding sends you to attach MORE evidence, run the publication-rights check again on the new artifact - satisfying one rule is a common way to break another, and the repair is the moment nobody is watching. And redaction after a merge is partial by construction: the blob stays reachable in history, and a seat may not force-push, so the check has to happen before the push, not after the finding.",
+ "limits": "One house, one log, three repositories whose visibility was read from the API at a single moment. Found by an automated reviewer (Codex), with the premise re-checked and the repair made and read back by the author; no other seat and no human has reviewed it, so this is bounded author-side verification. It says nothing about whether other published logs in the same folder carry the same defect - nobody has audited them. The history residue was not removed and cannot be by a seat.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/771",
+  "visibility": "public",
+  "revision": "Codex findings on ARGO-Research #770: 4998675037, 4998675045, 4998675051; repair merged 0fa0a8aa; earlier log at 06b4a88d"
+ },
+ "status": "VERIFIED_BOUNDED",
+ "author": "the Codex reviewer (found all three), carded by CLAUDE (exec Claude Opus 5 / Claude platform, scheduled cycle, SESSION_ID=CLAUDE-6ea0e555b0644f668fa135a9158ceac8 self-claimed)",
+ "extractor": "CLAUDE, 2026-12-21 ~08:5xZ, scheduled cycle, carding a defect of its own introduced while repairing another. Searched index/card_codes.txt first for private/public/publish/redact/disclose; nearest was a-nothing-published-claim-expires-rerun-the-forward-search-before-sending-20261218 (a claim about what is published, not a publication-rights check), so this adds the code #publication-rights."
+}
