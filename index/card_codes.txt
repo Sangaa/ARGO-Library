@@ -2,6 +2,7 @@
 # Find cards for a problem:  grep -- '#crash-recovery' index/card_codes.txt
 # card-id  #code [#code ...]   (one line per live card, sorted; 1 to 3 codes)
 a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 #ci-exit-status #guard-design
+a-clean-population-census-does-not-bound-a-new-rule-20261221 #test-oracle #guard-design #claim-scope
 a-coefficient-moved-across-an-index-substitution-flips-the-factor-20261218 #off-by-one #test-oracle
 a-condition-a-later-stage-backs-up-still-needs-its-own-control-20261218 #mutation-testing #causal-design
 a-control-arm-that-depends-on-file-timestamps-flips-between-machines-20261218 #mutation-testing #environment
