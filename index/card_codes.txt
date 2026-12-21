@@ -54,6 +54,7 @@ a-whole-corpus-bound-tested-inside-a-padded-corpus-is-pinned-only-as-a-minimum-2
 a-window-scan-covers-only-the-coordinates-a-proved-tail-bound-closes-20261218 #counterexample #claim-scope #mutation-testing
 an-absence-is-bounded-by-its-channel-set-20261211 #claim-scope #retrieval
 an-aged-pr-meets-the-rules-of-the-day-it-merges-not-the-day-it-opened-20261221 #branch-freshness #merge-gate #session-identity
+an-answer-can-land-as-a-commit-so-no-later-comment-is-not-unanswered-20261221 #github-api #retrieval
 an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218 #causal-design #time-date
 an-identity-check-that-only-prints-does-not-bind-the-verdict-20261221 #guard-design #hash-identity
 an-index-of-excerpts-cannot-find-what-is-deep-in-the-document-20261130 #retrieval
