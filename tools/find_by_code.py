@@ -3,6 +3,7 @@
   python3 -I tools/find_by_code.py '#crash-recovery'           cards with that code
   python3 -I tools/find_by_code.py '#merge-gate' '#ci-exit-status'   cards with ALL the codes
   python3 -I tools/find_by_code.py --list                       every code, its meaning, its count
+  add --evidence to display original limits and review byte-binding status
   add --full to print failure and correction whole (default cuts at 300 chars and SAYS so)
 
 Prints each card's id, title, the failure and the correction: what went wrong and how it was
@@ -26,7 +27,8 @@ def show(text, full):
 
 def main(argv):
     full = "--full" in argv
-    argv = [a for a in argv if a != "--full"]
+    with_evidence = "--evidence" in argv
+    argv = [a for a in argv if a not in ("--full", "--evidence")]
     vocab, cards = load()
     if not argv or argv == ["--list"]:
         for c, m in sorted(vocab.items()):
@@ -45,6 +47,14 @@ def main(argv):
     for cid in hits:
         d = byid[cid]
         print(f"== {cid}  [{' '.join(cards[cid])}]\n   {d['title']}\n   failure:    {show(d['failure'], full)}\n   correction: {show(d['correction'], full)}\n")
+        if with_evidence:
+            from review_evidence import evidence
+            try:
+                for line in evidence(ROOT, cid):
+                    print("   " + line)
+            except (OSError, ValueError, TypeError, KeyError):
+                print("   evidence: INVALID_CARD; no validation inferred")
+                return 2
     print(f"{len(hits)} card(s)")
     return 0 if hits else 1
 
