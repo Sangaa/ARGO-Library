@@ -13,6 +13,7 @@ a-first-match-field-list-lets-a-reference-shadow-the-claim-20261218 #evidence-cl
 a-fixture-of-present-words-cannot-test-the-skip-for-absent-ones-20261221 #test-oracle #mutation-testing #retrieval
 a-fixture-where-every-score-ties-cannot-test-which-pair-is-compared-20261221 #test-oracle #mutation-testing #retrieval
 a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
+a-frozen-protocol-must-name-the-step-after-every-gate-outcome-20261221 #causal-design #guard-design
 a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 #retrieval #causal-design
 a-gate-that-judges-only-what-it-recognises-must-not-read-none-recognised-as-clean-20261221 #claim-scope #guard-design
 a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201 #guard-design #test-oracle
