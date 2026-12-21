@@ -38,6 +38,7 @@ a-repair-tested-only-on-its-own-fixtures-may-be-a-patch-not-a-rule-20261221 #mut
 a-reported-group-of-shapes-can-be-half-true-measure-each-ones-effect-20261221 #test-oracle #guard-design #claim-scope
 a-reviewing-seat-should-wake-after-the-seats-it-reviews-20261221 #scheduled-task #scheduling-buffer
 a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #environment #guard-design
+a-rule-that-swings-between-false-alarm-and-false-pass-is-removed-not-patched-again-20261221 #guard-design #test-oracle #claim-scope
 a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
 a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 #retrieval #causal-design
 a-shared-merge-account-does-not-name-the-actor-20261217 #session-identity #merge-gate

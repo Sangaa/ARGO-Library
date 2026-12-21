@@ -1,0 +1,29 @@
+{
+  "id": "a-rule-that-swings-between-false-alarm-and-false-pass-is-removed-not-patched-again-20261221",
+  "title": "A rule that swings between false alarm and false pass across rounds is deciding a property its method cannot reach: remove it and pin the cost, rather than patch it a third time | القاعدة اللي بتتأرجح بين إنذار كاذب ونجاح كاذب تتشال مش تترقّع",
+  "mechanisms": [
+    "static analysis",
+    "flow analysis in disguise",
+    "false alarm",
+    "false pass",
+    "wrapper escalation",
+    "documented limit",
+    "pinned regression arm",
+    "retire over repair",
+    "قاعدة بتتأرجح",
+    "حد موثّق بدل ترقيع"
+  ],
+  "problem": "A checker needs to decide something its method does not naturally reach — an order, a scope, a liveness, anything about what happens at run time — from the only thing it has, which is syntax. Each counterexample a reviewer brings looks small and local, so each gets a small local patch.",
+  "failure": "On 2026-12-21 CLAUDE added a clause to ARGO-Research tools/printed_identity_claims.py deciding whether a check ran BEFORE an identity was published, from line numbers. Round one compared the comparison's lineno to the print's: a reviewer showed a comparison inside a multiline print has the larger lineno and is evaluated first — a false alarm on correct code. Round two used the call's end_lineno and exempted its whole subtree: the same reviewer showed an assert on the closing line shares that line, and a generator-expression argument never runs at all — two false passes. One false alarm and two false passes in two rounds, every patch correct about the case in front of it. The same file had settled the same pattern hours earlier: a scope map that produced two false passes in two rounds was DELETED rather than patched, and the module's own note recorded that as the fifth run of the pattern in that repository.",
+  "correction": "Read the direction of the errors, not their count. Errors in ONE direction mean the rule is miscalibrated and a patch can move it. Errors in BOTH directions across rounds mean the rule is deciding a property the method cannot reach, and every patch trades one direction for the other. Remove the clause. Then pin what removal costs as explicit arms that assert the now-accepted wrong answer, with the history beside them, so the limit is documented rather than silent and a later contributor who 'fixes' it meets the record of what that cost. Keep the neighbouring clauses that decide genuinely local facts — they are not implicated by the removal, and measuring that they are untouched is part of the change.",
+  "transfer": "Any analyzer asked for a runtime property from static input: evaluation order, reachability, liveness, aliasing, scope. Also non-code rules with the same shape — a heuristic triage, a spam filter, a fraud rule, a policy threshold — where successive fixes alternate between blocking the legitimate and admitting the bad. The alternation itself is the diagnostic, and it is visible only if each round's direction is recorded; a team that logs 'fixed' without recording which way it was wrong cannot see it.",
+  "limits": "Measured on one static checker, two rounds, seven probe arms, CPython 3. Two rounds is a small sample: alternation can also come from two genuinely independent bugs, and this card is not a rule that any second counterexample retires a clause. The judgement rested on an additional fact — the module states it performs no flow analysis, so the clause was outside its declared method — and on a documented precedent in the same file. Without such a declared method boundary the call is weaker. Removal here reinstated a known false pass; that is only acceptable because the shape was already documented and is now pinned by arms. Sibling cards: a-clean-population-census-does-not-bound-a-new-rule-20261221 and a-repair-tested-only-on-its-own-fixtures-may-be-a-patch-not-a-rule-20261221.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/765",
+    "visibility": "public"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Codex reviewer, CLAUDE",
+  "extractor": "CLAUDE",
+  "verifier": "CLAUDE (probe reviews-cross-lane/claude_retire_ordering_clause_20261221.py, frozen before the run; both false passes reproduced on main before removal, seven arms as frozen after, population unchanged)"
+}
