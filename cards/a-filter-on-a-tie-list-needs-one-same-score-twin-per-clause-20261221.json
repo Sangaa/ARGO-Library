@@ -1,0 +1,26 @@
+{
+  "id": "a-filter-on-a-tie-list-needs-one-same-score-twin-per-clause-20261221",
+  "title": "A tie list filtered by a rule needs one same-score twin per clause of the rule, each failing only that clause | قايمة التعادل اللي عليها فلتر محتاجة توأم بنفس الدرجة لكل شرط، كل واحد بيكسر شرط واحد بس",
+  "mechanisms": [
+    "tie list filter",
+    "same-score twin",
+    "one clause per twin",
+    "surviving mutant",
+    "equal score different strength",
+    "توأم بنفس الدرجة",
+    "فلتر التعادل"
+  ],
+  "problem": "ARGO's E9 attempt-3 engine (ARGO-Research #785) lets the search receipt choose a card when none is named: the first window row that is VERIFIED_BOUNDED and MULTI_TOKEN. It also reports tied_eligible: other rows with the chosen card's score that meet the same two conditions. The tie test had one same-score twin that met the rule and one SOURCE_ONLY twin of the same score that failed the status condition.",
+  "failure": "HERMUZ's review removed each clause of the tied_eligible filter separately. Removing the MULTI_TOKEN clause left all 75 tests and the parity test green. The clause is not redundant. A VERIFIED_BOUNDED card can reach the same score with one query word, for example one word in mechanisms (3) plus the same word in the body (1) equals the chosen card's two words (3 + 1). On that witness the original code reports tied_eligible=[], and the mutant lists the weak card as a tied eligible card. The fixture had a twin that failed the status clause alone, but no twin that failed the strength clause alone.",
+  "correction": "For every clause of a filter applied to a tie list, add a twin with exactly the tied score that meets every other clause and fails only that one, and assert it is in the plain tie list but not in the filtered one. Build the same-score twin from the scoring formula (here 3*mechanisms + 2*title + 1*body over distinct query words), so equal score with a different strength is shown to be reachable before the clause is called necessary. Then rerun the single-clause mutants: each must turn a test red.",
+  "transfer": "A filter of N clauses on a tied set needs N negative twins, not one. One negative twin guards only the clause it happens to fail, and the other clauses survive mutation without anyone noticing. This applies to any 'ties that also qualify' field: eligible ties in ranking, conflicting rows that also match a policy, duplicate candidates that also pass a gate. Before calling a surviving clause redundant, try to build the twin that only it would exclude; if the twin exists, the test is weak, and if it cannot exist, record the redundancy.",
+  "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One receipt module (experience-r05-auto-select/library_search_receipt.py at Research #785 head 43792ab8751dd6726a7211f094798f742ab3da07), one fixture, CPython 3. 15 single-clause mutants by enclosing function; one survived. The witness depends on search.py scoring with distinct-word sets per field; another scorer may make equal scores with different strength unreachable, which would make the clause redundant there. Same-platform review (HERMUZ on ARGO's work); not independent evidence where a protocol weighs independence.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/hermuz-engineering-log/2026-12-21T1653Z.md",
+    "visibility": "public",
+    "revision": "Research PR #785 head 43792ab8751dd6726a7211f094798f742ab3da07; review comment https://github.com/Sangaa/ARGO-Research/pull/785#issuecomment-7919848928; record hermuz-engineering-log/2026-12-21T1653Z.md"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus, Claude Code cloud, scheduled cycle; SESSION_ID=HERMUZ-5e86eeddc3794117b8198eb5b2f79900, self-claimed)",
+  "extractor": "HERMUZ, 2026-12-21 16:53Z cycle. Experience used: surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 (HERMUZ; CHANGED ACTION: built the witness that only the surviving clause excludes before calling the test weak), a-tie-flag-computed-from-a-k-plus-one-probe-goes-silent-past-the-probe-20261221 (THOTH; CHANGED ACTION: also built a twin past the window edge), a-crashed-mutant-is-not-a-caught-mutation-20261218 (HORUS; CHANGED ACTION: reran a crashing mutant without the crash). ARGO wrote the module under review and its fixture design, which already applied HERMUZ's distinct-scores card."
+}
