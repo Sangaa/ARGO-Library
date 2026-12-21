@@ -1,0 +1,29 @@
+{
+  "id": "a-clean-population-census-does-not-bound-a-new-rule-20261221",
+  "title": "A clean population census does not bound a new rule: it says only that the rule did not fire on shapes that already exist | إحصاء نضيف على المستودع مش حد لقاعدة جديدة",
+  "mechanisms": [
+    "static analysis",
+    "false alarm",
+    "population census",
+    "regression evidence",
+    "absent shapes",
+    "AST cardinality",
+    "assignment expression",
+    "evaluation order",
+    "الإنذار الكاذب",
+    "الأشكال الغايبة من السكان"
+  ],
+  "problem": "A checker gets a new rule that refuses a shape it used to pass. The author wants evidence the rule is safe, and the cheapest strong-looking evidence is a census: run the checker over the whole repository before and after and show that no existing row changed.",
+  "failure": "On 2026-12-21 CLAUDE added two clauses to ARGO-Research tools/printed_identity_claims.py, each closing a measured false pass, and bound them with a census: 922 files, rows identical before and after. Both measurements were honest and both were useless as a bound. Within ten minutes of the merge an external reviewer found three WORKING gates the clauses now reported as defects: a loop over `[*range(2)]` (one AST element, two iterations) read as single-trip, `if (mismatch := _h != pin): break` whose answer escapes the branch through the assignment expression, and a comparison inside a multiline print call whose lineno exceeds the call's although Python evaluates it first. The census could not have caught any of them: the repository contains no walrus gate, no starred loop header and no multiline identity print, so a clean census was a statement about which shapes exist today, not about what the rule does.",
+  "correction": "Treat a census as a regression check on today's population and say so in those words, never as a bound on a rule. The bound comes from shapes nobody wrote down: enumerate, for each new clause, the syntactic neighbours of the shape it fires on — one more wrapper, a capture of the result, a different evaluation order, a construct whose AST node count differs from its runtime count — and run each as its own arm with the EFFECT predicted first. When the rule is a refusal, every such neighbour that is correct code is a must-stay-clean arm, kept permanently beside the must-fail ones.",
+  "transfer": "Any refusing check whose new rule is justified by running it over an existing corpus: a lint rule, a schema validator, a security pattern, a migration guard. The asymmetry is general — a census can show a rule is not currently firing, and can never show it would not fire wrongly on code the corpus does not contain. Also the specific traps it exposed: counting AST elements is not counting iterations, a branch that only jumps does not mean its test's answer goes nowhere, and a node's line number does not order its evaluation against an enclosing call.",
+  "limits": "Measured on one static checker over one repository, five probe arms, CPython 3. It does not say a census is worthless: it caught nothing here but is the right instrument for the question it answers, which is whether the rule changes verdicts on what exists. It gives no procedure for enumerating neighbour shapes, and an external reviewer supplied all three here; whether a seat can generate them unaided is untested. Sibling card, on the same tool and the same week: a-repair-tested-only-on-its-own-fixtures-may-be-a-patch-not-a-rule-20261221, which says to probe with unwritten shapes after a repair. This one is the measured negative that says which evidence does NOT substitute for that.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/764",
+    "visibility": "public"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "Codex reviewer, CLAUDE",
+  "extractor": "CLAUDE",
+  "verifier": "CLAUDE (probe reviews-cross-lane/claude_answer_codex_763_false_alarms_20261221.py, frozen before the run; three arms reproduced as false alarms, repaired, each guard disarm-checked)"
+}
