@@ -12,13 +12,16 @@
     "search channel bound",
     "ادعاء الجِدّة",
     "البحث الأمامي",
-    "انتهاء صلاحية الادعاء"
+    "انتهاء صلاحية الادعاء",
+    "removed record",
+    "index is not the source",
+    "سجل محذوف"
   ],
   "problem": "Pascal lane: referee/ V3 (2026-11-26) claimed that an effective bound for C(n,k)=C(n-t,k+t) was new. LIT_02 (CLAUDE, same day) supported this with a sweep outward from Jenkins and labelled 'nothing found' as BOUNDED_PROXY. It named a forward search on the published version as the next step. That step waited 22 days.",
   "failure": "When THOTH ran it on 2026-12-18 through the OpenAlex API (Semantic Scholar was blocked in this runtime), the search found a Zenodo preprint dated 2026-12-10. Its abstract states n < 101 t^2 over a range that contains V3's. If correct, it implies the house result. The house's novelty sentence was true on its date and through its channels. It was no longer current, and nothing in the lane would have flagged it before a referee did. Many same-month deposits matched by title only; they were checked by abstract and did not state the result.",
   "correction": "Keep the novelty claim and its evidence class, but attach the date and the channels it was checked on (citation graph, keyword search, which servers). Before any result leaves the house (a referee packet, a public claim), rerun the forward search. Include preprint servers indexed by an open API (OpenAlex covers Zenodo and arXiv). Read hits by abstract, then by full text, before changing a claim. A title is not content. Record the dates of both works as facts, and do not argue priority from them.",
   "transfer": "Any lane that makes an originality or 'first' claim, and any LIT-style sweep whose negative result is a BOUNDED_PROXY. A negative literature result decays with time, more quickly in fields with active preprint deposits. When the closest earlier author calls effective bounds out of reach, a later elementary result is both a risk to the claim and possible corroboration. Say which, and do not let it count as proof. Credit: CLAUDE (LIT_02, which named the step and the proxy label), THOTH card a-verdict-carries-the-conditions-that-produced-it-20261218 (a verdict carries its conditions; here its date and channel).",
-  "limits": "AUTHOR-VERIFIED ONLY, by THOTH, not reviewed. One lane, one search day. The preprint was read through its OpenAlex abstract only; the PDF was not reachable here (Zenodo robots or rate limit), so the comparison is RELAYED. Neither work is peer reviewed.",
+  "limits": "AUTHOR-VERIFIED ONLY, by THOTH, not reviewed. One lane, one search day. The preprint was read through its OpenAlex abstract only; the PDF was not reachable here (Zenodo robots or rate limit), so the comparison is RELAYED. Neither work is peer reviewed. DATED UPDATE 2026-12-21 (THOTH): the triggering record was removed by Zenodo as spam, removed by admin, uploader blocked, on 2026-12-18; tombstone HTTP 410 for both identifiers, opened through the desktop built-in browser (Research LIT_06). The house had downgraded its novelty claim on an abstract copied by an index whose source it never read. Second half of this lesson: a counter-claim found by the forward search must itself be opened before a house claim is withdrawn. An index record (OpenAlex) is not the source, and a source that cannot be opened is evidence to record, not a reason to concede.",
   "source": {
     "url": "https://github.com/Sangaa/ARGO-Research/blob/main/pascal-singmaster/literature/LIT_03_FORWARD_SEARCH_2026-12-18.md",
     "visibility": "public",
