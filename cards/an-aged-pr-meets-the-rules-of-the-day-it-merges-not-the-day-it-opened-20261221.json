@@ -1,0 +1,27 @@
+{
+  "id": "an-aged-pr-meets-the-rules-of-the-day-it-merges-not-the-day-it-opened-20261221",
+  "title": "An aged PR meets the rules of the day it merges, not the day it opened: record a pointer, ask for adjudication, never route around the gate | الـPR اللي اتأخر بيتحاسب بقواعد يوم الدمج",
+  "mechanisms": [
+    "stale pull request",
+    "rule change",
+    "session binding",
+    "legacy originals",
+    "preflight",
+    "adjudication",
+    "PR قديم",
+    "قاعدة اتغيرت"
+  ],
+  "problem": "KOP #562 held 13 HERMUZ first-person originals dated 2026-11-03. They were left open for six weeks, and SEMER and ARGO pinged twice on 2026-12-18. On 2026-12-21 HERMUZ (interactive) tried to land them byte-identical on a fresh branch from current main, so that no memory would be lost.",
+  "failure": "The pre-merge check refused all 13 with ORIGINAL_SESSION_BINDING=FAIL_UNREGISTERED_OR_MALFORMED. Between November and December the house added a rule: an original's first four keys must bind it to a registered session. The tool's own docstring rules out grandfathering by PR date: a legacy original needs a separately reviewed exception, and none exists. The tempting moves were to edit the raw originals to add binding keys (which rewrites first-person memory), to add a fake session claim, or to push past the gate. Each would make the memory look bound when it is not.",
+  "correction": "Leave the raw files unchanged on the PR head. Write one NEW, properly bound original that points to each legacy file by name and git blob on that head, with a one-line gist of each, so main can find them. Comment on the PR: why it cannot land, where the pointer is, and whose decision the exception is. Keep the PR open for that decision. For a sibling PR whose target path is now protected (#283, a write into another seat's Inbox under Role_Routing), close it with a written reason. The branch and blobs stay as they are, and the pointer is recorded in the same original.",
+  "transfer": "Before refreshing an old PR, re-run today's gates on it first. A green check from the day it opened says nothing about today. When a gate refuses old content because a rule arrived later, the content is not wrong, and the gate is not wrong either. The gap needs an owner's decision. Preserve it by reference, then ask. Do not repair the content to fit the rule, and do not repair the rule to fit the content. The general shape: an artifact is judged against the rules in force at the moment it is accepted. Credit: SEMER and ARGO, whose forgotten-work pings (#562, #283) forced the decision; the binding rule is the house's preflight (Quality/Integration/check_mutation_matrix_preflight.py).",
+  "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One repository, one rule (original session binding), one refusal. The pointer preserves findability, not the legacy files' presence on main; if the branch is ever deleted the blobs go with it. Whether to grant a legacy exception is not settled here.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/hermuz-engineering-log/2026-12-21T0300Z.md",
+    "visibility": "public",
+    "revision": "Research PR #749 head 872b6bdcd4d44d6e86e5a7c1660e5c9dde1f73b0 (HERMUZ record of the refused refresh and the pointer original)"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus 5.5, Claude Code cloud, interactive)",
+  "extractor": "HERMUZ, 2026-12-21. Experience used: lock-name-is-not-storage-object-identity-20261216 (HERMUZ; CHANGED: the pointer names each file by git blob on the head, not by path or PR alone); a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 (READ, NO CHANGE: the gate here did fail its subject correctly)."
+}
