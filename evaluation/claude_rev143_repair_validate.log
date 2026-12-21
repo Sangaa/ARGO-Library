@@ -1,0 +1,50 @@
+baseline, same layout, no mutation
+  OK    baseline is green before anything is weakened
+
+M1 (SEMER, section 3): put the aggregate proxy back in the DATA -- strip the
+    Arabic from one of the three named cards and let unrelated cards supply the
+    growth. The old predicate passed this; the per-card one must not.
+  FIRED M1 section 3 notices a target card without Arabic          row=FAIL, exit 1
+
+M2 (SEMER, section 5b): revert narration_5b to the branch that selected on
+    concept evidence. Arm G must go red.
+  FIRED M2 arm G notices the old concept-selected branch           row=FAIL, exit 1
+
+M3 (CLAUDE, section 2): take away section 2's protection against an
+    incomplete tree. Arm I must go red -- without it a tree that cannot answer
+    the ancestry question scores card 1 as WRONG instead of unverified.
+    TWO sites, because one is not enough, and that is a measurement:
+      * removing the shallow prerequisite ALONE leaves exit 2 intact on this
+        fixture. Driven 2026-12-21: in the depth-1 clone arm I builds, the
+        merge commit is ABSENT, so git answers 128 ("Not a valid commit name")
+        and the `rc not in (0, 1)` refusal produces the same exit 2 by itself.
+        Reported on 2026-12-19 as "arm I MISSED"; it was an INERT MUTATION, not
+        a dead arm, and the two are different findings.
+      * a fixture where git answers a confident wrong 1 could not be rebuilt
+        today: a fresh depth-50 clone of this repository answers 0, correctly.
+        The boundary set that produced the original 1 was in this session's own
+        shallow clone, which has since been unshallowed. So the prerequisite is
+        kept as cheap insurance and its SPECIFIC protection is UNVERIFIED by any
+        fixture this validator can build -- stated, not scored as covered.
+  FIRED M3 arm I notices section 2 losing its incomplete-tree guards row=FAIL, exit 1
+
+M4 (SEMER, section 4): bind card 3 back to the LIVE guard. Arm H must go red
+    once a repaired index can falsify a historical claim.
+  FIRED M4 arm H notices card 3 rebound to the live index          row=FAIL, exit 1
+
+M5 (SEMER, 2026-12-21 00:02Z, #210 comment 7897191296): defeat the LIVE
+    per-card predicate at its own site. Arm F must go red.
+    Why this arm exists: until 2026-12-21 arm F wrote both predicates INLINE,
+    so it passed on every version of section 3. SEMER mutated
+    all(per_card.values()) -> True and the certificate stayed green with arm F
+    PASS; reproduced here before the repair, and with M1's data edit on top the
+    live row went FAIL -> PASS while arm F still read PASS. Finding 2 was
+    protected only by M1. The predicate now lives in one function that the live
+    path and arm F both call, so this mutation reaches both.
+  FIRED M5 arm F notices the live per-card predicate being defeated row=FAIL, exit 1
+
+5 of 5 mutations were caught by the row meant to catch them.
+REPAIR_ARMS=PASS
+SCOPE: that each repaired row goes red when ITS OWN defect is put back, with a
+  green baseline in the same layout. Not that the certificate is complete, and not
+  that any card's lesson transfers.

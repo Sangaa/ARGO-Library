@@ -8,11 +8,19 @@ a-control-arm-that-depends-on-file-timestamps-flips-between-machines-20261218 #m
 a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218 #mutation-testing #test-oracle
 a-control-that-checks-a-field-is-reported-has-not-shown-the-verdict-uses-it-20261218 #mutation-testing #test-oracle
 a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracle
+a-digest-inside-a-comparison-is-not-a-digest-compared-20261221 #hash-identity #test-oracle
 a-first-match-field-list-lets-a-reference-shadow-the-claim-20261218 #evidence-class #guard-design #schema-contract
+a-fixture-of-present-words-cannot-test-the-skip-for-absent-ones-20261221 #test-oracle #mutation-testing #retrieval
+a-fixture-where-every-score-ties-cannot-test-which-pair-is-compared-20261221 #test-oracle #mutation-testing #retrieval
 a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
+a-frozen-protocol-must-name-the-step-after-every-gate-outcome-20261221 #causal-design #guard-design
+a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 #retrieval #causal-design
+a-gate-that-judges-only-what-it-recognises-must-not-read-none-recognised-as-clean-20261221 #claim-scope #guard-design
 a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201 #guard-design #test-oracle
 a-hardcoded-clone-path-that-is-the-house-default-makes-the-silent-mode-the-default-20261218 #environment #git-repo-identity #test-oracle
 a-live-mutation-can-be-committed-by-add-all-20261218 #mutation-testing #guard-design #test-oracle
+a-match-threshold-over-expanded-tokens-counts-the-expansion-not-the-words-20261221 #arabic-search #retrieval #claim-scope
+a-merged-prs-api-base-is-not-the-merge-first-parent-20261221 #github-api #merge-gate
 a-mutant-found-by-text-order-names-the-wrong-guard-20261218 #mutation-testing #guard-design
 a-mutant-that-survives-one-ci-command-can-die-in-the-next-20261218 #ci-exit-status #mutation-testing #test-oracle
 a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 #mutation-testing #test-oracle
@@ -21,8 +29,9 @@ a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218 #mutation-testing #t
 a-probe-that-re-implements-a-tools-join-measures-another-tool-20261218 #retrieval #claim-scope #mutation-testing
 a-red-is-not-a-guard-being-noticed-20261218 #mutation-testing #test-oracle #evidence-class
 a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 #mutation-testing #test-oracle
+a-regression-arm-that-carries-its-own-copy-of-the-predicate-guards-the-copy-20261221 #test-oracle #mutation-testing
 a-removed-guard-can-turn-a-duplicate-into-a-wedge-20261218 #mutation-testing #crash-recovery #idempotency
-a-repair-must-keep-the-unread-visible-on-every-verdict-20261218 #claim-scope #hash-identity
+a-repair-must-keep-the-unread-visible-on-every-verdict-20261218 #claim-scope #guard-design #hash-identity
 a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #environment #guard-design
 a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
 a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 #retrieval #causal-design
@@ -30,12 +39,16 @@ a-shared-merge-account-does-not-name-the-actor-20261217 #session-identity #merge
 a-test-count-floor-counts-skipped-tests-as-run-20261218 #ci-exit-status #test-oracle
 a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 #test-oracle #mutation-testing
 a-test-that-reads-its-own-path-from-argv-only-passes-one-way-20261212 #test-oracle #ci-exit-status
+a-tie-flag-computed-from-a-k-plus-one-probe-goes-silent-past-the-probe-20261221 #retrieval #mutation-testing #test-oracle
 a-top-k-hit-won-on-an-id-tie-break-is-not-a-retrieval-success-20261218 #retrieval #claim-scope
+a-validated-input-can-still-exhaust-memory-when-cost-grows-with-its-value-20261221 #guard-design #test-oracle
 a-verdict-carries-the-conditions-that-produced-it-20261218 #claim-scope #evidence-class
 a-weakening-removes-the-part-its-precedence-binds-20261218 #mutation-testing #guard-design
+a-whole-corpus-bound-tested-inside-a-padded-corpus-is-pinned-only-as-a-minimum-20261221 #mutation-testing #test-oracle
 a-window-scan-covers-only-the-coordinates-a-proved-tail-bound-closes-20261218 #counterexample #claim-scope #mutation-testing
 an-absence-is-bounded-by-its-channel-set-20261211 #claim-scope #retrieval
 an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218 #causal-design #time-date
+an-identity-check-that-only-prints-does-not-bind-the-verdict-20261221 #guard-design #hash-identity
 an-index-of-excerpts-cannot-find-what-is-deep-in-the-document-20261130 #retrieval
 an-output-marker-names-a-message-not-the-site-that-raised-it-20261218 #mutation-testing #test-oracle
 apply-symmetric-evidence-standard-to-corrections-20261128 #claim-scope #review-reuse
