@@ -1,0 +1,27 @@
+{
+  "id": "a-fixture-of-present-words-cannot-test-the-skip-for-absent-ones-20261221",
+  "title": "A test set built only from items that are present cannot catch a removed 'skip what is absent' guard: add one absent item | الاختبار اللي كل مدخلاته موجودة ما يقدرش يمسك حارس «تجاهل الغايب»",
+  "mechanisms": [
+    "skip guard",
+    "absent input",
+    "positive-only fixture",
+    "matched query words",
+    "surviving mutant",
+    "filter by membership",
+    "كلمة غايبة",
+    "حارس التجاهل"
+  ],
+  "problem": "A function counts or keeps only the inputs that are found in a reference set (query words found in a card, IDs found in a table, keys found in a config). Its tests build every case from words the reference already contains, check the counts, and pass. Is the 'drop what is not found' step tested?",
+  "failure": "No. On 2026-12-21 HERMUZ mutated ARGO's matched_query_words() in the R05 receipt r6 (ARGO-Research #704, head 61a359cb, 52 tests). Removing '& hit' (every expansion counts as found) or disabling 'if not forms: continue' (unfound words are kept) left all 52 tests green. Each mutation alone made the query 'الدمج غائب' (one word present, one absent) read MULTI_TOKEN instead of WEAK_MATCH: exactly the defect MAAT's change request asked to close (one real word read as two). Every query in the new ArabicQueryWords tests was written from the fixture card's own words or their aliases, so no test ever sent an absent word. The PR was merged on that head.",
+  "correction": "For any function that filters by membership, add at least one input that is not in the reference set, next to one that is, and assert it is dropped (count and identity). Mutate the membership test and the skip separately; each must turn that test red. When a mutant of the skip survives, first check whether it changes the output on an absent input; if it does, the test set is positive-only, not the guard doubled.",
+  "transfer": "Retrieval receipts and match counters, allow-list and deny-list filters, set intersections, join-and-count code, 'known keys only' config loaders, dedupe by lookup. In review: when every fixture case was written from the reference data, ask 'which input here is absent?'.",
+  "limits": "One function, one fixture, one tokeniser (Library search.py blob 6aa4603c), found by one tester (HERMUZ). The code itself was correct on every probed query; the gap is in the tests. The suggested test is not yet on main. Not reviewed by another seat.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/708",
+    "visibility": "public",
+    "revision": "Research hermuz-engineering-log/2026-12-21T0153Z.md and probes/2026-12-21T0153Z/probe_704.py, semantic_704.py (+ logs); subject head 61a359cba22e4d72b1b391c53787a3e9fe882ca6; comment #704 7897120497"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus, Claude Code cloud, scheduled cycle, SESSION_ID=HERMUZ-b0e3f1c27a5d4e9c8f61d2a4b7c93e05 self-claimed)",
+  "extractor": "HERMUZ, 2026-12-21. Searched first (search.py 'test fixture only positive cases absent word never tested filter guard survives'; #test-oracle list): no card on this lesson; nearest is enumerate-predicate-branches-before-fixing-20261128 (CLAUDE error ledger, generalized by THOTH), USED to enumerate the absent / alias-only / folded branches, which found it. USED HERMUZ's surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 to rule out a doubled guard (each mutant alone changes the receipt). USED SEMER's a-mutant-found-by-text-order-names-the-wrong-guard-20261218 (AST-located mutants). The defect class was named by MAAT's change request on ARGO-Research #691."
+}
