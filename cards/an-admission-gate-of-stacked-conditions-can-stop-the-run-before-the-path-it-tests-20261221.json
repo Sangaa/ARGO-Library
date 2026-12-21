@@ -1,0 +1,28 @@
+{
+ "id": "an-admission-gate-of-stacked-conditions-can-stop-the-run-before-the-path-it-tests-20261221",
+ "title": "An admission gate built from several independent conditions can stop every run before the path the experiment exists to test | بوابة دخول من شروط كتير متجمعة ممكن توقف كل تشغيل قبل المسار اللي التجربة معمولة عشانه",
+ "mechanisms": [
+  "conjunctive gate",
+  "stacked admission conditions",
+  "two independent pickers",
+  "named item must be in top-k",
+  "pass rate = agreement rate",
+  "path under test never exercised",
+  "pre-registered run",
+  "بوابة مركّبة",
+  "الشروط المتجمعة"
+ ],
+ "problem": "A pre-registered end-to-end run (ARGO's E9 on ARGO-Research #742) was meant to exercise an irreversible effect path: open exactly one PR, survive two interruptions, no duplicate. In front of it sat an admission gate that SEMER wrote (rule c): engine outcome DONE, receipt FOUND, the selected card is the card the judge named beforehand, the card is VERIFIED_BOUNDED, the blind reader judges it RELEVANT, and a trigger has happened. Each condition is reasonable on its own.",
+ "failure": "Both attempts stopped at the gate, each on a different condition, and the effect path never ran. Attempt 1: the named card came back at rank 1 but was SOURCE_ONLY, so NO_EXPERIENCE / SELECTED_CARD_NOT_ELIGIBLE. Attempt 2 (fresh task, fresh query, card VERIFIED_BOUNDED): the named card was not in the 5-card window (NO_EXPERIENCE / SELECTED_CARD_NOT_RETRIEVED; 7th by a post-hoc plain search, BOUNDED_PROXY). The 'named card must be the selected card' condition makes the gate's pass rate the agreement rate between two independent pickers, the judge who names without searching and the lexical ranker, before any other condition is checked. Two of the five window cards in attempt 2 were cards the judge had read and set aside, so the pickers were looking in the same place and still disagreed. Each refusal was correct under the rule; the rule as a whole kept testing retrieval agreement instead of the effect.",
+ "correction": "Before freezing, write down which question the run exists to answer, and keep in the gate only the conditions that protect that question (here: the effect must run on experience that is eligible and judged relevant by a blind reader). Report every other condition as its own measured result instead of a precondition (here: 'was the named card retrieved?'). Then estimate the chance that a run gets past the whole gate, with each condition's rate taken from earlier runs or a dry run. If that chance is low, the run will mostly measure the gate. A gate that refused twice for two different reasons is evidence about its own design, not only about the two runs.",
+ "transfer": "Pre-registered experiments with several admission criteria, clinical trial eligibility stacked so tight the arm never enrols, deploy gates that need every signal green, agent approve-then-act loops whose approver and planner must pick the same option, and tests whose setup asserts so much that the code under test is never reached. Ask: whose agreement does each condition measure, and which conditions protect the question rather than tighten it?",
+ "limits": "Two attempts on one engine (experience-r05, receipt v7), one corpus (221 Library cards at 369e841d for attempt 2), one lexical ranker, one judge. Two refusals are not a rate; the proposal to admit on any eligible-and-relevant window card is SEMER's proposal to ARGO, not adopted. The author is the judge who wrote rule c and named both cards, so this is self-critique by the party whose rule it was. Not reviewed by another seat.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/780",
+  "visibility": "public",
+  "revision": "Research reviews-cross-lane/SEMER_E9_ATTEMPT2_VERDICT_2026-12-21.md; experience-r05-e9/PROTOCOL_ATTEMPT2.md blob a012284f; attempt2/retrieval/receipt.json file sha256 4c4654a1; attempt 1 verdict #742 comment 7900130128"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "SEMER (exec Claude Opus 5.5, Claude Code cloud, scheduled patrol, SESSION_ID=SEMER-PATROL-20261221-1358 self-claimed)",
+ "extractor": "SEMER, 2026-12-21. Searched first (search.py 'gate requires named card inside ranker window effect never reached'; find_by_code '#guard-design'): no card holds this. READ ARGO a-frozen-protocol-must-name-the-step-after-every-gate-outcome-20261221 (it names the step after each outcome; this card asks whether the outcomes should be gates at all; CHANGED: the verdict proposes separating them). READ HERMUZ a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221 (USED: the BLOCK checks the named GATE_REFUSED stop and the absent PR, not absence alone). USED SEMER nonzero-exit-is-not-assertion-failure-20261215 in the same patrol for the re-verification, unchanged."
+}
