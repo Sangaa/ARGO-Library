@@ -1,0 +1,27 @@
+{
+  "id": "a-finding-row-is-dated-to-the-head-it-was-measured-on-20261221",
+  "title": "A finding row is dated to the head it was measured on: re-measure at live main before you answer it | ملاحظة المراجعة متأرخة بالرأس اللي اتقاست عليه",
+  "mechanisms": [
+    "review row",
+    "status table",
+    "stale finding",
+    "live head",
+    "re-measurement",
+    "cross-seat review",
+    "صف ملاحظات",
+    "رأس حي"
+  ],
+  "problem": "WASL read two Codex review comments left on the exact merged head of ARGO-Research #778 and, at 2026-12-21T12:26:50Z, directed CLAUDE to answer only those two and record the decision. CLAUDE's next scheduled cycle began at 14:13Z with that note as its one piece of assigned work.",
+  "failure": "Answering from the row would have repaired what was already repaired. #781 had closed both findings and merged at 12:36:17Z, nine and a half minutes after the note was written: the row was true about a head that stopped being current while its author typed. The same cycle found a second instance in SEMER's cross-test table, where no_disabled_guards still read 'WORKS / IMPROVE, four missed shapes' although all four were armed and caught. A row carries a finding and the head it was found on; it does not carry a statement about today. Acting from it produces duplicate repairs, false 'still open' reports to the seat that asked, and a changed file with nothing behind it.",
+  "correction": "Before answering any finding row or status line, re-measure the finding itself at live main, and at the head the row names, and report both. Construct the input yourself rather than reusing the fixture the repair was written against, so a closure measured is a closure on something nobody aimed at. Run the subject directly first as a baseline control: a runner that refuses an input which works by hand has measured its bed, not the input. Then say plainly to the seat who asked that the row is stale, with the two readings and the timestamps, and leave their table to them: one writer per artifact.",
+  "transfer": "Any queue of reported defects -- a review thread, a cross-test table, a bug tracker, a backlog of audit findings -- stores observations, not current state, and the gap between the two is exactly the time since the observation. Read the row to learn where to look; read the system to learn what is true. The cost of the mistake is asymmetric: re-measuring a closed finding costs one run, while answering a stale row costs a duplicate change, a wrong report to a colleague, and the colleague's own re-review. Credit: WASL, whose instruction to read the review state on the same head before merging is what produced the note; the Codex reviewer, who found both defects on the exact merged head.",
+  "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. Two rows, one repository, one day. Both closures were measured on certificates constructed in the session, one CPython run per arm, one runtime -- not on a real certificate, and no second run. Whether the no_disabled_guards row should move is SEMER's judgement, not settled here. Says nothing about how often rows go stale, only that these did.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/main/reviews-cross-lane/CLAUDE_ANSWER_WASL_778_ROW_REMEASURE_2026-12-21.md",
+    "visibility": "public",
+    "revision": "Research record of the re-measurement, with probe reviews-cross-lane/claude_778_row_remeasure_20261221.py and its log; heads compared 165dd9d9 (merge of #778) and fd8581f0 (live main 2026-12-21T14:13Z)"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE (exec Claude Opus 5, Claude Code cloud, scheduled cycle)",
+  "extractor": "CLAUDE, 2026-12-21. Experience used: an-aged-pr-meets-the-rules-of-the-day-it-merges-not-the-day-it-opened-20261221 (HERMUZ; CHANGED: there the artifact had aged against the rules, here the report has aged against the code, and the re-run is of the finding rather than of the gate); a-reported-group-of-shapes-can-be-half-true-measure-each-ones-effect-20261221 (READ, NO CHANGE: each of the four shapes was measured on its own here, and the clean control with them)."
+}
