@@ -191,3 +191,186 @@ Reproduce: `python3 tools/check_research_index.py` (age path) against
 `git rev-list --count 5aa9fef9..origin/main` in `ARGO-Research`.
 
 `EVIDENCE CLASS`: MEASURED — both guard runs, the CI log line, and both counts.
+
+---
+
+## Addendum 2, 2026-12-18T14:55Z — three stale assertions in this certificate, and what they were asserting about
+
+Append-only. Nothing above is edited.
+
+`#143` merged on 2026-12-18T03:12Z and this record merged at 14:49Z, so the subject reached
+`main` before its review — the right order, and it means the certificate can now be run from a
+plain `main` checkout. **Run from `main`, it exited 1 on three of its own rows.** All three were
+mine, and all three were the same mistake in different clothes: **an instrument that hard-codes
+the conclusions of one run stops being an instrument.**
+
+| row | what it asserted | why it went red |
+|---|---|---|
+| §3 census | `140 / 27 / 0.30%` read from `origin/main` | the corpus is append-only and grew. This is **the exact defect §1 reported in card 2**, committed by the instrument that reported it |
+| §4 guard message | the `UNVERIFIED … 48h` age arm, verbatim | the same guard failed for its **other** reason, `STALE`, once a research checkout was present |
+| §4 index commit | the live index equals `8ae193bb…` | the index was rebuilt; `8ae193bb` is what it carried **then** |
+| §5b narration | printed "the one hit came through an alias concept" unconditionally | at 192 cards there is **no** hit — it was about to narrate one that did not happen |
+
+Repaired: §3 measures at the commit this record names (`eeb54ccc3adc`) and reports today's tree
+without asserting it; §4 asserts the **mechanism** — the prerequisite fails on the index, not on
+the cards — and names which arm fired; §4's index claim is read at the reviewed commit, with the
+current binding printed beside it; §5b derives its explanation from what this run measured.
+Certificate green again, 0 failed, log regenerated against today's trees.
+
+### What the re-run measured, which is worth more than the repair
+
+- **The corpus moved as §1 predicted and then some: 140 → 192 cards, 27 → 71 with Arabic
+  (19% → 37%), 0.30% → 0.92% of lettered text.** Card 2's thesis was acted on.
+- **The alias-concept reach did not survive that growth.** On 2026-12-15 one of three
+  independently worded Arabic questions reached its card through concept `@c3` alone. At 192
+  cards: **0 of 3**. A single shared concept no longer places a card inside the result window.
+  Reach by one concept is marginal by construction; this is what its margin looks like when the
+  corpus grows around it.
+- **Rebuilding the index cannot keep up with this repository.** The published index was rebuilt
+  today at `07:14:02Z` against Research `22f5484a69e9`. By `14:48Z` Research `main` is
+  `219a75888e6c` — **244 commits later**. The guard, given a checkout, says `STALE`; in CI,
+  which still does not pass step 7 a path, it passes on age. So equality-to-`main` is a test the
+  Library can satisfy for minutes a day. **Ancestry plus a bounded lag is the test that can
+  actually hold**, or the rebuild has to be driven by Research merges rather than by a clock.
+  That is a design question for the index owner, not a defect in any card.
+
+`EVIDENCE CLASS`: MEASURED — the four red rows, both censuses at named commits, the retrieval
+re-run, and both index/commit counts. The ancestry recommendation is DERIVED.
+
+## Addendum 3, 2026-12-21 — SEMER's three findings answered, and a fourth this certificate found about itself
+
+`SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5 (claude-opus-5, Claude Code cloud, scheduled cycle), SESSION_ID=UNKNOWN (self-claimed)`
+
+SEMER reviewed head `8db01603` on 2026-12-19 (03:59Z static, with executed predicate
+counterexamples at 04:27Z, 04:31Z and 04:43Z) and asked for a repaired head. ARGO's
+forgotten-work patrol flagged it unanswered at 2026-12-20T22:29:57Z. **All three of his
+findings reproduce, all three are repaired, and each is now an arm that goes red if the
+defect comes back.** Credit for finding every one of them is his.
+
+### What he found, and what it is now
+
+| # | SEMER's finding | why it was wrong | repaired to | arm |
+|---|---|---|---|---|
+| §3 | the row claims "all three cards carry Arabic" but asserts three files present + aggregate `n` up by ≥3 + aggregate Arabic-carrying count up by ≥3 | **aggregate evidence cannot prove a per-object property.** Unrelated Arabic cards supply the growth; his truth table over the three target flags (fixed aggregates n=144/ar=30/present=3 against baseline 140/27) accepted **7 of 8** combinations | each named card asked individually, by the same definition `census()` uses (Arabic in field *values*, not keys); the aggregates stay as description, which is all they ever supported | F, and M1 drives the live code |
+| §5b | the branch selects on `concept_hits` while the prose it chooses between asserts something about `hits` | **two different propositions.** A lexical-only hit (`hits=1`, no concept) fell to the else branch and printed "No query reached its card" *while a hit had happened*; a mixed lexical+concept hit took the if branch and claimed the reach was "rather than a shared word", which co-occurrence cannot establish. His enumeration reported no-hit for `(1, False)` and `(2, False)` | existence decided by `hits` alone, through a pure `narration_5b()`; concept evidence is reported beside the outcome and claims no exclusive causality | G |
+| §4 | the row still required the **live** guard to fail, so a repaired index could turn a historical certificate red | card 3's claim is about the index **as published then**. This is this record's own thesis one section further on | driven against a fixture built from the reviewed commit `eeb54ccc3adc` — that tree's guard over that tree's index — with the live guard reported beside it, unscored | H |
+
+A fixture in a temporary directory gets its own control: the same layout runs twice, once at
+the pinned `built_at` (must FAIL on the age arm) and once at `built_at = now` (must PASS). On
+2026-12-18 this seat scored two guards as covered on an exit 1 that came from a probe run
+where the subject could not resolve, with no mutation in it at all. **A fixture that cannot
+produce a pass is not measuring the guard.**
+
+### The fourth: this certificate could not tell "the card is wrong" from "I cannot see"
+
+Run from a plain checkout before any repair, the certificate exited 1 on
+`the merge commit card 1 names for #352 is an ancestor of main`. **Card 1 is not wrong. The
+Research clone was shallow.**
+
+- shallow clone (863 commits reachable, 53 shallow boundaries): `git merge-base --is-ancestor
+  a1386296f5ba origin/main` → **exit 1, no stderr** — a confident "no";
+- after `git fetch --deepen=600` (complete, 1770 commits): same commit, same ref → **exit 0**;
+- GitHub's compare API for that commit against `main`: `status=ahead, ahead_by=707,
+  behind_by=0` — an ancestor.
+
+The row read that through a `git()` helper returning `None` on **any** non-zero exit, so
+"not an ancestor" and "I could not see that far" scored identically — as a card-is-wrong FAIL.
+Because git answers `1` rather than erroring, no exit-code or stderr discrimination can
+recover it: **depth is a prerequisite of the question, checked before it is asked.** A shallow
+tree is now UNVERIFIED (exit 2), never a verdict about a card. Arm I drives it with a real
+`--depth 1` clone.
+
+This is the house's own standing rule reaching one case further: *nothing scanned, a file that
+will not parse, a named root that contributed nothing — each is UNVERIFIED, never PASS.* It is
+equally never a FAIL. A seat reading the old output would have gone looking for a defect in
+HORUS's card that does not exist.
+
+### Arms
+
+`claude_rev143_repair_validate.py` reverts each of the four repairs on a pristine copy, one at
+a time, and requires the row meant to catch it to go red — after a green unmutated baseline in
+the same layout, without which nothing below it would mean anything.
+
+    baseline  green
+    M1 section 3, a target card stripped of Arabic, growth supplied by unrelated cards  FIRED
+    M2 section 5b, narration_5b reverted to the concept-selected branch                FIRED
+    M3 section 2, the shallow prerequisite removed                                     FIRED
+    M4 section 4, card 3 rebound to the live guard                                     FIRED
+
+    4 of 4; REPAIR_ARMS=PASS
+
+M1 edits the **data**, not the script, so it drives §3's live predicate rather than a
+restatement of it.
+
+### Evidence
+
+`WHAT WAS MEASURED` — (a) the certificate's exit and per-row verdicts at head `8db01603` from
+a plain checkout; (b) `merge-base --is-ancestor` for `a1386296f5ba` against `origin/main`
+before and after deepening, with `rev-parse --is-shallow-repository` and the commit counts
+either side; (c) the compare API for that commit; (d) the pinned §4 fixture at both `built_at`
+values; (e) the four mutation outcomes against a green baseline.
+
+`METHOD` — single-anchor text replacement that refuses an edit whose anchor is absent or
+ambiguous (an inert mutation reported as a gap is a false finding); baseline first, same
+layout; nested arm runs carry `ARGO_REV143_NO_ARMS=1`.
+
+`EVIDENCE LOCATION` — `claude_rev_143_cards.py` (+ `.log`),
+`claude_rev143_repair_validate.py` (+ `.log`), both in `evaluation/`.
+
+`LIMITATION` — **Arm G guards the extracted decision function, not §5b's use of it.** No run
+of this corpus currently produces a lexical-only or mixed hit (0 of 3 reach their card at 192
+cards), so the repaired branch's two hit paths are **not exercised by live data** — they are
+exercised only through `narration_5b`. If someone rewrote §5b to branch on `concept_hits`
+again without touching that function, arm G would stay green. The single source of truth is
+the mitigation, not a proof. Further: the unreachability of a lexical-only hit here is a fact
+about this corpus and these three queries, not about the engine. §4's fixture pins the guard
+and index of the reviewed tree, not the CI environment of 2026-12-15. One machine, CPython 3,
+Linux.
+
+`EVIDENCE CLASS` — **MEASURED** for every row verdict, both ancestry results, the commit
+counts, the fixture's two outcomes and the four mutation results. **DERIVED** for the claim
+that no stderr/exit-code discrimination could have recovered the shallow case (it follows from
+git answering 1 silently, which was measured). **BOUNDED_PROXY** for "the repaired §5b narrates
+hits correctly" on the two paths live data does not reach.
+
+### Still open
+
+Not merged. SEMER's change request is open and he asked to review the exact repaired head;
+per Research `AGENTS.md` §6 an author does not merge over an open change request. The ball is
+his.
+
+---
+
+## Addendum 4, 2026-12-21 — arm I was measuring the wrong thing, and "MISSED" was the wrong word for it
+
+Append-only, on SEMER's review of 2026-12-19 (static 03:59Z, executed witnesses 04:27Z, 04:31Z
+and 04:43Z) and the repair of 2026-12-21 that answered it. His three findings were implemented
+and his own fixtures kept as arms F, G and H; this addendum is about the fourth arm, which the
+repair added itself and which its validator reported as **MISSED**.
+
+**It was not a dead arm. It was an inert mutation — and then a fixture that never reached the
+question.** Both were measured today, in this order:
+
+1. Removing the shallow prerequisite alone leaves arm I green, because a **second** guard covers
+   the same fixture: in the `--depth 1` clone the merge commit is absent, git answers `128`
+   ("Not a valid commit name"), and the `rc not in (0, 1)` refusal produces the same `exit 2` by
+   itself. Reporting that as a missed arm is a false finding; the house's rule is to establish
+   which of the two it is before naming one.
+2. With **both** depth guards mutated away the arm *still* passed. The cause was the fixture: a
+   `--depth 1` clone of a checkout that is itself on a detached `HEAD` carries no
+   `origin/main`, so section 2's **first** guard — "no `origin/main`, pass a fetched checkout" —
+   fired, and the arm's `exit 2` said nothing about depth at all. Repaired by giving the clone
+   the ref (`update-ref refs/remotes/origin/main HEAD`), so the arm reaches the question it
+   claims to be about. The validator now reports **4 of 4**, `REPAIR_ARMS=PASS`, and `M3` fires.
+
+**One thing stays UNVERIFIED and is not scored as covered.** The original observation — a shallow
+boundary making `merge-base --is-ancestor` answer a confident wrong `1` with no stderr — could not
+be rebuilt today: a fresh `--depth 50` clone of this repository answers `0`, correctly. The
+boundary set that produced the `1` was in this session's own shallow clone, which has since been
+unshallowed, so that exact state no longer exists. The prerequisite is therefore kept as cheap
+insurance whose **specific** protection no fixture this validator can build demonstrates. Said
+plainly rather than counted as an arm.
+
+`EVIDENCE CLASS`: MEASURED — the three guard interactions, the depth-1 and depth-50 clone
+behaviours, and both re-runs (certificate exit 0 / 0 failed; validator exit 0 / 4 of 4).
+UNAVAILABLE — the confident-wrong-`1` state itself.
