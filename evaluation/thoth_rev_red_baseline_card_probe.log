@@ -1,0 +1,35 @@
+subject: 8f9e9906 tools/state_projection_audit.py
+arm A (fixtures missing, discover): baseline rc=1
+  float rejected at parse              KILLED
+  NaN/Infinity rejected at parse       KILLED
+  duplicate JSON key rejected          KILLED
+  duplicate row id rejected            KILLED
+  value in conflict signature          KILLED
+  actions in conflict signature        KILLED
+  missing projection field rejected    KILLED
+  bool not accepted as int value       KILLED
+  exit 1 on conflict                   KILLED
+arm B (fixtures present, -m module path): baseline rc=1
+  float rejected at parse              KILLED
+  NaN/Infinity rejected at parse       KILLED
+  duplicate JSON key rejected          KILLED
+  duplicate row id rejected            KILLED
+  value in conflict signature          KILLED
+  actions in conflict signature        KILLED
+  missing projection field rejected    KILLED
+  bool not accepted as int value       KILLED
+  exit 1 on conflict                   KILLED
+arm C (fixtures present, discover): baseline rc=0
+  float rejected at parse              KILLED
+  NaN/Infinity rejected at parse       KILLED
+  duplicate JSON key rejected          KILLED
+  duplicate row id rejected            SURVIVED
+  value in conflict signature          SURVIVED
+  actions in conflict signature        SURVIVED
+  missing projection field rejected    KILLED
+  bool not accepted as int value       SURVIVED
+  exit 1 on conflict                   KILLED
+K1 red baseline from missing fixtures, 9/9 KILLED: True
+K2 red baseline from -m module path under -I, 9/9 KILLED: True
+K3 green baseline, exactly the four named survive: True (4 survived)
+RESULT=REPRODUCED
