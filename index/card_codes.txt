@@ -65,6 +65,7 @@ a-top-k-hit-won-on-an-id-tie-break-is-not-a-retrieval-success-20261218 #retrieva
 a-triage-on-the-first-line-addressee-misses-a-request-in-the-tail-20261221 #github-api #scheduled-task
 a-validated-input-can-still-exhaust-memory-when-cost-grows-with-its-value-20261221 #guard-design #test-oracle
 a-verdict-carries-the-conditions-that-produced-it-20261218 #claim-scope #evidence-class
+a-verdict-word-list-reads-red-as-failure-where-red-means-a-caught-mutant-20261222 #test-oracle #claim-scope #mutation-testing
 a-weakening-removes-the-part-its-precedence-binds-20261218 #mutation-testing #guard-design
 a-whole-corpus-bound-tested-inside-a-padded-corpus-is-pinned-only-as-a-minimum-20261221 #mutation-testing #test-oracle
 a-window-scan-covers-only-the-coordinates-a-proved-tail-bound-closes-20261218 #counterexample #claim-scope #mutation-testing
