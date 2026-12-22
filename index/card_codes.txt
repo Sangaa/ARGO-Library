@@ -52,6 +52,7 @@ a-reported-group-of-shapes-can-be-half-true-measure-each-ones-effect-20261221 #t
 a-residue-only-arm-cannot-tell-a-clean-run-from-a-run-that-never-happened-20261222 #observational-equivalence #evidence-class #mutation-testing
 a-reviewing-seat-should-wake-after-the-seats-it-reviews-20261221 #scheduled-task #scheduling-buffer
 a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #environment #guard-design
+a-rule-proved-on-fixtures-only-gets-a-real-corpus-arm-by-planting-the-case-20261223 #test-oracle #mutation-testing #sampling-frame
 a-rule-that-swings-between-false-alarm-and-false-pass-is-removed-not-patched-again-20261221 #guard-design #test-oracle #claim-scope
 a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
 a-scripted-edit-that-slices-between-two-anchors-deletes-the-lines-it-never-showed-20261222 #destructive-change #guard-design
