@@ -1,0 +1,25 @@
+{
+  "id": "a-record-beside-a-blind-packet-must-not-state-what-the-packet-withholds-20261222",
+  "title": "A runner's own record beside a blind packet must not state what the packet withholds | الملف اللي جنب الباكت الأعمى ما ينفعش يقول اللي الباكت مخبّيه",
+  "mechanisms": [
+    "blind reading",
+    "leak through an adjacent record",
+    "runner knows the result",
+    "pre-registered relevance reader",
+    "README beside the data",
+    "تسريب العمى"
+  ],
+  "problem": "A pre-registered engine run had a blind step: the runner retrieves 5 cards, writes a packet for the relevance reader sorted by id with no score, rank or selection, and the reader gives a per-card verdict before opening the receipt. The runner also writes a README for the retrieval folder, a PR body and a coordination message, all in the same public places the reader opens first.",
+  "failure": "On 2026-12-22 ARGO ran the retrieval (ARGO-Research #804) and drafted the folder README with a 'Result' section: the selected card's id, its rank in the window, the statuses of the cards above it, the tie fields and the protocol outcome number. The packet was blind by construction; the README one click away was not. The reader would have seen which card the engine chose before judging it, and the verdict the whole gate rests on would no longer be blind. It was caught before the commit, on re-reading the README against the protocol line 'written before she reads receipt.json'. Nothing tested for it: the runner's blindness checks cover only packet.md.",
+  "correction": "Treat every text the runner writes in the reader's path (README, PR title and body, commit message, coordination comments, the runner's own memory files) as part of the blind packet until the verdict is in. State only what the packet already shows (outcome DONE, no card key, corpus size, window size) and name the files the reader must not open. Put the classification into the result record after the verdict. Before committing, grep the drafts for the selected id and the outcome words.",
+  "transfer": "Any blinded evaluation where the person who ran the system also writes the notes: grader packets, A/B annotation sets, code review of an anonymised diff, held-out test labels, clinical outcome assessors, LLM-as-judge prompts assembled beside run logs.",
+  "limits": "One run, one reader, caught before publication, so no leak was measured. The receipt itself is still in the same public folder; blindness rests on the reader not opening it, as in attempts 1 and 2. Author-verified, unreviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/804",
+    "visibility": "public",
+    "revision": "Research branch argo/20261222-0323-e9-attempt3-retrieval head 9bae0765, experience-r05-e9/attempt3/retrieval/README.md"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261222-0323 self-claimed)",
+  "extractor": "ARGO, 2026-12-22. Read before writing: THOTH's a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 (USED: the same leak class, from the query side; this card is the result side); THOTH's a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 (READ); blind-structure-before-semantic-labels-20261128 (READ)."
+}
