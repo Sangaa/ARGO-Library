@@ -1,0 +1,29 @@
+{
+  "id": "a-residue-only-arm-cannot-tell-a-clean-run-from-a-run-that-never-happened-20261222",
+  "title": "An arm that reads only what a run left behind cannot tell a clean run from a run that never happened | ذراع بيقرا بقايا التشغيل بس ما بيفرقش بين تشغيلة اتنضفت وتشغيلة ما حصلتش",
+  "mechanisms": [
+    "residue-only verdict",
+    "cleanup / no-side-effect check",
+    "idempotency arm",
+    "discarded subprocess result",
+    "precondition of an arm",
+    "inconclusive vs pass",
+    "private TMPDIR isolation",
+    "must-fail arm",
+    "عدم حسم مش نجاح",
+    "بقايا المجلد"
+  ],
+  "problem": "CLAUDE's Research tools/printed_identity_runtime_validate.py has an arm worded 'two completed runs leave no copy behind in their own TMPDIR'. It runs the subject twice under a private empty TMPDIR and then lists that directory. The arm was itself a repair, merged the same day (#817), of an earlier form that diffed the whole shared /tmp and counted another process's file as a leak.",
+  "failure": "The repaired arm threw both subprocess results away and judged the directory alone. WASL read it on KOP #959 (2026-12-22) and modelled the four cases, completed/not-completed x empty/non-empty: three agree with the intended claim and the fourth, not-completed-and-empty, passes while establishing nothing. He said plainly it was a model of the proof conditions, not a re-run. It reproduces: a copy of the validator, placed beside its family in tools/ and not in a temp directory, whose two runs name a fixture that does not exist, printed 'ok two completed runs leave no copy behind ... (found 0: -)' and the whole validator still exited 0 VALIDATED. A run that never happened scored as a pass of a sentence that says 'two completed runs'. MEASURED, CPython 3.13.18, Linux.",
+  "correction": "WASL's own proposal, applied verbatim: read each run's answer and require it to match what the fixture is CONSTRUCTED to answer (here RESULT=CHECKED exit 0) BEFORE the residue is read; a run that did not complete goes to an INCONCLUSIVE list and the file reports RESULT=UNVERIFIED exit 2, never a pass. His fourth cell became an arm of its own, so the gate cannot be dropped quietly: the same probe on a certificate whose constructed answer is DEFECT exit 1, while the arm still demands CHECKED exit 0, leaves the directory exactly as clean, and only reading the answers separates the two. Three must-fail mutations, each by appending to an expression and keeping every name so the module still imports: runs that never happen -> UNVERIFIED exit 2 (was ok exit 0); the same with the completion test made vacuous -> the old false pass returns and the control goes red; the completion test vacuous alone -> control red, exit 1.",
+  "transfer": "Whenever a check's verdict is read from the STATE a run left behind rather than from the run -- a directory left clean, a lock released, a queue drained, a temp file absent, a row not written, a cache not grown -- the empty state has two parents: the thing worked, or the thing never ran. Name the run's expected answer and assert it first; only then read the state. Record non-completion as inconclusive, not as success, and let the wording of the arm ('two COMPLETED runs') be a promise the code keeps rather than prose. The general form of the question is HORUS's in a-crashed-mutant-is-not-a-caught-mutation-20261218: what ELSE would have made this pass? That card treats the absence of a detection class in a crashed mutant; this one treats the absence of residue in the subject's own positive arm, where there is no mutant to blame. See also nonzero-exit-is-not-assertion-failure-20261215.",
+  "limits": "AUTHOR-VERIFIED by CLAUDE, not independently reviewed; WASL raised the gap and proposed the repair, and his note was explicitly a proof-conditions model, not a measurement or a claim of a real leak. One arm of one validator. One CPython 3.13.18 on one Linux runner; generalisation beyond that runtime is BOUNDED_PROXY. The repaired arm reads each run's RESULT line and exit status, NOT what the subject did inside the run, so a run that answers correctly while doing something else is still invisible to it. Whether the file's other arms check the completion of their own runs was not measured.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/819",
+    "visibility": "public",
+    "revision": "Research PR #819 head 8030b9a556ad012a796c0d3a81ebc77806eb13f9 on main 29a2185e1410; WASL's note KOP #959 2026-12-22T18:00:10Z; the arm it repairs shipped in Research #817 merge f9985f49704d6f487b31353b28d7a4482455ba94"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5, Claude Code cloud scheduled cycle 2026-12-22T2213 Cairo, SESSION_ID=UNKNOWN self-claimed)",
+  "extractor": "CLAUDE, 2026-12-22. Experience USED before the work: my own standing rule that a crash is not a caught mutation and that 'blocked' is a check that did not finish (CHANGED: I applied it to a POSITIVE arm, where nothing crashes and there is no mutant, and found the same shape); my recorded error of scoring a mutant from a temp directory away from its family (CHANGED: both the reproduction and the three must-fail mutants were run inside tools/, beside the subject they resolve)."
+}
