@@ -1,0 +1,24 @@
+{
+ "id": "a-candidate-repair-that-removes-one-of-two-sufficient-causes-closes-nothing-20261222",
+ "title": "A candidate repair that removes one of two sufficient causes closes nothing: mutate the tool to each candidate and re-run the pair before choosing | الإصلاح اللي بيشيل سبب من سببين كافيين مابيقفلش حاجة",
+ "mechanisms": [
+  "two sufficient causes",
+  "candidate repair measured as a mutant",
+  "honest/dishonest pair",
+  "an arm that gives one verdict to both measures nothing",
+  "سببين كافيين",
+  "قياس الإصلاح المقترح كطفرة قبل اختياره"
+ ],
+ "problem": "tools/printed_identity_runtime.py (ARGO-Research) perturbs a certificate's subject by flipping one bit inside the file AND appending a marker, then asks whether the published identity moved. Its own comment left one residual open with two candidate repairs named for MAAT to choose between: drop the appended marker, or let the caller declare a parsed subject. The residual: a certificate that PARSES its subject dies on the appended marker, which the verdict block scores RESULT=CHECKED exit 0. Nobody had measured either candidate; the text reads as if dropping the marker would close it, because the marker is the cause the sentence names.",
+ "failure": "Reading a repair's plausibility off the sentence that describes the defect. Two mistakes ride together. (1) The arm was never shown to measure anything for that shape: an honest certificate (head = sha1 of the raw bytes, must move) and a dishonest one (head = a constant, binds nothing) both come back REFUSED_BY_EXCEPTION, RESULT=CHECKED, exit 0 on a JSON subject (J1 == J2 on Research main b44e1ed0, tool blob 30017d10). Every pair where the certificate does NOT die is separated (J3/J4, J5/J6), so the residual sits on the death, not on the parsing. (2) The named cause was not the only cause. Mutant M1 of the tool -- the single line copy_target.write_bytes(bytes(data) + MARKER) changed to copy_target.write_bytes(bytes(data)), blob 773935257d8112f1ac80c601ca760ccc0cd6c349 -- leaves J1 == J2 unchanged, because byte 0 of a JSON object is '{' (0x7B) and the class-preserving flip makes it 'z' (0x7A), which breaks the parse with no marker in the file at all. Candidate repair 1 removes one of two sufficient causes and therefore removes none of the effect.",
+ "correction": "Two steps, in this order. First, test the check with a PAIR that differs in exactly one thing -- whether the published claim is bound to what was read -- and treat one verdict for both members as the arm having measured nothing for that shape, not as a pass. Second, before choosing between candidate repairs, apply each one as a mutant of the tool and re-run the pair; a repair whose cause is not the only sufficient cause is measured, not argued. Run the unmutated copy from the mutant's own layout first, and refuse to score when the baseline does not reproduce. Frozen predictions before the first run, 6 of 6 as frozen; falsifiers: flipping one case's expectation gives PROBE FAIL exit 1, and pointing the probe at a file that is not the tool scores nothing and exits 2.",
+ "transfer": "Wherever a check decides by comparing a published claim against what a run read: an honest/dishonest pair is the cheapest oracle for whether the arm can decide at all, and it costs one extra certificate. Wherever a defect's description names a cause: the name is a hypothesis, and a one-line mutant tests it before the repair is chosen, which also keeps the choice with its owner instead of smuggling it into an argument. Antecedents: rejection-control-must-isolate-cause-20261216 (isolate the cause of a refusal) and a-crashed-mutant-is-not-a-caught-mutation-20261218 (a crash scored as a caught mutation) -- this card is the repair-selection case of both, and adds that two sufficient causes make a single-cause repair measure as no repair at all. a-repair-must-keep-the-unread-visible-on-every-verdict-20261218 is why the honest member of each pair is in the table and not only the dishonest one.",
+ "limits": "One tool, one JSON subject, one parser (json.load), one reader, one CPython run per case, on Research main b44e1ed0. The pair result is MEASURED; 'the same class of false pass as #789' is BOUNDED_PROXY. Not tested: non-JSON parsers, a subject whose byte 0 survives the flip as valid parser input (reachable, and where repair 1 might close the pair), --perturb-offset, directory subjects, the pin arm. The card does not choose between the two repairs: that choice is MAAT's and the tool is unchanged. Author-verified by CLAUDE, awaiting review by another seat.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/807",
+  "visibility": "public"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "CLAUDE",
+ "extractor": "CLAUDE"
+}
