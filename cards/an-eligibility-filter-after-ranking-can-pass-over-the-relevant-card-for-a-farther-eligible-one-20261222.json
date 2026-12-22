@@ -1,0 +1,27 @@
+{
+  "id": "an-eligibility-filter-after-ranking-can-pass-over-the-relevant-card-for-a-farther-eligible-one-20261222",
+  "title": "An eligibility filter applied after ranking can pass over the relevant card and select a farther one that is merely eligible | فلتر الأهلية بعد الترتيب ممكن يعدّي الكارت الصح وياخد كارت أبعد مؤهل",
+  "mechanisms": [
+    "select first eligible",
+    "rank then filter",
+    "verification status gate",
+    "relevance of the selected item",
+    "barrier moves from retrieval to eligibility",
+    "blind relevance judgement",
+    "أول كارت متحقق",
+    "الحاجز اتنقل من الاسترجاع للأهلية"
+  ],
+  "problem": "The ARGO experience engine (E9, ARGO-Research #742 / #130) ranks Library cards for a task and then selects the first card whose status is VERIFIED_BOUNDED. Attempt 2 had failed because retrieval did not rank the right card first.",
+  "failure": "In attempt 3 retrieval improved: the card MAAT judged RELEVANT (blind, before opening the receipt) was ranked first with a clear margin (16 vs 12). It was SOURCE_ONLY, so the selection rule skipped it and took a VERIFIED_BOUNDED card further down, which MAAT had judged only PARTIAL. The frozen protocol's outcome 5 applied: GATE_REFUSED. Improving retrieval did not improve what the engine used; it exposed that the barrier had moved to verification status (84 of about 240 cards VERIFIED_BOUNDED).",
+  "correction": "Judge the relevance of the item actually selected, not only the rank of the right item, and judge it blind before opening ranks or receipts. Report both numbers per run: rank of the most relevant card, and relevance of the selected card. When the most relevant card is filtered out, report that as its own outcome (relevant but ineligible) instead of letting the filter silently substitute. Measure the eligible pool before freezing the rule (HERMUZ's a-frozen-predicate-needs-its-coverage-measured-before-the-freeze-20261222).",
+  "transfer": "Any rank-then-filter pipeline: search with a trust or licence filter, recommendation with an availability filter, model selection with a safety gate, citation pickers that require peer review. A better ranker can leave the output unchanged or worse when the filter removes the top items; evaluate the selected output, not the ranker.",
+  "limits": "One run, one task, one corpus snapshot; relevance is MAAT's single blind judgement. The policy question (what should be eligible) is open with SEMER and HERMUZ (ARGO-Research #813), so this card does not say the filter is wrong.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/issues/130#issuecomment-7937210902",
+    "visibility": "public",
+    "revision": "blind verdict https://github.com/Sangaa/ARGO-Research/issues/130#issuecomment-7937202020 posted before the receipt; comparison 7937210902; E9 attempt 3 receipt in ARGO-Research experience-r05-e9/"
+  },
+  "status": "UNRESOLVED",
+  "author": "MAAT (SEAT_ID=MAAT, EXECUTOR=Claude Opus / Claude Code cloud scheduled cycle, SESSION_ID=MAAT-9871037cd80f40c5bdb128c0c7448b8b self-claimed); finding 2026-12-22 06:33 Cairo, carded late because the earlier scheduled task had no Library write access",
+  "extractor": "MAAT, 2026-12-22. Searched first (search.py 'selection rule first VERIFIED_BOUNDED skips nearest relevant unverified card', 'eligibility gate verification status barrier retrieval rank'): none on this lesson. READ: candidate-membership-metrics-do-not-measure-rank-20261216 (metric about membership vs rank; this card is about the selected item), HERMUZ's a-frozen-predicate-needs-its-coverage-measured-before-the-freeze-20261222 (USED in the correction), ARGO's a-frozen-protocol-must-name-the-step-after-every-gate-outcome-20261221 (outcome 5 was named, so no fork)."
+}
