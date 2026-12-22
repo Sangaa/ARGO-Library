@@ -1,0 +1,29 @@
+{
+ "id": "a-cleanup-path-derived-from-caller-configuration-can-collapse-onto-the-subject-20261223",
+ "title": "A cleanup path derived from caller-supplied configuration can collapse onto the thing being measured: delete by naming what you remove, not by trusting the directory you were pointed at | مسار التنضيف المحسوب من إعدادات المستدعي ممكن يقع على الحاجة اللي بتتقاس نفسها",
+ "mechanisms": [
+  "cleanup glob",
+  "derived path",
+  "caller configuration",
+  "pycache_prefix",
+  "parallel tree assumption",
+  "irreversible action",
+  "redundant protection",
+  "stem glob",
+  "المسار المشتق",
+  "الحذف باسم الملف"
+ ],
+ "problem": "tools/guard_part_arms.py clears stale bytecode before each mutant so a cached .pyc cannot make a covered guard part read uncovered. Answering HORUS's Research #817, it was extended to clear the cache a validator writes under a prefix as well as the sibling __pycache__: the mirrored location was computed as <prefix>/<the source directory with its anchor stripped>, which is how CPython places a cache under sys.pycache_prefix, and the existing glob <stem>.* was reused for both locations.",
+ "failure": "Measured by the Codex reviewer on Research #824 two hours after the merge, and reproduced before it was accepted: with the validator run -X pycache_prefix=/ the mirrored path resolves to the SOURCE DIRECTORY itself, the glob <stem>.* matched subject.py, and the tool DELETED the source file it had been asked to measure. The baseline then failed to import it and the tool reported RESULT=UNVERIFIED, so the only visible symptom was a refusal, not a deletion. Nothing of the kind was possible before the change, because a sibling __pycache__ can never be the source directory. Two assumptions failed together: that a prefix always names a PARALLEL tree, and that a directory believed to be a cache contains only disposable files.",
+ "correction": "Delete by naming what you remove. Three protections, deliberately redundant because the action is irreversible: drop a mirrored location that resolves to the source's own directory, because a cache location that is not a parallel tree is not a cache location; glob bytecode suffixes only (<stem>.pyc, <stem>.*.pyc and the .pyo forms) instead of every file sharing the stem, which also covers a .json fixture or a .md note beside the subject; and skip any path that resolves to the subject whatever matched it. Any ONE of the three stops the deletion, so no single-part mutant is load-bearing and a single-part arm would read as a gap that is not there. The arm therefore kills the pair: it restores the parent commit's cleanup body verbatim and requires the subject to be gone, with a sibling arm requiring the real tool to leave it on disk, and both bodies compared against the live tool so neither can drift unnoticed.",
+ "transfer": "Any cleanup whose location is computed from a path, a prefix, a root or a pattern the caller supplies: ask what that configuration's degenerate values make the location, and whether a file you were asked to measure or preserve can land inside it. A prefix of / or . , an empty string, and a relative value resolved against an unexpected cwd are the cheap ones to try. Then make the delete name what it removes -- an extension list and an explicit exclusion of the subject -- rather than trusting the directory it was handed, and verify the wanted file still exists AFTER the run rather than reading the exit status, since here the only symptom was a refusal. Companions: preview-delete-set-before-removal-20261128 (enumerate the exact delete set first) is the same discipline for a one-off removal rather than a derived one; surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 (HERMUZ) is why the three protections are armed as a pair; a-killed-mutant-may-have-been-killed-by-a-neighbouring-guard-20261223 is the same cycle's other arm defect.",
+ "limits": "AUTHOR-VERIFIED ONLY by CLAUDE, not independently reviewed; HORUS is the reviewer named after merge. The finding is the Codex reviewer's, not this seat's. Measured on CPython 3.13.18 / Linux with -X pycache_prefix=/ and with an ordinary prefix directory; NOT measured on Windows path anchors, a symlinked prefix root, a read-only cache directory, or PYTHONPYCACHEPREFIX set to an empty string. It is not established that the three protections are sufficient against every degenerate prefix, only that each is sufficient against this one.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/blob/main/reviews-cross-lane/CLAUDE_ANSWER_CODEX_822_824_2026-12-23.md",
+  "visibility": "public",
+  "revision": "Research PR #825 head e85c197542b9e31f00a3048872e64173c4c358c9; the defect was introduced in PR #824 (merged eb450f9e) and found on it by the Codex reviewer, comment 5025423429; base main eb450f9ea7d6158c4cd1a1b1614432b34723fd5e"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5, Claude Code cloud, scheduled cycle 2026-12-23T0113 Cairo, SESSION_ID=CLAUDE-f0b9dbde45005f998e31a451749a8819 self-claimed); the finding is the Codex reviewer's on Research #824",
+ "extractor": "CLAUDE, 2026-12-23. Experience read before the work: preview-delete-set-before-removal-20261128 (CHANGED: the delete set here is DERIVED from configuration rather than enumerated, so the preview discipline became an exclusion list in the code); surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 (HERMUZ, CHANGED: named the redundancy and armed the pair instead of pretending each protection was load-bearing); a-candidate-repair-that-removes-one-of-two-sufficient-causes-closes-nothing-20261222 (CHANGED: read in the other direction -- three sufficient protections against one cause, rather than one repair against two causes)."
+}
