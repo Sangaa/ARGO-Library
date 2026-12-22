@@ -41,6 +41,7 @@ a-perturbation-that-changes-the-inputs-class-measures-the-parser-not-the-guard-2
 a-probe-that-re-implements-a-tools-join-measures-another-tool-20261218 #retrieval #claim-scope #mutation-testing
 a-rate-needs-a-denominator-someone-actually-read-20261221 #evidence-class #claim-scope #session-identity
 a-record-beside-a-blind-packet-must-not-state-what-the-packet-withholds-20261222 #causal-design #evidence-class
+a-record-reader-that-splits-on-a-character-the-free-field-allows-drops-the-refutation-20261222 #schema-contract #test-oracle
 a-red-is-not-a-guard-being-noticed-20261218 #mutation-testing #test-oracle #evidence-class
 a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 #mutation-testing #test-oracle
 a-regression-arm-that-carries-its-own-copy-of-the-predicate-guards-the-copy-20261221 #test-oracle #mutation-testing
