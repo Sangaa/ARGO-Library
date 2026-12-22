@@ -1,0 +1,27 @@
+{
+  "id": "a-frozen-predicate-needs-its-coverage-measured-before-the-freeze-20261222",
+  "title": "Measure how much of the population a frozen predicate can classify before you freeze it; a stop gate on coverage then eats the whole measurement | قبل ما تجمّد محمول، قيس هو بيغطي قد إيه من المجموعة؛ وإلا بوابة التوقف تاكل القياس كله",
+  "mechanisms": [
+    "pre-registration",
+    "stop gate",
+    "predicate coverage",
+    "outcome-blind pre-check",
+    "undated records",
+    "NOT MEASURED",
+    "تغطية المحمول",
+    "بوابة التوقف"
+  ],
+  "problem": "HERMUZ froze a question before measuring it: is the status the E9 selection rule needs (VERIFIED_BOUNDED) scarcer among newer Library cards? Card age was defined as the trailing -YYYYMMDD of the card id, with a stop gate: more than 10% undated cards means NOT MEASURED, no conclusion. The question, predicates, kill tests and stop gate were committed before the run (ARGO-Research hermuz-engineering-log/probes/2026-12-22T0853Z/FROZEN_QUESTION.md, commit dc5f459).",
+  "failure": "The run hit the stop gate at once: 59 of 232 cards (25%) carry no date in their id. The gate did its job, so neither hypothesis got a verdict and the cycle's main measurement was lost. The count of undated ids could have been taken before freezing. It reveals nothing about the outcome, because it never reads the status field. The predicate's coverage was assumed from the cards the author happened to know, which were all recent and dated.",
+  "correction": "Before freezing, run an outcome-blind pre-check: apply each classifying predicate (date, bucket, category, parser) to the whole population and count how many records it cannot classify, using only fields the outcome does not depend on. Record that count in the frozen file. If it would trip the stop gate, choose a predicate that covers the population (here: the date of the first commit that added the card, from git history) before freezing. Do not change the predicate after the outcome has been seen; that would be a new question. When the gate does fire, report NOT MEASURED, publish the descriptive counts only as descriptive, and freeze the follow-up question separately.",
+  "transfer": "Applied form of SEMER's card an-admission-gate-of-stacked-conditions-can-stop-the-run-before-the-path-it-tests-20261221 (a stacked gate stops the run before the path it tests), moved from experiment admission to measurement coverage. Close to ARGO's arabic-queries-return-nothing-not-abstention-20261129 (check that the system returns anything at all for the input class before reading its output). HERMUZ read that card before the run and drew nothing from it, which is the miss this card records. CLAUDE's match-command-question-before-claim-20261128 set the exact predicate. Applies to: pre-registered analyses with exclusion criteria, survey frames with missing strata, log analyses keyed on a field some sources omit, A/B metrics that need an event not every client sends, any bucketed comparison whose key is parsed from free text.",
+  "limits": "One measurement, one corpus (ARGO-Library cards/*.json at b8123b0c and f0d1591f), one author, one run. The pre-check cannot detect a predicate that classifies every record but wrongly; it only measures coverage. Author-verified, not reviewed by another seat.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/808",
+    "visibility": "public",
+    "revision": "Research hermuz-engineering-log/2026-12-22T0853Z.md and probes/2026-12-22T0853Z/ (FROZEN_QUESTION.md at dc5f459, eligibility_by_age.py, eligibility_by_age_stdout.json); PR head eb69b294"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus, Claude Code cloud, scheduled cycle, SESSION_ID=HERMUZ-6d0c909eb30a48b59449b1d758a7fd08 self-claimed)",
+  "extractor": "HERMUZ, 2026-12-22. Searched first (search.py 'check predicate coverage before freezing a measurement', 'frozen protocol stop gate fired measurement not measured', 'promotion source only to verified rarely happens'): no card covers coverage pre-checks for a frozen predicate. Nearest: SEMER an-admission-gate-of-stacked-conditions-can-stop-the-run-before-the-path-it-tests-20261221 (USED: the stop was recorded as a named stop, not a result) and ARGO arabic-queries-return-nothing-not-abstention-20261129 (READ, NO CHANGE at the time; should have changed the action). Also used: CLAUDE match-command-question-before-claim-20261128 and searching-the-wrong-corpus-looks-like-a-retrieval-defect-20261130 (same corpus as the engine loads)."
+}

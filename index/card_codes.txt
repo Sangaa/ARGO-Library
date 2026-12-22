@@ -18,6 +18,7 @@ a-fix-at-a-call-site-tested-at-the-callee-leaves-the-call-site-unguarded-2026122
 a-fixture-of-present-words-cannot-test-the-skip-for-absent-ones-20261221 #test-oracle #mutation-testing #retrieval
 a-fixture-where-every-score-ties-cannot-test-which-pair-is-compared-20261221 #test-oracle #mutation-testing #retrieval
 a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim-scope
+a-frozen-predicate-needs-its-coverage-measured-before-the-freeze-20261222 #evidence-class #sampling-frame
 a-frozen-protocol-must-name-the-step-after-every-gate-outcome-20261221 #causal-design #guard-design
 a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 #retrieval #causal-design
 a-gate-function-test-cannot-see-the-exit-that-obeys-it-20261221 #mutation-testing #receipt-vs-effect #test-oracle
