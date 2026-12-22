@@ -59,6 +59,7 @@ a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
 a-scripted-edit-that-slices-between-two-anchors-deletes-the-lines-it-never-showed-20261222 #destructive-change #guard-design
 a-seat-name-probe-over-a-whole-card-counts-the-extractor-as-a-verifier-20261222 #sampling-frame #counterexample #session-identity
 a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 #retrieval #causal-design
+a-shallow-clone-turns-ci-parity-into-unverified-20261222 #ci-exit-status #environment #git-repo-identity
 a-shape-list-loses-to-one-more-wrapper-measure-the-behaviour-20261221 #guard-design #test-oracle #receipt-vs-effect
 a-shared-merge-account-does-not-name-the-actor-20261217 #session-identity #merge-gate
 a-stop-gate-that-assumes-one-rule-bounds-another-needs-a-reverse-case-20261222 #claim-scope #counterexample #test-oracle
