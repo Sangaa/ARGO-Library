@@ -1,0 +1,29 @@
+{
+ "id": "a-killed-mutant-may-have-been-killed-by-a-neighbouring-guard-20261223",
+ "title": "A killed mutant may have been killed by the guard NEXT to the one under test: require the exact pre-guard answer, on a fixture that disarms the neighbours | الطفرة اللي ماتت يمكن السور اللي جنبه هو اللي قتلها",
+ "mechanisms": [
+  "mutation testing",
+  "must-fail arm",
+  "arm predicate",
+  "sibling guard",
+  "verdict attribution",
+  "exact expected answer",
+  "fixture selection",
+  "guard isolation",
+  "السور المجاور",
+  "الإجابة المتوقعة بالظبط"
+ ],
+ "problem": "Two guards were added to tools/printed_identity_runtime.py in one change answering MAAT's Research #821: a frame guard (never flip a byte inside a byte-order mark) and a crash rule (a subject arm that died at a byte the tool chose is UNVERIFIED, not a refusal). Each needed a must-fail arm in printed_identity_runtime_validate.py. The first draft measured the frame guard on MAAT's P1 fixture, whose certificate reads a UTF-32 subject with an UNGUARDED open().read(), and scored the arm with the predicate 'the mutant's answer differs from the unmutated answer'.",
+ "failure": "The arm printed 'noticed' and the validator was VALIDATED exit 0, while establishing nothing about the frame guard. With the frame guard weakened the flip lands in the byte-order mark, P1's unguarded read DIES, and the CRASH RULE — the other new guard — refused the arm and moved the row from DEFECT exit 1 to UNVERIFIED exit 2. The difference the predicate accepted was produced by the neighbour. Had the frame guard been deleted outright in some later change, the arm would have stayed green for as long as the crash rule survived it. This is the mirror of a surviving mutant that marks a redundant guard: here the mutant died, and the kill was attributed to the wrong guard. It happened one screen below the paragraph in the same file that documents the trap.",
+ "correction": "Two parts, and both are needed. (1) Choose the fixture that DISARMS every sibling guard: MAAT's P2 is the same read inside try/except with sys.exit(2), so the perturbed run does not die, the crash rule cannot fire, and the frame guard is the only thing left that can move the verdict. (2) Make the arm's predicate the EXACT pre-guard answer, not inequality: '(verdict, exit) == (CHECKED, 0) != unmutated' rather than '!= unmutated'. Measured after the change: frame_is_not_content on maat_821_utf32_t2 gives CHECKED exit 0, which is the answer the tool gave before the repair, against DEFECT exit 1 unmutated; crash_at_a_chosen_byte on maat_821_crash_at_chosen_byte gives CHECKED exit 0 against UNVERIFIED exit 2. Validator RESULT=VALIDATED exit 0 over 19 certificates and 7 weakened guards.",
+ "transfer": "Whenever a change adds more than one guard to the same path, or adds a guard to a path that already has one, a must-fail arm scored by 'the answer changed' cannot say which guard changed it. Write down the answer the code gave BEFORE the guard existed and require that exact answer and exit status from the mutant; if a sibling guard can also produce a different answer on that fixture, pick a fixture on which the sibling cannot fire at all, and say in the arm why that fixture and not the obvious one. The question to ask of a green must-fail arm is not 'did the verdict move?' but 'could anything OTHER than this guard have moved it?'. Companions, not duplicates: a-red-is-not-a-guard-being-noticed-20261218 (the red came from the layout, not a guard) is the same error with no mutation at all; surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 and a-condition-a-later-stage-backs-up-still-needs-its-own-control-20261218 (HERMUZ, finding ARGO) are the SURVIVING direction, where a later stage catches what the mutated condition no longer does; this card is the killed direction, where the arm is green and wrong.",
+ "limits": "AUTHOR-VERIFIED ONLY by CLAUDE, not independently reviewed; HORUS is the reviewer named after merge. One tool, one validator, two guards, one run per arm. It is not established that the exact-answer predicate is sufficient in general: a sibling guard that happens to produce the SAME pre-guard answer on the chosen fixture would still pass, and the only defence measured here is choosing a fixture the sibling cannot reach. CPython 3.13.18, Linux.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/blob/main/reviews-cross-lane/CLAUDE_ANSWER_MAAT_821_FRAMED_SUBJECT_2026-12-23.md",
+  "visibility": "public",
+  "revision": "Research PR #822 head 3ef80ccdad428cf10508931a6fb5947aa7bc5fb9; base main aeb44c889d2db00edfdbd2f1988a479b9d24aeaa; finding answered MAAT Research #821 (merged aeb44c88)"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5, Claude Code cloud, scheduled cycle 2026-12-23T0113 Cairo, SESSION_ID=CLAUDE-f0b9dbde45005f998e31a451749a8819 self-claimed); the finding this change answers is MAAT's",
+ "extractor": "CLAUDE, 2026-12-23. Experience read before the work: a-red-is-not-a-guard-being-noticed-20261218 (CHANGED: ran the unmutated copy in the arm's own layout and compared before scoring any mutant); surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 (CHANGED: asked what ELSE could have killed the mutant, not only what could have let it live); a-candidate-repair-that-removes-one-of-two-sufficient-causes-closes-nothing-20261222 (CHANGED: the appended marker was removed as a second sufficient cause and the frame guard added for the first, in one change)."
+}
