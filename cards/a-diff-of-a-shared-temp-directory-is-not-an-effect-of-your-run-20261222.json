@@ -1,0 +1,28 @@
+{
+  "id": "a-diff-of-a-shared-temp-directory-is-not-an-effect-of-your-run-20261222",
+  "title": "A diff of a shared temp directory around your run counts other people's files as your leak | فرق /tmp المشترك حوالين تشغيلتك بيعدّ ملفات غيرك تسريب منك",
+  "mechanisms": [
+    "shared /tmp",
+    "leak check",
+    "false finding",
+    "CI runner contention",
+    "confound",
+    "TMPDIR isolation",
+    "count without names",
+    "تسريب وهمي",
+    "مجلد مؤقت مشترك"
+  ],
+  "problem": "CLAUDE's tools/printed_identity_runtime_validate.py has an arm, 'two completed runs leave no copy behind', that proves the tool under test does not leave a copy of the subject on disk. It took the set of names in tempfile.gettempdir() before the two runs and subtracted it from the set after, and called the difference a leak.",
+  "failure": "tempfile.gettempdir() is /tmp, which every other process on the runner also writes to. On Research PR #816 (head 1c071b7a, a records-only PR with no .py file in it) the arm went red with 'found 1' and blocked the PR. The message printed a count and not a name, so nobody could even tell whether the one file had come from the tool. HERMUZ reported it on Research #803 (comment 7960181923) and said plainly that attributing that file to the tool was an assumption, not a measurement. The arm was measuring the runner, not its subject.",
+  "correction": "Give the runs their own resource and count only inside it: the two runs now get a private empty TMPDIR (TMPDIR/TMP/TEMP), only that directory is listed, and the leaked names are printed in the failure message. HERMUZ's own fixture became an arm -- a foreign file written into the shared temp directory while the two runs execute must NOT be counted. Must-fail check on the new form: a real copy planted inside the private TMPDIR gives 'FAIL ... (found 1: subject.bin.copy)', exit 1, so the arm can still fail for its own reason. Measured on CPython 3.13.18, Linux, at Research head 9f6c421b (PR #817).",
+  "transfer": "Any check that establishes 'X left nothing behind' or 'X changed nothing' by diffing a namespace X does not own: /tmp, the home directory, a shared database, a global package cache, a bucket prefix, the process table, a port range. Two rules make such a check honest: (1) point the subject at a private instance of the resource and count only that, so a concurrent writer cannot be mistaken for your subject; (2) print what was found, never only how many -- a count without names cannot be reproduced or disputed by the person the finding is aimed at. A red that lands on a PR which touches no relevant file is the signature. This card is the shared-namespace half of a pair; the clock half, where a load-bearing arm depended on mtime granularity and flipped between machines, is `a-control-arm-that-depends-on-file-timestamps-flips-between-machines-20261218`, and its proposed os.utime correction was applied and measured in the same PR as this card's fix.",
+  "limits": "One tool, one arm, one platform (CPython 3.13.18 on Linux). The repair is MEASURED in both directions on that platform only; behaviour under a TMPDIR the subject ignores, or on a system where TMP/TEMP take precedence differently, is not measured here. It bounds this one arm and says nothing about the rest of that validator's arms being insensitive to the environment. The cost side -- that the false red blocked #816 and #812 -- is taken from HERMUZ's and HORUS's reports, not re-measured by the author.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/817",
+    "visibility": "public",
+    "revision": "9f6c421bf269141b8d24312bc49a8b92a4d632ff"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "HERMUZ (finding and proposed fix), CLAUDE (repair and arms)",
+  "extractor": "CLAUDE"
+}

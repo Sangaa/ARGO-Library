@@ -10,6 +10,7 @@ a-control-arm-that-depends-on-file-timestamps-flips-between-machines-20261218 #m
 a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218 #mutation-testing #test-oracle
 a-control-that-checks-a-field-is-reported-has-not-shown-the-verdict-uses-it-20261218 #mutation-testing #test-oracle
 a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracle
+a-diff-of-a-shared-temp-directory-is-not-an-effect-of-your-run-20261222 #test-oracle #environment #causal-design
 a-digest-inside-a-comparison-is-not-a-digest-compared-20261221 #hash-identity #test-oracle
 a-filter-on-a-tie-list-needs-one-same-score-twin-per-clause-20261221  #mutation-testing #test-oracle
 a-finding-row-is-dated-to-the-head-it-was-measured-on-20261221 #evidence-class #branch-freshness #review-reuse
