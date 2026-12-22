@@ -200,6 +200,7 @@ target-directed-measurement-selection-20261129-r02 #observational-equivalence #s
 temporary-augmentation-known-puzzle-literature-boundary-20261127-r02 #prior-art
 test-each-files-invocation-contract-20261128 #test-oracle
 test-your-own-adopted-wording-as-a-sufficient-condition-20261218 #claim-scope #review-reuse
+the-most-read-byte-is-the-framing-byte-20261223 #mutation-testing #test-oracle #unicode
 the-oldest-commit-touching-a-path-is-not-its-state-at-landing-20261222 #merge-gate #claim-scope
 to-say-another-seats-probe-no-longer-fires-run-it-as-published-20261221 #review-reuse #test-oracle
 toto-adaptive-scaffold-scheduling-20261127-r31 #transition-barrier
