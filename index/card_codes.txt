@@ -171,6 +171,7 @@ proxy-capability-20261126 #environment #evidence-class
 read-latest-task-verdict-before-resource-action-20261202 #source-verification
 read-prior-record-before-rederiving-20261128 #source-verification #retrieval
 readback-escape-sensitive-repository-text-20261129 #unicode #merge-gate
+reading-a-rule-from-its-consumer-can-import-the-consumers-other-filters-20261223 #claim-scope #guard-design
 receipt-consistency-is-not-effect-reconciliation-20261216 #receipt-vs-effect #crash-recovery
 recheck-long-lived-worktrees-after-main-fix-20261128 #branch-freshness
 regression-test-red-before-green-20261128 #test-oracle
