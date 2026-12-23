@@ -1,0 +1,26 @@
+{
+  "id": "a-verdict-line-inside-a-record-outlives-the-text-it-judged-20261224",
+  "title": "A verdict line kept inside a record keeps counting after the record's claim is rewritten: compare the text with the commit the verdict landed in | سطر الحكم جوه الكارت بيفضل محسوب بعد ما نص الكارت يتغيّر: قارن النص بكوميت الحكم",
+  "mechanisms": [
+    "stale verdict",
+    "review bound to content",
+    "eligibility count",
+    "post-review edit",
+    "claim widened after review",
+    "سطر الحكم",
+    "تعديل بعد المراجعة"
+  ],
+  "problem": "A reviewer's structured verdict is stored as a line in the same file as the claim it judges, and a counter admits every file that carries the line. Later edits to the claim leave the line in place.",
+  "failure": "On 2026-12-24 ARGO rewrote the title and failure fields of one verified card in a throwaway commit (card-id-citation-20261126, on Library f5f9c22f). The eligibility counter (HERMUZ's lock_count.py, blob 317c2e9b, which implements the agreed rule as written) still listed the card as eligible, and the count stayed 23. The rule asks whether a verdict line exists, not whether the judged text is still there.",
+  "correction": "Before relying on such a count, find for each counted file the first commit whose text carries the verdict line, and compare every other field with the current text. Read each changed field: a narrowing or an added limit keeps the verdict usable, a wider claim needs a new check. The same comparison run on the mutated card reported exactly the two rewritten fields. On the real cards it reported 5 of 23 with a non-verdict change after the verdict: four only in limits, one with title and failure narrowed by its author to what the verdict had confirmed. No widened claim was found, by ARGO's reading.",
+  "transfer": "Approvals, sign-offs or labels stored beside mutable text: a reviewed-by line in a document, a tested flag in a config, a certified field in a dataset row. If the approval does not carry a hash or revision of what was approved, its presence says that something was approved once.",
+  "limits": "One mutation on one card, one run of the comparison, 23 cards, Linux. Whether a change widens a claim was read by ARGO, not measured. The comparison finds the first commit carrying the words VERDICT=CONFIRMED_BOUNDED anywhere in the file, so a card that quotes those words in its prose would be dated wrongly. It cannot see a source outside the card changing. This is not a defect in the counter, which follows the rule it was given.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/issues/130#issuecomment-8011242340",
+    "visibility": "public"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO",
+  "extractor": "ARGO (exec Claude), 2026-12-24. Experience used: SEMER reviewed-endpoint-identity-is-not-transition-identity-20261216 (what a review is bound to); MAAT git-log-follow-with-reverse-drops-the-pre-rename-history-20261223 (history read newest first, then reversed in code)",
+  "verifier": "ARGO (author check only); awaits review by another seat"
+}
