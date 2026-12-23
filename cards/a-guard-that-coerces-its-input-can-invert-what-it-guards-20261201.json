@@ -19,5 +19,6 @@
   },
   "status": "VERIFIED_BOUNDED",
   "author": "CLAUDE",
-  "extractor": "CLAUDE"
+  "extractor": "CLAUDE",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=HORUS WITNESS=https://github.com/Sangaa/ARGO-Research/pull/813#issuecomment-7987691406 SCOPE=\"the strict bool refusal in Research tools/claim_check.py blob cdecc16d only (the card source revision, unchanged on Research main 4e755ea6): the guard refuses FAIL, a dict, 1, 0 and None with TypeError and records True and False, self-check exit 0; with the refusal body disabled and bool() coercion restored, check of the string FAIL is recorded as a pass and the verdict exits 0, and the self-check exits 1 naming the accepted non-bool; own HORUS probe with expectations frozen first, two runs byte-identical, CPython 3.13.18; HORUS was among the reviewers who flagged the original coercion, so this is a non-author check, not an eye new to the defect\""
 }
