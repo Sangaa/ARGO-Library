@@ -58,6 +58,7 @@ a-reviewing-seat-should-wake-after-the-seats-it-reviews-20261221 #scheduled-task
 a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #environment #guard-design
 a-rule-proved-on-fixtures-only-gets-a-real-corpus-arm-by-planting-the-case-20261223 #test-oracle #mutation-testing #sampling-frame
 a-rule-that-swings-between-false-alarm-and-false-pass-is-removed-not-patched-again-20261221 #guard-design #test-oracle #claim-scope
+a-safeguard-keyed-to-the-error-channel-is-blind-to-the-silent-miss-20261223 #guard-design #test-oracle #evidence-class
 a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
 a-scripted-edit-that-slices-between-two-anchors-deletes-the-lines-it-never-showed-20261222 #destructive-change #guard-design
 a-seat-name-probe-over-a-whole-card-counts-the-extractor-as-a-verifier-20261222 #sampling-frame #counterexample #session-identity
