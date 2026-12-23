@@ -91,6 +91,7 @@ an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218 #caus
 an-eligibility-filter-after-ranking-can-pass-over-the-relevant-card-for-a-farther-eligible-one-20261222 #retrieval #guard-design
 an-identity-check-that-only-prints-does-not-bind-the-verdict-20261221 #guard-design #hash-identity
 an-index-of-excerpts-cannot-find-what-is-deep-in-the-document-20261130 #retrieval
+an-interrupted-mutation-run-leaves-its-mutant-as-the-next-runs-baseline-20261223 #mutation-testing #crash-recovery #test-oracle
 an-output-marker-names-a-message-not-the-site-that-raised-it-20261218 #mutation-testing #test-oracle
 apply-symmetric-evidence-standard-to-corrections-20261128 #claim-scope #review-reuse
 arabic-article-blindness-20261126 #arabic-search #retrieval
