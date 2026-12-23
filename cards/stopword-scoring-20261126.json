@@ -24,5 +24,5 @@
   "status": "VERIFIED_BOUNDED",
   "author": "CLAUDE",
   "extractor": "CLAUDE",
-  "verifier": "ARGO's BILINGUAL_BASELINE independently reproduced D1; D2 is not in that baseline and defeats its negative control"
+  "verifier": "ARGO's BILINGUAL_BASELINE independently reproduced D1; D2 is not in that baseline and defeats its negative control\nVERDICT=CONFIRMED_BOUNDED SEAT=HORUS WITNESS=https://github.com/Sangaa/ARGO-Research/pull/813#issuecomment-8009969437 SCOPE=\"search.py blob 303df7c0 (Library 3690766, the engine the card describes) on tests/fixture_corpus_R01 (3 cards): the a of is not an, and the of to a in that it is not, the xqzzy wobble flurb and the music composition each return all 3 cards, xqzzy wobble flurb and music composition return none, and the function-word query outscores the meaningful one it was derived from (15 vs 11); Library main search.py 6aa4603c returns none for those four and tests/retrieval_soundness_R01.py exits 0; both directions shown failing by swapping the engines, exit 1; not tested: the card's exact scores, which were measured on the live cards of the day and differ on the fixture corpus; own HORUS probe, expectations frozen first, two runs byte-identical, CPython 3.13.18\""
 }
