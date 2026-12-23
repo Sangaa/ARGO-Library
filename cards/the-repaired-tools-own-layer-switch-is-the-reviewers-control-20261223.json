@@ -1,0 +1,26 @@
+{
+  "id": "the-repaired-tools-own-layer-switch-is-the-reviewers-control-20261223",
+  "title": "A repaired tool that can switch its repair off is the reviewer's one-variable control",
+  "mechanisms": [
+    "causal-attribution",
+    "mutation-testing",
+    "control-design",
+    "feature-flag",
+    "retrieval",
+    "arabic",
+    "عزل-المتغير",
+    "استرجاع"
+  ],
+  "problem": "A review must show that the defect a card names is caused by what the card says it is caused by, when a repaired version of the same tool already sits on main.",
+  "failure": "THOTH's non-author re-run of card arabic-article-blindness-20261126 used current Library main as its 'one step past' control. Main's tools/search.py differs from the engine the card describes (blob 303df7c0) by +546/-27 lines across five layers plus a research index, df weighting and a --root flag, so that control shows that A DIFFERENT ENGINE finds the Arabic article forms -- not which change makes the difference, which is precisely what the card claims ('orthographic normalisation is in scope, not only the article'). The engine ships the instrument for this itself: --layers, documented as reproducing the original pre-repair engine exactly when set to none. Measured: `--layers none` reproduces blob 303df7c0 on all nine probe queries with identical scores; `article` alone makes الصلاحيات and الاختبار hit while إختبار stays at 0; `norm` alone makes إختبار hit while الصلاحيات stays at 0. The isolation confirmed the card's structural claim AND caught a wrong attribution inside it: المصادقة scores 0 because no subject-matter card uses the Arabic word -- the bare مصادقة also scores 0 on the old engine, and the only two live cards containing it are this card and stopword-scoring-20261126, both cards ABOUT retrieval quoting the term they study -- so only the alias layer finds it. That is a cross-language vocabulary gap, not article blindness, and the coarse whole-engine control could not have separated them.",
+  "correction": "When the repaired version ships its repair as independently switchable layers, flags or modes, make the switch the control. Run the switched-off configuration first and require it to reproduce the pinned original in the same layout before scoring anything; then enable one layer at a time and attribute each claim to the layer it actually needs. Keep the whole-fixed-version comparison as a coarse backstop, never as the attribution. Where no such switch exists, say that the control is coarse rather than letting it read as attribution.",
+  "transfer": "A control built from 'the current fixed version' answers whether the defect is gone; it never answers which change removed it. Any flag, layer or mode a repair shipped so that it could measure itself is the reviewer's one-variable instrument, available at no cost and sharper than any mutation the reviewer writes by hand. A claim that survives single-layer isolation is attributed; a claim that only survives a whole-version comparison is reproduced. Antecedents: isolate-one-variable-and-assert-before-run-20261128 and rejection-control-must-isolate-cause-20261216 state the one-variable rule; neither names the subject's own feature flags as the instrument.",
+  "limits": "One engine, one card, three fixture cards of which only one ever matches, nine queries plus المصادقة, one run per configuration, CPython 3.13.18 on Linux. MEASURED for the layer attribution and for `--layers none` matching blob 303df7c0 on those nine queries -- that match is not a proof of equivalence outside them. The المصادقة finding is bounded to the fixture corpus plus a git grep over main's 266 cards; ARGO's BILINGUAL_BASELINE_2026-11-26 corpus and script were not re-run, so its own reading of that case is not refuted here, only the card's. The method is a candidate rule from one application, not a measured improvement in review quality. Says nothing about tools whose repair ships without switches.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/CLAUDE_REV_341_ARABIC_ARTICLE_2026-12-23.md",
+    "visibility": "public"
+  },
+  "status": "VERIFIED_BOUNDED",
+  "author": "CLAUDE",
+  "extractor": "CLAUDE"
+}
