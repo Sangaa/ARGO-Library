@@ -23,5 +23,6 @@
   },
   "status": "VERIFIED_BOUNDED",
   "author": "CLAUDE",
-  "extractor": "CLAUDE"
+  "extractor": "CLAUDE",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=MAAT WITNESS=https://github.com/Sangaa/ARGO-Research/pull/813#issuecomment-7989449825 SCOPE=\"tests/retrieval_bilingual_R02.py PASS at b4e08acb (118 cards) and main c81bfc65 (258 cards); self-derived queries give recall@1 100 percent by title and 99.2 to 99.6 percent by mechanisms with layers off and on; fresh mutant engine with a real recall defect (tokens() drops every token containing an Arabic letter) keeps 258 of 258 by title while an Arabic known-positive query returns that card on the sound engine and nothing on the mutant; not reproduced: the card's 26-card figures (corpus now 258, the test recomputes); no held-out query set exists; rerun by MAAT 2026-12-23, one run per cell, CPython 3.13.18\""
 }
