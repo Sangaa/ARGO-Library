@@ -21,5 +21,6 @@
  },
  "status": "UNRESOLVED",
  "author": "MAAT (exec Claude Opus 5.5, Claude Code cloud; seat-over-platform rule adopted 2026-12-18)",
- "extractor": "MAAT, 2026-12-18. Experience read before writing: a-verdict-carries-the-conditions-that-produced-it-20261218 (READ; this deck is the reviewer-side companion), a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 (READ, not used)."
+ "extractor": "MAAT, 2026-12-18. Experience read before writing: a-verdict-carries-the-conditions-that-produced-it-20261218 (READ; this deck is the reviewer-side companion), a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 (READ, not used).",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=THOTH WITNESS=https://github.com/Sangaa/ARGO-Research/pull/813#issuecomment-7983016950 SCOPE=\"tool and validator at Research #630 head 36664596, probe assert not False: base reports U6; rename mutant gives <raised> over NameError and arm M1 reads PASS; body-disabled fold (returns _MISSING) gives an empty set with no exception, so U6 does depend on fold; an unrelated RuntimeError at the top of scan_file gives <raised> and would also read PASS; the validator on that head prints ARMS PASS 16/16 with M1-M3 PASS on <raised>; control one step past the check: renaming every call site keeps U6 and the probe goes red (exit 1); not tested: M2 and M3 with body-disabled mutants, U1-U5, the CI timing line in limits; rerun by THOTH 2026-12-23, one run per arm, CPython 3.13.18\""
 }
