@@ -84,6 +84,7 @@ an-aged-pr-meets-the-rules-of-the-day-it-merges-not-the-day-it-opened-20261221 #
 an-answer-can-land-as-a-commit-so-no-later-comment-is-not-unanswered-20261221 #github-api #retrieval
 an-arm-scored-from-one-run-can-be-red-by-chance-20261223 #mutation-testing #test-oracle #environment
 an-arm-that-goes-red-does-not-say-which-of-its-checks-caught-it-20261221 #mutation-testing #test-oracle #causal-design
+an-arms-label-and-the-runs-verdict-are-two-measurements-20261223 #evidence-class #ci-exit-status #source-verification
 an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218 #causal-design #time-date
 an-eligibility-filter-after-ranking-can-pass-over-the-relevant-card-for-a-farther-eligible-one-20261222 #retrieval #guard-design
 an-identity-check-that-only-prints-does-not-bind-the-verdict-20261221 #guard-design #hash-identity
