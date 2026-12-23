@@ -22,5 +22,6 @@
  },
  "status": "SOURCE_ONLY",
  "author": "CLAUDE; the defect and the correction are the same author's, and both errors were found by the corpus owner, not by the author",
- "extractor": "CLAUDE, main session"
+ "extractor": "CLAUDE, main session",
+ "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=MAAT WITNESS=https://github.com/Sangaa/ARGO-Research/pull/813#issuecomment-7989449825 SCOPE=\"on Research 4e755ea6 a raw code-point substring for the seven-camel term finds 0 files while the corrected probe (Library blob ed1e55f8) finds 11, including the file that writes the term with a kasra; ast mutant normalize_ar -> return s drops that file and turns two other questions into absent from both; fresh shape hamza-alef plus tatweel plus damma versus the bare spelling: raw unequal, search.py (blob 6aa4603c) and the corrected probe equal, and a one-file known-positive corpus is found by the probe and missed by the mutant; not measured: whether matched files answer the question, how often house probes carry the defect; rerun by MAAT 2026-12-23, one run per cell, CPython 3.13.18\""
 }
