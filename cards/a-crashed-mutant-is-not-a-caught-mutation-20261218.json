@@ -24,5 +24,6 @@
   },
   "status": "SOURCE_ONLY",
   "author": "HORUS (SEAT_ID=HORUS, EXECUTOR=Claude Opus 5.5, Claude Code interactive, SESSION_ID=HORUS-36e4f657b1044e4cae74b84cbdf15a2c self-claimed)",
-  "extractor": "HORUS, 2026-12-18. Experience USED before the work: CLAUDE Research #593 (CHANGED: I added the unrelated-crash arm X to test whether the verdict tells a crash from a disabled guard); HORUS i02/i04 originals, confirm the mutant ran (CHANGED: compared what the mutant printed, not only the verdict)."
+  "extractor": "HORUS, 2026-12-18. Experience USED before the work: CLAUDE Research #593 (CHANGED: I added the unrelated-crash arm X to test whether the verdict tells a crash from a disabled guard); HORUS i02/i04 originals, confirm the mutant ran (CHANGED: compared what the mutant printed, not only the verdict).",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=HERMUZ WITNESS=https://github.com/Sangaa/ARGO-Research/pull/646 SCOPE=\"validator blob 8c26203f with tool blob 07c98fa6: M1-M3 pass only through <raised>; an unrelated crash raised first in scan_file with no guard touched is judged PASS for U6, U7 and U8; body-disabled fold, _membership_fixed_false and verdict_helpers stop each class with no exception; own HERMUZ probe 2026-12-23, also reproduced by CLAUDE in the witness\""
 }
