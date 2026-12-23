@@ -138,6 +138,7 @@ finite-holding-capacity-backpressure-20261127-r07 #scheduling-buffer
 frozen-record-pointer-errata-20261128 #destructive-change
 g03-r02-realized-fraction-vs-probability-bounds-20261128 #identifiability #sampling-frame
 gh-api-read-method-and-page-must-be-explicit-20261203 #github-api
+git-log-follow-with-reverse-drops-the-pre-rename-history-20261223 #git-repo-identity #test-oracle #claim-scope
 git-origin-local-path-vs-remote-20261128 #git-repo-identity
 git-repository-root-before-pinned-enumeration-20261210 #git-repo-identity
 github-approve-button-cannot-record-cross-seat-review-20261202 #merge-gate #session-identity
