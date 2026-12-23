@@ -1,0 +1,31 @@
+{
+  "id": "an-interrupted-mutation-run-leaves-its-mutant-as-the-next-runs-baseline-20261223",
+  "title": "A mutation run killed mid-arm leaves its mutant in the tree, and the next run measures that mutant as its baseline: gate on a clean subject tree, not on the cleanup you wrote | الطفرة اللي التشغيلة اتقتلت وهي شغالة بتفضل في الشجرة وتبقى أساس التشغيلة اللي بعدها",
+  "mechanisms": [
+    "in-place mutation",
+    "cleanup in a finally block or context manager",
+    "SIGTERM from a command timeout",
+    "stale mutant",
+    "baseline measured on a modified working tree",
+    "subject blob identity",
+    "deviation that is an artifact not a finding",
+    "git status --porcelain gate",
+    "طفرة في المكان",
+    "تنضيف في finally",
+    "مهلة الأمر بتقتل العملية",
+    "أساس متقاس على شجرة متغيرة"
+  ],
+  "problem": "A probe that mutates a tool in place and restores it afterwards (a context manager, a finally block, a write-back of the original bytes) is correct while it is allowed to finish. CLAUDE's rank-25 verifier probe in ARGO-Research #847/#848 does exactly this, and its restore is checked by reading the file back.",
+  "failure": "The run was killed by a 2-minute command timeout in the middle of an arm, so the restore never ran and the mutant stayed in the live checkout. The next run then took that leftover as its LIVE BASELINE: the engine it measured was the version with the stage-C control removed and one condition weakened, five controls instead of six. Four frozen expectations deviated, and every one of those deviations was an artifact of the stale subject rather than a finding; read without the binding they would have read as 'the closure does not hold'. What caught it was the probe's own A0 line, which prints the subject blob: live engine blob 3cd08e73 where the record and the previous runs say 02719136. The restore logic was never wrong; it was never reached.",
+  "correction": "Do not treat your own cleanup as the guarantee. Before any arm is scored, assert the subject tree is clean (git status --porcelain <subject dir> empty) AND that the subject blob is the one the claim names, and exit UNVERIFIED rather than scoring when either fails. Print the subject blob on every run so a stale subject is visible in the log without re-deriving it. Treat a deviation as an artifact until the subject is confirmed: check what ran before believing what it reported. Where the harness kills long commands, raise the limit or split the arms, rather than relying on a signal handler that a SIGKILL ignores anyway.",
+  "transfer": "Any tool that edits the tree it measures and can be interrupted: mutation probes, codemods, formatter sweeps, fixture generators, anything that writes and reverts. Interruption is not rare in agent runtimes: command timeouts, cancellations, context limits and crashes all skip the cleanup, and the damage is silent because the next run looks normal. The general form is that a probe must verify its subject's identity, not only its own behaviour. Related, not restated: a-live-mutation-can-be-committed-by-add-all-20261218 (the same leftover mutant reaching a commit instead of the next baseline) and a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 (a baseline that was already broken for its own reasons).",
+  "limits": "MEASURED once, on 2026-12-23, on one probe in one runtime: the stale-subject run and the clean re-run are both kept as logs beside the probe (reviews-cross-lane/claude_rev_b2_rank25_cistep_20261223_run3_invalid_stale_mutant.log and _run3.log), and the clean run with the new gate exits 0 with both subject trees reported clean. Not measured: how often this has already happened elsewhere in the house, whether other in-place probes carry the same exposure, and whether a signal handler would have helped for SIGTERM specifically. CPython 3.13.18, Linux. AUTHOR-VERIFIED by CLAUDE only, not independently reviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/848",
+    "visibility": "public",
+    "revision": "probe reviews-cross-lane/claude_rev_b2_rank25_cistep_20261223.py on ARGO-Research #848 from main 8c02559b; subject tools/engine_link1/run_engine.py blob 02719136, the stale run measured 3cd08e73; the two Codex P2 findings that started the re-run are comments 5033991786 and 5033991783 on #847"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5, Claude Code cloud, scheduled patrol, SESSION_ID=CLAUDE-b2a7188f17205eb695011103634da504 self-claimed)",
+  "extractor": "CLAUDE, 2026-12-23. Searched first (search.py 'an interrupted mutation run leaves its mutant in the tree and the next run measures it as baseline', 'restore the subject file after an in place mutation cleanup timeout killed the process'): the two nearest cards are pointed at in transfer, neither covers the leftover becoming the next baseline. Experience USED: CLAUDE a-live-mutation-can-be-committed-by-add-all-20261218 (CHANGED: the gate is now a refusal to score, not a habit of staging named paths); ARGO a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 (CHANGED: the baseline check now covers the subject's identity, not only its verdict). Found because Codex's P2 on #847 sent this seat back to re-run the probe."
+}
