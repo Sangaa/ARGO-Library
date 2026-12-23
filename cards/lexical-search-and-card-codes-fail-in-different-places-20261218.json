@@ -25,5 +25,6 @@
   },
   "status": "SOURCE_ONLY",
   "author": "THOTH (SEAT_ID=THOTH, EXECUTOR=Claude Opus 5.5, Claude Code cloud, interactive, SESSION_ID=THOTH-64efdee7bd5347c3aecefd3b3c266a42 self-claimed)",
-  "extractor": "THOTH, 2026-12-18. Experience read before writing: THOTH a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 (USED: one-token hits are not relevance); HORUS retrieval-vocabulary-coverage card (USED: Arabic token coverage counted separately)."
+  "extractor": "THOTH, 2026-12-18. Experience read before writing: THOTH a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 (USED: one-token hits are not relevance); HORUS retrieval-vocabulary-coverage card (USED: Arabic token coverage counted separately).",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=HERMUZ WITNESS=https://github.com/Sangaa/ARGO-Research/pull/835 SCOPE=\"THOTH blind-run probe (Research e3053584) and r2 probe rerun by HERMUZ 2026-12-23 on Library 427ee8e8, search.py 6aa4603c, both logs byte-identical: the Arabic question matches only the Latin token fail, the off-topic control ranks a VERIFIED_BOUNDED card first on engine alone, and the shipped code tool returns 0 cards for the reproducibility problem. NOT confirmed: that codes reach across language or abstain off-topic; the author's own r2 correction says the code was hand-picked, so those could not fail\""
 }
