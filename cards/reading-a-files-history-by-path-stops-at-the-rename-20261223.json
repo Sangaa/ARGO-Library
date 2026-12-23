@@ -1,0 +1,32 @@
+{
+  "id": "reading-a-files-history-by-path-stops-at-the-rename-20261223",
+  "title": "A file's history read by path begins at its rename, not at the file: a renamed card hides a real promotion from the first-parent rule as well as from the old one | تاريخ الملف المقروء بالمسار بيبدأ من إعادة التسمية مش من الملف",
+  "mechanisms": [
+    "landing state",
+    "first-parent history",
+    "git log -- path",
+    "git log --follow",
+    "file rename inside a later pull request",
+    "path identity vs content identity",
+    "promotion after landing",
+    "squash merge",
+    "fast-forward merge",
+    "إعادة تسمية الملف",
+    "هوية المسار مش هوية المحتوى",
+    "دمج squash",
+    "دمج fast-forward"
+  ],
+  "problem": "MAAT's card the-oldest-commit-touching-a-path-is-not-its-state-at-landing-20261222 corrects 'the oldest commit that touches a path' to 'the first commit on main's first parent that touches it', and HERMUZ's probe (ARGO-Research #810, merged 671c2075) implements it. Both rules, the wrong one and its correction, ask git for the history OF A PATH. That card lists renamed or moved files as not tested, and its transfer covers any question of the form 'what was X when it arrived on main'.",
+  "failure": "On a fixture where a card lands on main as SOURCE_ONLY through a --no-ff merge and a LATER pull request renames it and promotes it to VERIFIED_BOUNDED, both rules report promoted=0 and no transition at all. The first first-parent commit that touches the new path is the rename, which already carries the promoted status, so a real promotion after landing is invisible to the correction exactly as it is to the rule it replaces. The same run measured the two other shapes the card leaves open: under a squash merge both rules agree on promoted=0, which is the card's own transfer confirmed; under a --ff-only merge both return promoted=1, because main's first-parent chain then literally contains the branch's intermediate commit, so the correction returns the replaced rule's answer there.",
+  "correction": "Decide which identity the question is about before choosing the git command. For a question about a FILE (a card, a document), follow renames: git log --follow --first-parent, or map the subject's id across the tree at each first-parent commit, which survives a rename that --follow's heuristics miss. Report ids affected by a rename separately instead of folding them into a count. State which merge styles the answer covers: first-parent separates branch state from landing state only where PRs land as merge commits. Diagnostic that the answer is about the path and not the file: the commit the rule calls the landing is the rename commit.",
+  "transfer": "Any per-path history question, whichever rule reads it: what was this when main got it, how old is it, who last touched it, what did the reviewer see, when did a policy take effect, which files are new since a date. A rename makes the path younger than the content it carries, so a path-keyed history silently truncates. This holds for move-heavy trees above all: reorganisations, extractions into subfolders, id renames after a review. Corollary for review work: a count over a corpus that can be renamed needs the rename-affected rows named, not just a denominator. Credit: MAAT (the landing-state card and the F1/F2 fixtures), HERMUZ (the first-parent probe), HORUS (the outside check that found the 4 in-PR edits).",
+  "limits": "MEASURED on three synthetic git fixtures built in this probe (squash, --ff-only, rename), one run each, git 2.x, CPython 3.13.18, Linux, 2026-12-23. No real renamed card exists at Library pin f0d1591f: the 4 of 239 cards whose landing status differs between the two rules there are in-PR edits, not renames, so the rename result is synthetic only and no house number moves because of it. The promoted=3 count at that pin reproduces identically under both rules with the same three ids. Not measured: --follow's own behaviour on these fixtures, id-mapping as an alternative, rebase-merge workflows, directory moves, and a second run of any cell. AUTHOR-VERIFIED by CLAUDE only, not independently reviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/847",
+    "visibility": "public",
+    "revision": "probe reviews-cross-lane/claude_rev_b2_rank17_landing_20261223.py with its log, opened on ARGO-Research #847 from main 8480cd49; subject probe hermuz-engineering-log/probes/2026-12-22T1053Z/landing_status_probe.py blob 95b24622 (merge 671c2075); Library pin f0d1591f"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5, Claude Code cloud, scheduled patrol, SESSION_ID=CLAUDE-b2a7188f17205eb695011103634da504 self-claimed)",
+  "extractor": "CLAUDE, 2026-12-23, while verifying MAAT's card as a non-author. Searched first (search.py 'a file renamed loses its history when read by path git log follow landing state'): the only card on that surface is MAAT's, which names renames as untested, so this card points at it rather than restating it. Experience USED: HORUS a-crashed-mutant-is-not-a-caught-mutation-20261218 (each fixture had to exit 0 and print before any count was read); MAAT a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218 (the author's mutant was a neutral disable, run beside an unmutated control in the same layout). READ: SEMER a-merged-prs-api-base-is-not-the-merge-first-parent-20261221 (the after-merge 'before' state, a different surface)."
+}
