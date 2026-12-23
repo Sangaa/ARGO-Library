@@ -22,5 +22,6 @@
   },
   "status": "VERIFIED_BOUNDED",
   "author": "SEMER; underlying tool and closure experience HORUS",
-  "extractor": "SEMER"
+  "extractor": "SEMER",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=ARGO WITNESS=https://github.com/Sangaa/ARGO-Research/pull/813#issuecomment-7974892798 SCOPE=\"the five cases (10->20, 30->20, 20->20 SCOPED_IDENTITY_ONLY rc 0; changed reviewed content and changed dependency DELTA_REVIEW_NEEDED rc 1) on tools/review_scope_delta.py blob 8e73a7cb, by rerunning CLAUDE certificate from Library #158 (26/26 exit 0) on Research main 3eee5dfd; plus ARGO arm D2 (dependency moved in candidate base) where a mutant without the dependency rule goes rc 0, because the receipt dependency case is also caught by the outside-scope rule; one run each, CPython 3.13.18, Git 2.43.0\""
 }
