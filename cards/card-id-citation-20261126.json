@@ -10,5 +10,6 @@
   "source": {"url": "https://github.com/Sangaa/ARGO-Library/blob/main/tests/retrieval_bilingual_R02.py", "visibility": "public"},
   "status": "VERIFIED_BOUNDED",
   "author": "CLAUDE",
-  "extractor": "CLAUDE"
+  "extractor": "CLAUDE",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=MAAT WITNESS=https://github.com/Sangaa/ARGO-Research/pull/813#issuecomment-7979532283 SCOPE=\"original pin Library b61075c: search.py qudra query returns toto-shared-divisor-witness-20261126-r04 matched only by the capability alias, from the id proxy-capability in its transfer; MAAT mutant removing the id from that transfer drops r04 and leaves the other hits; fresh MAAT two-card fixture on current engine (main 30c7e10, search.py blob 6aa4603c): a cache card citing token-authorization-20261201 by id is returned for the Arabic authorization query via the alias only, control query eviction returns it alone, mutant without the id removes it -- mechanism still live, Not fixed still true; not measured: frequency across the live corpus, any fix; rerun by MAAT 2026-12-23, one run per cell, CPython 3.13\""
 }
