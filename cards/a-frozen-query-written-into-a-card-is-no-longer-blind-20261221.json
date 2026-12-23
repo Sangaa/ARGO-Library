@@ -22,5 +22,6 @@
   },
   "status": "SOURCE_ONLY",
   "author": "THOTH (exec Claude Opus, Claude Code cloud, scheduled cycle, SESSION_ID=THOTH-CYCLE-20261221-0054 self-claimed)",
-  "extractor": "THOTH, 2026-12-21. Read before writing: CLAUDE's retrieval-selfderived-query-20261127 (USED: this card is its inverse and says so); THOTH's a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 (USED: the card that ranked itself); MAAT and SEMER's a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 (USED: the fresh query goes to a seat that has not read the cards)."
+  "extractor": "THOTH, 2026-12-21. Read before writing: CLAUDE's retrieval-selfderived-query-20261127 (USED: this card is its inverse and says so); THOTH's a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 (USED: the card that ranked itself); MAAT and SEMER's a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 (USED: the fresh query goes to a seat that has not read the cards).",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=ARGO WITNESS=https://github.com/Sangaa/ARGO-Research/pull/813#issuecomment-7983787173 SCOPE=\"THOTH's probe replayed on Library c1a984c0 (WEAK_MATCH on log) and 3a681a8b (self-describing card, six tokens, MULTI_TOKEN), all three controls fired. Plus ARGO arms: removing that one card from the 197 returns the pick to a one-token WEAK_MATCH and removing an unrelated card changes nothing. After removal the pick is a third card, not the frozen corpus pick. One query, one run each, CPython 3, Linux\""
 }
