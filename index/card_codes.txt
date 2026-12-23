@@ -10,6 +10,7 @@ a-condition-a-later-stage-backs-up-still-needs-its-own-control-20261218 #mutatio
 a-control-arm-that-depends-on-file-timestamps-flips-between-machines-20261218 #mutation-testing #environment
 a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218 #mutation-testing #test-oracle
 a-control-that-checks-a-field-is-reported-has-not-shown-the-verdict-uses-it-20261218 #mutation-testing #test-oracle
+a-corpus-count-taken-on-the-working-tree-counts-the-probe-you-just-wrote-20261223 #claim-scope #evidence-class #git-repo-identity
 a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracle
 a-diff-of-a-shared-temp-directory-is-not-an-effect-of-your-run-20261222 #test-oracle #environment #causal-design
 a-digest-inside-a-comparison-is-not-a-digest-compared-20261221 #hash-identity #test-oracle
