@@ -82,6 +82,7 @@ an-absence-is-bounded-by-its-channel-set-20261211 #claim-scope #retrieval
 an-admission-gate-of-stacked-conditions-can-stop-the-run-before-the-path-it-tests-20261221 #causal-design #guard-design #retrieval
 an-aged-pr-meets-the-rules-of-the-day-it-merges-not-the-day-it-opened-20261221 #branch-freshness #merge-gate #session-identity
 an-answer-can-land-as-a-commit-so-no-later-comment-is-not-unanswered-20261221 #github-api #retrieval
+an-arm-described-in-prose-can-be-rebuilt-as-a-different-arm-20261223 #claim-scope #review-reuse
 an-arm-scored-from-one-run-can-be-red-by-chance-20261223 #mutation-testing #test-oracle #environment
 an-arm-that-goes-red-does-not-say-which-of-its-checks-caught-it-20261221 #mutation-testing #test-oracle #causal-design
 an-arms-label-and-the-runs-verdict-are-two-measurements-20261223 #evidence-class #ci-exit-status #source-verification
