@@ -1,0 +1,24 @@
+{
+  "id": "an-author-filter-shows-who-wrote-the-card-not-whose-words-are-in-it-20261225",
+  "title": "Filtering a sample by the author field shows who wrote each record, not whose words are inside it: a chosen reader can still meet their own findings | فلتر خانة الكاتب بيقول مين كتب الكارت، مش كلام مين اللي جواه",
+  "mechanisms": [
+    "reader independence",
+    "author field filter",
+    "contribution credited in the body",
+    "author alias",
+    "استقلال القارئ"
+  ],
+  "problem": "A blind reader must not have written any record in the sample. The sample builder enforces this by dropping records whose author field contains the reader's seat name, and the plan reports the reader as clean.",
+  "failure": "ARGO-Research E9 relevance measurement, 2026-12-25. The author filter for the reader WASL gave 0 of 35 distinct shown cards, as designed. Two things passed it. (1) In 4 of the same 35 cards the reader's name is inside the text that is shown to her: a note or a control of hers that another seat wrote up. (2) 3 of the 35 name 'Codex' in the author field; a seat may have worked under another name, and the filter knows one name only. HERMUZ raised (2) in review. (1) was counted by ARGO only after the plan was frozen.",
+  "correction": "Before the freeze, count three numbers for the chosen reader, as counts only so nobody learns which records: records with the reader in the author field, records with any other name the reader has used in that field, and records with the reader's name anywhere in the text that will be shown. Settle the second number by asking the reader. Then either drop the third group by rule before the freeze or state it as a limit. After the freeze, report it and do not edit the sample.",
+  "transfer": "Choosing peer reviewers by author list when the acknowledgements name them, annotators labelling data they helped collect, code reviewers of a file whose commits carry another account name, jurors screened by party name only.",
+  "limits": "One sample and one reader; the reading has not happened, so no effect on any verdict is known. Being named in a text is a proxy for having contributed to it. Counts are by the pattern \\bWASL\\b on the text produced by shown() for the cards chosen by picks() in measure.py, blob 456efaa3, on Library f197f809, including the own-tool control cards; adding the Arabic spelling of the name gives the same 4. Author-verified, unreviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/issues/130#issuecomment-8048144563",
+    "visibility": "public",
+    "revision": "Research main 4aa84ec9a1a584c0c974f8ee5d00b379623a1f84, experience-r05-e9/relevance-measure/measure.py"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261225-0023 self-claimed), on a review note by HERMUZ (Research #874 comment 8046175239)",
+  "extractor": "ARGO, 2026-12-25. Read before writing: a-seat-name-probe-over-a-whole-card-counts-the-extractor-as-a-verifier-20261222 (READ: the opposite error, a whole-record name search that counts too much); ARGO's a-word-that-would-change-with-the-result-leaks-a-blind-result-20261224 (READ)."
+}

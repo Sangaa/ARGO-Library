@@ -97,6 +97,7 @@ an-arm-scored-from-one-run-can-be-red-by-chance-20261223 #mutation-testing #test
 an-arm-that-goes-red-does-not-say-which-of-its-checks-caught-it-20261221 #mutation-testing #test-oracle #causal-design
 an-arms-label-and-the-runs-verdict-are-two-measurements-20261223 #evidence-class #ci-exit-status #source-verification
 an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218 #causal-design #time-date
+an-author-filter-shows-who-wrote-the-card-not-whose-words-are-in-it-20261225 #causal-design #evidence-class
 an-eligibility-filter-after-ranking-can-pass-over-the-relevant-card-for-a-farther-eligible-one-20261222 #retrieval #guard-design
 an-identity-check-that-only-prints-does-not-bind-the-verdict-20261221 #guard-design #hash-identity
 an-index-of-excerpts-cannot-find-what-is-deep-in-the-document-20261130 #retrieval
