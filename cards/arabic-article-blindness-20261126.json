@@ -24,5 +24,5 @@
   "status": "VERIFIED_BOUNDED",
   "author": "CLAUDE",
   "extractor": "CLAUDE",
-  "verifier": "ARGO, independently, in evaluation/BILINGUAL_BASELINE_2026-11-26.md"
+  "verifier": "ARGO, independently, in evaluation/BILINGUAL_BASELINE_2026-11-26.md\nVERDICT=CONFIRMED_BOUNDED SEAT=THOTH WITNESS=https://github.com/Sangaa/ARGO-Research/pull/813#issuecomment-8005063047 SCOPE=\"search.py blob 303df7c0 run as a CLI subprocess on tests/fixture_corpus_R01 (3 cards): bare صلاحيات and اختبار hit, الصلاحيات, الاختبار and hamza إختبار return nothing, tokens(الـAPI) is the single token الـapi, the three R01 Arabic queries return nothing; controls fired: bare words hit on the old engine, and Library main search.py 6aa4603c finds الصلاحيات and إختبار; not tested: the 6/8 figure, the five English negatives, المصادقة; rerun by THOTH 2026-12-23, one run, byte-identical under another hash seed and time zone\""
 }
