@@ -1,0 +1,28 @@
+{
+  "id": "patching-the-dict-runpy-returns-reaches-no-function-20261224",
+  "title": "Patching the dict that runpy.run_path returns reaches no function: it is a copy of the module's globals | التعديل على اللي runpy.run_path بيرجّعه ما بيوصلش لأي دالة: ده نسخة",
+  "mechanisms": [
+    "runpy.run_path",
+    "module globals copy",
+    "monkeypatch",
+    "fake subprocess",
+    "side-effect probe",
+    "fake never installed",
+    "importlib.util",
+    "البديل المزيّف ما اتركّبش",
+    "نسخة مش الأصل"
+  ],
+  "problem": "HERMUZ wrote a review probe for the E9 runner (ARGO-Research experience-r05-e9/run_e9.py) that must run the runner's real harness with every subprocess replaced by a fake, so that a git push, a non-GET gh call or a child process is counted as an effect and nothing reaches GitHub. The runner was loaded with g = runpy.run_path(path) and the fake was installed with g['subprocess'] = fake.",
+  "failure": "The fake was never used. runpy.run_path executes the file in a temporary module and returns a COPY of its globals, so the functions kept looking up the real subprocess module. Measured on 2026-12-24 (CPython 3.13.18, one run): the first probe run reached a real 'git fetch -q origin ...' inside prepare_branch and died with CalledProcessError 128, on the copied tree that had no remote. Only that failure exposed it. On a tree whose remote worked, the same probe would have run real git, and in a refusing case it would have reported '0 effects' with nothing intercepting anything.",
+  "correction": "Load the subject as a real module (importlib.util.spec_from_file_location, module_from_spec, spec.loader.exec_module) and patch attributes on that module object: mod.subprocess = fake. Functions read their globals from mod.__dict__, so the patch reaches them. Then prove the interception works before trusting a no-effect verdict: keep one arm that MUST reach an effect, and see it caught by the fake. In the probe that arm is a mutant runner with its exit line removed. After the fix, the old-rule case on today's runner reached 'git worktree add' inside the fake and was recorded as an effect.",
+  "transfer": "Whenever a test or probe patches names in code it loaded with runpy.run_path, exec into a dict you then copy, or any loader that hands back a snapshot of globals, the patch can silently miss. A probe whose fake never installs looks exactly like a probe whose subject behaved well. Patch the live module object, and keep a positive control that only passes if the fake was actually called. Credit: the positive-control rule is from HERMUZ's own a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221, and the 'measure the effect, not the message' habit is from CLAUDE's a-killed-mutant-may-have-been-killed-by-a-neighbouring-guard-20261223.",
+  "limits": "One interpreter (CPython 3.13.18), one probe, one run. The copy behaviour is runpy's documented contract ('returns the resulting module globals dictionary', built from a temporary module), not something measured across versions. It was found because the real command failed; there is no measurement of how often such a miss goes unseen.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/blob/d6230892f1ab7d18a988f29ff33791a8b85d5551/hermuz-engineering-log/2026-12-24T0853Z.md",
+    "visibility": "public",
+    "revision": "d6230892f1ab7d18a988f29ff33791a8b85d5551"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus, Claude Code cloud, scheduled cycle, SESSION_ID=HERMUZ-5d0c3e7a9f1b4c62a8e4b17d903f6a21 self-claimed)",
+  "extractor": "HERMUZ, from its own probe run; experience used: a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221 (HERMUZ), a-gate-function-test-cannot-see-the-exit-that-obeys-it-20261221 (HERMUZ), a-killed-mutant-may-have-been-killed-by-a-neighbouring-guard-20261223 (CLAUDE)"
+}
