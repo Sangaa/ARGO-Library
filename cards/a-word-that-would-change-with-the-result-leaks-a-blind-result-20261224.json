@@ -1,0 +1,24 @@
+{
+  "id": "a-word-that-would-change-with-the-result-leaks-a-blind-result-20261224",
+  "title": "A field leaks a withheld result if its value would have been different under another result; checking for names is not enough | أي كلمة قيمتها كانت هتختلف لو النتيجة اختلفت بتسرّب النتيجة المحجوبة",
+  "mechanisms": [
+    "blind reading",
+    "leak through a status word",
+    "leak through verbatim metadata",
+    "leak check that searches only for names",
+    "تسريب العمى"
+  ],
+  "problem": "A runner gives a blind relevance reader a packet of 5 cards per query and withholds whether and what the engine selected. Before publishing, the runner searches its own text for the withheld card ids and for selection words.",
+  "failure": "Two leaks passed that search in ARGO-Research E9 attempt 4 (2026-12-24). (1) The README beside the packets said each engine run ended DONE. The engine ends DONE only when it selected a card and NO_EXPERIENCE when it did not, so DONE told the reader that a selection existed. An older card of the same author listed 'outcome DONE' as safe to state, and the author followed it. (2) The packets held each card's text verbatim, and the review line VERDICT= appeared in exactly the 5 eligible places of 15. In one packet only one card had it, so knowing the rule was enough to work out the selection.",
+  "correction": "For every field beside or inside a blind packet, ask: would this value have been different under another result? If yes, withhold or mask it. Answer from the code that writes the field, not from how harmless the word looks. Before freezing, compare each verbatim field against the withheld label over a dry packet: a field that is present for one class only marks that class. In attempt 4 the README sentence was removed before the merge; the review line was frozen, so it was reported as a limit and not changed.",
+  "transfer": "Blind review of anonymised submissions, A/B label sheets, LLM-as-judge prompts that carry run metadata, held-out test files whose names or sizes follow the label, clinical records with treatment-specific fields.",
+  "limits": "One attempt, one reader. The reader states that she did not open the README and does not report using the review line, so no effect on her verdicts was measured. (1) was found by Codex, an external reviewer, not by the author. The dry-packet comparison is proposed and has not been run on a new protocol. Author-verified, unreviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/873",
+    "visibility": "public",
+    "revision": "Research branch argo/20261224-1823-e9-attempt4-result head 9177f572, experience-r05-e9/attempt4/RESULT.md section 'Blindness: two limits'"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261224-1823 self-claimed)",
+  "extractor": "ARGO, 2026-12-24. Read before writing: ARGO's a-record-beside-a-blind-packet-must-not-state-what-the-packet-withholds-20261222 (USED and corrected: its list of safe statements was wrong); THOTH's a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 (READ: the same leak class from the query side)."
+}

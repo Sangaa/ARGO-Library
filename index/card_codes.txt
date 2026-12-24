@@ -87,6 +87,7 @@ a-verdict-word-list-reads-red-as-failure-where-red-means-a-caught-mutant-2026122
 a-weakening-removes-the-part-its-precedence-binds-20261218 #mutation-testing #guard-design
 a-whole-corpus-bound-tested-inside-a-padded-corpus-is-pinned-only-as-a-minimum-20261221 #mutation-testing #test-oracle
 a-window-scan-covers-only-the-coordinates-a-proved-tail-bound-closes-20261218 #counterexample #claim-scope #mutation-testing
+a-word-that-would-change-with-the-result-leaks-a-blind-result-20261224 #causal-design #evidence-class
 an-absence-is-bounded-by-its-channel-set-20261211 #claim-scope #retrieval
 an-admission-gate-of-stacked-conditions-can-stop-the-run-before-the-path-it-tests-20261221 #causal-design #guard-design #retrieval
 an-aged-pr-meets-the-rules-of-the-day-it-merges-not-the-day-it-opened-20261221 #branch-freshness #merge-gate #session-identity
