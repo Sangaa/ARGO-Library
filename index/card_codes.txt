@@ -27,6 +27,7 @@ a-frozen-protocol-must-name-the-step-after-every-gate-outcome-20261221 #causal-d
 a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 #retrieval #causal-design
 a-gate-function-test-cannot-see-the-exit-that-obeys-it-20261221 #mutation-testing #receipt-vs-effect #test-oracle
 a-gate-that-judges-only-what-it-recognises-must-not-read-none-recognised-as-clean-20261221 #claim-scope #guard-design
+a-gate-that-recomputes-one-field-must-recompute-every-field-it-trusts-from-that-file-20261224  #guard-design #hash-identity #schema-contract
 a-guard-that-coerces-its-input-can-invert-what-it-guards-20261201 #guard-design #test-oracle
 a-hardcoded-clone-path-that-is-the-house-default-makes-the-silent-mode-the-default-20261218 #environment #git-repo-identity #test-oracle
 a-killed-mutant-may-have-been-killed-by-a-neighbouring-guard-20261223 #mutation-testing #test-oracle #causal-design
