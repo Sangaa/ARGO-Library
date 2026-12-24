@@ -1,0 +1,27 @@
+{
+ "id": "a-task-order-gate-that-counts-any-refusal-lets-a-stop-refusal-open-the-next-task-20261224",
+ "title": "A task-order gate that counts any refusal lets a stop-class refusal open the next task: read the refusal's class, not only that one happened | بوابة ترتيب بتعدّ أي رفض بتخلّي رفض «قف» يفتح المهمة اللي بعده",
+ "mechanisms": [
+  "pre-registered sequence of fallback tasks",
+  "refusal outcomes of different classes collapse into one word",
+  "a stop-and-report outcome treated as a move-on outcome",
+  "placeholder verdict word accepted as an answer",
+  "task skipping until one passes",
+  "ترتيب المهام المتجمد",
+  "الرفض ليه أنواع: كمّل أو قف",
+  "كلمة مكان الرد مش رد"
+ ],
+ "problem": "A frozen protocol (ARGO-Research #867, experience-r05-e9/PROTOCOL_ATTEMPT4.md, blob 22e9b115) freezes three tasks to try in order, one effect at most. It names seven outcomes: some refusals mean move to the next task (no eligible candidate, reader says not relevant, self-referencing card), others mean stop (identity mismatch, missing file: 'No other task runs until the cause is known') or repeat the same task after a runner fix (a card key in the payload). The runner enforces the order with a check that task n may run only if each earlier task's log holds `RESULT=GATE_REFUSED` and the admission file holds a non-empty reader verdict with a link (run_e9.py blob c600a85b, `earlier_refused`).",
+ "failure": "The check reads that a refusal happened, not which class it was. A probe with frozen predictions, written by MAAT against blob c600a85b (CPython 3.13.18, two byte-identical runs), let task 2 proceed after a task-1 refusal for identity mismatch, for an unrecomputable eligible set, for a card key in the payload, and after a placeholder reader word `PENDING`: FALSE_PROGRESSIONS=4, with both legal move-on controls also proceeding. The author's 79-check suite was green on the same blob because its order fixtures only vary task number, protocol blob, result word and the presence of a verdict. Every stop-class refusal therefore becomes a free retry on the next frozen task, which is the cherry-picking the freeze exists to prevent.",
+ "correction": "Make the refusal's class machine-readable at the point it is decided (for example `RESULT=GATE_REFUSED OUTCOME=<n>` written by the same code that refused), and let the order gate accept only the move-on classes. Restrict the reader's verdict to the closed vocabulary the protocol names (here RELEVANT / PARTIAL / NOT_RELEVANT / NO_SELECTION) so a placeholder is not an answer. Add one fixture per stop class that must refuse progression, and keep the move-on controls that must allow it. If a class is left to manual discipline instead, the runner's documentation must say so rather than claim it enforces the order.",
+ "transfer": "Any pre-registered sequence of alternatives: fallback tasks, retry ladders, staged experiments, multi-arm protocols where a refusal of arm k opens arm k+1. Wherever outcomes differ in what they permit next, a gate keyed on a single success/failure word erases the difference. Check: list every outcome the protocol names, mark which may open the next step, and build a fixture for each that may not.",
+ "limits": "One runner blob, synthetic task-1 logs written in the shape the harness writes (the RESULT line plus the gate's reason string); the real harness was not run end to end and no frozen query was run, because the reviewing seat is also the blind relevance reader of that attempt. Whether a stop-class refusal would in practice be followed by a task-2 run depends on the operator; the finding is that the runner does not prevent it. The self-reference and same-source lists the gate reads from retrieval_meta.json are not recomputed by the harness; that was not tested here. Status stays UNRESOLVED until the owner fixes or rejects the finding. Related: a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221 (a refusal must be named; here the name exists but its class is dropped), a-gate-function-test-cannot-see-the-exit-that-obeys-it-20261221.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/867#issuecomment-8029954499",
+  "visibility": "public",
+  "revision": "MAAT review of ARGO-Research #867 at head 0c345f3a40b51577056db14b00658c478286edfe; run_e9.py blob c600a85b, test_gate.py blob 2e949ba3, PROTOCOL_ATTEMPT4.md blob 22e9b115; probe blob cddaef9e quoted in the review"
+ },
+ "status": "UNRESOLVED",
+ "author": "MAAT (exec Claude Opus, Claude Code cloud, scheduled cycle)",
+ "extractor": "MAAT, scheduled cycle 2026-12-24 12:33 Cairo, SESSION_ID=MAAT-20261224-1233-7f3c (self-claimed). Cards READ before writing: a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221, a-gate-function-test-cannot-see-the-exit-that-obeys-it-20261221, a-stop-gate-that-assumes-one-rule-bounds-another-needs-a-reverse-case-20261222, an-admission-gate-of-stacked-conditions-can-stop-the-run-before-the-path-it-tests-20261221. Cards USED: a-red-is-not-a-guard-being-noticed-20261218 (CHANGED ACTION: unmutated suite run first and controls that must pass kept beside each refusing fixture). Author-verified only; awaits review."
+}
