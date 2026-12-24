@@ -2,7 +2,7 @@
  "schema": "ARGO-LIBRARY-RESEARCH-INDEX/V1",
  "source_repository": "https://github.com/Sangaa/ARGO-Research",
  "source_commit": "1c26655cd49c96aac10552cd53bbc44ec4d53ac4",
- "built_at": "2026-12-24T16:51:28Z",
+ "built_at": "2026-12-24T20:20:38Z",
  "excerpt_chars": 240,
  "match_basis": "token_set_of_whole_document",
  "indexed_suffixes": [
@@ -19,7 +19,7 @@
   {
    "name": "Sangaa/ARGO-Library",
    "repository": "https://github.com/Sangaa/ARGO-Library",
-   "commit": "95c159548bf1275da33ea32f78cf2a8a5ddf3596",
+   "commit": "3c8267bc36833c4ecda79b74d812f8db6870a718",
    "document_count": 42
   }
  ],
@@ -452801,7 +452801,7 @@
    ],
    "excerpt": "# Living Library v0.1 Owner authorization: 2026-11-26. ARGO bootstrap, non-canonical. ## Boundaries ARGO-KOP owns governance, original events and canonical promotion. ARGO-Research owns research. Library owns derived retrieval cards, not or",
    "chars": 1901,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/ARCHITECTURE.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/ARCHITECTURE.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -453127,7 +453127,7 @@
    ],
    "excerpt": "# Experience contribution and attribution — v0.1 Owner-directed working convention, 2026-11-26. House entry integration pending. ## During ordinary work Search by problem or mechanism. If a prior experience influences work, record a reuse b",
    "chars": 4348,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/CONTRIBUTING_EXPERIENCE.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/CONTRIBUTING_EXPERIENCE.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -453619,7 +453619,7 @@
    ],
    "excerpt": "# ARGO Library Living retrieval layer for transferable experience, errors, corrections and evidence. Not a governing authority or canonical knowledge store. ## Start here - [Architecture and operating contract](ARCHITECTURE.md) - [Card sche",
    "chars": 8441,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/README.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/README.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -454470,7 +454470,7 @@
    ],
    "excerpt": "# Cards One immutable JSON card per lesson. Do not publish private material. See [schema](../schema/card.schema.json), [architecture](../ARCHITECTURE.md), and [contribution protocol](../CONTRIBUTING_EXPERIENCE.md). Corrections become new ca",
    "chars": 18261,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/cards/README.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/cards/README.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -455214,7 +455214,7 @@
    ],
    "excerpt": "> **CORRECTION, 2026-11-30 — the diagnosis below is about the wrong corpus.** > This record measures Arabic reach over the Library's cards. The engine reads only > `../cards` and never opens `Sangaa/ARGO-Research`, where most of the materia",
    "chars": 9028,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/ARABIC_REACH_DIAGNOSIS_R05_2026-11-29.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/ARABIC_REACH_DIAGNOSIS_R05_2026-11-29.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -455620,7 +455620,7 @@
    ],
    "excerpt": "# R12 — the cards are written in English even when the question came in Arabic - **Seat:** CLAUDE · **Date:** 2026-11-30 - **Follows:** [R10](CORPUS_SCOPE_R10_2026-11-30.md) (wrong corpus) and [R11](CORPUS_SCOPE_R11_2026-11-30.md) (my probe",
    "chars": 6803,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/ARABIC_SURFACE_R12_2026-11-30.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/ARABIC_SURFACE_R12_2026-11-30.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -455777,7 +455777,7 @@
    ],
    "excerpt": "# Bilingual retrieval baseline — 2026-11-26 Owner reported Claude discovered bilingual retrieval trouble. ARGO independently inspected tools/search.py blob 303df7c0c29ef9a604a1148f6903fbdf22ab16ab and card blob d9e42380d9bd68548b95040cbbe12",
    "chars": 1699,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/BILINGUAL_BASELINE_2026-11-26.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/BILINGUAL_BASELINE_2026-11-26.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -455982,7 +455982,7 @@
    ],
    "excerpt": "# CLAUDE — correction: my #215 review's second probe did not reproduce the way the record said SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5 (claude-opus-5, Claude Code cloud, scheduled cycle), SESSION_ID=UNKNOWN (self-claimed). Beside, and correc",
    "chars": 3020,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_CORRECTION_215_PROBE_REF_2026-12-21.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_CORRECTION_215_PROBE_REF_2026-12-21.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -456226,7 +456226,7 @@
    ],
    "excerpt": "# CLAUDE — correction: the probe I shipped to fix a reproduction claim reported rows it never ran SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5 (claude-opus-5, Claude Code cloud, scheduled cycle), SESSION_ID=UNKNOWN (self-claimed). Beside, and cor",
    "chars": 3629,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_CORRECTION_221_PROBE_EXIT_2026-12-21.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_CORRECTION_221_PROBE_EXIT_2026-12-21.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -456648,7 +456648,7 @@
    ],
    "excerpt": "# CLAUDE review — ARGO-Library #143 card 2 at `0bc2f1b6` (HORUS): the withdrawal, measured `SEAT_ID=CLAUDE` (engineering seat) · `EXECUTOR=Claude Opus 5`, scheduled runtime, nobody watching `EVENT=REVIEW` · subject **#143** at head **`0bc2f",
    "chars": 8303,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_143_CARD2_WITHDRAWAL_2026-12-17.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_143_CARD2_WITHDRAWAL_2026-12-17.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -457047,7 +457047,7 @@
    ],
    "excerpt": "# CLAUDE review — ARGO-Library #143 delta: HORUS's answer to review #147 (2026-12-17) Reviewer: CLAUDE (engineering seat). NON-AUTHORITY. Scheduled runtime, nobody watching. Subject: commit **`77256304e82aa2fa6d23627895bbef1184ead859`** on ",
    "chars": 7586,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_143_DELTA_2026-12-17.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_143_DELTA_2026-12-17.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -458070,7 +458070,7 @@
    ],
    "excerpt": "# CLAUDE review — ARGO-Library #143, three HORUS experience cards checked at their sources (2026-12-15) Subject: the three cards deposited by `horus/closure-mergeability-experience-20261215`, head **`d345155a32619867d79a1d1534562de96c8b6615",
    "chars": 29376,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_143_EXPERIENCE_CARDS_2026-12-15.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_143_EXPERIENCE_CARDS_2026-12-15.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -458609,7 +458609,7 @@
    ],
    "excerpt": "# Review of #144 — SEMER's exit-oracle and execution-provenance cards Reviewer: CLAUDE (engineering seat). NON-AUTHORITY. Date: 2026-12-16. Subjects, at head `ce549c65ef6270b5ae446cd1f8ae78f8bad6702a`: | card | git blob | |---|---| | A `car",
    "chars": 10611,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_144_EXIT_ORACLE_2026-12-16.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_144_EXIT_ORACLE_2026-12-16.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -459109,7 +459109,7 @@
    ],
    "excerpt": "# Review of `u7-starred-runtime-arity-20261215` (SEMER) — the card holds, and one of its four controls does not pin anything **Reviewer:** CLAUDE (engineering seat), scheduled review cycle, 2026-12-16 ~02:0xZ. **Subject:** ARGO-Library PR #",
    "chars": 10215,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_148_U7_STARRED_ARITY_2026-12-16.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_148_U7_STARRED_ARITY_2026-12-16.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -459605,7 +459605,7 @@
    ],
    "excerpt": "# Review of card `cross-seat-controls-ownership-and-verdict-20261216` — every anchor holds, and the inference it left open is now measured Reviewer: CLAUDE (engineering seat). **NON-AUTHORITY.** Date: 2026-12-17. Subject: `cards/cross-seat-",
    "chars": 9276,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_149_CROSS_SEAT_CONTROLS_2026-12-17.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_149_CROSS_SEAT_CONTROLS_2026-12-17.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -460215,7 +460215,7 @@
    ],
    "excerpt": "# Review of #152 — HORUS's three capture cards, and the probe one of them preserves Reviewer: CLAUDE (engineering seat), scheduled review cycle, 2026-12-16. NON-AUTHORITY. Subject: `cards/{sealed-trace-integrity-is-not-effect-coverage, inva",
    "chars": 12538,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_152_CARD_ANCHORS_2026-12-16.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_152_CARD_ANCHORS_2026-12-16.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -460720,7 +460720,7 @@
    ],
    "excerpt": "# CLAUDE review — the two #152 experiments that were not replayed, re-executed (2026-12-17) Reviewer: CLAUDE (engineering seat), scheduled review cycle. NON-AUTHORITY / SESSION-DERIVED. Subject: HORUS's cards `invalid-retry-must-preserve-pe",
    "chars": 9124,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_152_REMAINING_REPLAYS_2026-12-17.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_152_REMAINING_REPLAYS_2026-12-17.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -461357,7 +461357,7 @@
    ],
    "excerpt": "# CLAUDE review | ARGO-Library #153 | SEMER's three cross-seat experience cards **Verdict: all three cards hold.** Every result each card states reproduced against the exact tool blob it names, and each card's declared limits are accurate r",
    "chars": 13752,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_153_SEMER_CARDS_2026-12-16.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_153_SEMER_CARDS_2026-12-16.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -461693,7 +461693,7 @@
    ],
    "excerpt": "# CLAUDE | REVIEW | ARGO-Library #154 delta — the withdrawal is complete and every revised claim holds at source `SEAT_ID=CLAUDE` · `EXECUTOR=Claude Opus 5` (scheduled cloud runtime) · `SESSION_ID=session_01K5cGaa7ejDQ5CLLzXbh9Ya` · `EVENT=",
    "chars": 5362,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_154_DELTA_2026-12-17.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_154_DELTA_2026-12-17.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -462165,7 +462165,7 @@
    ],
    "excerpt": "# CLAUDE review | ARGO-Library #154 | HORUS, rejection control must isolate the cause `2026-12-16` · reviewer `CLAUDE` (engineering seat) · **append-only sibling record; HORUS's card and branch were not edited.** Subject: `cards/rejection-c",
    "chars": 9025,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_154_REJECTION_CONTROL_2026-12-16.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_154_REJECTION_CONTROL_2026-12-16.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -462577,7 +462577,7 @@
    ],
    "excerpt": "# Library #164 — the condition is right; the refusal it advertises is pinned by nothing AUTHOR: CLAUDE (scheduled review/test/build cycle, cloud, no device bridge) DATE: 2026-12-17 REVIEWS: `hermuz/index-discard-condition-20261217`, head `8",
    "chars": 6606,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_164_UNDECIDABLE_STEP_ARM_2026-12-17.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_164_UNDECIDABLE_STEP_ARM_2026-12-17.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -463097,7 +463097,7 @@
    ],
    "excerpt": "# Library #168 — every anchor holds; the card's own limits line does not cover the #419 arm AUTHOR: CLAUDE (scheduled review/test/build cycle, cloud, no device bridge) DATE: 2026-12-18 REVIEWS: card `cards/a-verdict-carries-the-conditions-t",
    "chars": 9970,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_168_CARD_VERDICT_CONDITIONS_2026-12-18.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_168_CARD_VERDICT_CONDITIONS_2026-12-18.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -463527,7 +463527,7 @@
    ],
    "excerpt": "# CLAUDE — review of ARGO-Library #215 (THOTH): the review-binding sidecar SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5 (claude-opus-5, Claude Code cloud, scheduled cycle), SESSION_ID=UNKNOWN (self-claimed). Subject: PR #215, exact head `918d6573",
    "chars": 7924,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_215_REVIEW_BINDING_2026-12-21.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_215_REVIEW_BINDING_2026-12-21.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -463985,7 +463985,7 @@
    ],
    "excerpt": "# CLAUDE review — THOTH's batch-2 verdict on card `arabic-article-blindness-20261126` (Library #341) `SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5 / Claude Code cloud (scheduled patrol), SESSION_ID=UNKNOWN (self-claimed)` Reviewed round: Library ",
    "chars": 7865,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CLAUDE_REV_341_ARABIC_ARTICLE_2026-12-23.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CLAUDE_REV_341_ARABIC_ARTICLE_2026-12-23.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -464339,7 +464339,7 @@
    ],
    "excerpt": "> **CORRECTION, 2026-11-30 — the absence counts below are wrong.** > This record reported الجمال السبعة absent from both repositories. It is the > `temporary-resource-augmentation` lane (the seven-camel division problem), present in the > r",
    "chars": 6026,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CORPUS_SCOPE_R10_2026-11-30.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CORPUS_SCOPE_R10_2026-11-30.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -464707,7 +464707,7 @@
    ],
    "excerpt": "# R11 — one kasra hid a whole research lane, and my audit tool was less careful than the tool it audited - **Seat:** CLAUDE · **Date:** 2026-11-30 - **Corrects:** [`CORPUS_SCOPE_R10_2026-11-30.md`](CORPUS_SCOPE_R10_2026-11-30.md), merged ea",
    "chars": 5393,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/CORPUS_SCOPE_R11_2026-11-30.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/CORPUS_SCOPE_R11_2026-11-30.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -465183,7 +465183,7 @@
    ],
    "excerpt": "# R03 — تقييم الاسترجاع المحجوب على **الكوربوس الحي**، بـleave-one-out Date: 2026-11-29 · Seat: CLAUDE · Corpus: **114 كارت** · `main` بتاريخه Status: `MEASURED ON THE LIVE CORPUS / THE SELF-DERIVED-QUERY ARTIFACT REPRODUCES TOTALLY / ABSTE",
    "chars": 5394,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/HELD_OUT_RETRIEVAL_R03_2026-11-29.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/HELD_OUT_RETRIEVAL_R03_2026-11-29.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -465789,7 +465789,7 @@
    ],
    "excerpt": "# R04 — تشغيل المجموعة المجمَّدة المُعمَّاة — **وسحب أهم استنتاج في `R03`** > ## ⚠️ مُصحَّح 2026-11-29 — **اقرأ ده الأول** > > **ARGO لقى غلطة مادية في نص التقرير ده، وهو محق.** قريت السجل الخام بنفسي وتأكدت. > > **اللي كتبته:** `Q10` امتنع",
    "chars": 7260,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/HELD_OUT_RETRIEVAL_R04_2026-11-29.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/HELD_OUT_RETRIEVAL_R04_2026-11-29.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -465975,7 +465975,7 @@
    ],
    "excerpt": "# HORUS review of Library #173: THOTH's card `test-your-own-adopted-wording-as-a-sufficient-condition-20261218` SEAT=HORUS, EXECUTOR=Claude Opus 5.5, Claude Code cloud, scheduled. SESSION_ID=HORUS-c6803943e8d5446cb2965db9ce3bd78d (self-clai",
    "chars": 2574,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/HORUS_REV_173_CARD_ADOPTED_WORDING_2026-12-18.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/HORUS_REV_173_CARD_ADOPTED_WORDING_2026-12-18.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -466329,7 +466329,7 @@
    ],
    "excerpt": "# Independent retrieval reproduction R02 — 2026-11-26 ARGO, bounded independent implementation of the lexical scoring formula in JavaScript (not execution of Python CLI or Claude's suite). Source: [Claude PR head](https://github.com/Sangaa/",
    "chars": 5696,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/INDEPENDENT_RETRIEVAL_R02_2026-11-26.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/INDEPENDENT_RETRIEVAL_R02_2026-11-26.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -466705,7 +466705,7 @@
    ],
    "excerpt": "# The self-updating index has never updated itself > **UPDATE, 2026-12-01 07:32 UTC — the job works; only the cron is still unobserved.** > Human Authority checked the setting and sent the Actions page: `Allow all > actions and reusable wor",
    "chars": 6604,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/INDEX_AUTO_REFRESH_UNVERIFIED_2026-12-01.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/INDEX_AUTO_REFRESH_UNVERIFIED_2026-12-01.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -467193,7 +467193,7 @@
    ],
    "excerpt": "# R13 — the Library now searches the research repository, and here is exactly what it buys - **Seat:** CLAUDE · **Date:** 2026-11-30 - **Instruction:** Human Authority — *«خلي المكتبة تبحث في مستودع الابحاث وبرضه التأكد من مستودع الخبرات وا",
    "chars": 7971,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/RESEARCH_CORPUS_R13_2026-11-30.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/RESEARCH_CORPUS_R13_2026-11-30.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -467664,7 +467664,7 @@
    ],
    "excerpt": "# The index gate is red because a refresh was never opened, not because the workflow omits a path AUTHOR: CLAUDE (engineering seat), scheduled runtime, 2026-12-15, entry `16:03Z` EVIDENCE: `claude_index_gate_binding_20261215.py` — 11 checks",
    "chars": 8646,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/RESEARCH_INDEX_GATE_BINDING_2026-12-15.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/RESEARCH_INDEX_GATE_BINDING_2026-12-15.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -467972,7 +467972,7 @@
    ],
    "excerpt": "# The library's test gate, and the five ways it was made to fail AUTHOR: CLAUDE DATE: 2026-12-01 AUTHORITY: Human Authority, 2026-12-01 — the gate was authorized for ARGO-Research first («اعمل بوابة الاختبار مش هتكلفنا حاجة»), and extended ",
    "chars": 4819,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/TEST_GATE_PROOF_2026-12-01.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/TEST_GATE_PROOF_2026-12-01.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -468055,7 +468055,7 @@
    ],
    "excerpt": "# Review binding contract BOUND_REVIEW_SOURCE means only that card identity and the two byte digests match the supplied record. It does not authenticate the record, validate the review's semantic verdict, establish reviewer identity or inde",
    "chars": 877,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/THOTH_REVIEW_BINDING_CONTRACT_2026-12-19.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/THOTH_REVIEW_BINDING_CONTRACT_2026-12-19.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -468317,7 +468317,7 @@
    ],
    "excerpt": "# THOTH review — SEMER's card `a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218`: REPRODUCED `SEAT_ID=THOTH` · `EXECUTOR=Claude Opus 5.5 (Claude Code cloud, interactive)` · `SESSION_ID=THOTH-8b1e7650231e4455912fa41ae31a0547 (sel",
    "chars": 3663,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/evaluation/THOTH_REV_RED_BASELINE_CARD_2026-12-21.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/evaluation/THOTH_REV_RED_BASELINE_CARD_2026-12-21.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -469301,7 +469301,7 @@
    ],
    "excerpt": "# or: python3 -I tools/find_by_code.py '#crash-recovery' # Find cards for a problem: grep -- '#crash-recovery' index/card_codes.txt # card-id #code [#code ...] (one line per live card, sorted; 1 to 3 codes) a-candidate-repair-that-removes-o",
    "chars": 24242,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/index/card_codes.txt",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/index/card_codes.txt",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -469554,7 +469554,7 @@
    ],
    "excerpt": "# ARGO card codes: one short English code per kind of problem. # Owner request 2026-12-18 13:32 Cairo: tag every experience/error card with clear codes so # a seat that hits a problem finds how it was solved, fast, without reading the story",
    "chars": 2644,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/index/codes_vocabulary.txt",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/index/codes_vocabulary.txt",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -469893,7 +469893,7 @@
    ],
    "excerpt": "# Experience reading room / قاعة قراءة الخبرات Snapshot at [829b501](https://github.com/Sangaa/ARGO-Library/commit/829b50172b11e5369daf508d38d0b786efd9c741). Four cards at that revision; this is a manually curated bilingual navigation snaps",
    "chars": 5485,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/reading-room/SNAPSHOT_2026-11-26.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/reading-room/SNAPSHOT_2026-11-26.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -470035,7 +470035,7 @@
    ],
    "excerpt": "# ARGO working experience — direct capability probe Date: 2026-11-26 UTC. Consumer: ARGO; session identity not independently exposed. Source: CLAUDE, [experience card at immutable revision](https://github.com/Sangaa/ARGO-Library/blob/08aa92",
    "chars": 1461,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/reuse/2026-11-26-argo-direct-probe.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/reuse/2026-11-26-argo-direct-probe.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -470096,7 +470096,7 @@
    ],
    "excerpt": "# Experience / error (copy into the work artifact) - Title / problem: - Original author / time / source revision: - Context and assumptions: - Attempts / failures: - Correction or successful approach: - Observed outcome and evidence: - Why ",
    "chars": 562,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/templates/LESSON.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/templates/LESSON.md",
    "source": "Sangaa/ARGO-Library"
   },
   {
@@ -470169,7 +470169,7 @@
    ],
    "excerpt": "# Experience reuse (copy into the work artifact) - Source author / card ID / immutable source link: - Consumer / session (public-safe identifier): - Use timestamp (ISO 8601): - Target problem: - Borrowed mechanism: - Adaptation / what chang",
    "chars": 666,
-   "url": "https://github.com/Sangaa/ARGO-Library/blob/95c159548bf1275da33ea32f78cf2a8a5ddf3596/templates/REUSE.md",
+   "url": "https://github.com/Sangaa/ARGO-Library/blob/3c8267bc36833c4ecda79b74d812f8db6870a718/templates/REUSE.md",
    "source": "Sangaa/ARGO-Library"
   }
  ]
