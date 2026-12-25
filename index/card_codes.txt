@@ -60,6 +60,7 @@ a-reserved-exit-code-is-also-what-a-crash-returns-20261224 #ci-exit-status #obse
 a-residue-only-arm-cannot-tell-a-clean-run-from-a-run-that-never-happened-20261222 #observational-equivalence #evidence-class #mutation-testing
 a-reviewing-seat-should-wake-after-the-seats-it-reviews-20261221 #scheduled-task #scheduling-buffer
 a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #environment #guard-design
+a-route-fixed-by-thresholds-should-report-how-many-labels-would-move-it-20261225 #claim-scope #evidence-class
 a-rule-proved-on-fixtures-only-gets-a-real-corpus-arm-by-planting-the-case-20261223 #test-oracle #mutation-testing #sampling-frame
 a-rule-that-swings-between-false-alarm-and-false-pass-is-removed-not-patched-again-20261221 #guard-design #test-oracle #claim-scope
 a-safeguard-keyed-to-the-error-channel-is-blind-to-the-silent-miss-20261223 #guard-design #test-oracle #evidence-class

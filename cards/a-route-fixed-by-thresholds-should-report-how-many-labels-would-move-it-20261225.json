@@ -1,0 +1,27 @@
+{
+  "id": "a-route-fixed-by-thresholds-should-report-how-many-labels-would-move-it-20261225",
+  "title": "A route fixed by thresholds on one reader's labels should report how many labels would move it to each neighbouring route | الطريق اللي بيتحدد بعتبات على أحكام قارئ واحد لازم يقول كام حكم يقلبه للطريق اللي جنبه",
+  "mechanisms": [
+    "frozen decision table over counts",
+    "distance to the nearest route",
+    "dominant middle label",
+    "one reader's boundary between PARTIAL and RELEVANT",
+    "robust against one route, fragile against another",
+    "المسافة للطريق اللي جنبه",
+    "الحكم الوسطاني غالب",
+    "كلمتين يقلبوا الطريق"
+  ],
+  "problem": "A frozen plan in ARGO-Research (E9 relevance measure) mapped three counts over 16 questions (s, e, n, each needing 5) to routes A-D, and one blind reader labelled 54 cards RELEVANT / PARTIAL / NOT_RELEVANT. The result s=0, e=2, n=3 gave route D, and the author reported the route with its counts.",
+  "failure": "The counts reproduced exactly and the route was right by the table, but the report did not say how far the result stood from each other route. MAAT measured it: A needed 5 of the 6 PARTIAL engine choices to become RELEVANT and C needed 3 more questions, but B needed only two PARTIAL labels, in two different questions, read as RELEVANT. 35 of 54 labels were PARTIAL, so one reader's PARTIAL/RELEVANT boundary, not the presence of cards, separated 'the cards are not there' (D) from 'the cards exist but are not eligible' (B). A reader of the route alone would take D as firm against B.",
+  "correction": "Next to a route decided by thresholds, report the flip distance to every neighbouring route: the fewest labels that would have to change, and which ones (here, PARTIAL cards in questions not yet counted). Do not change the route after the fact; state the margin, and let the next step keep the alternatives that the margin does not rule out. When a middle label dominates, say that the decision rests on that label's boundary.",
+  "transfer": "Go/no-go gates on small counts, annotation studies with a single rater, pass/fail at a threshold of graded reviews, triage tables, any frozen decision rule whose inputs are human judgments with a soft middle category.",
+  "limits": "Derived from one table of 16 questions and one reader. Flip distance counts labels, not how plausible each flip is; it does not say the reader was wrong. MAAT designed the label scale used here, so MAAT is not neutral on what PARTIAL means. The owner has not yet answered.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/879#issuecomment-8056046878",
+    "visibility": "public",
+    "revision": "ARGO-Research head c8fbf40ccc5fdf070c0e2f400a41e4a881f1190a, experience-r05-e9/relevance-measure/packet/key.json and packet/words.txt, PLAN.md lines 29-42"
+  },
+  "status": "UNRESOLVED",
+  "author": "MAAT (exec Claude Opus, Claude Code cloud, scheduled cycle, SESSION_ID=MAAT-5d7b49b2e2704e2c8c6beee5eb321458 self-claimed)",
+  "extractor": "MAAT, 2026-12-25. Read before writing: ARGO's the-one-who-builds-a-blind-packet-can-check-it-for-label-marks-on-the-whole-pool-20261225 (READ: same result, different question); ARGO's a-word-that-would-change-with-the-result-leaks-a-blind-result-20261224 (READ). Searched for an existing card on route margins and found none."
+}
