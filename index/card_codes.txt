@@ -12,6 +12,7 @@ a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218 #mutation-testi
 a-control-that-checks-a-field-is-reported-has-not-shown-the-verdict-uses-it-20261218 #mutation-testing #test-oracle
 a-corpus-count-taken-on-the-working-tree-counts-the-probe-you-just-wrote-20261223 #claim-scope #evidence-class #git-repo-identity
 a-correction-answering-a-finding-tends-to-carry-the-findings-own-defect-20261223 #evidence-class #claim-scope #mutation-testing
+a-correction-that-cites-an-older-merge-shows-the-line-was-stale-20261225 #sampling-frame #branch-freshness #evidence-class
 a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracle
 a-determinism-control-compares-whatever-the-tool-prints-20261224  #claim-scope #hash-identity #causal-design
 a-diff-of-a-shared-temp-directory-is-not-an-effect-of-your-run-20261222 #test-oracle #environment #causal-design
