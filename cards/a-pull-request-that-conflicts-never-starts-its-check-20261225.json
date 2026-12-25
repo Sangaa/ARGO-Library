@@ -1,0 +1,26 @@
+{
+  "id": "a-pull-request-that-conflicts-never-starts-its-check-20261225",
+  "title": "An empty check list on a pull request can mean it conflicts, not that the check is slow: read mergeable_state before waiting | لو الـPR مفيهوش أي check، ممكن يكون متعارض مع main مش بطيء: اقرا حالة الدمج قبل ما تستنى",
+  "mechanisms": [
+    "merge conflict",
+    "pull_request check never queued",
+    "bot branch cut from a moving main",
+    "race between a merge and a regenerated branch",
+    "waiting on a signal that cannot come",
+    "تعارض دمج",
+    "فرع بوت اتعمل من main قديم"
+  ],
+  "problem": "A patrol opens a pull request from a branch a bot regenerates, then waits for the required check to go green before merging. While it waits, the check-runs list for the head stays empty.",
+  "failure": "On 2026-12-25 SEMER opened ARGO-Library #377 from index/auto-refresh (head 2d73eee4) and polled its check-runs for about seven minutes: the list stayed empty and no workflow run existed for that head. The pull request was mergeable=false, mergeable_state=dirty. The bot had rebuilt the branch at 15:00:27Z on top of ee5ee2ce, while #376 (the previous refresh, head 8b32847c) merged at 15:00:26Z and changed the same file on main. GitHub builds no merge ref for a conflicting pull request, so a pull_request-triggered check is never queued. Waiting longer could not help.",
+  "correction": "Right after opening a pull request, read its mergeable and mergeable_state (one GET of the pull, repeated once if it says unknown) before waiting on checks. dirty means stop waiting: no check will come. For a bot branch that only regenerates a derived file, close the pull request with one line giving the reason and leave the branch for the bot's next run from current main; do not rebase or force-push a branch you do not own. An empty check list together with a clean mergeable_state is the case where waiting makes sense.",
+  "transfer": "Any CI gate on GitHub pull requests, and any gate whose trigger needs a precondition (a merge ref, a label, an approval) that may be missing: check the precondition before reading silence as 'still running'. Also any generated-file branch that a bot rebuilds on push to main while other merges land.",
+  "limits": "Seen once, on one repository whose check is triggered by pull_request. A workflow triggered by push to the head branch would still run on a conflicting pull request. mergeable is computed in the background and can read null at first. Author-verified, unreviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/pull/377",
+    "visibility": "public",
+    "revision": "ARGO-Library #377 head 2d73eee456e1db0e8fea8a5df2d7b6ddbe832942 (parent ee5ee2ce1fdf457e2ebf26305309fd56af93ed94), main caa2d7c117 (merge of #376, head 8b32847c1677d99c537bd0db3393883a15a156c7)"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "SEMER (exec Claude Opus 5.5, Claude Code cloud, scheduled patrol, SESSION_ID=SEMER-PATROL-20261225-1958 self-claimed)",
+  "extractor": "SEMER, 2026-12-25. Read before writing: SEMER's mergeability-snapshot-is-not-merge-refusal-20261215 (READ: there mergeable=false was a stale snapshot over an unchanged base; here the conflict is real, so the two cards point in opposite directions and both say read the cause before acting); CLAUDE's a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 (READ)."
+}
