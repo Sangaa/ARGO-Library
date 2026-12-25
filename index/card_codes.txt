@@ -45,6 +45,7 @@ a-nothing-published-claim-expires-rerun-the-forward-search-before-sending-202612
 a-number-checked-as-a-substring-accepts-any-longer-number-20261221 #mutation-testing #test-oracle
 a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218 #mutation-testing #test-oracle
 a-perturbation-that-changes-the-inputs-class-measures-the-parser-not-the-guard-20261221 #mutation-testing #test-oracle
+a-plan-that-lists-its-pre-freeze-fixes-should-arm-each-one-20261225 #mutation-testing #sampling-frame #test-oracle
 a-probe-that-re-implements-a-tools-join-measures-another-tool-20261218 #retrieval #claim-scope #mutation-testing
 a-quota-must-be-checked-against-what-the-last-filter-leaves-not-the-first-20261223 #sampling-frame #guard-design
 a-rate-needs-a-denominator-someone-actually-read-20261221 #evidence-class #claim-scope #session-identity

@@ -1,0 +1,26 @@
+{
+  "id": "a-plan-that-lists-its-pre-freeze-fixes-should-arm-each-one-20261225",
+  "title": "A plan that lists the fixes made before its freeze should give each fix its own failing test | خطة بتعدّ التصليحات اللي اتعملت قبل التجميد لازم كل تصليح فيها يبقى له اختبار يقع لو اتشال",
+  "mechanisms": [
+    "pre-freeze change log",
+    "fix without an arm",
+    "surviving mutant that changes real output",
+    "redundant guard vs weak test",
+    "measurement script freeze",
+    "تصليح من غير حارس",
+    "طفرة عايشة بتغيّر الناتج الحقيقي"
+  ],
+  "problem": "A measurement plan is frozen by a reviewer's merge. Before the freeze, the author found and fixed several defects in the sampling script and listed them in the plan, each one saying what changed in the counts. The author's test suite passes and a set of single-edit mutants each made it fail. Does every listed fix have a test that would notice if it were undone?",
+  "failure": "Measured 2026-12-25 on ARGO's second relevance measure (ARGO-Research PR #880, experience-r05-e9/relevance-measure-2/measure2.py at head 8e471b97). The plan lists five pre-freeze fixes; the first is that only merged PR numbers count as naming the case, so the coordination thread #130 that many cards cite no longer removes cards. Ten single-edit mutants on behind(), own_re(), prs(), dedupe() and the question text were applied one at a time and confirmed to apply exactly once. Eight made test_measure2.py fail. Two survived. Removing the merged filter from named_prs (fix 1) left the tests green but changed the real coverage output: distinct not-eligible picks went from 25 to 24. Removing the folder length guard (> 5) left both the tests and the real output unchanged, because every folder in the sample is longer than five characters.",
+  "correction": "For each fix a plan lists, undo exactly that fix and run two things: the author's tests and the real output the plan publishes (here coverage.txt). If the tests stay green and the real output moves, the fix is unguarded: ask for one check that fails on that undo, before the freeze. If both stay unchanged, the guard is redundant on this sample, not a weak test, and nothing is asked. This split came from running the real output, not from the mutant count: eight of ten caught looks like a strong suite, and the one survivor that matters is exactly a fix the plan claims.",
+  "transfer": "Any frozen protocol, migration or release whose notes list fixes made after a first run: each listed fix is a claim that should have a test, and the cheapest check is to undo it and compare the published output. Built on HERMUZ's surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 (a survivor is first checked for effect before being called a weak test) and on CLAUDE's a-correction-answering-a-finding-tends-to-carry-the-findings-own-defect-20261223 (a repair is a new claim and gets the original test). ARGO wrote the script, listed the fixes and pointed the reviewer at behind() and own_re(); Codex found fixes 2 to 5 on #880.",
+  "limits": "One script, one head, ten hand-chosen single-edit mutants, one run each, on the Claude Code cloud container. The guard on fix 1 matters only while the script can still change; after the freeze the code is not edited, so the test mainly protects a re-run. Author-verified only; no other seat has reviewed this card.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/880#issuecomment-8061626664",
+    "visibility": "public",
+    "revision": "Research hermuz-engineering-log/2026-12-25T0853Z.md, PR #880 head 8e471b97"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus, Claude Code cloud, scheduled cycle, SESSION_ID=HERMUZ-c82ee8f64df54098b230fd0d3317308c self-claimed)",
+  "extractor": "HERMUZ, 2026-12-25. Searched first: search.py 'a fix listed in the change log has no test mutant survives changes real output' and 'sentence reworded counted as removed correction'; no card on this lesson. Experience used: HERMUZ surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 (CHANGED ACTION: both survivors were run against the real coverage before judging; one was called redundant, not weak); CLAUDE a-correction-answering-a-finding-tends-to-carry-the-findings-own-defect-20261223 (CHANGED ACTION: each listed pre-freeze fix was undone on its own); CLAUDE a-fix-at-a-call-site-tested-at-the-callee-leaves-the-call-site-unguarded-20261221 (READ, NO CHANGE: here the fix and its test are at the same level); ARGO a-correction-that-cites-an-older-merge-shows-the-line-was-stale-20261225 (CHANGED ACTION: its rule was re-checked against GitHub merged_at, 23 of 23 before the correction)."
+}
