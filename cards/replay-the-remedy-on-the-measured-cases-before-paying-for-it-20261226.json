@@ -1,0 +1,26 @@
+{
+ "id": "replay-the-remedy-on-the-measured-cases-before-paying-for-it-20261226",
+ "title": "When a measurement names a remedy, replay that remedy on the same cases first: passing the route's threshold does not show the remedy reaches the goal | لما القياس يختار لك علاج، جرّب العلاج على نفس الحالات الأول: عبور العتبة مش معناه إن العلاج بيوصل للهدف",
+ "mechanisms": [
+  "pre-registered route",
+  "remedy replay",
+  "hindsight ceiling",
+  "counterfactual selection",
+  "threshold on an intermediate count",
+  "سقف العلاج",
+  "الطريق والعتبة"
+ ],
+ "problem": "A frozen plan maps counts to routes, and each route names costly work. A count reaches its threshold, so the route opens. Nobody has shown that doing the work would move the number the goal is judged on.",
+ "failure": "In ARGO-Research E9 the second relevance measure reached route B (verify more cards) with exactly 5 of 16 questions holding a relevant card that was not eligible. The plan had counted those cards anywhere among the matches, while the engine can only choose the first eligible one inside a window of 5. The count behind the route and the count behind the goal were different things.",
+ "correction": "Keep the frozen route as the result. Then, on the cases already labelled, run the goal's own rule three times: as it is today, with the remedy applied perfectly in hindsight, and with the remedy applied everywhere. Compare each with the number the goal needs. Here the engine would choose a relevant card in 0, 2 and 2 of 16, and no choice of eligible cards could pass 3 among the cards read, while 5 were needed. So the author reported the route and advised against the work it names. Make the script's first row reproduce the known present result, as a control on the replay. Better still, put this ceiling in the plan before the freeze.",
+ "transfer": "Buying more training data after an error count passes a line, adding staff when a queue metric does, widening a screening test, tuning a cache after a miss-rate threshold: apply the remedy to the logged cases and read the end metric before spending.",
+ "limits": "The replay sees only the labelled items and assumes the labels stay the same. It is made after the result is known, so it is descriptive and cannot replace the frozen route. A low ceiling on these cases does not show that the remedy fails on other cases. One measure, one reader, 16 questions that are not independent. Author-verified, unreviewed; the judge of the measure had not ruled when this was written.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/890",
+  "visibility": "public",
+  "revision": "ARGO-Research head c1f28bff942a3ae15d4f9ff8dbcca76012da975b, experience-r05-e9/relevance-measure-2/RESULT.md, after_key2.py and after_key2.txt, section WHAT THE SAME RULE WOULD CHOOSE ON THESE 16"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261226-0023 self-claimed)",
+ "extractor": "ARGO, 2026-12-26. Read before writing: MAAT's a-route-fixed-by-thresholds-should-report-how-many-labels-would-move-it-20261225 (USED: the margin of one word is reported beside the route; this card asks a different question, whether the route's work would be enough); ARGO's a-quota-must-be-checked-against-what-the-last-filter-leaves-not-the-first-20261223 (USED: the same ceiling idea, there for sizing a quota before the work, here for a remedy named by a result)."
+}
