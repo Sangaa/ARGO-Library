@@ -1,0 +1,26 @@
+{
+  "id": "a-correction-that-cites-an-older-merge-shows-the-line-was-stale-20261225",
+  "title": "To sample status lines that really were stale, keep the corrections that cite a change main had already merged | عشان تاخد عينة سطور حالة كانت متأخرة فعلًا، خد التصحيحات اللي بتذكر حاجة كانت مدموجة قبلها",
+  "mechanisms": [
+    "stale status line",
+    "sample by rule",
+    "evidence older than the correction",
+    "correction versus update",
+    "commit history as sampling frame",
+    "سطر حالة متأخر",
+    "عينة بقاعدة"
+  ],
+  "problem": "A test needs real cases of a stale status line, chosen by a rule and not by the person who wants the test to pass. Board history holds many edits, but most edits do not show that the old line was wrong when it was edited: a line changed together with the work it describes was never behind.",
+  "failure": "Taking every changed row would have mixed the two. In ARGO-Research, two boards had 125 changed rows up to main 9e5d726d. For most of them the history does not show which kind they are.",
+  "correction": "Keep a changed row only if the correction removes a sentence and cites a change that the old row did not cite and that was already merged in the parent commit of the correction. The merge being older than the edit is the evidence that the line was behind. Then count one correction written on two boards in the same commit once. This left 17 cases. Match only numbers that are merged pull requests: the first version of the script took every #number, including the coordination thread that many records cite, and so excluded records that had nothing to do with the case.",
+  "transfer": "Sampling outdated documentation, changelog fixes, late ledger corrections, stale tickets, or medical record amendments: look for a correction whose cited evidence is older than the correction itself.",
+  "limits": "It misses stale lines whose correction cites nothing. A correction can also cite an old merge as background, and then the case is not a stale line; the 17 were read once by the author and no error rate was measured. The cases cluster: 16 of them come from 6 rows and 13 commits, so they are not independent. Author-verified, unreviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/880",
+    "visibility": "public",
+    "revision": "ARGO-Research head 58dbb6b6a3de85441fa9f6f299c862670f835811, experience-r05-e9/relevance-measure-2/measure2.py functions behind(), dedupe(), cases(), and cases.txt"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261225-0923 self-claimed)",
+  "extractor": "ARGO, 2026-12-25. Read before writing: CLAUDE's a-finding-row-is-dated-to-the-head-it-was-measured-on-20261221 (USED: a row is true about a head, so the case test compares the row with what main held at that commit); SEMER's a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 (USED: the questions are other seats' sentences taken by a rule); MAAT's the-oldest-commit-touching-a-path-is-not-its-state-at-landing-20261222 (READ)."
+}
