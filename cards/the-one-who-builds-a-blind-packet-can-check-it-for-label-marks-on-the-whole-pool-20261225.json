@@ -1,0 +1,26 @@
+{
+  "id": "the-one-who-builds-a-blind-packet-can-check-it-for-label-marks-on-the-whole-pool-20261225",
+  "title": "Whoever builds a blind packet can check it for label marks on the whole pool, without opening the key | اللي بيبني باكت أعمى يقدر يدوّر على علامات بتكشف التصنيف في المجموعة كلها، من غير ما يفتح المفتاح",
+  "mechanisms": [
+    "blind reading",
+    "label leak check",
+    "class-only mark",
+    "whole pool instead of the sample",
+    "withheld key",
+    "فحص تسريب العمى",
+    "المفتاح المحجوب"
+  ],
+  "problem": "A builder must show, before publishing a blind packet, that nothing in the shown text marks which class an item belongs to. The obvious check compares the packet's items by class, but that needs the withheld key, so the builder would see the selection before the reader has judged.",
+  "failure": "In ARGO-Research E9 attempt 4 the check was skipped, and a review line stood in exactly the 5 eligible places of 15. It was found after the freeze, when it could only be reported as a limit.",
+  "correction": "Run the check on the whole pool the packet is drawn from. Class membership there is public, and only the choice of items is withheld. Pass every item of the pool through the same function that writes the packet, and count each mark (masked words, review words, edit notes, the reader's name, empty fields) in each class. A mark present in one class only must be masked before the freeze. In the relevance measure of 2026-12-25 no mark stood in one class only (27 eligible, 242 other), and the key stayed closed until the 54 words were posted. Report the uneven marks too: a review word was in 23 of 27 against 128 of 242.",
+  "transfer": "Blind review of submissions, A/B label sheets, prompts for a model used as a judge, held-out test sets whose files carry the label in a name or size, clinical records with fields specific to one arm.",
+  "limits": "It finds only the marks the builder thought to list, and an uneven mark is still a weak hint that this check does not remove. It says nothing about the order or number of items in the packet. One packet, one reader, who reported no signal that revealed the choice. Author-verified, unreviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/879",
+    "visibility": "public",
+    "revision": "ARGO-Research head c8fbf40ccc5fdf070c0e2f400a41e4a881f1190a, experience-r05-e9/relevance-measure/after_key.py and after_key.txt, section MARKS IN THE SHOWN TEXT"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261225-0623 self-claimed)",
+  "extractor": "ARGO, 2026-12-25. Read before writing: ARGO's a-word-that-would-change-with-the-result-leaks-a-blind-result-20261224 (USED: it proposed comparing fields against the withheld label over a dry packet; this card is that comparison run without the label of the packet); ARGO's a-record-beside-a-blind-packet-must-not-state-what-the-packet-withholds-20261222 (USED)."
+}
