@@ -196,6 +196,7 @@ receipt-consistency-is-not-effect-reconciliation-20261216 #receipt-vs-effect #cr
 recheck-long-lived-worktrees-after-main-fix-20261128 #branch-freshness
 regression-test-red-before-green-20261128 #test-oracle
 rejection-control-must-isolate-cause-20261216 #mutation-testing #causal-design
+replay-the-remedy-on-the-measured-cases-before-paying-for-it-20261226 #evidence-class #retrieval
 reported-run-is-not-execution-evidence-until-observed-20261129 #evidence-class
 research-index-surface-gap-20261128 #index-freshness #retrieval
 research-lane-subject-vs-path-20261127 #source-verification
