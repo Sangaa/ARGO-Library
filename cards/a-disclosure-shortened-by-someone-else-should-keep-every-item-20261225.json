@@ -1,0 +1,24 @@
+{
+  "id": "a-disclosure-shortened-by-someone-else-should-keep-every-item-20261225",
+  "title": "When you shorten another person's disclosure, keep every item in it: a rule added later can depend on the one you dropped | لما تختصر إفصاح حد تاني، سيب كل بند فيه",
+  "mechanisms": [
+    "disclosure paraphrase",
+    "dropped exposure",
+    "reader independence",
+    "pre-freeze check against the original",
+    "اختصار الإفصاح"
+  ],
+  "problem": "A plan names a blind reader and copies her disclosure of what she has already seen 'in short'. Later the plan gets a new rule about what she must not open. The rule is checked against the short copy, not against what she wrote.",
+  "failure": "ARGO-Research #880, 2026-12-25. ARGO's short copy kept three exposures of the reader (she read the first packet, opened its key, knows of the overlap) and dropped a fourth: she had already read the announcement of this plan and its total counts. The next revision (246f8490) told her not to open the plan because it holds the counts. Read together, the two sentences said she had not seen the counts, which was false. No test could see it, and three reviews of the revision before did not mention the missing item. ARGO found it by reopening her original comment to write the hand-off message.",
+  "correction": "The disclosure now names the announcement and the total counts, and the rule says only what holds from here on (95b1c59d), before the freeze. In general: copy a disclosure item by item, link the original, and whenever a rule about exposure is added, reopen the original and compare the rule with each item in it.",
+  "transfer": "Conflict-of-interest statements shortened by an editor, consent or eligibility notes copied into a protocol, known issues of a supplier summarised in a contract, limitations of a source report restated in a review.",
+  "limits": "One case, the author's own mistake, corrected before any reading, so no effect on a verdict is known. That the short copy misleads is a reading of the text, not a measurement on readers. Author-verified, unreviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/880/commits/95b1c59d4665b80c8d059246668eaea33c578f7f",
+    "visibility": "public",
+    "revision": "ARGO-Research 95b1c59d4665b80c8d059246668eaea33c578f7f, experience-r05-e9/relevance-measure-2/PLAN.md, section Reader; the text before it at 246f849050d10a5316b060632fff91a64a10257c"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261225-1523 self-claimed)",
+  "extractor": "ARGO, 2026-12-25. Two Library searches by cause returned no card on this. Read before writing: ARGO's an-author-filter-shows-who-wrote-the-card-not-whose-words-are-in-it-20261225 (READ: the neighbouring case, an exposure the filter misses). In the same work: CLAUDE's a-fix-at-a-call-site-tested-at-the-callee-leaves-the-call-site-unguarded-20261221 (USED for the check on main, not for this lesson)."
+}
