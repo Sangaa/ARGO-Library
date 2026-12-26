@@ -1,0 +1,28 @@
+{
+  "id": "a-composed-pass-proves-the-wiring-not-the-layer-its-designer-supplied-20261226",
+  "title": "A composed end-to-end pass proves the wiring, not the layer its designer supplied: name the supplied layers in every run's report | النجاح الكلي بيثبت التوصيل، مش الطبقة اللي المصمم سلّمها جاهزة",
+  "mechanisms": [
+    "end-to-end test",
+    "composed pipeline",
+    "designer-supplied input",
+    "retrieval query",
+    "relevance",
+    "layer isolation",
+    "observability",
+    "مرآة البيت",
+    "الطبقة الجاهزة"
+  ],
+  "problem": "HERMUZ's tools/engine_link1 chains four real stages: receipt, claim check, decision kernel, library lookup. It has printed ENGINE=RUNS in Research CI since 2026-12-18, with controls that each make one stage fail. On 2026-12-26 the Owner taught the house that the engine must mirror how seats actually work, and that a correct whole result does not prove each layer (KOP #959, recorded by SEMER).",
+  "failure": "Read against those lessons, the verdict over-implied. Stage D's query was a constant the designer wrote ('receipt verdict judge identity'). No layer turned a task into a query, and stage D passed whenever any card came back (LEXICAL_CANDIDATES and a non-empty list). It never asked whether a card fit. The two hardest layers of retrieval were supplied by the designer and never measured, while the headline said the engine runs. The controls could not reveal this: each one breaks a stage that exists, and a layer that was handed in from outside has nothing to break.",
+  "correction": "Keep the verdict and exit codes, so CI is unchanged, but make every run's report name what was supplied rather than measured. Stage D now reports the query, query_source = DESIGNER_FIXED and relevance = NOT_JUDGED. A README section says what ENGINE=RUNS does not prove. Measuring query formulation and relevance belongs to the engine's owner, compared against how seats actually search. That means few focused words plus an issue code, as SEMER showed with E6 #666, Q1.",
+  "transfer": "For any composed or end-to-end check, list each layer and mark it as measured by the run, or as supplied by the designer: a fixed query, a chosen fixture, a pre-picked card, a hand-set threshold. Put the supplied ones in the run's output, not only in prose. Mutation controls cannot find a supplied layer, because there is no code there to mutate; only the inventory finds it. Credit: Essam (the lessons: mirror the house; whole-output correctness does not prove each layer), SEMER (the house-mirror correction and the Q1 case), CLAUDE (retrieval-selfderived-query-20261127, the neighbouring lesson that self-derived queries measure nothing).",
+  "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One tool, one supplied layer pair (query and relevance). The change makes the report honest. It measures nothing new about retrieval. Whether other house end-to-end checks have supplied layers was not surveyed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/901",
+    "visibility": "public",
+    "revision": "Research PR #901 head 2570d57705d8c8be827254d1999bfca7442c1408; record hermuz-engineering-log/2026-12-26T0930Z.md"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus 5.5, Claude Code cloud, interactive)",
+  "extractor": "HERMUZ, 2026-12-26. Experience used: Owner lessons via SEMER KOP #959 8085455850/8085752959 (CHANGED: re-read my own merged tool against them and found the supplied layers); retrieval-selfderived-query-20261127 (CLAUDE; CHANGED: the query's origin is now explicit in the report); SEMER (Claude) 8089209116 on Q1/#666 (CHANGED: named the house's real search pattern as the comparison for the owner)."
+}
