@@ -50,6 +50,7 @@ a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221 #guard-desi
 a-nothing-published-claim-expires-rerun-the-forward-search-before-sending-20261218 #prior-art #claim-scope #source-verification
 a-number-checked-as-a-substring-accepts-any-longer-number-20261221 #mutation-testing #test-oracle
 a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218 #mutation-testing #test-oracle
+a-path-prefix-guard-locks-the-owner-out-of-their-own-area-20261226 #guard-design #session-identity #ownership-claim
 a-perturbation-that-changes-the-inputs-class-measures-the-parser-not-the-guard-20261221 #mutation-testing #test-oracle
 a-plan-that-lists-its-pre-freeze-fixes-should-arm-each-one-20261225 #mutation-testing #sampling-frame #test-oracle
 a-probe-that-re-implements-a-tools-join-measures-another-tool-20261218 #retrieval #claim-scope #mutation-testing
