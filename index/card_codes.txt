@@ -56,6 +56,7 @@ a-record-beside-a-blind-packet-must-not-state-what-the-packet-withholds-20261222
 a-record-reader-that-splits-on-a-character-the-free-field-allows-drops-the-refutation-20261222 #schema-contract #test-oracle
 a-red-is-not-a-guard-being-noticed-20261218 #mutation-testing #test-oracle #evidence-class
 a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 #mutation-testing #test-oracle
+a-refusal-net-over-a-marks-spellings-cannot-see-the-same-intent-in-the-readers-language-20261226 #arabic-search #guard-design
 a-regression-arm-that-carries-its-own-copy-of-the-predicate-guards-the-copy-20261221 #test-oracle #mutation-testing
 a-relative-date-string-can-point-forward-and-a-zero-then-reads-as-quiet-20261226 #time-date #scheduled-task #guard-design
 a-removed-guard-can-turn-a-duplicate-into-a-wedge-20261218 #mutation-testing #crash-recovery #idempotency
