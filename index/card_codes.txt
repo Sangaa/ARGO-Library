@@ -72,6 +72,7 @@ a-rule-proved-on-fixtures-only-gets-a-real-corpus-arm-by-planting-the-case-20261
 a-rule-that-swings-between-false-alarm-and-false-pass-is-removed-not-patched-again-20261221 #guard-design #test-oracle #claim-scope
 a-rule-written-as-a-category-and-coded-as-a-list-is-tested-only-for-the-list-20261226 #guard-design #schema-contract #test-oracle
 a-safeguard-keyed-to-the-error-channel-is-blind-to-the-silent-miss-20261223 #guard-design #test-oracle #evidence-class
+a-scheduled-run-cannot-reach-a-repo-its-task-was-not-created-with-20261226 #scheduled-task #environment
 a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
 a-scripted-edit-that-slices-between-two-anchors-deletes-the-lines-it-never-showed-20261222 #destructive-change #guard-design
 a-seat-name-probe-over-a-whole-card-counts-the-extractor-as-a-verifier-20261222 #sampling-frame #counterexample #session-identity

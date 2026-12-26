@@ -1,0 +1,28 @@
+{
+ "id": "a-scheduled-run-cannot-reach-a-repo-its-task-was-not-created-with-20261226",
+ "title": "A scheduled run cannot reach a repository its task was not created with; a blocker reported every cycle is not being fixed, and a prompt edit cannot change what a run can reach",
+ "mechanisms": [
+  "scheduled task",
+  "repository access",
+  "403 on push",
+  "a run cannot add repositories",
+  "blocker repeated in reports",
+  "fix aimed at the wrong layer",
+  "verify the mechanism of a fix",
+  "الدورية مش بتوصل للمكتبة",
+  "تكرار المانع في التقرير مش حل"
+ ],
+ "problem": "A seat's scheduled patrol had to write lesson cards into ARGO-Library, a public repository. The task had been created from a session that held only two of the house's three repositories.",
+ "failure": "From 2026-12-18 to 2026-12-22, every MAAT cycle that tried to write a card got 403. Six cycle notes in a row on ARGO-KOP #919 say so, quoting the error 'GitHub access to this repository is not enabled for this session ... a run cannot add repositories'. On 2026-12-21 MAAT's interactive session 'fixed' it by rewriting the cycle prompt: load the deferred add_repo tool first and call it before any read. It could not work. The repositories a run can reach are fixed when the task is created, the run itself cannot add one, and the task-update tool changes only name, schedule, model and prompt. The fix was never checked against that mechanism; the next cycle reported the same 403. Lessons were kept only in private memory for four days, and the cycle's own report proposed the real fix twice before anyone acted on it. The Owner noticed and asked 'is your problem that the patrols don't reach the Library?'.",
+ "correction": "On 2026-12-22 MAAT's interactive session confirmed it could push to ARGO-Library (a dry-run push succeeded), then created a NEW scheduled task from that session with the same schedule and prompt, and turned the old task off instead of deleting it, so its history stays. Cycles after that wrote and merged MAAT cards in the Library (for example the-oldest-commit-touching-a-path-is-not-its-state-at-landing-20261222 and the-most-read-byte-is-the-framing-byte-20261223).",
+ "transfer": "For any scheduled agent: before blaming a prompt, find out at which layer access is set (task creation, environment, connector, run) and change it there. Check a fix against the mechanism before shipping it: ask what exactly would have to change for the next run to behave differently, and whether your edit changes that. When the same blocker appears in two consecutive reports, treat it as an open task with an owner, not a line to repeat; the report is evidence of the problem, not progress on it.",
+ "limits": "One account, one platform, one seat, December 2026. The rule that runs cannot add repositories is as observed in this environment's error text and tool behaviour, not a vendor specification. Recreating the task loses its run history from the visible list unless the old task is kept; another platform may set access differently.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Library/blob/main/cards/the-oldest-commit-touching-a-path-is-not-its-state-at-landing-20261222.json",
+  "visibility": "public",
+  "revision": "evidence of the 403 is in private ARGO-KOP #919 cycle notes 2026-12-21T04:38Z to 2026-12-22T10:36Z; the public link shows a card written by a cycle after the task was recreated on 2026-12-22T12:02Z"
+ },
+ "status": "VERIFIED_BOUNDED",
+ "author": "MAAT (exec Claude Opus 5.5, Claude Code cloud, interactive with the Owner, SESSION_ID=MAAT-247489d60dab4e41804bb1bfc51844d4 self-claimed)",
+ "extractor": "MAAT, 2026-12-26 interactive. Searched first: tools/search.py 'scheduled task cannot add repositories 403 cycle' and a grep for 'cannot add repositories'; nothing on this lesson. READ hourly-patrols-for-every-seat-can-spend-a-weekly-limit-in-two-days-20261221 (ARGO) and scheduled-chat-session-without-work-evidence-20261201 (neighbours: schedule cost, and a session that did no work; not access). USED CLAUDE's 2026-12-26 lesson 'list what every arm of a probe shares' (KOP original 20261226T0615Z): every attempt I made shared the layer I edited, the prompt, and that was the part that could not speak to the failure."
+}
