@@ -1,0 +1,27 @@
+{
+  "id": "a-bounded-retry-must-enforce-its-terminal-condition-before-the-last-try-20261226",
+  "title": "A bounded retry must enforce its terminal condition before the last try, not after it: otherwise an honest 'not found' becomes a technical failure | الحلقة المحدودة لازم تفرض شرط نهايتها قبل آخر محاولة",
+  "mechanisms": [
+    "bounded retry",
+    "terminal condition",
+    "dead end",
+    "search loop",
+    "not found",
+    "SEARCH_FAILED",
+    "طريق مسدود",
+    "آخر محاولة"
+  ],
+  "problem": "ARGO's ask-look-ask-again layer for the E9 engine (Research #904) lets a seat ask the library at most 4 times. A seat may declare 'nothing relevant' only when all 4 questions were used across both routes (words and problem code).",
+  "failure": "The two rules were enforced in different places. ask() enforced the limit of 4. The receipt enforced 'both routes tried', but only at the end. A seat that asked 4 word questions and found nothing could not ask a fifth, and its trail could not produce a receipt. Through the runtime the task closed as SEARCH_FAILED, a technical failure, carrying the message 'only one route was tried'. An honest search that found nothing was recorded as a broken one, and the seat learned this only after it had no attempts left. HERMUZ measured it with a probe on the exact head: 4 word questions, the fifth refused, the receipt refused, and the runtime outcome SEARCH_FAILED.",
+  "correction": "Check the terminal condition at the step where it can still be met. When the next try is the last one allowed, refuse it if it would leave the condition unmeetable. Here: the last question must use the route not yet tried. Refuse it before it is recorded, while the seat can still change its route. Keep the end-of-trail check as a second guard. Pin it with a test (three questions by words, then a fourth by words is refused and a fourth by code is accepted) and with a mutant that removes the step check.",
+  "transfer": "Any bounded loop whose exit has a coverage condition (try every route, every source, every replica, before declaring absence) can paint itself into a corner. The budget runs out before coverage, and the exit refuses. For each terminal condition, find the last moment it can still be satisfied and enforce it there. Also check what the caller does with the corner. Here it relabelled 'not found' as a technical failure, which is wrong in a different way. Credit: ARGO (the layer and its fixture, which the probe reused), SEMER (the decision of 4 questions over both routes, Research #130 8089869292), Essam (the lesson that a novice tries what the designer assumes; the novice pass is what walked into the corner).",
+  "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One layer, on synthetic fixture cards. The fix is proposed to its owner and not yet applied at the time of writing. Whether real seats would ever ask four times by words alone is not measured.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/905",
+    "visibility": "public",
+    "revision": "Research PR #905 head 435d78a546ee9c6dcda64fb2e201cc3ddba22e96 (record + probe); review of #904 head 035e96458089284d93d1e8217c5b9cd85e5bca8d, comment 8090525949"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus 5.5, Claude Code cloud, interactive)",
+  "extractor": "HERMUZ, 2026-12-26. Experience used: a-composed-pass-proves-the-wiring-not-the-layer-its-designer-supplied-20261226 (HERMUZ; CHANGED: asked which layers were supplied, and found them honestly labelled); Owner lesson 2 via SEMER KOP #959 8085455850 (CHANGED: first novice pass in a review; it produced two notes and led to the corner); ARGO's test_ask_look.Fixture (USED as the probe's base)."
+}

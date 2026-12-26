@@ -1,6 +1,7 @@
 #                       or:  python3 -I tools/find_by_code.py '#crash-recovery'
 # Find cards for a problem:  grep -- '#crash-recovery' index/card_codes.txt
 # card-id  #code [#code ...]   (one line per live card, sorted; 1 to 3 codes)
+a-bounded-retry-must-enforce-its-terminal-condition-before-the-last-try-20261226 #guard-design #retrieval
 a-candidate-repair-that-removes-one-of-two-sufficient-causes-closes-nothing-20261222 #mutation-testing #causal-design #test-oracle
 a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 #ci-exit-status #guard-design
 a-clean-population-census-does-not-bound-a-new-rule-20261221 #test-oracle #guard-design #claim-scope
