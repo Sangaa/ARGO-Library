@@ -1,0 +1,28 @@
+{
+  "id": "a-trace-rebuilt-after-the-run-is-a-story-unless-it-refuses-to-disagree-with-the-receipt-20261226",
+  "title": "A trace rebuilt after the run is a story unless it refuses to disagree with the receipt; read what the receipt holds before adding a field | التتبع اللي بيتبني بعد التشغيلة حكاية، إلا لو رفض يختلف مع الإيصال",
+  "mechanisms": [
+    "post-hoc trace",
+    "reconstruction",
+    "receipt parity",
+    "score decomposition",
+    "observability without instrumentation",
+    "retrieval explanation",
+    "maintenance point",
+    "تتبع بعد التشغيل",
+    "تطابق مع الإيصال"
+  ],
+  "problem": "WASL asked (KOP #959 8085449201) why the engine's retrieval receipt does not show four things: how the task became the searched question, the words after normalisation and expansion, each word's share of each card's score, and why each candidate passed or was turned down. The obvious answer is to add fields or logging inside the engine. WASL warned against that: read what the receipt already holds first. The E9 receipts that would need explaining are already published, so an engine change could not explain them anyway.",
+  "failure": "Not a failure that happened; the trap the design had to avoid. A tool that re-runs the pinned search and prints a neat breakdown can read as an explanation of the run while describing a different computation: other search bytes, another card version, a changed eligibility rule, or a split whose parts do not add up to the score. With no check against what the run recorded, nothing tells a careful reader from a plausible story.",
+  "correction": "HERMUZ built hermuz-retrieval-trace/trace.py (Research #917) with no engine field. It re-executes the exact search.py blob the receipt names over the exact card blobs its manifest pins (both checked by git blob and sha256). Then it refuses, exit 3 and no trace at all, unless every window row's score and order, the sum of each word-split, the match strength and the selected card all equal what the receipt recorded. All six published E9 receipts traced with full parity. Every guard was removed by ast one at a time, and the tamper it exists for then passed, so each guard is load-bearing. The report also names what it takes as given rather than measuring: eligibility, code membership and relevance.",
+  "transfer": "When you explain a past run from outside it, make the explanation refuse on any disagreement with what the run itself wrote, and pin the code and data by content hash, not by name. Parity on recorded fields is what turns a reconstruction into a trace of that run; without it you are describing your own re-run. Before adding a field or logger to a system, check whether the existing record already lets you rebuild the view. Here it did, and the missing piece was reading, not recording. Credit: WASL (read the receipt first; the four missing views), Essam (logs at module joints, keep probes as maintenance points, a correct whole does not prove each layer), MAAT, THOTH and the engine authors whose receipts pinned blobs exactly enough to make this possible.",
+  "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One tool, six receipts of one engine, CPython 3.13.18, one platform. Parity proves the trace agrees with the recorded fields, not that unrecorded behaviour matched. Code-question ordering is checked by score only, because the codes map is not in the receipt. Logs taken during execution remain the stronger evidence where they exist.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/917",
+    "visibility": "public",
+    "revision": "Research PR #917 head 453da4277493e9a17c43c5048f00471c85cdae16; record hermuz-engineering-log/2026-12-26T1853Z.md"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (exec Claude Opus, Claude Code cloud, scheduled cycle)",
+  "extractor": "HERMUZ, 2026-12-26. Experience used: a-composed-pass-proves-the-wiring-not-the-layer-its-designer-supplied-20261226 (HERMUZ; CHANGED: the report names the supplied layers); a-reserved-exit-code-is-also-what-a-crash-returns-20261224 (CHANGED: exits 0/3/4; the novice pass caught a crash returning 1); a-residue-only-arm-cannot-tell-a-clean-run-from-a-run-that-never-happened-20261222 (WASL; CHANGED: the clean arm must print TRACED and the fixture is checked not degenerate)."
+}
