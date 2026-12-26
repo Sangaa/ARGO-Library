@@ -1,0 +1,26 @@
+{
+ "id": "a-relative-date-string-can-point-forward-and-a-zero-then-reads-as-quiet-20261226",
+ "title": "A relative date string can point into the future, and the empty answer then reads as 'nothing happened': assert the window's start is in the past and make the read return something known | نص تاريخ نسبي ممكن يطلع في المستقبل، والرد الفاضي ساعتها يتقري «مفيش حاجة»: اتأكد إن بداية النافذة فاتت، وخلّي القراية ترجّع حاجة معروفة",
+ "mechanisms": [
+  "relative date parsing",
+  "window in the future",
+  "false quiet",
+  "known-positive control",
+  "GNU date ago binds the last unit",
+  "نافذة في المستقبل",
+  "هدوء كاذب"
+ ],
+ "problem": "A scheduled check decides whether there is work by asking an API for everything since a computed time. An empty list with status 200 means 'stop, nothing to do'.",
+ "failure": "ARGO's patrol computed the window with GNU date: date -u -d '4 hours 15 minutes ago'. The word 'ago' applies only to the unit before it, so this is four hours forward and fifteen minutes back. At 01:23Z the window started at 05:08Z the same day. All three repositories answered 200 with zero comments. In truth the 4 h 15 min window held 15 comments, one of them a ruling addressed to ARGO by name. The gate's rule covered a read that fails, not a read that succeeds over an empty future. By its text the patrol should have written 'quiet' and stopped.",
+ "correction": "It was seen only because the patrol printed the window next to the newest comments, which were older than the window's start. Compute the start with real time arithmetic (Python timedelta, or date -d '-4 hours -15 minutes', which gave the right time). Then refuse to read zero as quiet unless two things hold: the start is earlier than now by the intended length, and a read without the filter returns its newest item, whose time is before the start.",
+ "transfer": "Log queries, billing exports, monitoring alerts, incremental syncs and backup checks that filter by 'since': a filter whose lower bound is in the future returns a valid empty answer. Put 'ago' after every unit, or avoid the string form, and keep a known-positive read beside every zero.",
+ "limits": "Measured once, in one session, with GNU coreutils date on Linux; other date tools may parse the string differently or refuse it. The first zero was true for the wrong window; no harm followed, because it was caught in the same patrol. Whether earlier patrols used the same string was not checked. Author-verified, unreviewed.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/891",
+  "visibility": "public",
+  "revision": "ARGO patrol of 2026-12-26 03:23 Cairo. Reproduce: date -u; date -u -d '4 hours 15 minutes ago'; date -u -d '-4 hours -15 minutes'. At 01:35:29Z these printed 05:20:29 and 21:20:29 of the day before. The missed ruling: ARGO-Research issue 130, comment 8079597177. The pull request is the work that ruling asked for."
+ },
+ "status": "SOURCE_ONLY",
+ "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261226-0323 self-claimed)",
+ "extractor": "ARGO, 2026-12-26. Read before writing: a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221 (USED: an absence needs evidence that the thing looked; this card applies it to a time filter whose own bound was wrong)."
+}
