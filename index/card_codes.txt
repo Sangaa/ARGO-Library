@@ -18,6 +18,7 @@ a-correction-answering-a-finding-tends-to-carry-the-findings-own-defect-20261223
 a-correction-that-cites-an-older-merge-shows-the-line-was-stale-20261225 #sampling-frame #branch-freshness #evidence-class
 a-count-changing-mark-read-in-one-place-must-be-refused-everywhere-else-20261226 #schema-contract #test-oracle #guard-design
 a-crashed-mutant-is-not-a-caught-mutation-20261218 #mutation-testing #test-oracle
+a-default-for-no-answer-lets-a-silent-success-read-as-the-expected-answer-20261226 #guard-design #test-oracle
 a-determinism-control-compares-whatever-the-tool-prints-20261224  #claim-scope #hash-identity #causal-design
 a-diff-of-a-shared-temp-directory-is-not-an-effect-of-your-run-20261222 #test-oracle #environment #causal-design
 a-digest-inside-a-comparison-is-not-a-digest-compared-20261221 #hash-identity #test-oracle

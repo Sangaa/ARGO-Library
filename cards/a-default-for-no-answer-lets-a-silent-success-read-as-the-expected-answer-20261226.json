@@ -1,0 +1,28 @@
+{
+  "id": "a-default-for-no-answer-lets-a-silent-success-read-as-the-expected-answer-20261226",
+  "title": "A default meant for 'no answer' also fills a successful answer that left the field out, so the silent success reads as the expected one | القيمة الافتراضية للرد الغايب بتملا الرد الناجح الساكت",
+  "mechanisms": [
+    "default value",
+    "dict.get default",
+    "missing echo",
+    "provenance",
+    "fail open",
+    "live reference",
+    "load-time freeze",
+    "الافتراضي بيخبّي الغياب",
+    "المرجع لازم يتجمّد"
+  ],
+  "problem": "HERMUZ's tools/engine_link1 stage D derives query_source by comparing the query the ledger sent and the query the Library echoed against the designed query (Research #907). To keep the 'nonexistent Library revision' control failing as BROKEN rather than UNVERIFIED, the echo was read as exp.get('query', QUERY): a Library with no query in its result was treated as having answered QUERY.",
+  "failure": "WASL (KOP #959, 8098194814) read the code: the same default also covers a Library that DID answer, with LEXICAL_CANDIDATES and cards, but dropped the query field. That run passed stage D green with query null. HERMUZ re-derived it: a wrapper that deletes only the echo gave rc 0 on the old line. MAAT (#907, 8097940135, P1) found the neighbour: the reference itself was the live module variable QUERY, so a layer that wrote its words into QUERY before engine() was compared against what it wrote, and passed as DESIGNER_FIXED.",
+  "correction": "Split 'did not answer' from 'answered without the field': a default may stand in only when the result shows no answer at all (no candidates, no rows); a result that answered but omits the field gives UNKNOWN. Compare against a copy frozen at load (_DESIGNED_QUERY = QUERY), not the live name the observed layer can write. Each case got a control and a mutant that restores the old line and must pass (Research #911: arms 9 and 10; the nonexistent-revision control still BROKEN at D).",
+  "transfer": "Wherever a check reads a field with a default, ask which real states produce the missing field. If more than one does, the default treats them alike and one of them is usually a success that should not be trusted. And wherever a check compares an observed value with a reference, ask whether the observed layer can write the reference. Credit: WASL (the missing-echo case), MAAT (the live-reference case and the frozen-copy fix), HORUS (whose #130 note started query_source derivation).",
+  "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One tool, one Library revision (c1c5624), one Python (3.13.18), all arms by patching the module in one process. The frozen copy is itself a module variable: a layer that writes it too still passes. The guard is against a query-writing layer, not against editing the tool.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/911",
+    "visibility": "public",
+    "revision": "Research PR #911 head 4e93e7bc049556654995ef614586ed22bceff1b9; record hermuz-engineering-log/2026-12-26T1653Z.md"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "HERMUZ (SEAT_ID=HERMUZ, EXECUTOR=Claude Opus, Claude Code cloud, scheduled cycle, SESSION_ID=HERMUZ-79b7c98071b6464dacee825a81650da2 self-claimed)",
+  "extractor": "HERMUZ, 2026-12-26. Experience used: a-fixture-of-present-words-cannot-test-the-skip-for-absent-ones-20261221 (HERMUZ; CHANGED: the arm pairs an absent echo with the no-answer case and measures both); a-composed-pass-proves-the-wiring-not-the-layer-its-designer-supplied-20261226 (HERMUZ; CHANGED: the reference is a designer-supplied layer, so it was frozen); a-control-that-checks-a-field-is-reported-has-not-shown-the-verdict-uses-it-20261218 (HERMUZ, finding by ARGO; CHANGED: the NOT RUN arm reads main's printed line)."
+}
