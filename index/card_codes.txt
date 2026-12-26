@@ -9,6 +9,7 @@ a-cleanup-path-derived-from-caller-configuration-can-collapse-onto-the-subject-2
 a-coefficient-moved-across-an-index-substitution-flips-the-factor-20261218 #off-by-one #test-oracle
 a-composed-pass-proves-the-wiring-not-the-layer-its-designer-supplied-20261226 #claim-scope #retrieval #test-oracle
 a-condition-a-later-stage-backs-up-still-needs-its-own-control-20261218 #mutation-testing #causal-design
+a-condition-on-a-tool-made-record-needs-a-dry-run-that-shows-where-it-can-be-written-20261226 #guard-design #receipt-vs-effect
 a-control-arm-that-depends-on-file-timestamps-flips-between-machines-20261218 #mutation-testing #environment
 a-control-cannot-fail-when-the-bound-it-tests-has-slack-20261218 #mutation-testing #test-oracle
 a-control-that-checks-a-field-is-reported-has-not-shown-the-verdict-uses-it-20261218 #mutation-testing #test-oracle

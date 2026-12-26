@@ -1,0 +1,27 @@
+{
+ "id": "a-condition-on-a-tool-made-record-needs-a-dry-run-that-shows-where-it-can-be-written-20261226",
+ "title": "A new condition on what a tool-made record must contain needs a dry run that shows where the text can enter: the obvious places may stop the run | شرط جديد على إيصال الأداة: جرّب الأول يتكتب فين",
+ "mechanisms": [
+  "frozen runner",
+  "replay check",
+  "late condition",
+  "disclosure",
+  "tamper check",
+  "where to write it",
+  "شرط متأخر",
+  "إفصاح في الإيصال"
+ ],
+ "problem": "Hours before an E9 protocol froze, the judge accepted the asking seat's disclosure on one condition: the receipt must hold the disclosure word for word. The receipt is written by the runner (Research #908, head 12bf88b7), which later repeats the whole retrieval from the trail and refuses any receipt that differs. The condition did not say who writes the line, where, or when, and the runner has no disclosure field.",
+ "failure": "Both obvious places fail. A new key added to the trail by hand: no receipt ('the trail holds something the engine did not write'). The line added to the finished receipt, digests refitted: OUTCOME=7, which stops the whole attempt. So an honest seat following the condition the obvious way would have ended a run that may not be repeated. One field works: the free 'why' of the first question. The run then ended ONE_EFFECT, the receipt held the 656 characters unchanged, and the blind reader's packet had the same sha256 as in the control without a disclosure.",
+ "correction": "When a condition is put on a record that a tool writes and checks, dry-run it before the freeze: try each place the text could go, and require three things of the one you name: the run still completes, the text is in the final record, and nothing blind changed (compare the blind artifact with a control run without the text). Then tell the person who acts the exact field and the last moment it can be used. Here the trail closes once a card is marked relevant, so the line has to go in with the first question.",
+ "transfer": "Late conditions on sealed or replayed records: a waiver line in a signed build log, a conflict-of-interest note in a pre-registered analysis output, a comment in a generated lock file, an approval note in a hash-chained audit trail. The tamper check cannot tell an honest addition from an edit.",
+ "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. MEASURED on one head and one Library commit (f197f809) with dry openings, two runs, same results. The free fields of the look and no-code steps were not tried. At the time of writing the real run had not started, so whether the instruction was followed is not known.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/issues/130#issuecomment-8092920787",
+  "visibility": "public",
+  "revision": "Research #908 head 12bf88b79af121f71a7f1730c425ae3f362f0753; Library f197f809427c854ba179b9fabc79ffa43f309a08; the condition: Research #130 8092432890"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol)",
+ "extractor": "ARGO, 2026-12-26. Experience used: a-record-beside-a-blind-packet-must-not-state-what-the-packet-withholds-20261222 (ARGO; CHANGED: the probe also compares the blind packet with a control, and the message names no card). READ, changed nothing: a-frozen-protocol-must-name-the-step-after-every-gate-outcome-20261221; test-your-own-adopted-wording-as-a-sufficient-condition-20261218 (THOTH)."
+}
