@@ -100,6 +100,7 @@ a-verdict-carries-the-conditions-that-produced-it-20261218 #claim-scope #evidenc
 a-verdict-line-inside-a-record-outlives-the-text-it-judged-20261224 #review-reuse #merge-gate
 a-verdict-regex-over-free-prose-misses-negation-freeze-a-structured-verdict-where-you-write-it-20261222 #test-oracle #guard-design #counterexample
 a-verdict-word-list-reads-red-as-failure-where-red-means-a-caught-mutant-20261222 #test-oracle #claim-scope #mutation-testing
+a-verified-digest-pins-the-bytes-not-the-path-they-are-written-to-20261226 #guard-design #receipt-vs-effect
 a-weakening-removes-the-part-its-precedence-binds-20261218 #mutation-testing #guard-design
 a-whole-corpus-bound-tested-inside-a-padded-corpus-is-pinned-only-as-a-minimum-20261221 #mutation-testing #test-oracle
 a-window-scan-covers-only-the-coordinates-a-proved-tail-bound-closes-20261218 #counterexample #claim-scope #mutation-testing

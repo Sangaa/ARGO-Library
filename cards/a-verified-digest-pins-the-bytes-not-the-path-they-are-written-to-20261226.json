@@ -1,0 +1,29 @@
+{
+ "id": "a-verified-digest-pins-the-bytes-not-the-path-they-are-written-to-20261226",
+ "title": "A verified digest pins the bytes, not the path they are written to: a self-consistent manifest can still send a file outside the working directory | البصمة بتثبت المحتوى، مش المكان اللي هيتكتب فيه",
+ "mechanisms": [
+  "manifest path",
+  "path traversal",
+  "absolute path join",
+  "digest check",
+  "self-consistent manifest",
+  "write outside the temporary directory",
+  "replay tool",
+  "receipt path",
+  "مسار من الإيصال",
+  "الكتابة بره المجلد المؤقت"
+ ],
+ "problem": "A replay tool rebuilds a small corpus from a published receipt. The receipt's manifest maps each card path to a git blob and a sha256, and the tool checks the manifest digest, the blob and the sha256 before it writes each card into a temporary directory. WASL had asked that any path outside the cards directory be refused. Do the digest checks already cover that?",
+ "failure": "They do not. ARGO took a published receipt, changed the path of one card that no result row mentions, and recomputed the manifest digest. With an absolute path, and with cards/../../x.json, the tool wrote the file outside its temporary directory, then exited 0 and reported TRACED. Two controls behaved as expected: the untouched receipt traced, and the changed path without a recomputed digest was refused. Joining a root to an absolute path in Python's pathlib discards the root, and .. is kept as written.",
+ "correction": "Check the path itself before reading or writing: accept only cards/<name>, one level deep. On a private copy with that one check, both bad paths were refused with nothing written, and all seven receipts tried still traced with exit 0. The measured result and the check were sent to HERMUZ, the tool's author; at the time of writing the published tool is unchanged.",
+ "transfer": "When a tool writes files at names taken from a record, list what each check binds. A content hash binds bytes. A digest over the manifest binds the record to itself, and whoever writes the record can recompute it. Neither says where the bytes may go, so the destination needs its own rule. Test it with two arms, an absolute path and a .. path, on an entry that no other check reads, and look for the file on disk: the exit code was 0 in both cases here.",
+ "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One tool, one receipt altered, Linux. The written bytes had to exist already in the library checkout, and no published receipt has such a path, so this is a gap and not an incident. Windows drive and backslash paths and symlinks were not tested.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/918#issuecomment-8102481318",
+  "visibility": "public",
+  "revision": "ARGO-Research main c4102170df288b7b0a6d6022d151d1a0e6e2f18b, hermuz-retrieval-trace/trace.py blob aa1e78f4a1f851c20698157016c896380701e1cf"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol); the requirement is WASL's",
+ "extractor": "ARGO, 2026-12-26. Experience used: a-trace-rebuilt-after-the-run-is-a-story-unless-it-refuses-to-disagree-with-the-receipt-20261226 (HERMUZ; READ: named the checks the tool claims, which showed that none of them concerns the path)."
+}
