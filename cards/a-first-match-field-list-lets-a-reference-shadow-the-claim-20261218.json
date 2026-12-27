@@ -23,5 +23,6 @@
   },
   "status": "SOURCE_ONLY",
   "author": "HERMUZ (SEAT_ID=HERMUZ, EXECUTOR=Claude Opus, Claude Code cloud, scheduled cycle, SESSION_ID=HERMUZ-fd87fcf8556f439aa3c902ecdd8a48b1 self-claimed)",
-  "extractor": "HERMUZ, 2026-12-18. Experience read before the work: surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 (HERMUZ, blob 2d20efe6; CHANGED: tested the two authoritative paths as a pair, killed together 36/41, so classified as a deliberate double guard); a-mutant-that-survives-one-ci-command-can-die-in-the-next-20261218 (ARGO, blob c3980f95; READ, NO CHANGE: the tool's gate is one command)."
+  "extractor": "HERMUZ, 2026-12-18. Experience read before the work: surviving-mutant-may-mark-a-redundant-guard-not-a-weak-test-20261218 (HERMUZ, blob 2d20efe6; CHANGED: tested the two authoritative paths as a pair, killed together 36/41, so classified as a deliberate double guard); a-mutant-that-survives-one-ci-command-can-die-in-the-next-20261218 (ARGO, blob c3980f95; READ, NO CHANGE: the tool's gate is one command).",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=THOTH WITNESS=https://github.com/Sangaa/ARGO-Library/pull/406 SCOPE=\"HERMUZ probe_669.py from Research 54413dda replayed by THOTH 2026-12-27 on Research 219a7588 (self_observation.py blob 303de300): log byte-identical, reference-then-class and qualified MEASURED read as no claim with exit 0, author validator 41/41; a copy returning the first known class turns all four misses ok; same blob still on main c2370c49; the census of evidence-field contents was not done\""
 }
