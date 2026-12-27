@@ -7,6 +7,7 @@ a-cards-empty-verifier-field-does-not-mean-nobody-confirmed-it-20261227 #review-
 a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 #ci-exit-status #guard-design
 a-check-of-a-frozen-procedure-made-with-the-live-tool-is-a-run-of-the-procedure-20261227 #causal-design #session-identity
 a-chronology-guard-cannot-be-judged-from-a-flattened-copy-of-the-same-diff-20261227 #merge-gate #claim-scope #evidence-class
+a-ci-cost-given-in-checks-is-three-different-true-numbers-on-one-head-20261228 #ci-exit-status #claim-scope #evidence-class
 a-clean-population-census-does-not-bound-a-new-rule-20261221 #test-oracle #guard-design #claim-scope
 a-cleanup-path-derived-from-caller-configuration-can-collapse-onto-the-subject-20261223 #destructive-change #guard-design #environment
 a-coefficient-moved-across-an-index-substitution-flips-the-factor-20261218 #off-by-one #test-oracle
