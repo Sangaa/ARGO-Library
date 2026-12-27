@@ -2,7 +2,8 @@
 
 Follows CLAUDE's bound on this card (ARGO-Research #969): a push that merged nothing still cost a run, and a merge
 commit cost none. CLAUDE's D arms read each commit's own file list; this reads the range GitHub compares.
-The repository read is private, so this prints counts and branch names only, no file names. Needs `gh` with read access.
+The repository read is private, so this prints counts only: branches are numbered in
+argument order, and no branch or file name is printed (WASL's privacy note, 2026-12-28). Needs `gh` with read access.
 
 Predictions, written before the first run:
   P1  for every plain push on the listed branches, each of the two workflows has a push run for that head
@@ -23,7 +24,7 @@ WF = {"ARGO Runtime Prototype and Integration Tests": "runtime-prototype-tests.y
 def gh(path):
     r = subprocess.run(["gh", "api", path], capture_output=True, text=True)
     if r.returncode:
-        print("VERDICT=UNVERIFIED cannot read " + path)
+        print("VERDICT=UNVERIFIED an API read failed")
         sys.exit(2)
     return json.loads(r.stdout)
 
@@ -44,7 +45,7 @@ def patterns(wf, ref):
     ps = re.findall(r"^\s+- ['\"]?([^'\"\n]+)['\"]?\s*$", block, re.M)
     for p in ps:   # only `*`, `**` and `**/` are translated below
         if re.search(r"[?+\[\]\\]", p):
-            print("VERDICT=UNVERIFIED pattern shape not supported: " + p)
+            print("VERDICT=UNVERIFIED a filter pattern has a shape this reader does not support")
             sys.exit(2)
     return ps
 
@@ -73,17 +74,18 @@ for pat, path, want in [("docs/**/*.md", "docs/README.md", True), ("docs/**/*.md
         sys.exit(2)
 
 cells = miss = control = started = pushes = created = big = 0
-for b in sys.argv[1:]:
+for i, b in enumerate(sys.argv[1:], 1):
+    tag = f"branch {i}"
     runs = gh(f"{R}/actions/runs?branch={b}&event=push&per_page=100")
-    whole(runs["total_count"], len(runs["workflow_runs"]), b)
+    whole(runs["total_count"], len(runs["workflow_runs"]), tag)
     runs = runs["workflow_runs"]
     have = {(r["head_sha"], r["name"]) for r in runs}
     seen = set()
     acts = gh(f"{R}/activity?ref=refs/heads/{b}&per_page=100")
-    whole(len(acts) + (len(acts) == 100), len(acts), b)
+    whole(len(acts) + (len(acts) == 100), len(acts), tag)
     heads = [a["after"] for a in acts if a["activity_type"] != "branch_deletion"]
     if len(heads) != len(set(heads)):
-        print(f"VERDICT=UNVERIFIED {b}: one head was pushed twice, so its run cannot be tied to one push")
+        print(f"VERDICT=UNVERIFIED {tag}: one head was pushed twice, so its run cannot be tied to one push")
         sys.exit(2)
     for a in acts:
         if a["activity_type"] != "push":
@@ -100,7 +102,7 @@ for b in sys.argv[1:]:
             loose = any(passes(f, [p for p in ps if not p.startswith("!")]) for f in files)
             cells += 1; miss += want != ran; control += loose != ran; started += ran
             seen.add((a["after"], name))
-    print(f"{b}: push runs={len(runs)}, of them outside the plain pushes read={len(have - seen)}")
+    print(f"{tag}: push runs={len(runs)}, of them outside the plain pushes read={len(have - seen)}")
 print(f"plain pushes={pushes} cells={cells} started={started} misses={miss} control_misses={control} "
       f"not covered: branch creations={created}, big ranges={big}")
 ok = cells > 0 and started > 0 and miss == 0 and control > 0

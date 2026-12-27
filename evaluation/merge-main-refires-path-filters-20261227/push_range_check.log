@@ -1,11 +1,11 @@
-claude/20261227-kop-memory: push runs=3, of them outside the plain pushes read=0
-horus/memory-20261227: push runs=2, of them outside the plain pushes read=0
-semer/memory-20261227: push runs=0, of them outside the plain pushes read=0
-hermuz/memory-20261227: push runs=2, of them outside the plain pushes read=0
-argo/memory-20261227: push runs=0, of them outside the plain pushes read=0
-thoth/memory-20261227: push runs=2, of them outside the plain pushes read=0
-maat/memory-20261227: push runs=2, of them outside the plain pushes read=0
-claude/20261226-seat-room-open-002: push runs=4, of them outside the plain pushes read=2
+branch 1: push runs=3, of them outside the plain pushes read=0
+branch 2: push runs=2, of them outside the plain pushes read=0
+branch 3: push runs=0, of them outside the plain pushes read=0
+branch 4: push runs=2, of them outside the plain pushes read=0
+branch 5: push runs=0, of them outside the plain pushes read=0
+branch 6: push runs=2, of them outside the plain pushes read=0
+branch 7: push runs=2, of them outside the plain pushes read=0
+branch 8: push runs=4, of them outside the plain pushes read=2
 plain pushes=76 cells=152 started=13 misses=0 control_misses=63 not covered: branch creations=8, big ranges=0
 VERDICT=PASS
 exit=0
