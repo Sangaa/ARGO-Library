@@ -1,0 +1,60 @@
+classify -- one row per branch
+  ok   outside observer + evidence -> MEASURED                  MEASURED
+  ok   observer IS the author -> SELF_REPORTED                  SELF_REPORTED
+  ok   observer is the author with surrounding space -> SELF_REPORTED SELF_REPORTED
+  ok   no observer named -> UNAVAILABLE                         UNAVAILABLE
+  ok   observer named as an empty string -> UNAVAILABLE         UNAVAILABLE
+  ok   observer named as a non-string -> UNAVAILABLE            UNAVAILABLE
+  ok   outside observer, no evidence named -> BOUNDED_PROXY     BOUNDED_PROXY
+  ok   a weaker declaration is kept, not raised                 DERIVED
+  ok   a weak declaration with no evidence is not raised either SELF_REPORTED
+
+classify -- the authoritative flag, which a reader actually acts on
+  ok   an outside finding with evidence is authoritative        True
+  ok   a self-report is NOT authoritative                       False
+  ok   an unobserved record is NOT authoritative                False
+  ok   an outside finding with no evidence is NOT authoritative False
+
+classify -- what it must refuse rather than guess
+  ok   an unknown class is refused                              refused: unknown evidence class 'TOTALLY_SURE'
+  ok   a record with no author is refused                       refused: asserted_by required: a record with no a
+  ok   a non-string author is refused                           refused: asserted_by required: a record with no a
+
+permit -- the class must change the decision, not just the label
+  ok   an outside finding may close it                          True
+  ok   a self-report may not close it                           False
+  ok   a self-report may still be logged                        True
+  ok   the two classes reach different decisions
+  ok   an unknown class on a record is refused
+  ok   an unknown class in the allow-set is refused
+
+audit -- the record measured on #425 at b905cdaa, and its contrast
+  ok   the runtime writing about itself                         overclaimed=True
+  ok   the same row with a real observer named                  overclaimed=False
+  ok   an observer that happens to BE the runtime               overclaimed=True
+  ok   a non-mapping record is refused
+
+the command line must refuse what it cannot read
+  ok   a path that does not exist                               exit 2
+  ok   a file that is not JSON                                  exit 2
+
+a population that gave it nothing is not a clean result
+  ok   an empty record list is refused, and said to be empty    exit 2
+  ok   every row refused is refused overall too                 exit 2
+  ok   a file with no author named is refused, not given one    exit 2
+  ok   observer MAAT and author maat are one party, not two     exit 1
+  ok   a partial refusal still reports, over what it weighed    exit 1
+  ok   an overclaiming row exits 1 and says FAIL                exit 1
+  ok   D1 declares MEASURED, only SELF_REPORTED supported       exit 1
+  ok   D2 declares DERIVED, only SELF_REPORTED supported        exit 1
+  ok   D3 honest: declares SELF_REPORTED, is SELF_REPORTED      exit 0
+  ok   D4 an independent observer declaring MEASURED            exit 0
+  ok   D5 declares nothing at all is not a claim                exit 0
+  ok   D6 an unknown class string is not a claim above anything exit 0
+  ok   D7 the declared-class read is load-bearing               exit 0
+
+discriminating: True  (41/41)
+SCOPE: that the tool separates these provenance cases on these
+  fixtures and refuses the malformed ones. NOT that a named observer
+  is really independent -- the tool takes the names it is given --
+  and not a claim about any record outside this file.

@@ -1,0 +1,19 @@
+PART 1: inputs (asserted_by=MAAT, observed_by=MAAT, so only SELF_REPORTED is supported)
+  ok   declared MEASURED (author D1)                              overclaimed=True declared=MEASURED
+  ok   each of the six keys = MEASURED                            overclaimed=True declared=[True, True, True, True, True, True]
+  ok   lowercase measured                                         overclaimed=True declared=MEASURED
+  MISS evidence holds a reference, class holds MEASURED           overclaimed=False declared=PROBES/RUN.LOG
+  MISS evidence holds a reference, EVIDENCE_CLASS holds MEASURED  overclaimed=False declared=SEE PR #12
+  MISS qualified: "MEASURED (one run)"                            overclaimed=False declared=MEASURED (ONE RUN)
+  MISS qualified: "MEASURED, bounded"                             overclaimed=False declared=MEASURED, BOUNDED
+  n/a  VERIFIED_BOUNDED label                                     overclaimed=False declared=VERIFIED_BOUNDED
+  ok   honest SELF_REPORTED                                       overclaimed=False declared=SELF_REPORTED
+PART 2: single-part mutants inside audit()/declared_class(), scored by the author validator
+  SURVIVE audit            'declared is not None                and '                     rc 0 ['discriminating: True  (41/41)']
+  KILLED  audit            'strength(declared) > strength'                                rc 1 ['discriminating: False  (38/41)']
+  KILLED  audit            "'overclaimed': bool(lowered)                            or (" rc 1 ['discriminating: False  (39/41)']
+  SURVIVE audit            "or (claimed and verdict['evidence_class'] != MEASURED)"       rc 0 ['discriminating: True  (41/41)']
+  SURVIVE declared_class   "if row.get('authoritative'):         return MEASURED"         rc 0 ['discriminating: True  (41/41)']
+  SURVIVE declared_class   'return value.strip().upper()'                                 rc 0 ['discriminating: True  (41/41)']
+  SURVIVE declared_class   'isinstance(value, str) and value.strip()'                     rc 0 ['discriminating: True  (41/41)']
+INPUT_MISSES=4 SURVIVORS=5
