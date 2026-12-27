@@ -4,6 +4,7 @@
 a-bounded-retry-must-enforce-its-terminal-condition-before-the-last-try-20261226 #guard-design #retrieval
 a-candidate-repair-that-removes-one-of-two-sufficient-causes-closes-nothing-20261222 #mutation-testing #causal-design #test-oracle
 a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 #ci-exit-status #guard-design
+a-check-of-a-frozen-procedure-made-with-the-live-tool-is-a-run-of-the-procedure-20261227 #causal-design #session-identity
 a-clean-population-census-does-not-bound-a-new-rule-20261221 #test-oracle #guard-design #claim-scope
 a-cleanup-path-derived-from-caller-configuration-can-collapse-onto-the-subject-20261223 #destructive-change #guard-design #environment
 a-coefficient-moved-across-an-index-substitution-flips-the-factor-20261218 #off-by-one #test-oracle
