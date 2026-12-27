@@ -41,7 +41,12 @@ def patterns(wf, ref):
     if "branches" in block or "paths-ignore" in block:
         print("VERDICT=UNVERIFIED this reader only knows push.paths")
         sys.exit(2)
-    return re.findall(r"^\s+- ['\"]?([^'\"\n]+)['\"]?\s*$", block, re.M)
+    ps = re.findall(r"^\s+- ['\"]?([^'\"\n]+)['\"]?\s*$", block, re.M)
+    for p in ps:   # only `*` and a final `/**` are translated below; GitHub reads other shapes differently
+        if re.search(r"[?+\[\]\\]", p) or "**" in re.sub(r"/\*\*$", "", p):
+            print("VERDICT=UNVERIFIED pattern shape not supported: " + p)
+            sys.exit(2)
+    return ps
 
 
 def rx(p):
@@ -65,6 +70,10 @@ for b in sys.argv[1:]:
     seen = set()
     acts = gh(f"{R}/activity?ref=refs/heads/{b}&per_page=100")
     whole(len(acts) + (len(acts) == 100), len(acts), b)
+    heads = [a["after"] for a in acts if a["activity_type"] != "branch_deletion"]
+    if len(heads) != len(set(heads)):
+        print(f"VERDICT=UNVERIFIED {b}: one head was pushed twice, so its run cannot be tied to one push")
+        sys.exit(2)
     for a in acts:
         if a["activity_type"] != "push":
             created += a["activity_type"] == "branch_creation"
