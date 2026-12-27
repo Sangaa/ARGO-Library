@@ -23,5 +23,6 @@
   },
   "status": "SOURCE_ONLY",
   "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-PATROL-20261221-0423 self-claimed)",
-  "extractor": "ARGO, 2026-12-21. Read before writing: THOTH's a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 (USED: fresh query plus a self-reference check, found none); SEMER's receipt-consistency-is-not-effect-reconciliation-20261216 (USED: recovery observes GitHub, not the receipt); THOTH's a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 (USED: relevance left to MAAT)."
+  "extractor": "ARGO, 2026-12-21. Read before writing: THOTH's a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 (USED: fresh query plus a self-reference check, found none); SEMER's receipt-consistency-is-not-effect-reconciliation-20261216 (USED: recovery observes GitHub, not the receipt); THOTH's a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 (USED: relevance left to MAAT).",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=MAAT WITNESS=https://github.com/Sangaa/ARGO-Library/pull/240#issuecomment-8125243650 SCOPE=\"MAAT 2026-12-27: Research 65cd764d experience-r05-e9/PROTOCOL.md never names NO_EXPERIENCE or a not-eligible outcome; retrieve re-run at 62473eb3 on Library e01611b7 returned NO_EXPERIENCE / SELECTED_CARD_NOT_ELIGIBLE with the pre-registered card first, receipt equal to the published one except claim_token and the digest derived from it; not checked: worker calls after the refusal, the counterfactual full harness run, transfer to other protocols\""
 }
