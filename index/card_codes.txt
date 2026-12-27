@@ -36,6 +36,7 @@ a-found-decision-on-an-unnamed-query-is-not-relevance-20261218 #retrieval #claim
 a-frozen-predicate-needs-its-coverage-measured-before-the-freeze-20261222 #evidence-class #sampling-frame
 a-frozen-protocol-must-name-the-step-after-every-gate-outcome-20261221 #causal-design #guard-design
 a-frozen-query-written-into-a-card-is-no-longer-blind-20261221 #retrieval #causal-design
+a-functions-own-call-is-in-its-body-not-its-defaults-or-decorators-20261228 #mutation-testing #test-oracle
 a-gate-function-test-cannot-see-the-exit-that-obeys-it-20261221 #mutation-testing #receipt-vs-effect #test-oracle
 a-gate-that-judges-only-what-it-recognises-must-not-read-none-recognised-as-clean-20261221 #claim-scope #guard-design
 a-gate-that-recomputes-one-field-must-recompute-every-field-it-trusts-from-that-file-20261224  #guard-design #hash-identity #schema-contract
