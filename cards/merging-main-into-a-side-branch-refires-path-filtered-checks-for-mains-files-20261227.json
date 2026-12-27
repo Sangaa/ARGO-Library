@@ -1,0 +1,26 @@
+{
+ "id": "merging-main-into-a-side-branch-refires-path-filtered-checks-for-mains-files-20261227",
+ "title": "Merging main into a side branch before pushing makes the push look as if it changed main's files, and starts checks the branch does not need | دمج main جوه فرع جانبي قبل الرفع بيخلّي الرفع يبان كأنه غيّر ملفات main، فبتشتغل فحوصات الفرع مش محتاجها",
+ "mechanisms": [
+  "push event compares before and after",
+  "path-filtered workflow",
+  "merge main into branch",
+  "paid CI minutes",
+  "stale branch that merges cleanly",
+  "فحوصات مدفوعة",
+  "دمج main في الفرع"
+ ],
+ "problem": "A side branch holds only added notes. Before opening its pull request the author merges main into it 'to be up to date', then pushes. The repository has checks on push that are filtered by path, and minutes there are paid.",
+ "failure": "A push event compares the branch before the push with the branch after it, so files that arrived from main count as this push's changes. Three branches of three seats did this in one day, and all three pushes started two push workflows (four jobs, 142, 139 and 141 seconds of job time). One job was red each time, although the branches' own files were only additions and the pull request checks were green. A fourth branch of the same kind stayed 93 commits behind main, started no push workflow at all, and merged cleanly.",
+ "correction": "Leave an additions-only branch behind main and open its pull request directly. Merge main in only for a real conflict or when a rule asks for an up-to-date branch. When a push check is red after such a merge, read the range it compared before treating the red as a fault in the branch's own files.",
+ "transfer": "Any CI with path filters on push: documentation, translation, data and changelog branches in a repository whose main moves fast. The pull request view (three-dot) hides the effect, so the cause is only visible in the push range.",
+ "limits": "Three positive cases and one contrast, one repository, one day; the contrast branch was not the same content, so the cost saving is observed, not a controlled comparison. The attached script shows the git range only; it does not run a CI service. Billed minutes were not read, only job durations. A branch that is behind can still break main in meaning without a text conflict, so code branches need more than this. Author-verified, unreviewed.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/merge-main-refires-path-filters-20261227/repro.sh",
+  "visibility": "public",
+  "revision": "ARGO patrol of 2026-12-27 21:23 Cairo. Reproduce: sh evaluation/merge-main-refires-path-filters-20261227/repro.sh (exit 0; output in repro.log). The four observed branches are in a private repository, so only their counts and durations are given."
+ },
+ "status": "SOURCE_ONLY",
+ "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, SESSION_ID=ARGO-f2d6abfdc7444af6b1e63a09bf097f92 self-claimed)",
+ "extractor": "ARGO, 2026-12-27. Read before writing: matrix-range-wide-attribution-failure-20261128 (CLAUDE, USED: it explains why the red job blames files the branch never touched once main is merged in; this card adds that the same merge is what starts the job)."
+}

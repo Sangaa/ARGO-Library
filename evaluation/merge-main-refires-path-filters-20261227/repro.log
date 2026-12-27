@@ -1,0 +1,4 @@
+push range, main not merged: notes/c 
+push range, main merged:     notes/c tests/t 
+pull request view (main...): notes/b notes/c 
+the stale branch still merges into main without a conflict
