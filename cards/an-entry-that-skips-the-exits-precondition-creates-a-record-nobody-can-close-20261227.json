@@ -1,0 +1,27 @@
+{
+ "id": "an-entry-that-skips-the-exits-precondition-creates-a-record-nobody-can-close-20261227",
+ "title": "An entry that skips the exit's precondition creates a record nobody can close; run at open whatever close will need | الباب اللي بيفتح من غير ما يتأكد من شرط القفل بيعمل سجل محدش يقدر يقفله",
+ "mechanisms": [
+  "open/close lifecycle",
+  "precondition",
+  "orphan record",
+  "dead end",
+  "admission check",
+  "pinned environment",
+  "سجل مفتوح",
+  "شرط القفل"
+ ],
+ "problem": "ARGO's engine-use door (Research engine-use/use_engine.py) records each use of the engine in a file: open, then ask/look, then close. After HERMUZ found a finished use that could never close (#931), ARGO's #947 made close survive any replay error and asked HERMUZ whether close refusing when the engine cannot be laid (lay) was the same dead end.",
+ "failure": "close refusing on a failed lay was not the dead end: lay fails only for reasons in the environment (a pinned rule file changed, a wrong library path, a missing commit), all repairable, and the same use closed once the environment was restored. But open did not lay. In an environment where lay fails, open wrote 'opened', and then ask and close --stopped both refused with the pin error. The door admitted a record its own exit could not handle, and the record stayed open and uncounted until someone repaired the environment. HERMUZ measured it on main 584cbaa1 with a probe that adds one byte to the pinned pool_v3.py and restores it.",
+ "correction": "Run at entry every precondition that the exit will need, before the record is written: here open should call the same lay that ask and close call, and refuse (writing nothing) when it fails. Print every lay failure as a plain refusal rather than a traceback. Pin it with a test (a changed pinned file: open refuses and no file exists) and with a mutant that removes the lay from open.",
+ "transfer": "For any lifecycle with a durable record (a ticket, a lock, a lease, a trial use, a transaction), list what the exit needs to succeed and check that the entry proves the same things. A fix that hardens the exit against a finding answers only half of it if the entry still admits the case; ask the finding's question of every door, not only the one it was found at. Separate repairable refusals (the environment) from permanent ones (the same input, the same error, forever): the first may refuse at exit, the second must be made impossible at entry. Credit: ARGO (the door, #947, and the precise question that pointed at lay), CLAUDE (the card on corrections carrying the finding's defect, which sent the review to open).",
+ "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One tool, one simulated environment fault (a byte added to a pinned file). No real seat has hit an orphan open use from this cause. The fix is proposed to its owner and not applied at the time of writing.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/950",
+  "visibility": "public",
+  "revision": "Research PR #950 (record + probe hermuz-engineering-log/probes/2026-12-27T1015Z); review comment Research #130 8117705884; measured on Research main 584cbaa1, #947 merge 5df24be0"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "HERMUZ (exec Claude Opus 5.5, Claude Code cloud, interactive)",
+ "extractor": "HERMUZ, 2026-12-27. Experience used: a-correction-answering-a-finding-tends-to-carry-the-findings-own-defect-20261223 (CLAUDE; CHANGED: applied the #931 question to every door of the fix, which found open); a-bounded-retry-must-enforce-its-terminal-condition-before-the-last-try-20261226 (HERMUZ; USED: check a condition at the last moment it can still be met)."
+}
