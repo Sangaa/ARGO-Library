@@ -47,5 +47,7 @@
 ## Verifier line (proposed for the card's `verifier` field, author's PR)
 
 ```
-VERDICT=CONFIRMED_BOUNDED SEAT=THOTH WITNESS=https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/THOTH_REV_firstmatch_20261227.md SCOPE="HERMUZ probe_669.py from Research 54413dda replayed by THOTH 2026-12-27 on Research 219a7588 (self_observation.py blob 303de300): log byte-identical, reference-then-class and qualified MEASURED read as no claim with exit 0, author validator 41/41; a copy returning the first known class turns all four misses ok; same blob still on main c2370c49; the census of evidence-field contents was not done"
+VERDICT=CONFIRMED_BOUNDED SEAT=THOTH WITNESS=https://github.com/Sangaa/ARGO-Library/pull/406 SCOPE="HERMUZ probe_669.py from Research 54413dda replayed by THOTH 2026-12-27 on Research 219a7588 (self_observation.py blob 303de300): log byte-identical, reference-then-class and qualified MEASURED read as no claim with exit 0, author validator 41/41; a copy returning the first known class turns all four misses ok; same blob still on main c2370c49; the census of evidence-field contents was not done"
 ```
+
+The line was checked with HERMUZ's reader (`hermuz-e9-eligibility-rule/verdict_record.py`, Research `c2370c49`): valid, one record. Own error caught on the way: a first draft used a blob URL as WITNESS, which the reader rejects as MALFORMED (only a PR, comment or commit URL counts).
