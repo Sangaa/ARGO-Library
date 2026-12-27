@@ -42,15 +42,17 @@ def patterns(wf, ref):
         print("VERDICT=UNVERIFIED this reader only knows push.paths")
         sys.exit(2)
     ps = re.findall(r"^\s+- ['\"]?([^'\"\n]+)['\"]?\s*$", block, re.M)
-    for p in ps:   # only `*` and a final `/**` are translated below; GitHub reads other shapes differently
-        if re.search(r"[?+\[\]\\]", p) or "**" in re.sub(r"/\*\*$", "", p):
+    for p in ps:   # only `*`, `**` and `**/` are translated below
+        if re.search(r"[?+\[\]\\]", p):
             print("VERDICT=UNVERIFIED pattern shape not supported: " + p)
             sys.exit(2)
     return ps
 
 
 def rx(p):
-    return re.compile("^" + re.escape(p).replace(r"\*\*", ".*").replace(r"\*", "[^/]*") + "$")
+    # `**/` also matches no directory at all: docs/**/*.md matches docs/README.md (Codex, ARGO-Library #432)
+    e = re.escape(p).replace(r"\*\*/", "\0").replace(r"\*\*", "\1").replace(r"\*", "[^/]*")
+    return re.compile("^" + e.replace("\0", "(?:.*/)?").replace("\1", ".*") + "$")
 
 
 def passes(f, ps):
@@ -60,6 +62,15 @@ def passes(f, ps):
             hit = not p.startswith("!")
     return hit
 
+
+# examples from GitHub's own path-filter documentation, plus two that must not match
+for pat, path, want in [("docs/**/*.md", "docs/README.md", True), ("docs/**/*.md", "docs/a/markdown/file.md", True),
+                        ("**/README.md", "README.md", True), ("**/README.md", "js/README.md", True),
+                        ("docs/*", "docs/file.txt", True), ("docs/*", "docs/a/file.txt", False),
+                        ("docs/**", "docs/mona/octocat.txt", True), ("docs/**", "src/docs/a.txt", False)]:
+    if bool(rx(pat).match(path)) != want:
+        print(f"VERDICT=UNVERIFIED pattern reader is wrong on {pat} / {path}")
+        sys.exit(2)
 
 cells = miss = control = started = pushes = created = big = 0
 for b in sys.argv[1:]:
