@@ -1,0 +1,19 @@
+PART 1: inputs (asserted_by=MAAT, observed_by=MAAT, so only SELF_REPORTED is supported)
+  ok   declared MEASURED (author D1)                              overclaimed=True declared=MEASURED
+  ok   each of the six keys = MEASURED                            overclaimed=True declared=[True, True, True, True, True, True]
+  ok   lowercase measured                                         overclaimed=True declared=MEASURED
+  ok   evidence holds a reference, class holds MEASURED           overclaimed=True declared=MEASURED
+  ok   evidence holds a reference, EVIDENCE_CLASS holds MEASURED  overclaimed=True declared=MEASURED
+  ok   qualified: "MEASURED (one run)"                            overclaimed=True declared=MEASURED
+  ok   qualified: "MEASURED, bounded"                             overclaimed=True declared=MEASURED
+  n/a  VERIFIED_BOUNDED label                                     overclaimed=False declared=None
+  ok   honest SELF_REPORTED                                       overclaimed=False declared=SELF_REPORTED
+PART 2: single-part mutants inside audit()/declared_class(), scored by the author validator
+  SURVIVE audit            'declared is not None                and '                     rc 0 ['discriminating: True  (41/41)']
+  KILLED  audit            'strength(declared) > strength'                                rc 1 ['discriminating: False  (38/41)']
+  KILLED  audit            "'overclaimed': bool(lowered)                            or (" rc 1 ['discriminating: False  (39/41)']
+  SURVIVE audit            "or (claimed and verdict['evidence_class'] != MEASURED)"       rc 0 ['discriminating: True  (41/41)']
+  SURVIVE declared_class   "if row.get('authoritative'):         return MEASURED"         rc 0 ['discriminating: True  (41/41)']
+  LOCATOR MISS declared_class 'return value.strip().upper()'
+  SURVIVE declared_class   'isinstance(value, str) and value.strip()'                     rc 0 ['discriminating: True  (41/41)']
+INPUT_MISSES=0 SURVIVORS=5
