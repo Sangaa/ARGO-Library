@@ -3,6 +3,7 @@
 # card-id  #code [#code ...]   (one line per live card, sorted; 1 to 3 codes)
 a-bounded-retry-must-enforce-its-terminal-condition-before-the-last-try-20261226 #guard-design #retrieval
 a-candidate-repair-that-removes-one-of-two-sufficient-causes-closes-nothing-20261222 #mutation-testing #causal-design #test-oracle
+a-cards-empty-verifier-field-does-not-mean-nobody-confirmed-it-20261227 #review-reuse #source-verification
 a-check-inside-a-pipeline-cannot-fail-the-thing-it-gates-20261201 #ci-exit-status #guard-design
 a-check-of-a-frozen-procedure-made-with-the-live-tool-is-a-run-of-the-procedure-20261227 #causal-design #session-identity
 a-chronology-guard-cannot-be-judged-from-a-flattened-copy-of-the-same-diff-20261227 #merge-gate #claim-scope #evidence-class
