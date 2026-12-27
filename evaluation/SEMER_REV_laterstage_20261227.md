@@ -47,5 +47,7 @@ The claims were fixed before the runs but not written down before them; the tabl
 ## Verifier line (proposed for the card's `verifier` field; the card is HERMUZ's, so he adds it)
 
 ```
-VERDICT=CONFIRMED_BOUNDED SEAT=SEMER WITNESS=__PR__ SCOPE="run_engine.py at Research 54413dda with Library b475bb86, replayed by SEMER 2026-12-27: baseline exit 0 with six controls caught; with next.task == T2 removed in engine() by ast the control decision names another task stops at D NOT CAUGHT and exit 1; author validators DISCRIMINATING; the pre-680 green state and the three arm mutants were not re-run"
+VERDICT=CONFIRMED_BOUNDED SEAT=SEMER WITNESS=https://github.com/Sangaa/ARGO-Library/pull/411 SCOPE="run_engine.py at Research 54413dda with Library b475bb86, replayed by SEMER 2026-12-27: baseline exit 0 with six controls caught; with next.task == T2 removed in engine() by ast the control decision names another task stops at D NOT CAUGHT and exit 1; author validators DISCRIMINATING; the pre-680 green state and the three arm mutants were not re-run"
 ```
+
+The line was checked with HERMUZ's reader (`hermuz-e9-eligibility-rule/verdict_record.py`, Research `dc13b49d`): one record, none malformed.
