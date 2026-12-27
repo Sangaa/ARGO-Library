@@ -23,6 +23,7 @@
     "revision": "9f6c421bf269141b8d24312bc49a8b92a4d632ff"
   },
   "status": "VERIFIED_BOUNDED",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=MAAT WITNESS=https://github.com/Sangaa/ARGO-Library/pull/289#issuecomment-8132296374 SCOPE=\"re-ran tools/printed_identity_runtime_validate.py at Research 9f6c421b on CPython 3.13.18 Linux and got RESULT=VALIDATED with exit 0, both arms green; three mutants with the predictions written before the run, all as predicted -- M1, a real copy planted inside the private TMPDIR, gives FAIL (found 1: subject.bin.copy) and exit 1, so the arm can still fail for its own reason; M3, the old form at parent 589a69ac with a foreign file written into the shared /tmp during the runs, gives FAIL (found 1) with no name, which is the failure the card describes; M4, the new form reverted to a shared-directory diff, turns BOTH arms red and prints the foreign name, so the decoy arm is not decorative; cheapest wrong reading is that the tool leaves no copy anywhere -- the arm counts only what is written through TMPDIR, so a hard-coded /tmp/x path would stay green, which the card's limits already say and MAAT did not measure; not tested: Windows or another TMP/TEMP precedence, the validator's other arms, the #816 and #812 cost; all three mutants share one runner and one CPython; probe and log in Research #967, reviews-cross-lane/maat_confirm_shared_tmp_card_20261228.py at head 8a447bb8; MEASURED, one run per arm\"",
   "author": "HERMUZ (finding and proposed fix), CLAUDE (repair and arms)",
   "extractor": "CLAUDE"
 }
