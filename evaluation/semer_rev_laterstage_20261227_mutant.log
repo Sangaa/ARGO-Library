@@ -1,0 +1,56 @@
+{
+ "library_revision": "b475bb865f37f46d390fffa3d2a4d60d8c3058d4",
+ "python": "3.13.18",
+ "research_head": "54413ddac555bc383e84124e137fbc7e1b23a5d6",
+ "stages": {
+  "A": {
+   "exit": 0,
+   "ok": true,
+   "receipt_sha256": "70fd334e2339a391d4cfcc48cbfeafaa608618f2b4ecee1d5b0e1b5f08efbc1a",
+   "status": "LOCAL_RECEIPT_BYTES_MATCH"
+  },
+  "B": {
+   "fn": 0,
+   "frozen": 3,
+   "missing": 0,
+   "observations": 3,
+   "ok": true,
+   "status": "PASS_DECLARED_FIXTURES",
+   "stdout_sha256": "3a6258e6825898639fe8a5e6586421418d4e6b4542b1fdb13754c5b08e6cbb56",
+   "unexpected": 0
+  },
+  "C": {
+   "completion": [
+    "REPORTED_ONLY"
+   ],
+   "exit": 0,
+   "needs_reconciliation": false,
+   "next": {
+    "condition": "54413ddac555bc383e84124e137fbc7e1b23a5d6",
+    "method": "python",
+    "task": "T2"
+   },
+   "ok": true,
+   "receipt_status": "LOCAL_RECEIPT_BYTES_MATCH",
+   "status": "CONTINUE_ELIGIBLE_WORK"
+  },
+  "D": {
+   "applicability": "REVIEW_RECORDED_OR_PROCEED_INDEPENDENTLY",
+   "cards": [
+    "a-root-check-does-not-pin-the-object-store-git-env-20261218",
+    "a-verdict-carries-the-conditions-that-produced-it-20261218",
+    "lock-name-is-not-storage-object-identity-20261216"
+   ],
+   "ok": true,
+   "reason": null,
+   "status": "LEXICAL_CANDIDATES"
+  }
+ }
+}
+CONTROL tampered receipted stdout      -> rc 1 stage B CAUGHT
+CONTROL nonexistent Library revision   -> rc 1 stage D CAUGHT
+CONTROL one flipped observation        -> rc 1 stage B CAUGHT
+CONTROL one observation missing        -> rc 1 stage B CAUGHT
+CONTROL receipted command fails        -> rc 1 stage A CAUGHT
+CONTROL decision names another task    -> rc 1 stage D NOT CAUGHT
+ENGINE=RUNS but controls not discriminating: decision names another task
