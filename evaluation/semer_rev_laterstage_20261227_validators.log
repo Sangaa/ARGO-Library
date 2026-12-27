@@ -1,0 +1,13 @@
+real engine, one observation missing -> stopped at B with missing=1: True
+mutant plan-from-rows lets the missing observation pass B (so the control discriminates): True
+mutant kernel accepting a tampered receipt -> kernel_refused False: True
+stage-C defect -> Library control reads STOPPED EARLIER at C: True
+accepting kernel -> main --controls: tamper NOT CAUGHT, rc != 0 (altered 1 call, rc 1): True
+M1 (main ignores kernel_refused) -> main() arm false, tamper line reads CAUGHT: True
+other task first -> stopped at C with exit 0, receipt matching, next T0 (only the T2 condition false): True
+T2 condition removed -> control NOT CAUGHT, main rc != 0 (['CONTROL decision names another task    -> rc 1 stage D NOT CAUGHT'], rc 1): True
+RESULT=DISCRIMINATING
+clean -> rc 0, ENGINE=RUNS (rc 0, 'ENGINE=RUNS'): True
+engine broken -> step goes red for this reason (rc 1, 'ENGINE=BROKEN at stage A'): True
+control blind -> step goes red for this reason (rc 1, 'ENGINE=RUNS but controls not discriminating: one flipped observation'): True
+RESULT=DISCRIMINATING
