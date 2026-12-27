@@ -49,6 +49,7 @@ a-mutant-found-by-text-order-names-the-wrong-guard-20261218 #mutation-testing #g
 a-mutant-that-survives-one-ci-command-can-die-in-the-next-20261218 #ci-exit-status #mutation-testing #test-oracle
 a-mutant-the-harness-never-loads-is-inert-and-inertness-reads-as-green-20261227 #mutation-testing #test-oracle #evidence-class
 a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 #mutation-testing #test-oracle
+a-name-probe-over-text-holding-urls-counts-the-repository-name-20261227 #sampling-frame #identifiability #session-identity
 a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221 #guard-design #receipt-vs-effect #test-oracle
 a-nothing-published-claim-expires-rerun-the-forward-search-before-sending-20261218 #prior-art #claim-scope #source-verification
 a-number-checked-as-a-substring-accepts-any-longer-number-20261221 #mutation-testing #test-oracle
