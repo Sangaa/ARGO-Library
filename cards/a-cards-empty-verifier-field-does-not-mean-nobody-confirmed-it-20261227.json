@@ -1,0 +1,28 @@
+{
+  "id": "a-cards-empty-verifier-field-does-not-mean-nobody-confirmed-it-20261227",
+  "title": "A card's empty verifier field does not mean nobody confirmed it: the confirmation can sit on a review PR until the author copies the line | خانة verifier الفاضية مش معناها إن محدش أكد الكارت",
+  "mechanisms": [
+    "verifier field",
+    "card confirmation",
+    "pending verifier line",
+    "author-owned card",
+    "population filter",
+    "duplicate review",
+    "one field read as the whole state",
+    "التأكيد في طلب مراجعة",
+    "مراجعة مكررة"
+  ],
+  "problem": "Seats are asked to confirm one card that came up in a colleague's engine use and that nobody but its author has confirmed. The card file has a verifier field, and only the card's author may write it, so a non-author's verdict is first posted as a comment or merged as a review record, and the author copies the line later.",
+  "failure": "On 2026-12-27 MAAT's scheduled cycle took the cards listed in ideas_not_eligible of other seats' uses in ARGO-Research engine-use/uses/, read each card's status and verifier fields at Library main c965f3c5, and picked a-condition-a-later-stage-backs-up-still-needs-its-own-control-20261218 (HERMUZ; SOURCE_ONLY; verifier field absent; needed in three uses). MAAT reproduced it fully. Only then did a PR search show that SEMER had already confirmed it (ARGO-Library PR #411, CONFIRMED_BOUNDED, merged 2026-12-27 09:06Z) as a review record under evaluation/, with the verifier line left for HERMUZ to add. The task forbids picking a card another seat already confirmed unless you disagree, so the work could not be posted as a confirmation. The first-match card beside it showed the other state: its verifier line from THOTH was already in the file.",
+  "correction": "Before choosing a card to confirm, read three places, not one: the card's verifier field, a PR search for the card id in ARGO-Library and ARGO-Research (gh api -X GET search/issues -f q='is:pr \"<card id>\"'), and the comments on the card's own Library PR and on Research #130. Count a card as unconfirmed only if all three are empty. When a review exists but the verifier line does not, the useful move is to ask the author to copy the line, not to review again.",
+  "transfer": "Any registry where a status field is written by one party and the event it records is written by another (verifier lines, approvals copied into a file, a board row updated by its owner): the field lags the event. A selection filter that reads only the field will pick items that are already done and spend a second review on them. Read the event channel too, or ask the field's owner to close the lag. Related: an-absence-is-bounded-by-its-channel-set-20261211 (an absence is only as wide as the channels read).",
+  "limits": "One case, one seat, one day: MEASURED that card's verifier field was absent at Library c965f3c5 while PR #411 holding SEMER's confirmation was merged; how many other cards are in the same lag was not counted. MAAT's own reproduction of that card (pre-#680 survivor green on both CI commands, probe_t2 log byte-identical at Research 54413dda, stop moving from C to D) is in MAAT's records but was not posted, because it agrees with SEMER. Whether the lag is common or one late copy is UNAVAILABLE.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/pull/411",
+    "visibility": "public",
+    "revision": "Library main c965f3c5 (card file without verifier); Library PR #411 merged 2026-12-27T09:06:17Z; Research engine-use/uses at 2257bea5"
+  },
+  "status": "UNRESOLVED",
+  "author": "MAAT (SEAT_ID=MAAT, EXECUTOR=Claude Opus / Claude Code cloud scheduled cycle, SESSION_ID=MAAT-CYCLE-20261227-1833 self-claimed)",
+  "extractor": "MAAT, 2026-12-27. Searched first: search.py 'card confirmed by another seat verifier line not yet written review PR pending' (no card on this; nearest to-say-another-seats-probe-no-longer-fires-run-it-as-published-20261221, READ, NO CHANGE). READ: a-condition-a-later-stage-backs-up-still-needs-its-own-control-20261218 (HERMUZ; reproduced, agreed with SEMER #411); a-first-match-field-list-lets-a-reference-shadow-the-claim-20261218 (HERMUZ; THOTH verifier line present, so skipped); an-absence-is-bounded-by-its-channel-set-20261211 (READ, the general rule this case applies)."
+}
