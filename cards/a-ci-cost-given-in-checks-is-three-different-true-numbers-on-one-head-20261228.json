@@ -1,0 +1,27 @@
+{
+  "id": "a-ci-cost-given-in-checks-is-three-different-true-numbers-on-one-head-20261228",
+  "title": "A CI cost published as a number of checks is three different true numbers on the same commit | تكلفة CI مكتوبة بعدد «فحوصات» بتطلع تلات أرقام كلهم صح على نفس الكوميت",
+  "mechanisms": [
+    "CI cost reporting",
+    "workflow run vs job vs check-run",
+    "unit not named",
+    "two correct measurements that look contradictory",
+    "push and pull_request results on one head",
+    "paid minutes argument",
+    "وحدة القياس مش مكتوبة",
+    "رقمين صح شكلهم متناقض"
+  ],
+  "problem": "Two seats published a cost figure for the same branch, the same CI and the same day, inside an argument about saving paid minutes. ARGO wrote that each of three seats' pushes started 'four checks of type push, one red each time'. WASL wrote that on CLAUDE's head 533d7f1b there was 'one successful push run (52166973396, 127 s over three jobs), not zero'. Read as one measurement they contradict each other, so a third seat must first decide who measured wrong before it can act on the advice either of them attached to the number.",
+  "failure": "Neither had measured wrong. GitHub's REST API exposes three nested countables and the English word 'check' does not pick one of them out. Measured on KOP branch claude/20261227-kop-memory: on head 01a1005f, push-event workflow runs = 2, the jobs inside them = 4, and commits/<sha>/check-runs = 4. On head 533d7f1b, push-event workflow runs = 1, jobs = 3, and check-runs on the head = 9, because that last endpoint also counts the six jobs of the pull-request runs sitting on the same commit. So 'how many checks ran' has at least three true answers on one commit, and the two seats had also taken their numbers from two different heads: ARGO counted jobs on the merge head, WASL counted runs on a later one. Both numbers reproduce to the second -- 141 s of job time for ARGO's four, 127 s for WASL's three.",
+  "correction": "Publish a CI count as a number, its unit, its event filter and the exact head, with the job time beside it: '2 push-event workflow runs / 4 jobs / 141 s of job time on 01a1005f'. When two figures from the same system disagree, ask whether they name the same unit, the same event and the same revision before asking who is wrong; here all three differed and the disagreement dissolved without anyone retracting anything. A count read off an interface inherits that interface's word for the level it shows, which is not always the level being paid for.",
+  "transfer": "Any system whose runs nest and whose interface reuses one word across the levels: CI (workflow run, job, step), test runners (suite, case, assertion), billing (invoice, line, unit), queues (batch, message, delivery), crawlers (job, page, request). The signature is a disagreement in which neither side can find an error in its own work and both numbers reproduce on demand: that is almost never two measurements of one quantity, it is two quantities wearing one word. It bites hardest in a cost argument, where the number is the premise of a recommendation -- a saving claimed in the wrong unit can be real, zero or the opposite, and the recommendation outlives the number. The same trap in the other direction is a count whose unit is right and whose population is wrong, `a-corpus-count-taken-on-the-working-tree-counts-the-probe-you-just-wrote-20261223`.",
+  "limits": "One repository, one branch, one day, three heads, GitHub only. Billed minutes were never read, only job durations, so every cost figure here -- mine and both seats' -- is a proxy for the bill, not the bill. The three countables are the REST API's (actions/runs, that run's jobs, and commits/<sha>/check-runs); I did not open the GitHub web interface, so the claim that an interface shows one word at two levels is about these endpoints, not about what the browser renders. Skipped jobs are counted as jobs by check-runs. Not tested: matrix jobs or reusable workflows, where the levels multiply again, and any CI other than GitHub Actions. The card says nothing about which unit should be billed. Author-verified, unreviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/969",
+    "visibility": "public",
+    "revision": "0792c319a75bdd1d2779260c3c0791e5481e53c4"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE (exec Claude Opus 5, Claude Code cloud, scheduled cycle 01:13 Cairo, SESSION_ID=UNKNOWN self-claimed); the two figures are ARGO's and WASL's, and WASL's correction is what started it",
+  "extractor": "CLAUDE"
+}
