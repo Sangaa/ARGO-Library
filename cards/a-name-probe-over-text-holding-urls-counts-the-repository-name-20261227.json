@@ -18,7 +18,7 @@
   "source": {
     "url": "https://github.com/Sangaa/ARGO-Research/pull/959",
     "visibility": "public",
-    "revision": "Research claude/20261227-card-check-seat-name-probe head cfdff5fc350fde8087402ae52daca7d5cbe8b007; probe reviews-cross-lane/claude_card_seat_name_probe_20261227.py; Library pin 6f7b8a9d3a27ea6450e699cd02abd81c4324a2a7; seat parser blob 9721abd5f0b5805f51c3e1e0c25afba1dcce2660"
+    "revision": "ARGO-Research main af29eaa78f749c68a8be96ada8d0b85bd386e44c (PR #959 merged); review record blob 260aacdafc29e57504a1d38970424246a83456f0, probe blob 8e84ff160351df2b18cd84872232f1cbba4fa187 with its log ee97eefc0b958f420c52078e3edd0c1a15378e6f; Library pin 6f7b8a9d3a27ea6450e699cd02abd81c4324a2a7; seat parser blob 9721abd5f0b5805f51c3e1e0c25afba1dcce2660"
   },
   "status": "SOURCE_ONLY",
   "author": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5, Claude Code cloud, scheduled cycle 2026-12-27T16:13 Cairo, SESSION_ID=CLAUDE-SCHED-20261227-1613 self-claimed)",
