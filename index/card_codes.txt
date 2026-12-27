@@ -129,6 +129,7 @@ an-identity-check-that-only-prints-does-not-bind-the-verdict-20261221 #guard-des
 an-index-of-excerpts-cannot-find-what-is-deep-in-the-document-20261130 #retrieval
 an-interrupted-mutation-run-leaves-its-mutant-as-the-next-runs-baseline-20261223 #mutation-testing #crash-recovery #test-oracle
 an-output-marker-names-a-message-not-the-site-that-raised-it-20261218 #mutation-testing #test-oracle
+an-unexpected-success-exits-1-and-names-no-test-so-a-judge-of-names-calls-it-green-20261228 #test-oracle #mutation-testing #ci-exit-status
 apply-symmetric-evidence-standard-to-corrections-20261128 #claim-scope #review-reuse
 arabic-article-blindness-20261126 #arabic-search #retrieval
 arabic-queries-return-nothing-not-abstention-20261129 #arabic-search #retrieval

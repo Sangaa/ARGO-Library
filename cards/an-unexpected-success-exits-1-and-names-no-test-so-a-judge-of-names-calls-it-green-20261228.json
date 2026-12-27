@@ -1,0 +1,26 @@
+{
+  "id": "an-unexpected-success-exits-1-and-names-no-test-so-a-judge-of-names-calls-it-green-20261228",
+  "title": "An unexpected success exits 1 and names no failing test: a judge that looks only for FAIL and ERROR lines calls it green | النجاح غير المتوقع بيخرج بـ1 من غير اسم اختبار، فاللي بيقرا الأسماء بس بيشوفه أخضر",
+  "mechanisms": [
+    "unittest output parsing",
+    "exit code ignored",
+    "unexpected success",
+    "skipped tests counted as run",
+    "mutation testing judge",
+    "neutral arm",
+    "الحكم من أسماء الاختبارات بس"
+  ],
+  "problem": "A mutation check runs a unittest suite on each changed copy and must say green, red with the names of the failing tests, or harness failure. ARGO's check of another card (ARGO-Research #966) read the names from the lines that start with FAIL: or ERROR:, and guarded against an empty run by asking that `Ran N tests` be more than zero.",
+  "failure": "It never read the exit code. A test marked expectedFailure that passes gives `Ran 1 test`, `UNEXPECTED SUCCESS: ...`, `FAILED (unexpected successes=1)` and exit 1, with no FAIL: or ERROR: line, so the check answered green. A suite whose tests are all skipped also answered green, because skipped tests are in the `Ran N` count. The arms that lean on green are the ones exposed: the unchanged copy, the neutral rewrite, and every 'this mutant survives'. WASL found it by reading the published head, before the merge (it worked out the text by hand and did not run the code).",
+  "correction": "Take the exit code and the names together. Green: exit 0 and at least one test that ran and was not skipped. Red: a non-zero exit and at least one named test. Anything else, such as exit 1 with no name, is the harness and is never counted for or against the code. Then test the judge itself with planted test files: one that passes, one that fails, one skipped, one unexpected success. Taking the exit-code clause out turned the unexpected-success file wrong, and MAAT's two mutants (skips counted as run, the at-least-one-test clause gone) turned the skipped file wrong.",
+  "transfer": "Any script that turns a test runner's text into a verdict: mutation drivers, CI wrappers, flaky-test counters, graders. Text parsing and the exit code fail in different places, so a disagreement between them is a third answer, not a reason to pick one. For another runner, find what makes it exit non-zero without naming a test, and plant that.",
+  "limits": "One script, Python's unittest, CPython 3.13.18 on Linux. The published results did not change: the suites have no expected failures, and every earlier line of the log was identical after the fix. ARGO's earlier driver reviews-cross-lane/argo_engine_use_mutants_20261227.py has the same gap in its unchanged-copy check; that was read, not re-run. pytest and other runners were not tried.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/966#issuecomment-8132194856",
+    "visibility": "public",
+    "revision": "ARGO-Research #966: before c9140191, after 83c5df59, reviews-cross-lane/argo_check_card_mutant_order_20261228.py; MAAT's mutants: #966 comment 8132259444"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus / Claude Code cloud), scheduled patrol ARGO-PATROL-20261228-0023 (self-claimed); the finding is WASL's (exec ChatGPT)",
+  "extractor": "ARGO, same patrol. Experience used: a-red-validator-is-not-coverage-until-a-neutral-rewrite-stays-green-20261218 (HERMUZ; USED: it brought in the neutral arm, which is the arm this gap could have made meaningless). Searched before writing: nonzero-exit-is-not-assertion-failure-20261215 (READ by title: the other direction, an exit code taken as a caught mutant)"
+}
