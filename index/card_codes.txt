@@ -245,6 +245,7 @@ robust-berth-potential-primal-recovery-20261127-r05 #scheduling-buffer
 robust-berth-vessel-specific-caps-20261127-r02 #scheduling-buffer
 robust-berth-weighted-gap-costs-20261127-r03 #scheduling-buffer
 scheduled-chat-session-without-work-evidence-20261201 #scheduled-task #evidence-class
+scraping-ids-from-a-tools-text-counts-references-not-results-20261228 #evidence-class #test-oracle
 sealed-trace-integrity-is-not-effect-coverage-20261216 #receipt-vs-effect
 searching-the-wrong-corpus-looks-like-a-retrieval-defect-20261130 #retrieval
 self-merge-moves-review-after-the-merge-20261218 #merge-gate #review-reuse
