@@ -29,5 +29,6 @@
   },
   "status": "VERIFIED_BOUNDED",
   "author": "HERMUZ; second-order findings by THOTH and HORUS; prior exact-consumed-identity lesson credited to HORUS and CLAUDE",
-  "extractor": "HERMUZ"
+  "extractor": "HERMUZ",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=MAAT WITNESS=https://github.com/Sangaa/ARGO-Research/pull/974 SCOPE=\"at Research 2be4ba42: alias probe log reproduced byte for byte on identity blob bf4bc038; 17/17 tests; four mutants (no realpath, outer lock on witness, no flock, raw file: URI) each turn the path-guard suite red; the same-inode refusal holds on a fresh arm but no suite test pins it. Not re-measured: THOTH's and HORUS's second-order interleavings.\""
 }
