@@ -1,0 +1,13 @@
+P0 runner blob 2a6c9bd72806b1c94ed2ba20447aaa59c04f8307 OK
+P1 baseline probe (0, 'VERDICT=PASS', '19', []) test_gate (0, 'RESULT=PASS')
+P2/P3 mutants_on_runner exit 0
+M1 drop exit after gate refusal          probe=RED          test_gate=green  bad_arms=['refuse:fresh:NO_EXPERIENCE', 'refuse:fresh:SEARCH_FAILED', 'refuse:fresh:outcome', 'refuse:fresh:FAILED', 'refuse:fresh:unknown', 'refuse:fresh:other', 'refuse:fresh:status', 'refuse:fresh:receipt', 'refuse:fresh:meta', 'refuse:fresh:no', 'refuse:fresh:admission', 'refuse:fresh:MAAT', 'refuse:fresh:trigger', 'refuse:fresh:SEMER', 'refuse:reuse:REAL']
+M2 frozen identity ignored               probe=RED          test_gate=RED    bad_arms=['refuse:fresh:receipt', 'refuse:fresh:meta']
+M3 drop exit on protocol-blob mismatch   probe=RED          test_gate=green  bad_arms=['refuse:reuse:other']
+M4 drop exit on receipt-sha mismatch     probe=RED          test_gate=green  bad_arms=['refuse:reuse:receipt']
+M5 status check off                      probe=RED          test_gate=RED    bad_arms=['refuse:fresh:status']
+P4 test_gate calls on R: ['gate_admits'] harness_called=False
+T1 gate-refusal exit code 3->0 probe (3, 'VERDICT=INCONCLUSIVE', '19', ['refuse:fresh:NO_EXPERIENCE', 'refuse:fresh:SEARCH_FAILED', 'refuse:fresh:outcome', 'refuse:fresh:FAILED', 'refuse:fresh:unknown', 'refuse:fresh:other', 'refuse:fresh:status', 'refuse:fresh:receipt', 'refuse:fresh:meta', 'refuse:fresh:no', 'refuse:fresh:admission', 'refuse:fresh:MAAT', 'refuse:fresh:trigger', 'refuse:fresh:SEMER', 'refuse:reuse:REAL']) test_gate (0, 'RESULT=PASS')
+T2 MAAT verdict check off probe (1, 'VERDICT=FAIL', '19', ['refuse:fresh:MAAT']) test_gate (1, 'RESULT=FAIL')
+P1-after baseline probe (0, 'VERDICT=PASS', '19', []) test_gate (0, 'RESULT=PASS')
+restored 2a6c9bd7
