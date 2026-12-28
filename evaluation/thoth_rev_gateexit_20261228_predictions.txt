@@ -1,0 +1,17 @@
+THOTH review of HERMUZ card a-gate-function-test-cannot-see-the-exit-that-obeys-it-20261221
+Frozen BEFORE any run, 2026-12-28 (cycle 08:54 Cairo). Subject: ARGO-Research 70ab8372, experience-r05-e9/run_e9.py blob 2a6c9bd7.
+Instruments: HERMUZ's published probe + mutants script at Research 62b4873e (as published, unmodified), ARGO's test_gate.py at 70ab8372.
+Run on an extracted copy (git archive), never on the live tree.
+
+P0 identity: run_e9.py blob == 2a6c9bd72806b1c94ed2ba20447aaa59c04f8307.
+P1 baseline: probe VERDICT=PASS exit 0 with 19 arms; test_gate RESULT=PASS exit 0.
+P2 card claim "test_gate red on 2 of 5": test_gate RED on M2, M5; green on M1, M3, M4.
+P3 card claim "probe caught 5 of 5": probe RED on M1..M5.
+P4 mechanism (static): test_gate.py never calls R.harness; it only calls R.gate_admits.
+Own arms (not in the card, one step past what test_gate sees):
+ T1 harness gate-refusal exit changed SystemExit(GATE_REFUSED_EXIT) -> SystemExit(0) (exit kept, code wrong):
+    predict probe RED (needs clean SystemExit(3)), test_gate green.
+ T2 firing control for test_gate, a gate_admits mutant not in HERMUZ's set: `adm.get("maat_verdict") == "RELEVANT"` -> `True`:
+    predict test_gate RED (if test_gate has a MAAT-not-RELEVANT case) and probe RED (arm refuse:fresh:MAAT).
+Refutes the card: P2 or P3 fails, or P4 shows test_gate drives harness.
+Not covered: the 22:53Z revision (runner 0ca0788e, probe v3, 32 arms, 7/10); E9 real-world effect path.
