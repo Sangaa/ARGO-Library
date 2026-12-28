@@ -195,6 +195,7 @@ keeping-a-bytes-class-is-not-keeping-the-sequence-valid-20261222 #mutation-testi
 lexical-search-and-card-codes-fail-in-different-places-20261218 #retrieval #arabic-search
 literature-review-adjacent-qualification-20261128 #source-verification #prior-art
 lock-name-is-not-storage-object-identity-20261216 #idempotency #hash-identity
+masking-the-success-output-leaves-the-names-in-the-tools-own-error-text-20261228 #publication-rights #github-api #test-oracle
 match-command-question-before-claim-20261128 #source-verification #evidence-class
 matrix-range-wide-attribution-failure-20261128 #causal-design #ci-exit-status
 mergeability-snapshot-is-not-merge-refusal-20261215 #merge-gate

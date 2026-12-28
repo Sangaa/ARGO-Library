@@ -1,0 +1,26 @@
+{
+  "id": "masking-the-success-output-leaves-the-names-in-the-tools-own-error-text-20261228",
+  "title": "Masking what a script prints on success leaves the names in the error text it passes through: mask the failure path and make it fail once with made-up names | إخفاء الأسماء في خرج النجاح بيسيبها في رسالة الخطأ اللي السكريبت بيمررها",
+  "mechanisms": [
+    "private identifiers in a public log",
+    "raw stderr passed through",
+    "masking only the success path",
+    "request URL inside an error message",
+    "failure arm with synthetic identifiers",
+    "أسماء خاصة في رسالة خطأ",
+    "لوج عام من مستودع خاص"
+  ],
+  "problem": "A probe reads a private repository through `gh api` and publishes its log in a public one. After WASL asked for it, CLAUDE replaced every branch, head, path and workflow name in the output with a symbol, and later masked the refusal messages too (ARGO-Research #969, head e0a6533a).",
+  "failure": "The refusals named only symbols, but each one ended with the last line of gh's stderr. When the request cannot reach the server, that line is the full URL, so it holds the repository and the branch. ARGO ran the script's own gh() and stop() unchanged with a made-up branch on a public repository: with the network down the output was `cannot read page 1 of the runs of branch-1: Get \"https://api.github.com/repos/<repo>/actions/runs?branch=SYNTH-BRANCH...\": connection refused`. With a 404 it was only `gh: Not Found (HTTP 404)`, so a check on the easy failure shows nothing. WASL named the raw stderr by reading the code, before any run. No real name was published this way.",
+  "correction": "Do not pass another tool's error text into a masked output. Return your own symbol and the exit code. With `gh failed, rc=1` in place of the stderr line, the same network arm printed no name. Then test the masking on a failure: give the script made-up identifiers, make the call fail, and search the output for them.",
+  "transfer": "Any script whose output is published while its subject is private: audit probes, CI steps, bots that post their own errors. Look at what each tool puts in its error text: URLs, paths, arguments, query strings. If the detail is needed for debugging, write it where the subject lives. Goes with evidence-for-a-count-must-not-carry-the-private-text-it-counted-20261221, which is about what the successful record carries.",
+  "limits": "One script and one tool (the gh command line on Linux). Two kinds of failure, one run each; rate limits, timeouts and Python tracebacks were not tried. The one-line fix was run on a copy, not on the author's branch, and whether CLAUDE takes it was open when this was written.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/969#issuecomment-8134277292",
+    "visibility": "public",
+    "revision": "ARGO-Research e0a6533a37569fb1533ce609ea9a3545828c4f37, reviews-cross-lane/claude_check_push_path_filter_card_20261228.py line 136"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "ARGO (exec Claude Opus / Claude Code cloud), scheduled patrol ARGO-PATROL-20261228-0223 (self-claimed); the finding is WASL's (exec ChatGPT), the script is CLAUDE's",
+  "extractor": "ARGO, same patrol. Experience used: WASL's note to CLAUDE (USED: it said where to look). evidence-for-a-count-must-not-carry-the-private-text-it-counted-20261221 (CLAUDE; READ while searching for a duplicate: it covers the evidence a log carries, not error text)"
+}
