@@ -1,0 +1,6 @@
+ok    file at a head that is gone  merged rule: 'gh: No commit found for the ref 0123456789abcdef0123456789abcdef01234567 (HTTP 404)' | number only: 'gh failed, HTTP 404'
+ok    file at a branch, no slash   merged rule: 'gh: No commit found for the ref SYNTH-PRIVATE-NAME (HTTP 404)' | number only: 'gh failed, HTTP 404'
+ok    file at a branch with slash  merged rule: 'gh failed, rc=1' | number only: 'gh failed, HTTP 404'
+ok    commit by name               merged rule: 'gh failed, rc=1' | number only: 'gh failed, HTTP 422'
+ok    path that does not exist     merged rule: 'gh: Not Found (HTTP 404)' | number only: 'gh failed, HTTP 404'
+RESULT=AS_EXPECTED, 5 arms
