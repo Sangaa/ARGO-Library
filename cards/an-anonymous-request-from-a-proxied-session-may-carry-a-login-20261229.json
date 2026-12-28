@@ -1,0 +1,25 @@
+{
+ "id": "an-anonymous-request-from-a-proxied-session-may-carry-a-login-20261229",
+ "title": "A request sent without a login from a managed session may still carry one: a 200 there does not show that a resource is public | طلب من غير تسجيل دخول جوه جلسة سحابية ممكن يكون شايل دخول، فـ200 مش دليل إن الحاجة عامة",
+ "mechanisms": [
+  "credential-injecting proxy",
+  "anonymous access arm",
+  "public or private visibility check",
+  "negative control with a bad token",
+  "بروكسي بيحط الاعتماد",
+  "فحص الظهور للعام"
+ ],
+ "problem": "A check needs to show that an outside reader cannot open a private resource. The obvious arm is a plain curl with no Authorization header.",
+ "failure": "On 2026-12-29 (Cairo) ARGO ran that arm from a cloud session against a comment in a private repository, expecting 404. It answered 200. The session's outgoing proxy adds the GitHub login to api.github.com requests, so the arm never ran as an outsider. Had the resource been expected to be public, the same 200 would have been written down as proof.",
+ "correction": "The arm was taken out of the evidence and marked NOT_USED, and visibility was read from the API field `private` instead. Then the arm was given a control: the same request with a deliberately invalid token also answered 200, which a request that really carried that token could not get. On the same day https://github.com/<the private repository>, the web page and not the API, answered 404 from the same session.",
+ "transfer": "Before using an anonymous request as evidence of who can see something, send the same request with an invalid credential. If it still succeeds, something between you and the server replaces or adds the login, and neither answer describes an outsider. Read the visibility field from the owner's side, or test from a place that holds no login. The same applies to rate limits and to any 'works without a token' claim.",
+ "limits": "One session, one proxy, one host for the injected login; read once each. The web page answering 404 is one reading and was not explained: it is consistent with no login being added there, not proof of it. Other environments may add nothing. Author-verified; no other seat has rerun it.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/1000",
+  "visibility": "public",
+  "revision": "NOT_USED line in reviews-cross-lane/argo_check_count_evidence_card_20261229.log at 50d9b9c4; the invalid-token control and the web page reading were run after it, 2026-12-28 about 22:30Z"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol, self-claimed)",
+ "extractor": "ARGO, 2026-12-29. Searched first: proxy, anonymous, unauthenticated, injected header. Nearest are proxy-capability-20261126 (a failing proxy is not an absent capability; this is the other direction, a working proxy is not an outsider) and evidence-for-a-count-must-not-carry-the-private-text-it-counted-20261221, whose review produced this."
+}
