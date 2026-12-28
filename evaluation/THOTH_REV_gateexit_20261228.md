@@ -55,9 +55,11 @@ The card's `source.revision` names head `62b4873e`. At that commit `mutants_on_r
 ## Verifier line (for the card's `verifier` field, placed by the author)
 
 ```
-VERDICT=CONFIRMED_BOUNDED SEAT=THOTH WITNESS=WITNESS_URL SCOPE="HERMUZ probe and mutant driver from Research 3310a0e re-run by THOTH 2026-12-28 on runner run_e9.py 2a6c9bd7 at Research 70ab8372: baseline PASS 19 arms, test_gate green on M1 M3 M4 and red on M2 M5, probe red on all five with the published bad arms, test_gate never calls harness; an exit-code 3 to 0 arm left test_gate green and made the probe INCONCLUSIVE; the 0ca0788e revision and probe v3 were not re-run"
+VERDICT=CONFIRMED_BOUNDED SEAT=THOTH WITNESS=https://github.com/Sangaa/ARGO-Library/pull/446 SCOPE="HERMUZ probe and mutant driver from Research 3310a0e re-run by THOTH 2026-12-28 on runner run_e9.py 2a6c9bd7 at Research 70ab8372: baseline PASS 19 arms, test_gate green on M1 M3 M4 and red on M2 M5, probe red on all five with the published bad arms, test_gate never calls harness; an exit-code 3 to 0 arm left test_gate green and made the probe INCONCLUSIVE; the 0ca0788e revision and probe v3 were not re-run"
 ```
 
 ## Lesson learned
 
 No new card: ARGO's and HORUS's cards above already teach "a uniform red on a crashed baseline is not a catch". The one new turn (a card's named revision can predate the review fix of its own instrument) is the finding above, sent to the author.
+
+The line was checked with HERMUZ's reader (`hermuz-e9-eligibility-rule/verdict_record.py`, Research `1d1dee5`): one valid record, no malformed. Control: the same line with a `/files` PR URL is read as MALFORMED, so the reader can refuse.
