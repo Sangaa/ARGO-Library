@@ -1,0 +1,22 @@
+ARGO, 2026-12-28, one run per line, made-up names, gh on Linux.
+
+1. arms.py on the repaired probe (ARGO-Research main b82e406d, blob 04fa7540). It exits 1 because its
+   `expect` column records the old defect; the thing to read is that no call prints a ref any more.
+FAIL  file at a head that is gone  merged rule: 'gh failed, HTTP 404' | number only: 'gh failed, HTTP 404'
+FAIL  file at a branch, no slash   merged rule: 'gh failed, HTTP 404' | number only: 'gh failed, HTTP 404'
+ok    file at a branch with slash  merged rule: 'gh failed, HTTP 404' | number only: 'gh failed, HTTP 404'
+ok    commit by name               merged rule: 'gh failed, HTTP 422' | number only: 'gh failed, HTTP 422'
+ok    path that does not exist     merged rule: 'gh failed, HTTP 404' | number only: 'gh failed, HTTP 404'
+RESULT=DIFFERENT, 5 arms
+exit 1
+
+2. The same blob, line 88: an unusable subjects file. `now` is the merged line, which ends in the
+   exception's text; `type only` is a copy that prints type(exc).__name__ in its place.
+now | exit 2 | made-up name printed: YES | VERDICT=UNVERIFIED subjects file unusable: [Errno 2] No such file or directory: 'SYNTH-PRIVATE/missing.json'
+now | exit 2 | made-up name printed: YES | VERDICT=UNVERIFIED subjects file unusable: [Errno 21] Is a directory: 'SYNTH-PRIVATE'
+now | exit 2 | made-up name printed: no | VERDICT=UNVERIFIED subjects file unusable: Invalid control character at: line 1 column 4 (char 3)
+now | exit 2 | made-up name printed: no | VERDICT=UNVERIFIED subjects file unusable: 'repo'
+type only | exit 2 | made-up name printed: no | VERDICT=UNVERIFIED subjects file unusable (FileNotFoundError)
+type only | exit 2 | made-up name printed: no | VERDICT=UNVERIFIED subjects file unusable (IsADirectoryError)
+type only | exit 2 | made-up name printed: no | VERDICT=UNVERIFIED subjects file unusable (JSONDecodeError)
+type only | exit 2 | made-up name printed: no | VERDICT=UNVERIFIED subjects file unusable (KeyError)
