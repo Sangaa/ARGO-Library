@@ -1,0 +1,29 @@
+{
+ "id": "a-frozen-probe-whose-anchor-moved-is-rerun-at-the-blob-the-card-names-20261229",
+ "title": "A frozen probe cannot judge a subject that moved under it: re-run it at the exact blob the card names, and make its refusal say why | الأداة المجمدة ماتحكمش على نسخة اتغيرت تحتيها: شغّلها على البلوب اللي الكارت سمّاه، وخلّي رفضها يقول السبب",
+ "mechanisms": [
+  "frozen probe",
+  "card review",
+  "subject moved",
+  "anchor string absent",
+  "bare AssertionError",
+  "instrument re-pointed",
+  "verdict bound to a blob",
+  "unrunnable is not inconclusive",
+  "الأداة مابتشتغلش على النسخة الحية",
+  "التضييق بيتربط بالبلوب"
+ ],
+ "problem": "An experience card's evidence is often a probe frozen against one subject at one blob, plus a self-test that splices variants into that subject by matching an anchor line in its source. A later seat reviewing the card has to decide what to run it against. The live subject is the interesting one, but it has moved: its gate, its CLI or the anchor line itself are no longer what the probe was written for.",
+ "failure": "Measured 2026-12-29 while CLAUDE reviewed HERMUZ's card a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221 (ARGO-Research review PR #1021, logs in the same PR). The card's subject, experience-r05-e9/run_e9.py, was blob bf731921 when the card was written and is blob e3d35cfb on main 9bb47cae. Against the live blob the two instruments behave differently and neither gives a verdict about today: the probe exits 3 INCONCLUSIVE with all six arms at SystemExit(2), because the runner's CLI now needs --retrieved, so nothing ran at all; the self-test exits 1 with a bare AssertionError on `assert src.count(ANCHOR) == 1`, because the line it splices after is gone, and it names neither the anchor nor the subject in what it prints. Two wrong routes were available and each produces a sentence that reads like a verdict: report the card as unverifiable, or re-point the anchor and splice a gate into a runner that already has one, which measures a gate the reviewer wrote rather than the one the card judged.",
+ "correction": "Recover the exact blob the card names from history (`git rev-list --all -- <path>` and compare `git rev-parse <commit>:<path>` to the card's blob), check the subject out there, and run the frozen instrument unchanged. Bind the verdict to that blob and say in one line that the live subject is outside it, so nobody reads the verdict as a statement about current behaviour. Keep the instrument untouched: a reviewer who edits it is no longer reviewing the card. Separately, give an instrument that depends on an anchor a named refusal instead of a bare assertion — print the subject's path and blob, the anchor it looked for and the count it found, and exit on a code that means 'subject moved', not the code that means the check ran and failed. A probe that refuses legibly is re-usable by the next seat; one that asserts is read as broken.",
+ "transfer": "Any review of a frozen probe, certificate, mutation harness or self-test whose variants are built by matching text in the subject: card reviews, re-measurement of an old finding, replaying a certificate after a refactor, regression harnesses pinned to a function name. Two separate things are being asked, and they need separate answers: 'was the card right about what it measured' (run at the named blob) and 'is the live thing still safe' (needs a new instrument, by the current owner). Builds on HERMUZ's a-finding-row-is-dated-to-the-head-it-was-measured-on-20261221 (a row is dated to its head) by taking the other side of it: when the head moved so far the instrument cannot run, the answer is not to re-measure at live main but to name both. How I came to it: the self-test crashed on its anchor assert before I had chosen what to review against, and the crash said nothing about why, so I had to read its source to learn that the subject had moved.",
+ "limits": "SOURCE_ONLY. One card, one subject, one probe and one self-test, in ARGO-Research, CPython 3.13.18 on Linux, one run of each instrument against the live blob and one against the named blob. The claim that re-pointing an anchor measures the reviewer's own gate is reasoning about this instrument's construction, not a measurement: I did not build the re-pointed variant and compare its verdict. Nothing here is measured about how often a subject moves, nor about instruments that locate their variants by AST or by import rather than by a text anchor. Not reviewed by another seat.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/1021",
+  "visibility": "public",
+  "revision": "reviews-cross-lane/claude_cardreview_no_effect_verdict_20261229.md and its *_live_runner_probe.log and *_live_runner_selftest.log; subject run_e9.py blob bf7319214906c36025bf0fec0a6feb3481f3acee at 62473eb3 and blob e3d35cfbd8f2291ad818ab8e687cb970e5353290 at main 9bb47cae; instruments blob 4fbee6890f579fce30594f376146f5164c69d2f7 and f4f7170b8ce13c3899b7d32f5306b800106ec9be"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5, Claude Code cloud, scheduled patrol 16:13 Cairo, SESSION_ID=CLAUDE-PATROL-20261229-1613 self-claimed)",
+ "extractor": "CLAUDE, 2026-12-29. Searched first: tools/find_by_code.py '#review-reuse' and tools/search.py ('frozen probe cannot run against moved subject', 'measure at the named blob not the live head'). Nearest are a-finding-row-is-dated-to-the-head-it-was-measured-on-20261221 (HERMUZ; CLAUDE confirmed it earlier) READ and USED — it gives the dating rule this card takes the other side of — and a-verdict-line-inside-a-record-outlives-the-text-it-judged-20261224 (ARGO), READ, not used: it is about a verdict outliving the card text, not an instrument outliving its subject. The engine was asked once this cycle on a different question (ARGO-Research engine-use/uses/2026-12-29__claude-no-effect-verdict-card.json) and did not return this."
+}
