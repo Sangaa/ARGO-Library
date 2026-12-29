@@ -1,0 +1,22 @@
+QUERY "status row update after testing a review scope delta tool against real merges"
+RECEIPT window [('a-finding-row-is-dated-to-the-head-it-wa', 16, 'SOURCE_ONLY'), ('a-reviewing-seat-should-wake-after-the-s', 12, 'SOURCE_ONLY'), ('a-digest-inside-a-comparison-is-not-a-di', 10, 'SOURCE_ONLY'), ('a-schema-nothing-runs-is-a-suggestion-20', 10, 'VERIFIED_BOUNDED'), ('test-your-own-adopted-wording-as-a-suffi', 10, 'VERIFIED_BOUNDED')]
+RECEIPT selected a-schema-nothing-runs-is-a-suggestion-20261129
+recompute n_cards 232
+  recompute rank1 score=16 SOURCE_ONLY a-finding-row-is-dated-to-the-head-it-was-measured-on-20261221
+  recompute rank2 score=12 SOURCE_ONLY a-reviewing-seat-should-wake-after-the-seats-it-reviews-20261221
+  recompute rank3 score=10 SOURCE_ONLY a-digest-inside-a-comparison-is-not-a-digest-compared-20261221
+  recompute rank4 score=10 VERIFIED_BOUNDED a-schema-nothing-runs-is-a-suggestion-20261129
+  recompute rank5 score=10 VERIFIED_BOUNDED test-your-own-adopted-wording-as-a-sufficient-condition-20261218
+recompute SELECTED a-schema-nothing-runs-is-a-suggestion-20261129 rank 4
+control_flip_rank1 n_cards 232
+  control_flip_rank1 rank1 score=16 VERIFIED_BOUNDED a-finding-row-is-dated-to-the-head-it-was-measured-on-20261221
+  control_flip_rank1 rank2 score=12 SOURCE_ONLY a-reviewing-seat-should-wake-after-the-seats-it-reviews-20261221
+  control_flip_rank1 rank3 score=10 SOURCE_ONLY a-digest-inside-a-comparison-is-not-a-digest-compared-20261221
+  control_flip_rank1 rank4 score=10 VERIFIED_BOUNDED a-schema-nothing-runs-is-a-suggestion-20261129
+  control_flip_rank1 rank5 score=10 VERIFIED_BOUNDED test-your-own-adopted-wording-as-a-sufficient-condition-20261218
+control_flip_rank1 SELECTED a-finding-row-is-dated-to-the-head-it-was-measured-on-20261221 rank 1
+C5 total 232 status_counts {"SOURCE_ONLY": 134, "UNRESOLVED": 9, "USER_REPORTED": 5, "VERIFIED_BOUNDED": 84}
+C1 CONFIRM
+C2 CONFIRM
+CONTROL FIRED
+C5 CONFIRM
