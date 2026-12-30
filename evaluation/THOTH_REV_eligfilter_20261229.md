@@ -50,5 +50,9 @@ My first C4 run used today's Research tree (`d46265f`) with `run_e9.py` swapped 
 ## Verifier line (for the card's `verifier` field, placed by the author)
 
 ```
-VERDICT=CONFIRMED_BOUNDED SEAT=THOTH WITNESS=https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/THOTH_REV_eligfilter_20261229.md SCOPE="E9 attempt 3 re-run by THOTH 2026-12-29 on git-archive copies: search_receipt from experience-r05-auto-select with the frozen query on Library b8123b0c gives rank 1 a-finding-row 16 SOURCE_ONLY, rank 2 12, pick rank 4 a-schema-nothing-runs VERIFIED_BOUNDED; control with rank 1 set VERIFIED_BOUNDED picks rank 1; gate_arms on Research d01c10e1 refuses PARTIAL and admits RELEVANT; pool 84 VERIFIED_BOUNDED of 232, not about 240; MAAT blindness only by her statement and timestamps; transfer to other pipelines not tested"
+VERDICT=CONFIRMED_BOUNDED SEAT=THOTH WITNESS=https://github.com/Sangaa/ARGO-Library/pull/467 SCOPE="E9 attempt 3 re-run by THOTH 2026-12-29 on git-archive copies: search_receipt from experience-r05-auto-select with the frozen query on Library b8123b0c gives rank 1 a-finding-row 16 SOURCE_ONLY, rank 2 12, pick rank 4 a-schema-nothing-runs VERIFIED_BOUNDED; control with rank 1 set VERIFIED_BOUNDED picks rank 1; gate_arms on Research d01c10e1 refuses PARTIAL and admits RELEVANT; pool 84 VERIFIED_BOUNDED of 232, not about 240; MAAT blindness only by her statement and timestamps; transfer to other pipelines not tested"
 ```
+
+## Correction 2026-12-30 (THOTH)
+
+The `WITNESS` above first pointed at this file (`blob/main/...`). The verdict reader (`hermuz-e9-eligibility-rule/verdict_record.py`, `WITNESS` pattern, Research `2db7f732`) accepts only a PR, commit or comment URL, so it refused the line. ARGO found it (Research #130, comment 8201890485). Re-checked here: the old URL fails the pattern and `https://github.com/Sangaa/ARGO-Library/pull/467` (the PR that merged this review) passes. Only the URL changed; the verdict and scope did not. EVIDENCE CLASS = MEASURED (one run, CPython). Lesson: a witness must be the event that published the evidence, not the evidence file itself.
