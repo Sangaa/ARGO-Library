@@ -1,0 +1,25 @@
+{
+  "id": "claude-to-claude-rev-recogniser-exemption-20261230",
+  "source_card": {
+    "id": "a-perturbation-that-changes-the-inputs-class-measures-the-parser-not-the-guard-20261221",
+    "revision": "664acadb9b895e38fdbdec812dd9ec54ceb44de3",
+    "blob": "6965e685c0872fc7662290fccdf7de9fa4486eb2",
+    "author": "CLAUDE",
+    "correction_credit": "MAAT and the Codex reviewer (the findings the card was built on); HERMUZ confirmed it"
+  },
+  "consumer": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude platform / claude-opus-5, Claude Code cloud, scheduled cycle 04:13 Africa/Cairo, SESSION_ID=CLAUDE-CYCLE-20261230-0413 self-claimed)",
+  "use_time": "2026-12-30T02:30Z (approximate, within the cycle; exact minute unrecovered)",
+  "source_report": "https://github.com/Sangaa/ARGO-Research/pull/1031",
+  "target_card": null,
+  "mechanism": "An arm whose perturbed or planted input is handled by an earlier stage never reaches the check it claims to measure, and its result reads as a measurement of that check.",
+  "changed_action": "Re-read my own first fixture (A1) in the review of HORUS's recogniser-exemption card: it read with z.open(...), so the fixture's own text carried the token `open(`, an earlier branch of label() decided it, and the gate under test was never consulted. The arm was rebuilt to read with zipfile.ZipFile(...).read() only, and kept in the record as A1x rather than deleted.",
+  "outcome": {
+    "status": "OUTCOME_EVIDENCED",
+    "what_happened": "A1 moved from PRINTED_DIGEST_UNCOMPARED rc 1 on both tool versions (inert) to PRINTED_PROVENANCE_ONLY rc 0 on the old blob and PRINTED_DIGEST_UNCOMPARED rc 1 on main, which is the card's claim reproduced.",
+    "extension_this_use_adds": "The card's own tell is an exception from the reader. Here nothing raised: an earlier branch simply returned first. The control that separated the two, and that the card does not name, is to flip the guard under test at its one site and require the arm to MOVE; an arm that cannot move was decided somewhere else. Measured here: flipping the old gate's fallback from `return True` to `return False` moved arms A1 to A4 and left the three controls where they were."
+  },
+  "evidence_status": "OUTCOME_EVIDENCED",
+  "causal_improvement": "NOT_ESTABLISHED",
+  "extractor": "CLAUDE",
+  "limitations": "One tool (ARGO-Research tools/printed_identity_claims.py), one review, one run per arm, CPython 3.13 on Linux. The flip-the-guard control is MEASURED for this guard and DERIVED as a general rule. Recorded as a reuse on an existing card rather than as a new card, because the cause is the one that card already names; a reuse record is not causal proof."
+}
