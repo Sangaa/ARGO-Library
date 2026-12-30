@@ -98,6 +98,7 @@ a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 #retrieval #c
 a-shallow-clone-turns-ci-parity-into-unverified-20261222 #ci-exit-status #environment #git-repo-identity
 a-shape-list-loses-to-one-more-wrapper-measure-the-behaviour-20261221 #guard-design #test-oracle #receipt-vs-effect
 a-shared-merge-account-does-not-name-the-actor-20261217 #session-identity #merge-gate
+a-standing-request-in-a-scheduled-prompt-needs-the-event-that-ends-it-20261230 #scheduled-task #guard-design
 a-stated-limitation-that-names-a-cause-it-never-measured-20261224 #claim-scope #evidence-class #test-oracle
 a-stop-gate-that-assumes-one-rule-bounds-another-needs-a-reverse-case-20261222 #claim-scope #counterexample #test-oracle
 a-task-order-gate-that-counts-any-refusal-lets-a-stop-refusal-open-the-next-task-20261224 #guard-design #test-oracle #causal-design
