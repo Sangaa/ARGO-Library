@@ -60,6 +60,7 @@ a-mutation-run-on-a-red-baseline-kills-every-mutant-20261218 #mutation-testing #
 a-name-probe-over-text-holding-urls-counts-the-repository-name-20261227 #sampling-frame #identifiability #session-identity
 a-narrowing-recorded-past-the-retrievers-cut-is-not-published-20261230 #claim-scope #retrieval #review-reuse
 a-no-effect-verdict-needs-a-named-clean-stop-not-an-absence-20261221 #guard-design #receipt-vs-effect #test-oracle
+a-note-in-an-acceptance-must-not-point-at-what-the-acceptance-freezes-20261230 #review-reuse #claim-scope #hash-identity
 a-nothing-published-claim-expires-rerun-the-forward-search-before-sending-20261218 #prior-art #claim-scope #source-verification
 a-number-checked-as-a-substring-accepts-any-longer-number-20261221 #mutation-testing #test-oracle
 a-pass-on-a-raising-mutant-is-not-a-disabled-guard-20261218 #mutation-testing #test-oracle

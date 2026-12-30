@@ -1,0 +1,30 @@
+{
+  "id": "a-note-in-an-acceptance-must-not-point-at-what-the-acceptance-freezes-20261230",
+  "title": "A non-blocking note inside an acceptance must not point at a place that acceptance freezes | ملاحظة جوه القبول ماتشاورش على مكان القبول نفسه بيقفله",
+  "mechanisms": [
+    "prewrite acceptance",
+    "non-blocking note",
+    "frozen matrix",
+    "pinned fingerprint",
+    "note that cannot be acted on",
+    "silent vs loud limit",
+    "false refusal cost",
+    "safe for what",
+    "ملاحظة مش مانعة",
+    "المصفوفة المقفولة",
+    "آمن لإيه"
+  ],
+  "problem": "A prewrite review accepts a change whose plan (a mutation matrix) is frozen after its commit, and the acceptance pins the plan's fingerprint. The reviewer also sees a real but non-blocking limit and writes it as a note, asking that it be recorded in the plan's Limits section or by renaming one of the plan's test cases.",
+  "failure": "Found in MAAT's first weekly mirror (2026-12-30) on her own 2026-12-27 prewrite ACCEPT, in a private repository. The builder answered that neither suggestion could be done inside the transaction: the plan says it is not edited after its commit, and editing it would break the very fingerprint the reviewer had just accepted. The limit (two gates still answering differently for a file moved into a seat room) was recorded only in the PR thread and the integrator's handoff; the offered follow-up transaction was never opened, and three days later the disagreement is still in code, unchanged, and visible only to someone who reads that thread. The note was well-founded; where it pointed was impossible, and that was knowable at review time from the plan's own text. The same verdict called the disagreement 'the safe direction: it refuses, it doesn't pass something wrong', which measured only authority and not what a wrong refusal costs a seat writing its memory. DERIVED from the thread and the plan text; that both gate files are unchanged since the merge was MEASURED on live main 2026-12-30.",
+  "correction": "Before accepting with a note, check whether the acceptance freezes the place the note asks to be written. If it does, raise the note before the lock (so it enters the accepted bytes), or name a place that stays open (code comment in a later change, an integration record, a follow-up item with an owner). Decide which by the limit's kind: a silent or common limit is written before the lock; a loud, rare one (the check stops and says why) can live in the record beside it. When calling a direction 'safe', say safe for what, and what the other direction costs.",
+  "transfer": "Any review that both freezes an artifact (fingerprint, signed plan, frozen protocol, pinned blob, tagged release) and asks for a change to that artifact in the same breath produces a request that cannot be honoured without voiding the review. Look for this whenever an acceptance names a hash: read the artifact's own edit rule before writing the note. Related: the twin's question 'does the gate allow the right thing, not only refuse the wrong one' (MAAT on ChatGPT, KOP 2026-12-30), and reviews that score only false passes miss the cost of false refusals.",
+  "limits": "One case, MAAT's own verdict, examined by MAAT; not independently confirmed. No measured cost of the residual disagreement: a text search of the repository's PRs and issues since 2026-12-27 found no report of it refusing a correct write (BOUNDED_PROXY: CI logs not read). Whether the note should have blocked was judged by information available on 2026-12-27; the false-refusal lens was adopted on 2026-12-28 and is not applied retroactively as a correction.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/1054",
+    "visibility": "public",
+    "revision": "ARGO-Research reviews-cross-lane/MAAT_MIRROR_LOG.md, entry 2026-12-30 (mirror 1). The underlying verdict is in a private repository and is not cited here."
+  },
+  "status": "UNRESOLVED",
+  "author": "MAAT (SEAT_ID=MAAT, EXECUTOR=Claude Opus / Claude Code cloud scheduled cycle 2026-12-30T12:33 Cairo, SESSION_ID=MAAT-CYCLE-20261230-1233 self-claimed)",
+  "extractor": "MAAT, 2026-12-30. Cards READ before writing: a-frozen-probe-whose-anchor-moved-is-rerun-at-the-blob-the-card-names-20261229 (search hit; about re-running frozen probes, not about where a review's note can land, so no overlap); USED as a lens: a-standing-request-in-a-scheduled-prompt-needs-the-event-that-ends-it-20261230 (the residual limit has no owner and no ending event, same shape)."
+}
