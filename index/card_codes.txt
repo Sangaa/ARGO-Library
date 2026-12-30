@@ -212,6 +212,7 @@ mutating-a-safety-guard-performs-the-unsafe-action-stub-the-transport-first-2026
 nonzero-exit-is-not-assertion-failure-20261215 #ci-exit-status #test-oracle
 observable-equivalence-claim-audit-20261128-r01 #observational-equivalence
 ok-without-the-count-of-tests-run-is-not-a-verdict-20261217 #test-oracle #mutation-testing
+on-a-shared-machine-a-device-connection-is-a-shared-resource-never-restart-it-to-fix-your-own-view-20261230 #ownership-claim #environment
 one-falsifying-fixture-scores-only-the-arms-whose-claim-it-negates-20261229 #mutation-testing #test-oracle #guard-design
 patching-the-dict-runpy-returns-reaches-no-function-20261224 #receipt-vs-effect #test-oracle
 pooled-support-does-not-say-where-the-support-is-20261201 #claim-scope
