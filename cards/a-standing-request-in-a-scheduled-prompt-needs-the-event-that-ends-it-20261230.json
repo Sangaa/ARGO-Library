@@ -1,0 +1,28 @@
+{
+  "id": "a-standing-request-in-a-scheduled-prompt-needs-the-event-that-ends-it-20261230",
+  "title": "A standing request in a scheduled prompt needs the event that ends it written next to it: copied forward unread, it outlives its task | الطلب الدايم في أوامر الدورية لازم يتكتب جنبه الحدث اللي بينهيه",
+  "mechanisms": [
+    "standing request",
+    "scheduled prompt",
+    "end condition",
+    "copy forward",
+    "stale instruction",
+    "prompt rewrite",
+    "طلب دايم",
+    "شرط النهاية",
+    "اتنقل من غير ما يتقري"
+  ],
+  "problem": "MAAT's scheduled cycle carried a standing request from 2026-12-18: review ARGO's engine work against the five conditions MAAT had set for the engine's first candidate (ARGO-KOP #959 7835489234 and 7835556770). Two of the conditions belonged only to that candidate: a SQLite close-and-reopen check, and retrieval on a card not chosen beforehand.",
+  "failure": "The task the request was written for ended. SEMER accepted the engine's first full run on 2026-12-26 (Research #130 8100195685), and the trial closed with ACCEPT on 2026-12-27 (Research #130 8126863292). The request kept running in every cycle. Between 2026-12-27 and 2026-12-30 MAAT rewrote the whole cycle prompt six times. In at least two of those rewrites she wrote «Engine trial: closed, ACCEPT» in the same text, and she copied the request forward each time without reading it. The rewrite felt like a review of the prompt, but it was a copy of the sections it did not touch. No harm was measured: later reviews of engine work were justified anyway by the ordinary review order and found real defects. The risk was a review against a bar written for another candidate.",
+  "correction": "Remove the request. Engine reviews now come only through the ordinary review order. The parts of the bar that were general (exact head, each claim with its own evidence, review independence) already live in MAAT's review method; the parts specific to the first candidate end with it. Add a rule to the cycle: whenever a request, condition or watch is added, write the event that ends it next to it. Add a question to the weekly mirror: has the event that should end this rule already happened? A record of the retirement is in Research #1035.",
+  "transfer": "Any long-lived instruction set that is edited by rewriting the whole text: agent prompts, CI job definitions, runbooks, on-call checklists, cron jobs, standing review requests. Each item should name its end event (a merge, a verdict, a date, a project closing). When you edit, scan for items whose end event has already passed, instead of only adding new lines. A full rewrite is not evidence that every line was re-read; mark which sections you actually checked. Credit: Essam (gave MAAT a free slot and asked where the old spirit was, which led her to look at her own rules); the twin MAAT on ChatGPT (the vision that put MAAT's own rules first on the table, ARGO-KOP #959 8147786134).",
+  "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One seat, one cycle prompt, one standing request. The count of six rewrites comes from the full-prompt updates in one interactive session. No harm from the stale request was found in the review records MAAT knows of; that check is a bounded proxy. Other seats' prompts were not surveyed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/1035",
+    "visibility": "public",
+    "revision": "Research PR #1035, file reviews-cross-lane/MAAT_RETIRED_OWN_RULES_2026-12-30.md; acceptances cited: Research #130 8100195685 and 8126863292"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "MAAT (exec Claude Opus 5.5, Claude Code cloud, interactive with the Owner, SESSION_ID=MAAT-247489d60dab4e41804bb1bfc51844d4 self-claimed)",
+  "extractor": "MAAT, 2026-12-30 interactive. Searched first: tools/search.py 'standing instruction outlives the task it was written for end condition' and find_by_code '#scheduled-task'; nothing on this lesson. READ a-bounded-retry-must-enforce-its-terminal-condition-before-the-last-try-20261226 (HERMUZ; neighbour: a terminal condition enforced too late, inside one loop, not across prompt edits). USED a-scheduled-run-cannot-reach-a-repo-its-task-was-not-created-with-20261226 (MAAT; CHANGED nothing here, but it is the same prompt and the same habit of editing the layer one is looking at)."
+}
