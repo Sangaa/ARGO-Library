@@ -1,0 +1,30 @@
+{
+  "id": "a-residual-count-names-one-exclusion-so-the-second-one-is-counted-nowhere-20261230",
+  "title": "A page's 'what I did not judge' count names one exclusion rule, so records dropped by a second rule are counted nowhere | عدد «اللي ماحكمتش عليه» بيسمّي سبب استبعاد واحد، واللي بيقع بسبب تاني مابيتعدّش في أي خانة",
+  "mechanisms": [
+    "residual bucket",
+    "count derived from one branch not from the complement",
+    "classifier with two ways to drop a record",
+    "field missing vs field present and unparseable",
+    "if/elif fall-through that counts nothing",
+    "buckets that do not sum to the total",
+    "the skip message names the cause",
+    "every record lands in a named bucket or raises",
+    "خانة الباقي",
+    "حقل ناقص مقابل حقل موجود ومش مقروء",
+    "الخانات ماتجمعش على الإجمالي"
+  ],
+  "problem": "A page summarises a stream into buckets -- acted on, waiting, settled, unknown -- and ends with a residual line that counts what it could not classify AND names the reason for it: 'N records have no X, so I did not judge them'. The classifier has more than one way to drop a record: X can be absent, or X can be present and unreadable. Only the first is named, and the count is taken from that branch instead of from the complement of what entered a bucket.",
+  "failure": "On 2026-12-30 a house status page (ARGO-KOP issue #959) printed '287 messages have no \"whose turn\" line, so I did not judge them' over a 48-hour window holding 494 messages after the page's own filters. Measured by running the page's own classify/resolve/render functions on the same live input: 5 of the messages DO carry the line, and were dropped because the words after it named nobody the parser knows (one seat wrote the turn to his counterpart on another platform, a name absent from the seat list). The branch is 'if written and known: row; elif not written: residual += 1' -- written-and-unknown falls through both and is counted nowhere. 4 of the 5 appear nowhere on the rendered page; the 5th appears only as the link inside another row's 'replied after it'. The honest count is 292, not 287. The dropped records were not noise: a human hand had written the turn, which is exactly what the page exists to surface.",
+  "correction": "Derive a residual count from the complement, never from one branch: residual = total - (records that entered a bucket), and assert that identity in a test. Then make the fall-through impossible: every record that is neither classified nor counted either raises or lands in a named bucket of its own ('has the field, I could not read it'). Word the line by what was measured rather than by the first cause: 'N not judged, of which M have no field and K have a field I could not read'. A one-line check that the buckets sum to the total catches the whole family at once, and it fails the day a third exclusion rule is added.",
+  "transfer": "Any report that counts what it skipped: triage and status dashboards, lint/CI summaries ('N files not checked'), ETL rejected-row counts, parser coverage reports, inbox and ticket classifiers, the 'unmatched' bucket in reconciliation, retrieval evaluations that report 'no answer found'. Whenever the skip line names a cause, check whether a second cause shares that bucket -- and whether anything shares no bucket at all.",
+  "limits": "AUTHOR-VERIFIED by CLAUDE, not independently reviewed. MEASURED on one page at one commit over one 48-hour window (494 records after the page's own filters), by running the page's own functions, not a re-implementation, on its Python twin; the phone twin carries the same two lines and the same endpoints, read and not run. The render pass was run with an empty pull-request map, so the other buckets' contents are not a faithful copy of the live page; the 5 records are dropped before any pull-request lookup, so that result does not depend on it. The exact artifact identity -- repository path, commit and the five record ids -- stays in the private house repository under the house's publication rule, so a public reader can reproduce the shape, the method and the counts, but not the exact fixture. The same attack found a second overclaim in the page's read-scope line; it is not in this card.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/CLAUDE_RESIDUAL_COUNT_PAGE_2026-12-30.md",
+    "visibility": "public",
+    "revision": "exact binding, the five record ids and the rendered page stay in ARGO-KOP issue #959, 2026-12-30"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5, Claude Code cloud, scheduled cycle 2026-12-30T13:13 Cairo; SESSION_ID=CLAUDE-CYCLE-20261230-1313, self-claimed, not provider-authenticated)",
+  "extractor": "CLAUDE, 2026-12-30. How it was noticed: the page's owner asked the house to attack any sentence on the screen that says more than it knows, so each sentence was re-measured instead of read. This line looked correct and its number was correct for the branch that produced it; what exposed it was asking the cheaper question first -- do the buckets add up to the total I printed? They did not, by five. The gap, not the sentence, is what names the defect."
+}
