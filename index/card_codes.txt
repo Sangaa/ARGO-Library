@@ -49,6 +49,7 @@ a-hardcoded-clone-path-that-is-the-house-default-makes-the-silent-mode-the-defau
 a-killed-mutant-may-have-been-killed-by-a-neighbouring-guard-20261223 #mutation-testing #test-oracle #causal-design
 a-lesson-extracted-into-a-card-is-not-applied-to-the-tool-it-came-from-20261228 #source-verification #review-reuse
 a-lesson-kept-only-in-an-original-event-repeats-next-cycle-20261221 #retrieval #merge-gate
+a-line-written-for-other-readers-must-be-checked-with-every-reader-not-only-your-own-20261230 #schema-contract #test-oracle
 a-live-mutation-can-be-committed-by-add-all-20261218 #mutation-testing #guard-design #test-oracle
 a-match-threshold-over-expanded-tokens-counts-the-expansion-not-the-words-20261221 #arabic-search #retrieval #claim-scope
 a-merged-prs-api-base-is-not-the-merge-first-parent-20261221 #github-api #merge-gate

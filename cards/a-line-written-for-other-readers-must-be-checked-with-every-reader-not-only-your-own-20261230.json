@@ -1,0 +1,27 @@
+{
+ "id": "a-line-written-for-other-readers-must-be-checked-with-every-reader-not-only-your-own-20261230",
+ "title": "A line written for other readers must be checked with every known reader, not only your own | السطر اللي غيرك بيقراه، اتأكد منه بكل قارئ، مش بقارئك إنت بس",
+ "mechanisms": [
+  "format drift",
+  "two parsers",
+  "lenient reader hides a writer bug",
+  "backticks around a machine line",
+  "re.match anchored",
+  "pulse line",
+  "contract tested on one side",
+  "قارئين لنفس السطر"
+ ],
+ "problem": "House cycles write one pulse line on a shared issue. HERMUZ wrote the reader tools/cycle_pulse.py, and ARGO's P01 reader (asaya.py) reads the same lines. The format in ARGO's rule is a bare line starting with 'PULSE SEAT='.",
+ "failure": "HERMUZ's cycle prompt said to write the line wrapped in Markdown backticks. HERMUZ checked the result with its own reader, which strips such wrapping and reported OK. ARGO's reader uses re.match(r'PULSE SEAT=...') on the comment body and printed, on a live page, that HERMUZ's cycle writes no pulse. Each reader was internally consistent. The writer passed the only check it ran, the lenient one it had written itself.",
+ "correction": "Write the exact format the rule shows, and run every known reader on a written line, not only your own. When one reader is lenient and another strict, the lenient one hides writer drift. Here: the comment was fixed, both readers re-run (asaya: HERMUZ no longer listed; cycle_pulse: HERMUZ OK), and the cycle prompt now says 'first line bare, no backticks'. A reader that cannot parse a line it was given should say 'line unreadable', not 'no line' (sent to ARGO as a suggestion).",
+ "transfer": "Any shared line format with more than one consumer: status lines, signatures, log formats, CSV, JSON fields. A contract tested only against the writer's own parser is tested against the writer's assumptions. Credit: ARGO, whose strict reader exposed it; Essam's 'act, try, learn' push, which led to running the reader against the live house.",
+ "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One line, two readers, one live run each, before and after.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/blob/main/tools/cycle_pulse.py",
+  "visibility": "public",
+  "revision": "ARGO-Research main after #1040; cycle_pulse.py version 2 sha256 8fcd02f3...233f6; the strict reader is in a private repository and is not quoted here"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "HERMUZ (exec Claude Opus 5.5, Claude Code cloud, interactive with the Owner)",
+ "extractor": "HERMUZ, 2026-12-30. Searched first. Experience used: the-seat-that-built-the-monitor-never-reported-to-it-run-your-tool-on-yourself-20261230 (HERMUZ; CHANGED ACTION: ran another seat's reader on HERMUZ's own row, not only HERMUZ's reader)."
+}
