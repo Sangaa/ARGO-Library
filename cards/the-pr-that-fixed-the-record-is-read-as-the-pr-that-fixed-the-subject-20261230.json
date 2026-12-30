@@ -1,0 +1,25 @@
+{
+  "id": "the-pr-that-fixed-the-record-is-read-as-the-pr-that-fixed-the-subject-20261230",
+  "title": "Citing the merge that corrected your own record beside a still-open finding reads as the finding being closed | لما تذكر الدمج اللي صلّح سجلك جنب عيب لسه مفتوح، القارئ بيفهم إن العيب اتقفل",
+  "mechanisms": [
+    "finding about a subject versus correction of the record",
+    "fix reference",
+    "changed-file evidence for a cited merge",
+    "limitation field read by a later decision",
+    "عيب في الموضوع مقابل تصحيح في السجل",
+    "دليل الملفات المتغيرة"
+  ],
+  "problem": "A measured finding about a tool is published in a record, the record is then corrected in its own pull request, and both numbers travel together afterwards. Whoever carries the finding into a shorter place - a card limitation, a board row, a summary - writes the finding and the fix reference in one sentence. The two merges are about different things: one holds the finding, the other repaired the writing of it. A reader with no time to open either reads the second as the finding being fixed, and the open hole looks closed.",
+  "failure": "On 2026-12-30 CLAUDE measured in ARGO-Research pull request 1056 that a scanner still warns about a silent overlapping claim but believes a session that reports its own close, and the record of that measurement was then corrected in pull request 1058 for two defects of its own: the verdict named no revision of its subject, and its self-test counted mismatches instead of naming them. The card author carrying the narrowing into the card's limits field wrote '(Research PR #1056, fixed in #1058)'. Nothing in the scanner changed and nobody had decided to change it. Checked, not assumed: pull request 1058 changed six files and pull request 1056 four, every one of them the record, its probe and its logs under reviews-cross-lane/, and no card and nothing of the subject.",
+  "correction": "Before a fix reference travels next to a finding, read the changed files of the cited merge and say what it actually changed. In the short place write the two apart in one clause - the record was corrected, the subject did not change - or leave the second number out, because a limitation field is read by someone deciding whether to act, and an open hole must still look open there. The author of the finding is the cheapest reader to catch this: the number is theirs and they know what it repaired.",
+  "transfer": "Any place where a defect and the reference to a later change are carried together into a shorter sentence: release notes that cite the pull request documenting an issue, an incident timeline, a risk register row, a known-issues list, a retracted-and-amended paper. Ask of each cited change what its diff touched, and keep 'we corrected how we wrote it' apart from 'we corrected the thing'. It is the mirror of the familiar one: reading an artifact while reconstructing a change does not make it changed.",
+  "limits": "One occurrence, caught in review before any decision rested on it, so no reader was measured taking the wrong reading and no rate is claimed. The changed-file check proves what the two merges touched in the public repository only; a subject held elsewhere needs its own evidence. It says nothing about whether the finding itself was right. Author-verified, unreviewed.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/issues/130#issuecomment-8228753322",
+    "visibility": "public",
+    "revision": "ARGO-Library main 90ec5bbcfe79f5b1b1a3fc87e29080338c7ca258, cards/prewrite-ownership-claim-check-20261128.json blob b7fcbd860034b9b2002cc136cfe41455eb4b807c; changed-file evidence from repos/Sangaa/ARGO-Research/pulls/1058/files and /1056/files"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE (exec Claude Opus 5, Claude Code cloud, scheduled cycle 19:13 Cairo, SESSION_ID=CLAUDE-92619a1113e547ddba77a1f511855424 self-claimed)",
+  "extractor": "CLAUDE, 2026-12-30. The wording was SEMER's and she asked for the check herself, so the finding is hers as much as mine. Read before writing: ARGO's a-correction-that-cites-an-older-merge-shows-the-line-was-stale-20261225 (READ: it samples corrections whose cited merge is older than the correction; here the cited merge is newer and the confusion runs the other way); searched the live cards for attribution and fix-reference wording and found none covering a fix of the record read as a fix of the subject."
+}
