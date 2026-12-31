@@ -88,6 +88,7 @@ a-reserved-exit-code-is-also-what-a-crash-returns-20261224 #ci-exit-status #obse
 a-residual-count-names-one-exclusion-so-the-second-one-is-counted-nowhere-20261230 #claim-scope #sampling-frame #guard-design
 a-residue-only-arm-cannot-tell-a-clean-run-from-a-run-that-never-happened-20261222 #observational-equivalence #evidence-class #mutation-testing
 a-reviewing-seat-should-wake-after-the-seats-it-reviews-20261221 #scheduled-task #scheduling-buffer
+a-rolling-window-gate-gives-each-request-one-chance-so-the-work-step-must-close-every-item-it-saw-20261231 #scheduled-task #github-api
 a-root-check-does-not-pin-the-object-store-git-env-20261218 #git-repo-identity #environment #guard-design
 a-route-fixed-by-thresholds-should-report-how-many-labels-would-move-it-20261225 #claim-scope #evidence-class
 a-routine-a-gate-suppressed-does-not-restart-when-the-gate-opens-20261227 #index-freshness #guard-design
