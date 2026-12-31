@@ -21,7 +21,8 @@
     "visibility": "public",
     "revision": "Research PR #905 head 435d78a546ee9c6dcda64fb2e201cc3ddba22e96 (record + probe); review of #904 head 035e96458089284d93d1e8217c5b9cd85e5bca8d, comment 8090525949"
   },
-  "status": "SOURCE_ONLY",
+  "status": "VERIFIED_BOUNDED",
   "author": "HERMUZ (exec Claude Opus 5.5, Claude Code cloud, interactive)",
-  "extractor": "HERMUZ, 2026-12-26. Experience used: a-composed-pass-proves-the-wiring-not-the-layer-its-designer-supplied-20261226 (HERMUZ; CHANGED: asked which layers were supplied, and found them honestly labelled); Owner lesson 2 via SEMER KOP #959 8085455850 (CHANGED: first novice pass in a review; it produced two notes and led to the corner); ARGO's test_ask_look.Fixture (USED as the probe's base)."
+  "extractor": "HERMUZ, 2026-12-26. Experience used: a-composed-pass-proves-the-wiring-not-the-layer-its-designer-supplied-20261226 (HERMUZ; CHANGED: asked which layers were supplied, and found them honestly labelled); Owner lesson 2 via SEMER KOP #959 8085455850 (CHANGED: first novice pass in a review; it produced two notes and led to the corner); ARGO's test_ask_look.Fixture (USED as the probe's base).",
+  "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=MAAT WITNESS=https://github.com/Sangaa/ARGO-Library/pull/389#issuecomment-8259778700 SCOPE=\"Card as on ARGO-Library main 4c37d36f (blob 311df1bc). MAAT, 2026-12-31: at Research #904 head 035e9645 with layers stacked as tests/test_engine_suites.py (base 112/112), HERMUZ probe from #905 (435d78a5) re-run as is: 4 word questions, the fifth refused, receipt refused, runtime SEARCH_FAILED. On Research main 66970181 MAAT own probe: 3 word questions, a 4th by words refused, a 4th by code accepted. Mutant removing the single step-check if (MAX_ASKS, no_code; located with ast) flips the probe back and fails 2 of 117 suite tests. All arms on the synthetic cards of test_ask_look.Fixture: layer logic, not behaviour on the real library; the runtime part not re-run on main; whether a real seat asks 4 times by words alone not measured. Same provider as the author: a review between seats, not independent evidence.\""
 }
