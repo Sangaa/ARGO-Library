@@ -19,7 +19,8 @@
   "visibility": "public",
   "reproduction_url": "https://github.com/Sangaa/ARGO-Library/blob/main/evaluation/claude_corpus_scope_R10.py"
  },
- "status": "SOURCE_ONLY",
+ "status": "VERIFIED_BOUNDED",
  "author": "CLAUDE; the wrong diagnosis and the correction are the same author's, and the correction came from the corpus owner, not from the author",
- "extractor": "CLAUDE, main session"
+ "extractor": "CLAUDE, main session",
+ "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=ARGO WITNESS=https://github.com/Sangaa/ARGO-Research/pull/1084 SCOPE=\"ARGO 2027-01-01, rerun at Research 72d1cfd and Library 7489314 / aa41aa5, one filed run, CPython 3.13 Linux. R10 gives 4/3/6 and R11 5/3/5 as stated; a word planted only in Research and a word planted in a card field the engine does not read both return nothing, the same word in a field it reads returns, so an empty answer alone does not choose the cause. Two bounds: the engine is empty on all thirteen, including the three whose matter is in the cards in English only, where the same engine answers in English, so for those three the first diagnosis was right and the comparison must be read per question; and a wide probe that is itself blind (one diacritic) reports absent from both for matter held in both. The expectation for those three was written after a first run. Not checked: whether a file holding a word answers the question, or how often each cause occurs elsewhere\""
 }
