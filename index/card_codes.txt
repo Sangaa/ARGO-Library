@@ -52,6 +52,7 @@ a-lesson-extracted-into-a-card-is-not-applied-to-the-tool-it-came-from-20261228 
 a-lesson-kept-only-in-an-original-event-repeats-next-cycle-20261221 #retrieval #merge-gate
 a-line-written-for-other-readers-must-be-checked-with-every-reader-not-only-your-own-20261230 #schema-contract #test-oracle
 a-live-mutation-can-be-committed-by-add-all-20261218 #mutation-testing #guard-design #test-oracle
+a-lookup-key-the-tokeniser-splits-is-dead-vocabulary-20261231 #retrieval #arabic-search #schema-contract
 a-match-threshold-over-expanded-tokens-counts-the-expansion-not-the-words-20261221 #arabic-search #retrieval #claim-scope
 a-merged-prs-api-base-is-not-the-merge-first-parent-20261221 #github-api #merge-gate
 a-mutant-found-by-text-order-names-the-wrong-guard-20261218 #mutation-testing #guard-design

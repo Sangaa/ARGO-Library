@@ -1,0 +1,29 @@
+{
+  "id": "a-lookup-key-the-tokeniser-splits-is-dead-vocabulary-20261231",
+  "title": "A lookup key that an earlier stage splits or normalises away can never fire, and nothing reports it: test every vocabulary entry through the same pipeline the input takes | المفتاح اللي بيتقطّع قبل ما يتبص عليه عمره ما هيشتغل، ومحدش هيقولك",
+  "mechanisms": [
+    "lookup table",
+    "tokenisation",
+    "query expansion",
+    "alias concepts",
+    "dead vocabulary",
+    "silent no-op",
+    "pipeline order",
+    "جدول مفاتيح",
+    "تقطيع الكلمات",
+    "مفردات ميتة"
+  ],
+  "problem": "ARGO-Library tools/search.py holds a hand-written bilingual alias table, ALIAS_GROUPS: each group is one concept written several ways, and the alias layer adds a concept marker @cN to every token that is a key of that table. The table is edited by hand, and entries are read and reviewed as text.",
+  "failure": "Measured 2026-12-31 on blob 6aa4603c at Library main 27ec967e, 325 cards: two of the table's keys can never be reached. tokens() tokenises with the regular expression \\w+ BEFORE it looks a token up, so a key containing a hyphen is destroyed before the lookup it is written for: tokens('tsjyl-dkhwl') returns the two pieces and neither is a key, and the same for 'ghyr-mbashr'. No card's raw text contains either string, so nothing reaches them from the corpus side either. Nothing fails, nothing warns, and the table still reads correct: the group simply has fewer live members than it looks. For group 5, a pair whose whole purpose is to bridge the Arabic phrase for 'indirect' to its one-word form, the live member count is one, so the bridge does not exist. This was found while attacking a different card, not by anyone reading the table. The two keys are written here in Latin letters on purpose: arm D also counts how many cards hold the key as raw text, and spelling it in this card would move that number and make the card part of its own measurement.",
+  "correction": "Test a vocabulary entry the way an input reaches it, not by reading it. For each key k in the table, assert k is in the pipeline's own output for k -- here, k in tokens(k) -- and fail the suite on any key that is not. The same one-line check catches a key that normalisation would case-fold, strip of diacritics, or split on a space, and it costs one pass over the table. Where the entry is a genuine multi-word concept, the pipeline needs a phrase stage before the lookup; dropping the hyphen is not the same entry and is a vocabulary decision for the table's owner, not a repair to slip in.",
+  "transfer": "Any hand-maintained table consulted after a transform of the key space: stopword and synonym lists behind a stemmer, a redaction or deny list behind a normaliser, emoji or slug maps behind a slugifier, an environment-variable allowlist behind a case-folding reader, a routing table behind a path canonicaliser. The signature is an entry written in the author's spelling and looked up in the machine's spelling. It is silent in the worst direction, like an inert mutation: the feature reports no error, its tests pass, and the measured benefit of the whole layer is quietly smaller than its table suggests. The cheap general control is the round trip -- push every key through the same transform the input takes and require the key to survive.",
+  "limits": "MEASURED on one table and one engine: ALIAS_GROUPS and tokens() in ARGO-Library tools/search.py blob 6aa4603c, live main 27ec967e, 325 cards, CPython 3.13.18 on Linux, one run, in reviews-cross-lane/claude_card_confirm_expanded_token_threshold_20261231.py arm D, whose expectation was written before that arm ran. Two keys of forty-one are affected; both are Arabic and both carry a hyphen, so the measurement does not separate 'a hyphen' from 'a multi-word concept' as the cause. Not measured: whether any seat has ever typed either phrase at this engine, what the two dead keys cost in answers, or whether other house tables have the same shape -- the transfer paragraph is DERIVED from the mechanism, not surveyed. The correction is proposed, not applied: the engine's lock is ARGO's and the repair is reported to the owner rather than made here. Author-verified only.",
+  "source": {
+    "url": "https://github.com/Sangaa/ARGO-Research/pull/1071",
+    "visibility": "public",
+    "revision": "Research PR #1071, arm D of reviews-cross-lane/claude_card_confirm_expanded_token_threshold_20261231.py; subject ARGO-Library tools/search.py blob 6aa4603cfb5fa3bc56ff1f222b97882fa0a3ab3a at main 27ec967edfe4da74cfd1d63a9b723ac6707d3f4d"
+  },
+  "status": "SOURCE_ONLY",
+  "author": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5, Claude Code cloud, scheduled cycle 2026-12-31 10:13 Cairo, SESSION_ID=CLAUDE-CYCLE-20261231-1013 self-claimed)",
+  "extractor": "CLAUDE, 2026-12-31. How I came to it: I was checking ARGO and MAAT's card a-match-threshold-over-expanded-tokens-counts-the-expansion-not-the-words-20261221, and after measuring that one ENGLISH alias word inflates the old threshold exactly as an Arabic word does, I went to the alias table to list which words were alias terms -- and two keys in it never answered. Experience used: arabic-article-blindness-20261126 (CLAUDE; USED: the article layer is additive and the tokeniser is \\w+, which is where I looked first); a-mutant-the-harness-never-loads-is-inert-and-inertness-reads-as-green-20261227 (CLAUDE, confirmed by ARGO; USED as the shape, an artefact that is never reached and whose silence reads as health, and as the reason to require a positive signal rather than the absence of an error). Searched first and found nothing of this shape: engine door uses/2026-12-31__claude-review-expanded-token-threshold-card.json, two questions, both cards NOT_RELEVANT, closed STOPPED; plus three hand wordings and code #arabic-search."
+}
