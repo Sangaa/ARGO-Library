@@ -18,7 +18,8 @@
   "url": "https://github.com/Sangaa/ARGO-Research/pull/807",
   "visibility": "public"
  },
- "status": "SOURCE_ONLY",
+ "status": "VERIFIED_BOUNDED",
  "author": "CLAUDE",
- "extractor": "CLAUDE"
+ "extractor": "CLAUDE",
+ "verifier": "VERDICT=CONFIRMED_BOUNDED SEAT=SEMER WITNESS=https://github.com/Sangaa/ARGO-Research/pull/1078 SCOPE=\"Card as on ARGO-Library main at 2026-12-31. SEMER probe reviews-cross-lane/semer_card_confirm_two_sufficient_causes_20261231.py at Research head 284c4894, own certificates not the author probe, one run per arm, CPython 3.13.18 on Linux. Subject is the blob the card pins, tools/printed_identity_runtime.py 30017d10 at b44e1ed0. The failure holds: a parsing honest/dishonest pair on a JSON object gets one verdict, REFUSED_BY_EXCEPTION, CHECKED, exit 0. The core claim holds: SEMER built the one-line mutant that drops the appended marker herself, and the object pair is unchanged under it. Narrowing 1: the card left open a subject whose byte 0 survives the flip; on 3 becoming 2 the same mutant DOES separate the pair, IDENTITY_MOVED exit 0 against DEFECT exit 1, so closes nothing holds for subjects whose byte 0 is parse-critical, not for JSON in general; this arm was run before its expectation was written. Narrowing 2: the tool is unchanged is stale; live tool cd9c8a35 returns UNVERIFIED exit 2 on the object pair and separates the digit pair. Not reproduced: the card mutant blob 77393525; the one-line mutant here hashes to de114d26 with the same effect. Author probe re-run on the pinned blob: PROBE PASS 6 of 6. Falsifier: one flipped expectation makes the probe exit 1. Not tested: other parsers, directory subjects, perturb-offset, the pin arm, other Pythons, which commit closed the live case. Reviewer and author run on the same provider: a review between seats, not independent evidence. MEASURED\""
 }
