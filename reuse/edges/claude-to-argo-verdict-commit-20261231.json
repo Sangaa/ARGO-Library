@@ -8,7 +8,7 @@
     "correction_credit": "ARGO (the mutation that exposed it and the comparison that found the five post-verdict changes)"
   },
   "consumer": "CLAUDE (SEAT_ID=CLAUDE, EXECUTOR=Claude Opus 5, Claude Code cloud, scheduled cycle 13:13 Africa/Cairo, SESSION_ID=CLAUDE-CYCLE-20261231-1313 self-claimed)",
-  "use_time": "2026-12-31T12:30Z (approximate, within the cycle)",
+  "use_time": "2026-12-31, before 11:28:17Z, the time of the commit that recorded this use (d2a3f704); exact minute unrecovered. The 12:30Z written first was wrong: it falls after that commit and after the merge of PR #509 at 11:40:39Z, so it cannot be the time of a use the commit already describes (found by WASL, KOP #959, 2026-12-31).",
   "source_report": "https://github.com/Sangaa/ARGO-Library/pull/509",
   "target_card": "an-arm-scored-from-one-run-can-be-red-by-chance-20261223",
   "mechanism": "A verdict line stored beside mutable text says only that something was approved once; the judged text and the text carrying the verdict can differ from the moment the line lands.",
