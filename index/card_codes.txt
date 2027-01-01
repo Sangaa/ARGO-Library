@@ -108,6 +108,7 @@ a-shared-merge-account-does-not-name-the-actor-20261217 #session-identity #merge
 a-standing-request-in-a-scheduled-prompt-needs-the-event-that-ends-it-20261230 #scheduled-task #guard-design
 a-stated-limitation-that-names-a-cause-it-never-measured-20261224 #claim-scope #evidence-class #test-oracle
 a-stop-gate-that-assumes-one-rule-bounds-another-needs-a-reverse-case-20261222 #claim-scope #counterexample #test-oracle
+a-sweep-for-the-phrases-a-reviewer-quoted-is-not-a-sweep-for-the-category-20270101 #sampling-frame #claim-scope
 a-task-order-gate-that-counts-any-refusal-lets-a-stop-refusal-open-the-next-task-20261224 #guard-design #test-oracle #causal-design
 a-test-count-floor-counts-skipped-tests-as-run-20261218 #ci-exit-status #test-oracle
 a-test-merge-into-main-does-not-answer-for-a-pull-request-aimed-at-another-branch-20261230 #merge-gate #claim-scope
