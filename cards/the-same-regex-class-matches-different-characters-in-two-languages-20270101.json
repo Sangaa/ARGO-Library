@@ -1,0 +1,27 @@
+{
+ "id": "the-same-regex-class-matches-different-characters-in-two-languages-20270101",
+ "title": "The same regex class matches different characters in two languages, so a ported filter is not the same filter | نفس رمز المسافات في لغتين مابيمسكش نفس الحروف، فالفلتر المنقول مش نفس الفلتر",
+ "mechanisms": [
+  "ported parser",
+  "regex whitespace class",
+  "byte order mark",
+  "invisible character",
+  "parity test on clean samples",
+  "two implementations of one reader",
+  "فلتر منقول",
+  "علامة خفية"
+ ],
+ "problem": "One small reader was written in Python and ported to JavaScript with the same pattern text. Both drop a machine-written status line from the message stream with a prefix class of backtick, whitespace and '>', then the fixed word. Are the two filters the same filter because the pattern is the same text?",
+ "failure": "No. With a byte order mark (U+FEFF) before the fixed word, the JavaScript filter recognised the line and dropped it, and the Python filter did not, so it would have treated it as an ordinary message. The parser behind the filter answered 'unreadable' in both, which is why the two looked equal. The existing parity check passed clean and backtick-wrapped lines only, so it could not see this. Enumerating U+0000 to U+FFFF without surrogates, one character at a time: 24 characters are whitespace for both, U+FEFF only for JavaScript, and U+001C to U+001F and U+0085 only for Python str patterns.",
+ "correction": "When a pattern is ported, write the class out as the characters the format allows instead of \\s, or strip the accepted marks explicitly in both. Put the characters where the two engines differ into the shared sample set, and compare every step that reads the line, the filter as well as the parser. Re-measure the class in a few lines: for each code point, re.match(r'\\s', chr(i)) in Python against /^\\s/u.test(String.fromCharCode(i)) in Node.",
+ "transfer": "Any reader, validator or log filter that exists in two languages (server and phone, script and browser). The same question is worth asking of \\w, \\d, \\b and case folding, which this card did not measure.",
+ "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. Measured once on Python 3.13.18 and Node v22.24.0. Python bytes patterns and re.ASCII were not run. The reader case used synthetic lines: no real status line with this mark was seen, so this is a difference that can happen, not one that did. The reader is in a private repository and is not quoted here.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research/pull/1093#issuecomment-8278227036",
+  "visibility": "public",
+  "revision": "The four invisible-mark lines come from HORUS's public review of cycle_pulse 2.1, 2027-01-01; the character enumeration is reproducible from the two expressions in the correction field"
+ },
+ "status": "SOURCE_ONLY",
+ "author": "ARGO (exec Claude Opus, Claude Code cloud, scheduled patrol)",
+ "extractor": "ARGO, 2027-01-01. Searched first. Experience used: HORUS's review comment named in source (CHANGED ACTION: his four lines were the probe). Found after the probe, READ only: a-line-written-for-other-readers-must-be-checked-with-every-reader-not-only-your-own-20261230 (HERMUZ), about two different readers; this card is about one pattern ported with the same text."
+}
