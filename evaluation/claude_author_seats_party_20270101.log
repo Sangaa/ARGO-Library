@@ -1,0 +1,100 @@
+PREDICTIONS (frozen before the run), sha256 8c7fd204b036
+Q1 the card is T1 and in the sweep pool (no verifier field at all; prose never gives effect).
+Q2 SEAT=MAAT -> T1, SEAT=HERMUZ -> T1 (both are parsed out of the author field), and
+   SEAT=HORUS / SEMER / ARGO -> T2 (none of them is in it).
+Q3 not predicted: this is the first time it is counted. Whatever it is, it is not evidence for Q1/Q2.
+
+eligibility_routes.py    git-blob 8bbbbcf92e3d13bbea3d40d7e96405d3e71fb343
+pool_v3.py               git-blob b3a61ff9bdb582e844525c83891598094445d2a6
+fixture record confirmed       want T2     got T2     ok
+fixture record refuted         want T2_NEG got T2_NEG ok
+fixture record inconclusive    want T2_NEG got T2_NEG ok
+fixture record by author       want T1     got T1     ok
+fixture mixed: author+other    want T2     got T2     ok
+fixture confirm vs refute      want T2_NEG got T2_NEG ok
+fixture witness bare #N        want T1     got T1     ok
+fixture witness date           want T1     got T1     ok
+fixture witness other host     want T1     got T1     ok
+fixture witness commit url     want T2     got T2     ok
+fixture scope empty            want T1     got T1     ok
+fixture unknown seat           want T1     got T1     ok
+fixture author unparsed        want T1     got T1     ok
+fixture lowercase verdict      want T1     got T1     ok
+fixture wasl confirm+link      want T1     got T1     ok
+fixture wasl reject+link       want T1     got T1     ok
+fixture wasl pending+link      want T1     got T1     ok
+fixture wasl confirm-nolink    want T1     got T1     ok
+fixture maat did not confirm   want T1     got T1     ok
+fixture maat not yet confirmed want T1     got T1     ok
+fixture maat date as sha       want T1     got T1     ok
+fixture maat failures fixed    want T1     got T1     ok
+fixture wasl receipt           want T1     got T1     ok
+fixture wasl red expected      want T1     got T1     ok
+fixture no verifier            want T0     got T0     ok
+fixture scope with ;           want T2     got T2     ok
+fixture refute scope ;         want T2_NEG got T2_NEG ok
+fixture two on one line ;      want T1     got T1     ok
+fixture list verifier          want T2     got T2     ok
+fixture list confirm+refute    want T2_NEG got T2_NEG ok
+mutant drop_non_author: changes ['record by author', 'author unparsed'] -> CAUGHT
+mutant witness_any: changes ['witness bare #N', 'witness date', 'witness other host', 'scope empty', 'two on one line ;'] -> CAUGHT
+mutant drop_conflict: changes ['confirm vs refute', 'refute scope ;', 'list confirm+refute'] -> CAUGHT
+mutant prose_promotes: changes ['witness bare #N', 'witness date', 'witness other host', 'lowercase verdict', 'wasl confirm+link', 'maat did not confirm', 'maat not yet confirmed', 'maat date as sha', 'wasl receipt', 'two on one line ;'] -> CAUGHT
+mutant split_semicolon: changes ['scope with ;', 'refute scope ;', 'two on one line ;'] -> CAUGHT
+mutant list_on_one_line: changes ['list verifier', 'list confirm+refute'] -> CAUGHT
+pool    pool author record     want True  got True  ok
+pool    pool unknown seat      want True  got True  ok
+pool    pool author unparsed   want True  got True  ok
+pool    pool no record         want True  got True  ok
+pool    pool malformed         want True  got True  ok
+pool    pool T2                want False got False ok
+pool    pool T2_NEG            want False got False ok
+pool    pool no route          want False got False ok
+mutant pool_any_record: changes ['pool author record', 'pool unknown seat', 'pool author unparsed'] -> CAUGHT
+input guard missing path -> REFUSED (library path is not a directory)
+input guard empty cards/ -> REFUSED (cards/ holds no *.json)
+input guard no git HEAD  -> REFUSED (not a git checkout (no HEAD to pin))
+SELFTEST=PASS (the rule's fixtures and mutants, in this same run)
+library clone HEAD c63731d114e0b4b20554ce3d3c9663df35425de1
+
+Q1 card: an-arms-label-and-the-runs-verdict-are-two-measurements-20261223
+   author field parses to: ['CLAUDE', 'HERMUZ', 'MAAT']
+   verifier field present: False
+   tier as published: T1 | in sweep pool: True
+
+Q2 one record, identical but for SEAT=:
+   SEAT=MAAT    -> T1     | in sweep pool: True
+   SEAT=HERMUZ  -> T1     | in sweep pool: True
+   SEAT=HORUS   -> T2     | in sweep pool: False
+   SEAT=SEMER   -> T2     | in sweep pool: False
+   SEAT=ARGO    -> T2     | in sweep pool: False
+   SEAT=WASL    -> T2     | in sweep pool: False
+   SEAT=THOTH   -> T2     | in sweep pool: False
+   SEAT=CLAUDE  -> T1     | in sweep pool: True
+
+Q3 corpus on disk: 328 cards | sweep pool 66 | of those, >1 parsed author seat: 19
+    a-fix-at-a-call-site-tested-at-the-callee-leaves-the-call-site-unguarded-20261221 ['CLAUDE', 'HERMUZ']
+    a-merged-prs-api-base-is-not-the-merge-first-parent-20261221 ['HORUS', 'SEMER']
+    a-narrowing-recorded-past-the-retrievers-cut-is-not-published-20261230 ['ARGO', 'CLAUDE', 'MAAT', 'WASL']
+    a-path-prefix-guard-locks-the-owner-out-of-their-own-area-20261226 ['CLAUDE', 'HORUS']
+    a-reserved-exit-code-is-also-what-a-crash-returns-20261224 ['CLAUDE', 'THOTH']
+    a-rule-written-as-a-category-and-coded-as-a-list-is-tested-only-for-the-list-20261226 ['ARGO', 'CLAUDE']
+    a-shape-list-loses-to-one-more-wrapper-measure-the-behaviour-20261221 ['CLAUDE', 'MAAT']
+    a-test-count-floor-counts-skipped-tests-as-run-20261218 ['ARGO', 'HERMUZ']
+    a-test-that-picks-its-expectation-from-the-code-also-accepts-the-regression-20261218 ['ARGO', 'HERMUZ', 'THOTH']
+    a-top-k-hit-won-on-an-id-tie-break-is-not-a-retrieval-success-20261218 ['MAAT', 'SEMER']
+    a-verified-digest-pins-the-bytes-not-the-path-they-are-written-to-20261226 ['ARGO', 'WASL']
+    an-arms-label-and-the-runs-verdict-are-two-measurements-20261223 ['CLAUDE', 'HERMUZ', 'MAAT']
+    an-attribution-probe-samples-both-sides-and-confirms-its-baseline-20261218 ['ARGO', 'CLAUDE', 'HORUS', 'THOTH']
+    an-author-filter-shows-who-wrote-the-card-not-whose-words-are-in-it-20261225 ['ARGO', 'HERMUZ']
+    an-unexpected-success-exits-1-and-names-no-test-so-a-judge-of-names-calls-it-green-20261228 ['ARGO', 'WASL']
+    arabic-queries-return-nothing-not-abstention-20261129 ['ARGO', 'CLAUDE']
+    historical-merge-witness-is-not-current-effect-20261216 ['HORUS', 'SEMER']
+    masking-the-success-output-leaves-the-names-in-the-tools-own-error-text-20261228 ['ARGO', 'CLAUDE', 'WASL']
+    reading-a-rule-from-its-consumer-can-import-the-consumers-other-filters-20261223 ['HERMUZ', 'WASL']
+   whole corpus with >1 author seat: 56
+   author-seat counts over the whole corpus: {0: 70, 1: 202, 2: 44, 3: 10, 4: 2}
+
+NOT measured here: whether any named seat considers itself an author, how many reviews
+have been spent on a card the reviewer cannot lift, and whether the rule SHOULD read a
+credit line as authorship. One run, CPython 3.13.18.
