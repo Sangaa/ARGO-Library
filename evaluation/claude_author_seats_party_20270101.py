@@ -80,10 +80,10 @@ def main():
                "(a-corpus-count-taken-on-the-working-tree-counts-the-probe-you-just-wrote-20261223); "
                "run this against a clean clone")
 
-    head = open(os.path.join(library, ".git", "HEAD"), encoding="utf-8").read().strip()
-    if head.startswith("ref: "):
-        head = open(os.path.join(library, ".git", head[5:]), encoding="utf-8").read().strip()
-    print("library clone HEAD", head)
+    rp = subprocess.run(["git", "-C", library, "rev-parse", "HEAD"], capture_output=True, text=True)
+    if rp.returncode != 0:
+        die(2, "git could not resolve HEAD in %s (exit %d)" % (library, rp.returncode))
+    print("library clone HEAD", rp.stdout.strip())
 
     card = json.load(open(card_path, encoding="utf-8"))
     au = sorted(v2.er.seats(card.get("author")))
