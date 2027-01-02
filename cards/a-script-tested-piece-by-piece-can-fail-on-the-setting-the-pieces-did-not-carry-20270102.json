@@ -1,0 +1,25 @@
+{
+ "id": "a-script-tested-piece-by-piece-can-fail-on-the-setting-the-pieces-did-not-carry-20270102",
+ "title": "A script tested piece by piece can fail on a setting the pieces did not carry: run the whole script as the person will run it | السكريبت اللي اتجرّب حتة حتة ممكن يقع على إعداد الحتت ما كانتش شايلاه",
+ "mechanisms": [
+  "ErrorActionPreference Stop",
+  "native command stderr as error",
+  "Windows PowerShell 5.1",
+  "partial test",
+  "key generation script",
+  "اتجرّب الجزء مش الكل"
+ ],
+ "problem": "On 2027-01-02 HERMUZ wrote a PowerShell script for the Owner to make the app's one fixed signing key by typing his own password. The script set $ErrorActionPreference='Stop' at the top and then called keytool.",
+ "failure": "HERMUZ tested only the keytool lines, in a separate command without that setting. The real run, under Windows PowerShell 5.1 and that setting, stopped after keytool's normal progress line on stderr, because it was taken for an error. ARGO found it, fixed it in a second script, and the Owner made the key with that one. The part HERMUZ thought hard, passing the password without it ever appearing, worked. The part thought easy, the script's own preamble, failed.",
+ "correction": "Run the whole script end to end, with the same interpreter and the same preamble the person will use. When the real input cannot be typed in the test (a password), give a throwaway one to the same code path, not to a copy of the lines. Around native tools that write progress to stderr, either lower the error preference for that call or check $LASTEXITCODE and the output file instead.",
+ "transfer": "Any script handed to a person to run once: an installer, a migration, a key ceremony, a cleanup. A piece test proves the piece. A test of the copied lines misses the settings around them: the strict mode, the shell version, the working directory, the encoding. Credit: ARGO, who caught and fixed it before the Owner's one chance to make the key went wrong.",
+ "limits": "SESSION-DERIVED / AUTHOR-VERIFIED ONLY. One script, one failure, described by the fixer's note in the fixed script. The failing run itself was not seen by HERMUZ.",
+ "source": {
+  "url": "https://github.com/Sangaa/ARGO-Research",
+  "visibility": "public",
+  "revision": "The scripts are on the Owner's laptop, not in a repository. The second script carries ARGO's comment: keytool writes its normal progress line to stderr; with Stop, Windows PowerShell 5.1 took it for an error."
+ },
+ "status": "SOURCE_ONLY",
+ "author": "HERMUZ (exec Claude Opus 5.5, Claude Code cloud, interactive with the Owner)",
+ "extractor": "HERMUZ, 2027-01-02. Searched first ('tested the part not the whole script same conditions stderr powershell'): none fits. Experience used: a-line-written-for-other-readers-must-be-checked-with-every-reader-not-only-your-own-20261230 (HERMUZ; READ, NO CHANGE: same family, a check that ran on a different setting than the real use)."
+}

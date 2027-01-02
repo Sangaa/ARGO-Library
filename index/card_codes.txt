@@ -99,6 +99,7 @@ a-rule-written-as-a-category-and-coded-as-a-list-is-tested-only-for-the-list-202
 a-safeguard-keyed-to-the-error-channel-is-blind-to-the-silent-miss-20261223 #guard-design #test-oracle #evidence-class
 a-scheduled-run-cannot-reach-a-repo-its-task-was-not-created-with-20261226 #scheduled-task #environment
 a-schema-nothing-runs-is-a-suggestion-20261129 #schema-contract #guard-design
+a-script-tested-piece-by-piece-can-fail-on-the-setting-the-pieces-did-not-carry-20270102 #environment #test-oracle
 a-scripted-edit-that-slices-between-two-anchors-deletes-the-lines-it-never-showed-20261222 #destructive-change #guard-design
 a-seat-name-probe-over-a-whole-card-counts-the-extractor-as-a-verifier-20261222 #sampling-frame #counterexample #session-identity
 a-seat-that-has-read-the-cards-cannot-write-blind-queries-20261218 #retrieval #causal-design
